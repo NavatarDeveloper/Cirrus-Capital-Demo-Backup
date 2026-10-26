@@ -9,6 +9,23 @@ const columns = [
     { label: 'Type', fieldName: 'name', hideDefaultActions: true, type: 'text', cellAttributes: { class: ' slds-text-body_regular ', iconName: { fieldName: 'dynamicIcon' } } },
 ];
 
+/* JPMC demo (Home page): Note Template picklist – plain text; picking one replaces the Notes text */
+const NOTE_TEMPLATES = {
+    'Reference Checks': 'REFERENCE CHECK\nManager / Fund:\nReferee:\nReferee firm and role:\nRelationship to manager:\nPeriod of overlap:\nReference type: Manager-provided / Back-channel\nReference provided by:\n\n1. Investment process and discipline\n-\n2. Risk management\n-\n3. Team and key person\n-\n4. Culture and governance\n-\n5. Capacity and scalability\n-\n6. Would you invest with or work with them again?\n-\n\nRed flags:\n-\nOther managers mentioned:\n-\nOverall view: Positive / Neutral / Negative\n\nFollow-ups:\n-',
+    'Quarterly Review': 'QUARTERLY REVIEW\nManager / Fund:\nQuarter:\nAttendees:\n\n1. Performance vs benchmark and peers\n-\n2. Attribution - what worked, what didn\'t\n-\n3. Exposure and positioning changes\n-\n4. Risk - drawdowns, limit breaches, liquidity\n-\n5. Team and organisation changes\n-\n6. Operations - reporting, service providers, incidents\n-\n7. Capacity and flows\n-\n\nRisk rating: Low / Medium / Medium-High / High\nRating changed: Yes / No\nNext touchpoint:\n\nFollow-ups:\n-',
+    'Annual Review': 'ANNUAL REVIEW\nManager / Fund:\nReview year:\nAttendees:\n\n1. Annual performance and track record update\n-\n2. Strategy drift - still consistent with the original thesis?\n-\n3. Organisation - ownership, key people, succession, headcount\n-\n4. Operational due diligence refresh - service providers, audit, controls\n-\n5. Audited financial statements - opinion, issues\n-\n6. Terms and fees - changes, pass-through costs vs peers\n-\n7. Compliance and ESG updates\n-\n\nRecommendation: Retain / Watchlist / Redeem\nRisk rating: Low / Medium / Medium-High / High\nNext annual review:\n\nFollow-ups:\n-',
+    'Manager Introduction / Initial DD': 'MANAGER INTRODUCTION / INITIAL DD\nManager / Fund:\nAttendees:\nSource of introduction:\n\n1. Firm overview - history, ownership, AUM\n-\n2. Strategy and edge\n-\n3. Team and key people\n-\n4. Portfolio construction and risk\n-\n5. Track record\n-\n6. Terms - liquidity, notice, lock-up, fees\n-\n7. Fit with the platform\n-\n\nNext steps: DDQ / Materials / References / Next meeting\n\nFollow-ups:\n-'
+};
+
+/* JPMC demo: Import Notes text for the "Reference Call – Thomas Hale (Millennium) re: Citadel" note */
+const REF_CITADEL_IMPORT_NOTES = 'REFERENCE CHECK\nManager / Fund: Citadel / Citadel Tactical Trading Fund\nReferee: Thomas Hale\nReferee firm and role: Millennium Management, Portfolio Manager (Global Macro)\nRelationship to manager: Former PM on the Citadel Tactical Trading team; reported to Michael Sanderson\nPeriod of overlap: 2015-2022\nReference type: Manager-provided\nReference provided by: Sophia Bennett, Head of Investor Relations, Citadel\n\n1. Investment process and discipline\n- Repeatable process: macro views expressed through rates, FX and commodity options\n- Every new idea goes through the weekly risk committee before sizing; no exceptions for senior PMs\n2. Risk management\n- Drawdown limits per book (5% soft, 7.5% hard); central risk can cut positions without PM sign-off\n- Saw it enforced in March 2020 - books cut within a day, fund recovered by Q3\n3. Team and key person\n- Michael Sanderson runs the book day to day; deputy CIO cover since 2024 is credible\n- Junior PM turnover is high, senior team stable\n4. Culture and governance\n- Demanding and performance-driven; compliance strong and independent of the investment team\n5. Capacity and scalability\n- Main concern: fund has soft-closed twice; strategy works best below current size\n- Recommends securing capacity in writing before allocating\n6. Would you invest with or work with them again?\n- Yes - would allocate; rates the risk culture above most multi-strategy peers\n\nRed flags:\n- None on integrity or operations. Watch capacity and pass-through expenses\nOther managers mentioned:\n- Balyasny Asset Management - two former Tactical Trading PMs moved there in 2023\nOverall view: Positive\n\nFollow-ups:\n- Confirm capacity reservation wording in the side letter - Robert Lozano\n- Share reference summary with IC members before the final vote - Lauren Murphy';
+
+// plain text -> rich text value (one paragraph per line)
+const toNotesHtml = (text) => text.split('\n').map(line => {
+    const safe = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return safe ? `<p>${safe}</p>` : '<p><br></p>';
+}).join('');
+
 
 export default class AddNotesPopupHomeNotification extends LightningElement {
     @track closefirsttask = true; 
@@ -999,6 +1016,84 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
     ];
     selectedRows3 = [1, 2];
 
+    /* JPMC demo: Suggested Tags after Save on the reference call note */
+    dataRefCitadel = [
+        { id: 1, Deals: 'Citadel', name: 'Company', dynamicIcon: 'standard:account' },
+        { id: 2, Deals: 'Sophia Bennett', name: 'Contact', dynamicIcon: 'standard:contact' },
+        { id: 3, Deals: 'Michael Sanderson', name: 'Contact', dynamicIcon: 'standard:contact' },
+        { id: 4, Deals: 'Citadel Tactical Trading Fund', name: 'Fund', dynamicIcon: 'standard:account' },
+        { id: 5, Deals: 'Project Screens', name: 'Deal', dynamicIcon: 'custom:custom47' },
+        { id: 6, Deals: 'Millennium Management', name: 'Company', dynamicIcon: 'standard:account' },
+        { id: 7, Deals: 'Balyasny Asset Management', name: 'Company', dynamicIcon: 'standard:account' }
+    ];
+    selectedRowsRefCitadel = [1, 2, 3, 4, 5, 6, 7];
+
+    /* JPMC demo: Note Template picklist (shown only when the parent sets show-note-template) */
+    @api showNoteTemplate = false;
+    noteTemplateValue = '';
+    isRefCitadel = false;
+    refCitadelPrevTags;
+    @track refCitadelDetails = {};
+
+    get noteTemplateOptions() {
+        return [{ label: '--None--', value: '' }].concat(
+            Object.keys(NOTE_TEMPLATES).map(k => ({ label: k, value: k }))
+        );
+    }
+
+    handleNoteTemplateChange(event) {
+        this.noteTemplateValue = event.detail.value;
+        if (this.noteTemplateValue) {
+            this.notesValue = toNotesHtml(NOTE_TEMPLATES[this.noteTemplateValue]);
+        }
+    }
+
+    resetJpmcState() {
+        this.noteTemplateValue = '';
+        if (this.isRefCitadel) {
+            this.isRefCitadel = false;
+            this.tags1 = this.refCitadelPrevTags.tags1;
+            this.tags2 = this.refCitadelPrevTags.tags2;
+            this.tags3 = this.refCitadelPrevTags.tags3;
+        }
+    }
+
+    @api
+    openModalRefCitadel(recordsID) {
+        this.refCitadelPrevTags = { tags1: this.tags1, tags2: this.tags2, tags3: this.tags3 };
+        this.isRefCitadel = true;
+        this.noteTemplateValue = '';
+        this.datevalAssignTo = '2026-10-29';
+        this.recordId = recordsID;
+        this.isModalOpen = true;
+        this.subject = 'Reference Call – Thomas Hale (Millennium) re: Citadel';
+        this.myPlaceHolder = 'Search';
+        this.notesValue = '';
+        this.iconTag1 = 'standard:contact';
+        this.tag = 'Thomas Hale';
+        this.tags1 = true;
+        this.tags2 = false;
+        this.tags3 = false;
+    }
+
+    // "Details" under Suggested Tags show the note just saved
+    captureRefCitadelDetails() {
+        const subjectInput = this.template.querySelector('[data-id="combobox-id-1"]');
+        const notesInput = this.template.querySelector('lightning-input-rich-text');
+        const dateInput = this.template.querySelector('[data-id="interactionDate"]');
+        const dateVal = dateInput ? dateInput.value : this.datevalAssignTo;
+        const tags = [{ key: 'tag-main', label: this.tag, iconName: this.iconTag1 }];
+        this.tempOptions.filter(o => o.isSelected).forEach(o => tags.push({ key: 'opt-' + o.value, label: o.label, iconName: o.iconName }));
+        (this.allTaggedRecords || []).forEach(r => tags.push({ key: 'rec-' + r.Id, label: r.Name, iconName: r.iconName }));
+        this.refCitadelDetails = {
+            subject: subjectInput ? subjectInput.value : this.subject,
+            notes: notesInput ? notesInput.value : this.notesValue,
+            user: this.isAssign,
+            date: dateVal ? new Date(dateVal + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '',
+            tags
+        };
+    }
+
     getSelectedRec() {
         var selectedRecords = this.template.querySelector("lightning-datatable").getSelectedRows();
         this.itemCount = selectedRecords.length;
@@ -1199,6 +1294,7 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
         this.isaddContactToDealTeam = false;
         this.isaddContactToFundraising = false;
         this.isaddContactToFundraising = false;
+        this.resetJpmcState();
         // let sectmodal = this.template.querySelector(".slds-modal");
         // let bodyClose = sectmodal.closest('body');
         // bodyClose.style.overflow = "auto";
@@ -1214,7 +1310,13 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
         // });
         // this.dispatchEvent(event);
 
-        if(this.subject == 'Introductory Discussion – Sterling Solutions Capital Raise & Market Insights'){
+        if(this.isRefCitadel){
+            this.captureRefCitadelDetails();
+            this.data = this.dataRefCitadel;
+            this.itemCount = this.selectedRowsRefCitadel.length;
+            this.selectedRows = this.selectedRowsRefCitadel;
+        }
+        else if(this.subject == 'Introductory Discussion – Sterling Solutions Capital Raise & Market Insights'){
             this.data = this.data2;
             this.itemCount = this.selectedRows2.length;
             this.selectedRows = this.selectedRows2;
@@ -1360,6 +1462,7 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
         this.isModalOpen = false;
         this.isaddContactToDealTeam = false;
         this.isDiscoverOpen = false;
+        this.resetJpmcState();
 
         const event = new ShowToastEvent({
             //title: 'Get Help',
@@ -1445,6 +1548,12 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
         //         variant: 'success',
         //     }),
         // );
+        if (this.isRefCitadel) {
+            this.notesValue = toNotesHtml(REF_CITADEL_IMPORT_NOTES);
+            this.isImportNote = false;
+            this.isModalOpen = true;
+            return;
+        }
         this.notesValue='Meeting with Tiago Brown Christine and I met with Tiago at their office in New York City. This was out first in-person meeting with Tiago – we have been in touch with him for the past couple of years, mainly through email.Taskdesk is an interesting company. It is trying to be a disrupter in an industry that typically has been very conservative about adopting any new technology. Our takeaway was that, in order to make any headway, they will need to get a flagship customer in 2023. Otherwise, they run the risk of running out of cash.Tiago has done quite well taking the company to its current state. While he gave no indication about raising capital, Christine and I felt that we need to figure out a way to stay close to him. I will try to set up another meeting towards the end of Q1. In addition, we should add Taskdesk to our active watchlist and keep tabs on any news / developments';//add by tushant set new notes value 28-12-2022
         
         this.isImportNote = false;

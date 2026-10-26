@@ -113,7 +113,14 @@
                         </div> -->
                         <!-- </lightning-textarea> -->
 
-
+                        <!-- JPMC demo: Note Template picklist (Home page only) -->
+                        <template if:true={showNoteTemplate}>
+                            <div class="slds-p-horizontal_medium slds-m-horizontal_medium slds-m-top_x-small">
+                                <lightning-combobox name="noteTemplate" label="Note Template" value={noteTemplateValue}
+                                    placeholder="--None--" options={noteTemplateOptions} onchange={handleNoteTemplateChange}>
+                                </lightning-combobox>
+                            </div>
+                        </template>
 
                         <div style="position:relative" class="slds-p-horizontal_medium">
                             <!-- <lightning-input-rich-text onchange={handleChangeNotes} value={commentStr} class="slds-m-horizontal_medium texthelp" label="Notes" label-visible="true"
@@ -311,7 +318,7 @@
                                                 </lightning-input>
                                             </lightning-layout-item>
                                             <lightning-layout-item size="6" flexibility="auto">
-                                                <lightning-input type="date" value={datevalAssignTo} name="input1" label="Date"
+                                                <lightning-input type="date" value={datevalAssignTo} name="input1" label="Date" data-id="interactionDate"
                                                     onclick={tobottom}>
                                                 </lightning-input>
                                             </lightning-layout-item>
@@ -605,6 +612,40 @@
                                     <lightning-accordion class="example-accordion" allow-multiple-sections-open
                                     active-section-name="">
                                     <lightning-accordion-section name="A" label="Details" class="advance-font detailsAccor">
+                                        <!-- JPMC demo: Details show the reference call note just saved -->
+                                        <template if:true={isRefCitadel}>
+                                            <div class="slds-form-element slds-m-horizontal_small">
+                                                <label class="slds-form-element__label" style="font-weight:700">Subject</label>
+                                                <p class="slds-truncate">{refCitadelDetails.subject}</p>
+                                            </div>
+                                            <div class="slds-form-element slds-m-horizontal_small">
+                                                <label class="slds-form-element__label" style="font-weight:700">Notes</label>
+                                                <lightning-formatted-rich-text value={refCitadelDetails.notes}></lightning-formatted-rich-text>
+                                            </div>
+                                            <lightning-layout class="slds-p-horizontal_small">
+                                                <lightning-layout-item size="6" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">User</label>
+                                                    <p>{refCitadelDetails.user}</p>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="6" flexibility="auto">
+                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Date</label>
+                                                    <p>{refCitadelDetails.date}</p>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            <lightning-layout class="slds-m-top_x-small slds-p-horizontal_small">
+                                                <lightning-layout-item size="12" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Tags</label>
+                                                    <div>
+                                                        <template for:each={refCitadelDetails.tags} for:item="t">
+                                                            <lightning-pill key={t.key} label={t.label} class="slds-m-right_xx-small">
+                                                                <lightning-icon icon-name={t.iconName} alternative-text={t.label}></lightning-icon>
+                                                            </lightning-pill>
+                                                        </template>
+                                                    </div>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </template>
+                                        <template if:false={isRefCitadel}>
                                         <div class="slds-form-element slds-m-horizontal_small">
                                             <label class="slds-form-element__label" style="font-weight:700" for="combobox-id-1"
                                             >Subject</label>
@@ -676,6 +717,7 @@
                                                 </template>
                                             </div>
                                         </div>
+                                        </template>
                                     </lightning-accordion-section>
                                 </lightning-accordion>
                                 </lightning-layout-item>
