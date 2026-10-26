@@ -20,6 +20,9 @@ const NOTE_TEMPLATES = {
 /* JPMC demo: Import Notes text for the "Reference Call – Thomas Hale (Millennium) re: Citadel" note */
 const REF_CITADEL_IMPORT_NOTES = 'REFERENCE CHECK\nManager / Fund: Citadel / Citadel Tactical Trading Fund\nReferee: Thomas Hale\nReferee firm and role: Millennium Management, Portfolio Manager (Global Macro)\nRelationship to manager: Former PM on the Citadel Tactical Trading team; reported to Michael Sanderson\nPeriod of overlap: 2015-2022\nReference type: Manager-provided\nReference provided by: Sophia Bennett, Head of Investor Relations, Citadel\n\n1. Investment process and discipline\n- Repeatable process: macro views expressed through rates, FX and commodity options\n- Every new idea goes through the weekly risk committee before sizing; no exceptions for senior PMs\n2. Risk management\n- Drawdown limits per book (5% soft, 7.5% hard); central risk can cut positions without PM sign-off\n- Saw it enforced in March 2020 - books cut within a day, fund recovered by Q3\n3. Team and key person\n- Michael Sanderson runs the book day to day; deputy CIO cover since 2024 is credible\n- Junior PM turnover is high, senior team stable\n4. Culture and governance\n- Demanding and performance-driven; compliance strong and independent of the investment team\n5. Capacity and scalability\n- Main concern: fund has soft-closed twice; strategy works best below current size\n- Recommends securing capacity in writing before allocating\n6. Would you invest with or work with them again?\n- Yes - would allocate; rates the risk culture above most multi-strategy peers\n\nRed flags:\n- None on integrity or operations. Watch capacity and pass-through expenses\nOther managers mentioned:\n- Balyasny Asset Management - two former Tactical Trading PMs moved there in 2023\nOverall view: Positive\n\nFollow-ups:\n- Confirm capacity reservation wording in the side letter - Robert Lozano\n- Share reference summary with IC members before the final vote - Lauren Murphy';
 
+/* Import Notes text used by the original Events notes */
+const IMPORT_NOTES_DEFAULT = 'Meeting with Tiago Brown Christine and I met with Tiago at their office in New York City. This was out first in-person meeting with Tiago – we have been in touch with him for the past couple of years, mainly through email.Taskdesk is an interesting company. It is trying to be a disrupter in an industry that typically has been very conservative about adopting any new technology. Our takeaway was that, in order to make any headway, they will need to get a flagship customer in 2023. Otherwise, they run the risk of running out of cash.Tiago has done quite well taking the company to its current state. While he gave no indication about raising capital, Christine and I felt that we need to figure out a way to stay close to him. I will try to set up another meeting towards the end of Q1. In addition, we should add Taskdesk to our active watchlist and keep tabs on any news / developments';
+
 // plain text -> rich text value (one paragraph per line)
 const toNotesHtml = (text) => text.split('\n').map(line => {
     const safe = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1032,8 +1035,16 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
     @api showNoteTemplate = false;
     noteTemplateValue = '';
     isRefCitadel = false;
-    refCitadelPrevTags;
+    isMeetingNote = false;
+    jpmcPrevTags;
     @track refCitadelDetails = {};
+
+    // Home page: let the Notes box grow with long template text so it doesn't cover the Tag icon below
+    get notesEditorStyle() {
+        return this.showNoteTemplate
+            ? 'width: 95%;min-height: 200px;border-color: #c3c3c3;border-radius: 4px;'
+            : 'width: 95%;height: 200px;border-color: #c3c3c3;border-radius: 4px;';
+    }
 
     get noteTemplateOptions() {
         return [{ label: '--None--', value: '' }].concat(
@@ -1050,17 +1061,38 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
 
     resetJpmcState() {
         this.noteTemplateValue = '';
-        if (this.isRefCitadel) {
+        if (this.isRefCitadel || this.isMeetingNote) {
             this.isRefCitadel = false;
-            this.tags1 = this.refCitadelPrevTags.tags1;
-            this.tags2 = this.refCitadelPrevTags.tags2;
-            this.tags3 = this.refCitadelPrevTags.tags3;
+            this.isMeetingNote = false;
+            this.tags1 = this.jpmcPrevTags.tags1;
+            this.tags2 = this.jpmcPrevTags.tags2;
+            this.tags3 = this.jpmcPrevTags.tags3;
         }
+    }
+
+    /* JPMC demo: "Edit Note" from the Upcoming Meetings pop-up - standard Events note,
+       subject and contact pre-filled, no template pre-selected; Save shows the toast */
+    @api
+    openModalMeetingNote(meetingNote) {
+        this.jpmcPrevTags = { tags1: this.tags1, tags2: this.tags2, tags3: this.tags3 };
+        this.isMeetingNote = true;
+        this.noteTemplateValue = '';
+        this.datevalAssignTo = meetingNote.activityDate;
+        this.recordId = meetingNote.recordId;
+        this.isModalOpen = true;
+        this.subject = meetingNote.subject;
+        this.myPlaceHolder = 'Search';
+        this.notesValue = '';
+        this.iconTag1 = 'standard:contact';
+        this.tag = meetingNote.contactName;
+        this.tags1 = !!meetingNote.contactName;
+        this.tags2 = false;
+        this.tags3 = false;
     }
 
     @api
     openModalRefCitadel(recordsID) {
-        this.refCitadelPrevTags = { tags1: this.tags1, tags2: this.tags2, tags3: this.tags3 };
+        this.jpmcPrevTags = { tags1: this.tags1, tags2: this.tags2, tags3: this.tags3 };
         this.isRefCitadel = true;
         this.noteTemplateValue = '';
         this.datevalAssignTo = '2026-10-29';
@@ -1310,6 +1342,15 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
         // });
         // this.dispatchEvent(event);
 
+        if(this.isMeetingNote){
+            this.isModalOpen = false;
+            this.resetJpmcState();
+            this.dispatchEvent(new ShowToastEvent({
+                variant: 'success',
+                message: 'Interaction successfully saved',
+            }));
+            return;
+        }
         if(this.isRefCitadel){
             this.captureRefCitadelDetails();
             this.data = this.dataRefCitadel;
@@ -1548,16 +1589,29 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
         //         variant: 'success',
         //     }),
         // );
-        if (this.isRefCitadel) {
-            this.notesValue = toNotesHtml(REF_CITADEL_IMPORT_NOTES);
-            this.isImportNote = false;
-            this.isModalOpen = true;
-            return;
-        }
-        this.notesValue='Meeting with Tiago Brown Christine and I met with Tiago at their office in New York City. This was out first in-person meeting with Tiago – we have been in touch with him for the past couple of years, mainly through email.Taskdesk is an interesting company. It is trying to be a disrupter in an industry that typically has been very conservative about adopting any new technology. Our takeaway was that, in order to make any headway, they will need to get a flagship customer in 2023. Otherwise, they run the risk of running out of cash.Tiago has done quite well taking the company to its current state. While he gave no indication about raising capital, Christine and I felt that we need to figure out a way to stay close to him. I will try to set up another meeting towards the end of Q1. In addition, we should add Taskdesk to our active watchlist and keep tabs on any news / developments';//add by tushant set new notes value 28-12-2022
-        
+        this.notesValue = IMPORT_NOTES_DEFAULT;//add by tushant set new notes value 28-12-2022
+
         this.isImportNote = false;
         this.isModalOpen = true;
+    }
+
+    /* JPMC demo (Home page): Import works like the HTML - the file is not uploaded;
+       the note gets its import text and a toast confirms it */
+    handleJpmcImportFile(event) {
+        const file = event.target.files && event.target.files[0];
+        if (this.isRefCitadel) {
+            this.notesValue = toNotesHtml(REF_CITADEL_IMPORT_NOTES);
+        } else if (this.isMeetingNote) {
+            this.notesValue = toNotesHtml('Imported notes from ' + (file ? file.name : 'file'));
+        } else {
+            this.notesValue = IMPORT_NOTES_DEFAULT;
+        }
+        this.isImportNote = false;
+        this.isModalOpen = true;
+        this.dispatchEvent(new ShowToastEvent({
+            variant: 'success',
+            message: 'Files Imported Successfully',
+        }));
     }
 
 
@@ -1596,7 +1650,21 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
         .slds-file-selector__button{
            padding-left:10px;
         }
-        
+        .jpmc-import .slds-file-selector__dropzone{
+           padding: 0.125rem;
+        }
+        .jpmc-import .slds-file-selector__body{
+           max-width: none;
+           max-height: none;
+           overflow: visible;
+           border: none;
+           flex-direction: column;
+           gap: 6px;
+        }
+        .jpmc-import .slds-file-selector__button{
+           padding-left: 1rem;
+        }
+
         .slds-rich-text-editor__toolbar.slds-shrink-none{
             display:none !important;
     

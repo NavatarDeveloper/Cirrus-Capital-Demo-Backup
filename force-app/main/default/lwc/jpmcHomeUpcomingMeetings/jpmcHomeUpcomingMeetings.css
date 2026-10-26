@@ -1,0 +1,58 @@
+/* Same look as the navpeII SDG grids next to it on the Home page */
+.sdg-card {
+    position: relative;
+    background: var(--slds-g-color-surface-container-1, #fff);
+    border: 1px solid var(--slds-g-color-border-1, #dddbda);
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+}
+
+.sdg-card__header {
+    display: flex;
+    align-items: center;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    padding: 0.75rem 0.875rem 0.75rem 0.375rem;
+}
+
+.sdg-card__title {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--slds-g-font-scale-2, 1rem);
+    font-weight: var(--slds-g-font-weight-bold, 700);
+}
+
+.sdg-card__body {
+    position: relative;
+    min-height: 3rem;
+}
+
+.sdg-card__filters {
+    padding-top: var(--slds-g-spacing-1, 0.25rem);
+    border-top: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+}
+
+.sdg-card__table th {
+    text-transform: uppercase;
+    letter-spacing: 0.0625em;
+}
+
+.sort-icon {
+    margin-left: var(--slds-g-spacing-1, 0.25rem);
+}
+
+.sort-icon_hidden {
+    visibility: hidden;
+}
+
+.field-label {
+    font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+    font-weight: var(--slds-g-font-weight-bold, 700);
+    color: var(--slds-g-color-on-surface-1, #444);
+}
+
+.attendee-table {
+    border: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+}
+
+.description {
+    white-space: pre-line;
+}

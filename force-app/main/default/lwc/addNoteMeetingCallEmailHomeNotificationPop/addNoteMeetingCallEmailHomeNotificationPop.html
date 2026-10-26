@@ -131,7 +131,7 @@
                                     class="slds-m-horizontal_medium texthelp"
                                     style="width: 95%;height: 200px;border-color: #c3c3c3;border-radius: 4px;">{notesValue}</textarea> -->
                                     <lightning-input-rich-text value={notesValue} formats={formats} class="slds-m-horizontal_medium texthelp"
-                                    style="width: 95%;height: 200px;border-color: #c3c3c3;border-radius: 4px;">
+                                    style={notesEditorStyle}>
                                     </lightning-input-rich-text>
                             </div>
 
@@ -540,7 +540,14 @@
                                     <div class="slds-m-top_small">
                                         <div class="slds-form-element">
                                              <div class="slds-form-element__control slds-align_absolute-center">
-                                            
+                                                <!-- JPMC demo (Home page): "Upload Files" / "Or drop files", read in the browser only -->
+                                                <template if:true={showNoteTemplate}>
+                                                    <div class="jpmc-import">
+                                                        <lightning-input type="file" label="Upload Files" variant="label-hidden"
+                                                            onchange={handleJpmcImportFile}></lightning-input>
+                                                    </div>
+                                                </template>
+                                                <template if:false={showNoteTemplate}>
                                                 <lightning-file-upload
                                                     label=""
                                                     name="fileUploader"
@@ -549,6 +556,7 @@
                                                     onuploadfinished={handleUploadFinished}
                                                     multiple>
                                             </lightning-file-upload>
+                                                </template>
                                             </div>
                                           </div>
                                     </div>
