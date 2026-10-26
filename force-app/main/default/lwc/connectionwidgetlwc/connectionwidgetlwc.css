@@ -1,0 +1,99 @@
+/*Added by Lakshya on 20210224 1710 for making Connections link disabled for 0 touchpoints*/
+a[aria-disabled="true"] {
+  display: inline-block;
+  pointer-events: none;
+  opacity: 0.8;
+  text-decoration: none;
+  color: black;
+}
+
+.cls_ColumnFooter_disabled .slds-icon-text-default{
+  fill: #706e6b !important;
+}
+
+.cls_description {
+  color: #080707;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.clsImgRound {
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  position: relative;
+}
+.clsImgRound_small {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.cls_ColumnFooter {
+  background: #f3f2f2;
+}
+
+.cls_ColumnFooter a {
+  font-size: 12px;
+  margin-left: 2px;
+  position: relative;
+  top: -1px;
+}
+
+.cls_ColumnFooter .slds-icon_xx-small {
+  width: 11px;
+  height: 11px;
+}
+
+.cls_ColumnFooter .slds-icon-text-default {
+  fill: rgb(0, 109, 204);
+  position: relative;
+  top: -1px;
+}
+
+.cls_RankDiv {
+  padding: 2px 9px;
+  margin-left: 10px;
+  font-size: 11px;
+}
+
+.customPadding {
+  padding-right: 70px;
+  position: relative;
+  left: -127px;
+}
+
+.cls_leftMargin {
+  position: relative;
+  left: 96px;
+}
+
+.cls_starIcon {
+  position: absolute !important;
+  right: 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+  left: inherit !important;
+}
+.connection_Icon {
+  height: 20px;
+  top: -2px;
+  position: relative;
+}
+.cls_relativePos .slds-icon-text-default {
+  fill: #fcaf17 !important;
+}
+.cls_threeDotText {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cls_relativePos .slds-icon_x-small {
+  width: 20px !important;
+  height: 20px !important;
+}
+.cls_ColumnFooter .slds-icon_xx-small{
+  width:10px !important;
+  height:10px !important;
+}

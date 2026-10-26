@@ -1,0 +1,449 @@
+/**********************************************************************************************
+
+	CSS
+	Title: NAVATAR
+	Date: January 2011
+
+***********************************************************************************************
+
+	1. BASE
+			1.1 Reset
+			1.2 Clearfix
+			1.3 Default Styles
+
+	2. LAYOUT
+			2.1 Structure
+			2.2 Header
+			2.3 Navigation
+			2.4 Middle
+			2.5 Content
+			2.6 Footer
+
+***********************************************************************************************/
+
+
+/* 1. BASE
+-----------------------------------------------------------------------------------------------
+===============================================================================================*/
+
+
+/* 1.1 Reset
+-----------------------------------------------------------------------------------------------*/
+	
+	html, body, div, span, object, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, img, ins, kbd, q, samp, small, strong, sub, sup, tt, var, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td { margin: 0; padding: 0; border: 0; font-size: 100%; vertical-align: baseline; background: transparent; outline:none}
+	q { quotes: none; }
+	q:before, q:after { content: ""; content: none; }
+	a, ins, del { text-decoration: none;  cursor:pointer}
+	table { border-collapse: collapse; border-spacing: 0; }
+	th, td { vertical-align: top; }
+	th { text-align: left; }
+	/* set dotted border zero for mozila*/
+	input[type="submit"]::-moz-focus-inner, input[type="button"]::-moz-focus-inner{   
+        border : 0px; padding:1px
+    } 
+	h1{font-size:16px; }
+	
+	textarea {
+    resize: none;
+}
+
+	
+
+
+
+
+/* 1.3 Default Styles
+-----------------------------------------------------------------------------------------------*/
+
+	body { background: #fff; color: #666666; font: 12px "Helvetica", "Arial", sans-serif; text-align: left; }
+	
+	hr { display: none; }
+	strong { font-weight: bold; }
+	em { font-style: italic; }
+	del { text-decoration: line-through; }
+	th { font-weight: normal; }
+	address, cite, dfn { font-style: normal; }
+	li { list-style: none; }
+	abbr, acronym { border-bottom: 1px dotted #999; cursor: help; }
+	input, textarea, select { font-family: "Arial", "Helvetica", sans-serif; font-size:13px }
+	a { color: #447799; text-decoration: none; }
+	a:hover { color: #E27216; }
+	img { vertical-align: bottom; }
+	input[type="checkbox"] {vertical-align:middle;margin:0 7px 0 0}
+	input[type="text"]{border:1px #d7d7d7 solid; color:#4d4d4d; padding:2px;/*-webkit-border-radius: 3px;
+	-moz-border-radius: 3px;border-radius: 3px;*/}
+	textarea{border:1px #d7d7d7 solid; color:#4d4d4d;}
+	select{border:1px #d7d7d7 solid; color:#4d4d4d;/*-webkit-border-radius: 3px;
+	-moz-border-radius: 3px;border-radius: 3px;*/padding:1px;}
+
+
+/* 2. LAYOUT
+-----------------------------------------------------------------------------------------------
+===============================================================================================*/
+
+
+/* 2.1 Structure
+-----------------------------------------------------------------------------------------------*/
+
+	.clearfix{clear:both;}
+	.leftBlock{float:left}
+	.ipad{float:left}
+	.rightBlock{float:right}
+	.masterContainer{width:100%}
+	.width100full{width:100%}
+	.width750full{width:748px; padding:0 0 30px 0;}
+
+
+
+/* 2.2 Header
+-----------------------------------------------------------------------------------------------*/
+	.masterHeader{background:url(../images/headerBackgroundBg.png) repeat-x; height:176px;width:100%;}
+	.headerInnerBlock{width:960px; margin:0px auto}
+	.relativeHeaderBlock{position:relative; padding:10px 0 0 0; float:left}
+	
+	.logosection{background:url(../images/navatarLogo.png) no-repeat; width:176px; height:100px; display:block}
+
+
+/* 2.3 Navigation
+-----------------------------------------------------------------------------------------------*/
+	.topNavMaster{float:right; font-size:12px; margin:0 0 19px 0 }
+	.topNavMasterlabel{padding:0 0 0 20px; color:#fff;text-shadow:0 1px 1px #407088; background:url(../images/userIcon.png) no-repeat left center; font-weight:bold; }
+	.topNavMaster span{padding:0px 5px;color:#fff;text-shadow:0 1px 0 #312332;}
+	.topNavMaster a{color:#fff;text-shadow:0 1px 1px #312332;}
+	.topNavMaster a:hover{color:#e27216;text-shadow:0 1px 1px #312332;}
+	
+	.advertiseBlock{width:466px; height:58px; border:1px #999999 solid; margin:0 24px 0 0}
+	.searchBlock{float:right; margin:5px 0 0 0;width:210px}
+	.searchBlock li{float:right; }
+	.searchinputBox{margin:5px 0 5px 3px; border:0px !important; color:#9e9e9e; }
+	.searchInputBg{background:url(../images/searchInput.png) no-repeat; width:169px; height:32px}
+	.serchButton{background:url(../images/searchButton.png) no-repeat; width:39.5px; height:33px; border:0px !important; cursor:pointer;}
+	.serchButtonNew{background:url(../images/searchButton-blue2.png) no-repeat; width:33px; height:32px; border:0px !important; cursor:pointer;}
+	
+	.notVarified{background:url(../images/veritied-yes-not-blue.png) no-repeat; width:45px; height:36px; border:0px !important; cursor:pointer;}
+	.yesVarified{background:url(../images/veritied-orange.png) no-repeat; width:45px; height:36px; border:0px !important; cursor:pointer;}
+	.yesNotVarified{background:url(../images/veritied-yes-not-blue.png) no-repeat; width:45px; height:36px; border:0px !important; cursor:pointer;}
+	
+	.labeladvertise{color:#fff;text-shadow:0 1px 1px #407088; padding:2px 7px 0 0}
+	.labeladvertise a{font-size:11px; color:#fff;}
+	
+	.facebook{background:url(../images/facebook.png) no-repeat; width:40px; height:40px; border:0px !important; cursor:pointer;}
+	.twitter{background:url(../images/twitter-icon-small.png) no-repeat; width:40px; height:40px; border:0px !important; cursor:pointer;}
+	.googleicon{background:url(../images/137093023946822623.png) no-repeat; width:40px; height:40px; border:0px !important; cursor:pointer;}
+	.linkedin{background:url(../images/linkedin-icon1.png) no-repeat; width:40px; height:40px; border:0px !important; cursor:pointer;}
+	
+	/* menu*/
+	 #navigation { width: 960px;  margin:1px 0 0 0; color:#015376 }
+	
+	#navigation h2 { display: none; }
+	 #navigation ul { width: 966px; position: relative; z-index: 100; background: url(../images/bg_navigation.png) repeat-x 0 100%; margin-left:-3px } 
+	
+	#navigation a { float: left; color: #004a70;text-shadow:0 1px 1px #f0f7fe; border-bottom: 1px solid #ccd3e1; background: url(../images/menuleftCurve.png) no-repeat 0px 0px;  font-size:14px}
+	
+	#navigation a:hover,
+	#navigation li:hover a,
+	#navigation li.hover a { background-position: 0px -106px; color:#fff ;border-color: #7698b9;text-shadow:0 0px 0px #f0f7fe; }
+	
+	#navigation .current { background-position: 0px -53px !important; color:#4d4d4d !important ;border-color: #fff;border-color: #db4456; }
+	
+	#navigation li { display: inline; float: left; margin-right: 1px; position: relative; } 
+	#navigation li strong { float: left; margin: 0 0 0 10px; height: 34px; padding: 9px 15px 9px 5px; cursor: pointer; background: url(../images/icons_buttons_and_text.png) no-repeat 100% 0px; font-weight:bold }
+	
+	#navigation li strong .menuCircleImg{background:url(../images/menuCircleImg.png) no-repeat; width:35px;  margin:0 0 0 25px; display:block; color:#4d4d4d; text-align:center;text-shadow:0 0px 0px #f0f7fe; padding:10px 0}
+	
+	#navigation li strong:hover .menuCircleImg{ background:url(../images/menuhoverCircleImg.png) no-repeat; width:35px;  margin:0 0 0 25px; display:block; color:#4d4d4d; text-align:center;text-shadow:0 0px 0px #f0f7fe; padding:10px 0}
+	
+
+	#navigation li:hover strong,
+	#navigation li.hover strong,
+	#navigation a:hover strong{ background-position: 100% -106px; }
+	
+	
+	#navigation a.current strong { background-position: 100% -53px; }
+			
+	#navigation .nav-home a.current { border-color: #fff; }
+	
+	#navigation a.current strong .menuCircleImg { background:url(../images/menuSelectedCircleImg.png) no-repeat; width:35px;  margin:0 0 0 25px; display:block; color:#fff; text-align:center;text-shadow:0 0px 0px #f0f7fe; padding:10px 0 }
+
+	
+	.lasttabPadding{padding:5px 53px 0 53px; float:left}
+	.lastLiMargin{margin-right:0px !important}
+
+
+	
+
+
+	
+    
+/* 2.4 Middle
+-----------------------------------------------------------------------------------------------*/
+	.middleContainer{background:url(../images/middleTemplateShadow.png) no-repeat top center; width:100%; margin:0px auto; float:left}
+	.relativeMiddleBlock{position:relative;  width:960px; margin:8px auto }
+	.leftBlockMaster{width:750px;  margin:0 0 0 8px}
+	.leftBlockMasterprofileCompany{width:735px;  margin:0 0 0 8px}
+	.leftBlockMasterInnerForm{width:943px;  margin:0 0 0 8px}
+	.rightBlockMaster{width:180px;  margin:0 8px 0 0}
+	
+	/*company block master*/
+	.rightBlockMasterCompany{width:750px;  margin:0 8px 0 0px}
+	.leftBlockMasterCompany{width:180px;  margin:0 0px 0 8px}
+	.gridMasterBottomCompany{margin:0px 0 30px 0}
+	.adBlockMasterCompany{margin:12px 0 0 0; float:right}
+	.companysearchLabel{margin:0 0 3px 2px; float:left; color:#636363; font-weight:bold; }
+	.leftBlockSearch{width:100%; margin:5px 0 0 0}
+	.leftBlockSearch li{border-bottom:0px #9f9f9f dotted; padding:2px 0px; margin:0 10px 2px 10px}
+	.companytypeCombobox{width:155px}
+	.searchBlockSearchButton{margin:10px !important}
+	.scrolllistbox{background:#fff; border:1px solid #D7D7D7; overflow-y:scroll; overflow-x:hidden; height:75px; width:100%}
+	.scrolllistbox option {color:#666666; padding:1px}
+	.scrolllistbox label{margin:2px 0; float:left}
+	.selectLink{padding:5px 0}
+	
+	
+	.buttonBlock{background:url(../images/buttonBackgroundImage.png) no-repeat 0 0; width:162px; height:32px; border:0px; cursor:pointer; color:#fff;text-shadow:0 1px 1px #246795; font-weight:bold; font-size:12px; padding:0 0 1px 0}
+	.buttonBlock:hover{background-position:0 -33px}
+	
+	.buttonBack{background:url(../images/backbutton.jpg) no-repeat; width:17px; height:17px; border:0px; cursor:pointer; margin:0 3px 0 0; vertical-align:middle }
+	.backbuttonlink{color:#7fa3b9}
+	
+	/* Global button*/
+	.GlobalButton span 				{background: transparent url('../images/buttonLeftCurve.png') no-repeat 0 0; display: block; 
+										line-height: 21px; padding: 6px 0 6px 18px; color: #fff;} 								
+	.GlobalButton 					{background: transparent url('../images/buttonRightCurve.png') no-repeat top right; 
+										display: block;	float: left; height: 32px;
+										padding-right: 18px; text-decoration: none; font-family: Arial, Helvetica, sans-serif; 
+										font-size:12px; font-weight:bold;text-shadow:0 1px 1px #246795; }
+	.GlobalButton:hover span		{background-position: 0 -33px; color: #fff;}
+	.GlobalButton:hover				{background-position: right -33px;}
+	
+	
+	/* ipad small button */
+	
+	.ipadmenu2 span 				{background: transparent url('../images/buttonLeftCurve.png') no-repeat 0 0; display: block; 
+										line-height: 20px; padding: 5px 0 6px 18px; color: #fff;} 								
+	.ipadmenu2 					{background: transparent url('../images/buttonRightCurve.png') no-repeat top right; 
+										display: block;	float: left; height: 31.2px;
+										padding-right: 18px; text-decoration: none; font-family: Arial, Helvetica, sans-serif; 
+										font-size:12px; font-weight:bold;text-shadow:0 1px 1px #246795; }
+	.ipadmenu2:hover span		{background-position: 0 -33px; color: #fff;}
+	.ipadmenu2:hover				{background-position: right -33px;}
+	
+	
+	
+	/*Global Large Button */
+ .GlobalButton1 span     {background: transparent url('../images/buttonLeftCurve-new.png') no-repeat 0 0; display: block; 
+          line-height: 21px; padding: 6px 0 6px 18px; color: #fff;}         
+ .GlobalButton 1     {background: transparent url('../images/buttonRightCurve-new.png') no-repeat top right; 
+          display: block; float: left; height: 32px;
+          padding-right: 18px; text-decoration: none; font-family: Arial, Helvetica, sans-serif; 
+          font-size:12px; font-weight:bold;text-shadow:0 1px 1px #246795; }
+ .GlobalButton1:hover span  {background-position: 0 -33px; color: #fff;}
+ .GlobalButton1:hover    {background-position: right -33px;}
+	
+	
+	
+	
+	
+	
+	
+	/* Cancel Button*/
+	.GlobalButtonCancel span 				{background: transparent url('../images/cancelbuttonleftcurve.png') no-repeat 0 0; display: block; 
+										line-height: 20px; padding: 6px 0 6px 18px; color: #555555;} 								
+	.GlobalButtonCancel 					{background: transparent url('../images/cancelbuttonrightcurve.png') no-repeat top right; 
+										display: block;	float: left; height: 32px; 
+										padding-right: 18px; text-decoration: none; font-family: Arial, Helvetica, sans-serif; 
+										font-size:12px; font-weight:bold;text-shadow:0 1px 1px #EAEAEA; }
+	.GlobalButtonCancel:hover span		{background-position: 0 -33px; color: #555555;}
+	.GlobalButtonCancel:hover				{background-position: right -33px;}
+	
+	/* ipad cancel Button*/	
+	.ipadmenu1 span 				{background: transparent url('../images/cancelbuttonleftcurve.png') no-repeat 0 0; display: block; 
+										line-height: 21px; padding: 5px 0 6px 18px; color: #555555;} 	
+	.ipadmenu1					{background: transparent url('../images/cancelbuttonrightcurve.png') no-repeat top right; 
+										display: block; float: left; height: 32px; 
+										padding-right: 18px; text-decoration: none; font-family: Arial, Helvetica, sans-serif; 
+										font-size:12px; font-weight:bold;text-shadow:0 1px 1px #EAEAEA; }
+	.ipadmenu1:hover span		{background-position: 0 -33px; color: #555555;}
+	.ipadmenu1:hover				{background-position: right -33px;}
+	
+	/* Small size  Button*/
+	.GlobalButtonSmall span 				{background: transparent url('../images/smallbuttonRightCurve.png') no-repeat 0 0; display: block; 
+										 padding: 6px 0 6px 18px; color: #fff; line-height:14px} 								
+	.GlobalButtonSmall 					{background: transparent url('../images/smallbuttonLeftCurve.png') no-repeat top right; 
+										display: block;	float: left; height: 26px;
+										padding-right: 18px; text-decoration: none; font-family: Arial, Helvetica, sans-serif; 
+										font-size:12px; font-weight:bold;text-shadow:0 1px 1px #246795; }
+	.GlobalButtonSmall:hover span		{background-position: 0 -27px; color: #fff;}
+	.GlobalButtonSmall:hover				{background-position: right -27px;}
+	
+	
+		
+	/* grid */
+	.gridMaster{margin:8px 0 0 0;}
+	.gridMasterBottom{margin:8px 0 30px 0;}
+	
+	/*Advertise Right Block*/
+	.adBlockMaster{margin:42px 0 0 0; float:right}
+	.adBlockMasterNEW{margin:40px 0 0 0; float:right}
+	.advertiserightBlock{width:180px; height:148px; border:1px #cccccc solid; margin:0 0px 10px 0; }
+	
+	.rssFeddBlock{width:180px;border:1px #cccccc solid; margin:0 0px 10px 0; }
+	
+	.adBlockMasterInnerRight{margin:22px 0 0 0; float:right}
+	.adBlockMasterInnerRightLi{width:180px; margin:0 0 10px 0}
+   
+
+
+/* 2.5 Right Content
+-----------------------------------------------------------------------------------------------*/
+
+	.rightNavLinks{width:100%; float:left;}
+	.rightNavLinks li{border-bottom:1px #4196cf dotted; padding:6px 0px;float:left; width:100%}
+	.rightNavLinks li a{color:#4c8098; font-weight:bold; float:left; padding:2px 0 0 0}
+	.rightNavLinks li a:hover{color:#E27216;}
+	
+	.rightActionIconprint{background:url(../images/print.jpg) no-repeat; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconAddtoCRM{background:url(../images/add-in-crm.png) no-repeat; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconArchive{background:url(../images/archive.png) no-repeat; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconModify{background:url(../images/modify.png) no-repeat; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconView{background:url(../images/view.png) no-repeat; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconSearch{background:url(../images/search.png) no-repeat; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconEdittoCRM{background:url(../images/update-deal-in-crm.png) no-repeat; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconperson{background:url(../images/person.jpg) no-repeat; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconedit{background:url(../images/edit.jpg) no-repeat; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIcondelete{background:url(../images/delete.jpg) no-repeat; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconNotMarkInterested{background:url(../images/thumbup.png) no-repeat 4px 0; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconMarkInterested{background:url(../images/thumbup.png) no-repeat 4px 0; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconDownloaded{background:url(../images/download.png) no-repeat 4px 0; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconDownloadedNew{background:url(../images/download-2.png) no-repeat 4px 0; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconMarkedDownloaded{background:url(../images/download-orange.png) no-repeat 4px 0; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightActionIconFirmViewAllDeals{background:url(../images/gg.gif) no-repeat 4px 0; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightRemove{background:url(../images/deleteicon.png) no-repeat 4px 0; height:21px; width:23px; display:block; float:left; margin:1px 8px 0 0}
+	.rightRemoveNew{background:url(../images/deleteicon-blue.png) no-repeat 4px 0; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.assignAdminIcon{background:url(../images/assignadmin.png) no-repeat; height:16px; width:16px; display:block; float:left; margin:0 8px 0 0}
+	
+	
+	
+	.NotMarkDeclined{background:url(../images/dcline-blue.png) no-repeat 4px 0; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.MarkedDeclined{background:url(../images/dcline-orange.png) no-repeat 4px 0; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	
+	
+	
+	.rightArchive{background:url(../images/archive.png) no-repeat 4px 0; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	.rightNonArchive{background:url(../images/un-archive.png) no-repeat 4px 0; height:21px; width:23px; display:block; float:left; margin:0 8px 0 0}
+	
+	
+	.rightNavBlock2{border:1px #dfdfdf solid; background:#f2f2f2}
+	.rightNavBlock2 h1{background:url(../images/rightNavHeadingbg.jpg) repeat-x; padding:8px 8px}
+	.subh1{background:#f9f9f9; border-bottom:1px #e7e7e7 solid; color:#808080; padding:10px 12px; font-weight:bold}
+	.subh2{color:#636363;padding:10px 12px; font-weight:bold;}
+	.rightBlock2UL{width:100%;}
+	.rightBlock2UL li{border-bottom:1px #9f9f9f dotted; padding:3px 5px; margin:0 10px}
+	.rightBlock2UL li a{font-size:11px}
+	.rightBlock2ULLastLi{border-bottom:0px #9f9f9f dotted !important;}
+	.moreLinkBlock{padding:5px 5px; margin:0 10px; text-align:right}
+	.moreLinkBlock a{color:#004b72; font-size:10px}
+	.moreLinkBlock a:hover{color:#E27216}
+	.imgIconSpacing{vertical-align:middle; margin:0 10px 0 0}
+	
+	
+	/* Inner Page Left Block*/
+	.datalabelDisplay{width:133px; float:left; color:#636363; font-weight:bold; padding:0 10px; text-align:right}
+	.datalabelDisplayDB{width:580px; float:left; line-height:18px;word-wrap: break-word;}
+	.datalabelDisplayDBstrong{font-weight:bold}
+	.pdfIcon{margin:0 10px 0 0; vertical-align:middle}
+	.docSizeValue{padding:0 0 0 3px}
+	.pageheadingMasterBlock{padding:10px 0}
+	.subheadingSpan{padding:0px 10px}
+	.contentDBDisplay{font-weight:bold; padding-left:5px}
+	
+	/*Forms */
+	.formsUL{border-bottom:1px #f0f0f0 solid; background:url(../images/formbgImg.jpg) repeat-y left top; width:943px; float:left; }
+	.formsUL li{border-left:1px #f0f0f0 solid;border-right:1px #f0f0f0 solid; float:left;width:941px; padding:0px 0 10px 0}
+	.datalabelDisplayForm{width:123px; float:left; color:#636363; font-weight:bold; padding:3px 10px 0px 10px; text-align:right}
+	.datalabelDisplayDBForm{width:700px; float:left; line-height:18px; padding:0 0 0 15px}
+	a #imglink:hover {cursor: help; position: relative }
+	a #imglink title{ display: none}
+	a #imglink  :hover title {padding:5px 0px 0px 0px;text-align:center;display:block;position: absolute;width: 200px;height:40px;background:  #F7F0B9 none repeat scroll 0 0;top: 61%;border-top:1px solid #FC2A51; border-right:1px solid #FC2A51;border-bottom:1px solid #FC2A51;border-left:1px solid #FC2A51;left: 55%}
+	
+	.checkboxBlock{width:400px}
+	.checkboxBlock li{border:0px;width:400px; padding:0 0 5px 0; line-height:16px}
+	.checkboxLabel{width:200px; float:left; font-weight:bold; font-size:11px}
+	.checkboxLabelauto{ float:left; font-weight:bold; font-size:11px}
+	.myprofile{ float:left; font-size:12px}
+	.checkboxLabelTo{padding:0px 15px; font-weight:bold}
+	.checkboxLabelToSearch{padding:0px 5px; font-weight:bold}
+	.attachedfile{background:url(../images/attachedicon.jpg) no-repeat left center; padding:0 0 0 20px; margin:0 0 0 20px}
+	
+	.addressspace{padding:0 10px 0 0px; width:60px}
+	.myportfoliopicture{ width:105px; height:120px; margin:0px 8px 10px 8px; background:url(../images/blank-photo-images.gif) no-repeat}
+	.photoBlockControl{background:url(../images/blank-photo-images.gif) no-repeat; border:1px #C8C8C8 solid;width:105px; height:120px; display:block}
+	.myportfoliopictureUpload{background:#fff; border:1px #C8C8C8 solid; width:100px; height:100px; margin:0px 0px 0px 0px}
+	
+	.formh1{background:#a2a2a2; color:#fff;width:113px; float:left;font-weight:bold; padding:8px 5px 8px 20px; text-align:left}
+	.formsubh1{background:#a2a2a2;padding:8px 5px 8px 20px;}
+	.formsubh1New{padding: 7.5pt 0pt 0pt 15px; background:#f6f6f6; width: 788px; float: left; line-height: 18px;}
+	
+	.tabbottomPadding{margin:15px 0 0 0}
+	
+	/*input*/
+	.input280{width:280px;}
+	.input480{width:480px;}
+	
+	/*combobox*/
+	.combobox135{width:135px}
+	.combobox280{width:280px}
+	.combobox68{width:68px}
+	
+	/*textarea*/
+	.textarea700{width:700px}
+	.textarea480{width:480px}
+	.textarea290{width:285px}
+	
+	/*li padding*/
+	.LIpadding0{padding:0 0 0px 0 !important}
+	
+	/*buttons margin*/
+	.buttonsmaster{margin:30px 0; float:left}
+	.marginleft{margin:0 0 0 5px;}
+	.createdealButton{background:url(../images/buttonBackgroundImage.png) no-repeat 0 0; width:162px; height:32px; border:0px; cursor:pointer; color:#fff;text-shadow:0 1px 1px #246795; font-weight:bold; font-size:12px;padding:1px 0 1px 0}
+	.createdealButton:hover{background-position:0 -33px;}
+	
+	.createdealButtonSmall{background:url(../images/buttonBackgroundImageSmall.png) no-repeat 0 0; width:95px; height:32px; border:0px; cursor:pointer; color:#fff;text-shadow:0 1px 1px #246795; font-weight:bold; font-size:12px;padding:1px 0 1px 0}
+	
+	.createdealButtonSmall:hover{background-position:0 -33px}
+	
+	.cancelButton{background:url(../images/cancelbuttonbg.png) no-repeat 0 0; width:110px; height:32px; border:0px; cursor:pointer; color:#555555;text-shadow:0 1px 1px #eaeaea; font-weight:bold; font-size:12px; padding:1px 0 1px 0}
+	.cancelButton:hover{background-position:0 -33px;}
+	
+	.editProfileButton{background:url(../images/editprofilebutton.png) no-repeat 0 0; width:96px; height:26px; border:0px; cursor:pointer; color:#fff;text-shadow:0 1px 1px #2a709e; font-weight:bold; font-size:11px; margin:0px 0; padding:1px 0 1px 0}
+	.editProfileButton:hover{background:url(../images/editprofilebutton.png) no-repeat 0 0; width:96px; height:26px; border:0px; cursor:pointer; color:#fff;text-shadow:0 1px 1px #2a709e; font-weight:bold; font-size:11px; margin:0px 0;padding:1px 0 1px 0}
+	
+	/*font-size*/
+	.fontsize11{font-size:11px}
+	.fontsize14{font-size:14px !important}
+	.fontsize16{font-size:16px !important}
+	
+	/*fontweight Bold*/
+	.fontweightBold{font-weight:bold;}
+	.fontweightBoldIconsText{font-weight:bold; float:left; padding:4px 0 0 0; width:184px}
+	
+	/* grid TopContain Pannel*/
+	.modifyButtonBlock{/*width:95px;*/ float:right; padding:10px}
+	.gridTopBlockDisplay{background:#fff url("../images/gradient.jpg") repeat-x left bottom; margin:0px 0 0 0; float:left; width:100%; border:1px solid #EEEEEE}
+	.gridTopBlockDisplay ul{padding:10px;width:600px;}
+	.gridTopBlockDisplay ul li{float:left; margin:0 20px 0 0; width:100px; line-height:18px }
+	
+	/*icons*/
+	.thumbselected{background:url(../images/thumbup12.png) no-repeat 0 0; width:18px; height:20px; display:block; float:left; margin:0 8px 0 6px}
+	.thumbselectedNew{background:url(../images/interested-big.png) no-repeat 0 0; width:14px; height:20px; display:block; float:left; margin:0 8px 0 0}
+	.thumbunselected{background:url(../images/thumbup.png) no-repeat 0 -21px; width:14px; height:20px; display:block; float:left; margin:0 8px 0 0}
+	
+	.downloadedIconselected{background:url(../images/download.png) no-repeat 0 0; width:16px; height:20px; display:block; float:left; margin:1px 8px 0 0}
+	.downloadedIconunselected{background:url(../images/download.png) no-repeat 0 -21px;width:16px; height:20px; display:block; float:left; margin:1px 8px 0 0}
+	/*breadCrumb*/
+	.breadCrumbSeperator{ float:left; padding:0 0 0 5px}
+	.breadCrumbSeperator a{float:left;}
+	.breadCrumbSeperator span{background:url(../images/breadcrumbSeperator.png) no-repeat left center; width:20px; display:block; float:left}
+	
+	

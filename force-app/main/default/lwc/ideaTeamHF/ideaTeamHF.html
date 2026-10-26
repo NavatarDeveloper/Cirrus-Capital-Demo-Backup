@@ -1,0 +1,123 @@
+<template>
+
+    <!--Start Lower Section-->
+    <div class="slds-grid slds-wrap slds-m-top_medium">
+
+        <!--Start Deal Team-->
+        <div class="slds-col slds-size_12-of-12">
+            <!--  <div class="sep_border"></div>-->
+            <div class="slds-bottom-vertical_small">
+                <!--Start Header-->
+                <div class="slds-grid slds-wrap slds-p-vertical_xx-small slds-box slds-theme_shade"
+                    style="align-items:center">
+                    <div class="slds-col slds-size_3-of-12">
+                        <span
+                            class="slds-page-header__title slds-text-align_left slds-m-left_xx-small fit-width-content"
+                            title="Contributors"> Contributors
+                        </span>
+                    </div>
+                    <div class="slds-col slds-size_6-of-12 slds-text-align_center">
+                        <template if:true={interexterbtn}>
+                            <lightning-radio-group name="radioGroups" options={optionsInterExter}
+                            onchange={handleReferencedinterexter} value={valueinterexter}
+                            type="button" class="radioBtnsInterExter"></lightning-radio-group>
+                        </template>
+                        <template if:true={cancelRemove}>
+                            <button class="slds-button slds-button_neutral" onclick={hidechecketr}
+                                title="Cancel">Cancel</button>
+                            <button class="slds-button  slds-button_brand" onclick={hidechecketr}
+                                title="Remove">Remove</button>
+                        </template>
+                        <template if:true={cancelRemoveinter}>
+                            <button class="slds-button slds-button_neutral" onclick={hidecheckintr}
+                                title="Cancel">Cancel</button>
+                            <button class="slds-button  slds-button_brand" onclick={hidecheckintr}
+                                title="Remove">Remove</button>
+                        </template>
+                    </div>
+                    <div class="slds-col slds-size_3-of-12 slds-text-align_right addMinus">
+                        <template if:true={externalAdd}>
+                            <template if:true={addDisableexter}>
+                                <lightning-icon icon-name="utility:new"
+                                    alternative-text="Add Member" onclick={handleNewContact}
+                                    title="Add Member" size="x-small"
+                                    class="cur_point slds-m-right_x-small"></lightning-icon>
+                            </template>
+                            <lightning-icon icon-name="utility:ban" onclick={showCheckexter}
+                                alternative-text="Remove Member" class="cur_point slds-m-left_xx-small"
+                                title="Remove Member" size="x-small"></lightning-icon>
+                        </template>
+                        <template if:true={internalAdd}>
+                            <template if:true={addDisableinter}>
+                                <lightning-icon icon-name="utility:new"
+                                    alternative-text="Add Member" onclick={handleNewDealTeamMember}
+                                    title="Add Member" size="x-small"
+                                    class="cur_point slds-m-right_x-small"></lightning-icon>
+                            </template>
+                            <lightning-icon icon-name="utility:ban" onclick={showCheckinter}
+                                alternative-text="Remove Member" class="cur_point slds-m-left_xx-small"
+                                title="Remove Member" size="x-small"></lightning-icon>
+                        </template>
+                    </div>
+                </div>
+                <!--End Header-->
+
+                <!--Start-->
+                <template if:true={exterTable}>
+                    <div class="slds-box slds-box_x-small slds-p-around_none">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                <div class="cont-tab-height">
+                                    <lightning-datatable class="tabcont contactDataTable shadowremovedatatable rt_3"
+                                        key-field="id" data={dataexter}
+                                        show-row-number-column="false" columns={selectedColumnextr}
+                                        hide-checkbox-column={chckBoxAdvisorexter}
+                                        onrowaction={handleContactRow}>
+                                    </lightning-datatable>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <template if:true={cancelRemove}>
+                        <footer class="slds-modal__footer slds-align_absolute-center">
+                            <button class="slds-button slds-button_neutral" onclick={hidechecketr}
+                                title="Cancel">Cancel</button>
+                            <button class="slds-button  slds-button_brand" onclick={hidechecketr}
+                                title="Remove">Remove</button>
+                        </footer>
+                    </template>
+
+                </template>
+                
+                <template if:true={interTable}>
+                    <div class="slds-box slds-box_x-small slds-p-around_none">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                <div class="cont-tab-height">
+                                    <lightning-datatable class=""
+                                        key-field="id" data={datainter} show-row-number-column = "false" columns={selectedColumninter}
+                                        hide-checkbox-column={chckBoxAdvisorinter}
+                                        onrowaction={handleContactRow}>
+                                    </lightning-datatable>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <template if:true={cancelRemoveinter}>
+                        <footer class="slds-modal__footer slds-align_absolute-center">
+                            <button class="slds-button slds-button_neutral" onclick={hidecheckintr}
+                                title="Cancel">Cancel</button>
+                            <button class="slds-button  slds-button_brand" onclick={hidecheckintr}
+                                title="Remove">Remove</button>
+                        </footer>
+                    </template>
+                </template>
+                <!--End-->
+            </div>
+        </div>
+        <!--End-->
+    </div>
+    <!--Start Lower Section-->
+    
+</template>

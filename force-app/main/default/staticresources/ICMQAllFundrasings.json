@@ -1,0 +1,44 @@
+[
+   {
+	  "lognoteIcon":"utility:new_direct_message",	  
+	  "investorType":"Allianz",
+	  "investorUrl": "www.google.com",
+	  "fund": "Cirrus Grown Fund II",
+	  "stage":"Sent PPM",
+	  "detailedNotes": "Call with Margot and Michael where we presented our new strategy in our growth product. They are not opposed to the opportunity though the sense we got was that this was going to be a smaller investment",
+	  "lognote":"Log Notes"
+	   
+   },
+   {
+	  "lognoteIcon":"utility:new_direct_message",	  
+	  "investorType":"AXA Group",
+	  "investorUrl": "www.google.com",
+	  "fund": "Grove Park Properties",
+	  "stage":"Sent PPM",
+	  "detailedNotes": "Presented the concept behind the Grove Park Properties investment to Julia & team. We spent almost 30 minutes discussing the property, our plans, and how it fits into the broader portfolio. There were signs of some initial interest and Julia asked us to send over a PPM",
+	  "lognote":"Log Notes"
+	   
+   },
+   {
+	  "lognoteIcon":"utility:new_direct_message",	  
+	  "investorType":"Calstrs",
+	  "investorUrl": "www.google.com",
+	  "fund": "Cirrus Asia Fund",
+	  "stage":"NDA Signed",
+	  "detailedNotes": "We had a brief conversation with Samantha about our new fund focused on the Asian market. We knew Calstrs has been keen on expending their portfolio to emerging economies. And while this fund doesn’t focus on Africa or LatAm, it will cover some of the geographies of interest in asia.",
+	  "lognote":"Log Notes"	   
+   },
+   {
+	  "lognoteIcon":"utility:new_direct_message",	  
+	  "investorType":"Allianz",
+	  "investorUrl": "www.google.com",
+	  "fund": "Grove Park Properties",
+	  "stage":"NDA Signed",
+	  "detailedNotes": "We had a call with Ralph last week. The original agenda was to go over their existing portfolio. However, during the discussion, Ralph asked about new investment opportunities. We mentioned Grove Park and he expressed interest in learning more.",
+	  "lognote":"Log Notes"	   
+   }
+	
+   
+   
+   
+]

@@ -1,0 +1,105 @@
+<!----------------------------------------------
+** Project: ActivityAssociation Version 1.5
+** Start: 11-July-2017
+** Module: ActivityAssociationView
+** Class use: ActivityAssociatinView_Ctrl
+** Standard Controller: Task
+** Call From: Taks Tab (onclick Any Task).
+** Developer: Qadir Khan
+** Last Modified: Qadir Khan (31-07-2017)
+** Version StartDate(YYYY-MM-DD)
+** 1.5     2017-07-11
+----------------------------------------------->
+<apex:page standardController="Task" id="pageId" extensions="ActivityAssociatinView_Ctrl" lightningStylesheets="true">
+    <style>
+        .whoidfld {
+            margin-left: -14px;
+        }
+
+        .lookupHoverDetail {
+            display: none !important;
+        }
+
+        .relConlbl {
+            left: 12px !important;
+            position: relative !important;
+        }
+
+        .bPageBlock {
+            margin-bottom: -2px !important;
+        }
+    </style>
+    <apex:pageMessages ></apex:pageMessages>
+    <apex:pageBlock mode="maindetail" id="pageblock1" rendered="{! isClassic}">
+        <apex:variable var="i" value="{!1}" />
+        <apex:variable var="j" value="{!1}" />
+        <apex:pageBlockSection columns="2" showHeader="false" id="pageblocksection1">
+            <apex:pageblocksectionItem rendered="{!IF(task.Related_Associations__c!='' && isAccessRelAss==true,true,false)}">
+                <apex:outputLabel style=" text-align:left; position:relative; left:-12px;  " value="Related Associations" />
+                <apex:repeat id="whatIdrpt" value="{!taskWhatIds}" var="tsk">
+                    <span style="position:relative; left:-13px;">
+                        <apex:outputField value="{!tsk.whatid}" id="relcon" />
+                        <apex:outputLabel style="margin-left: -4px;" rendered="{!IF(i==taskWhatIds.size && taskWhatIds.size > 0,false,true)}">,</apex:outputLabel>
+                    </span>
+                    <apex:variable var="i" value="{!i+1}" />
+                </apex:repeat>
+            </apex:pageblocksectionItem>
+            <apex:pageblocksectionItem rendered="{!IF(task.Related_Associations__c=='' && isAccessRelAss==true && task.RecurrenceActivityId ==null ,true,false)}">
+                <apex:outputLabel style="text-align:left; position:relative; left:-12px; " value="Related Associations" />
+                <apex:outputlink style="margin-left: -14px;" value="/apex/ActivityAssociation?id={!task.id}&title=Convert&retURL={!task.id}"
+                    target="_blank">Assign Multiple Associations</apex:outputlink>
+            </apex:pageblocksectionItem>
+            <apex:pageblocksectionItem rendered="{!IF(isAccessRelAss!=true || task.RecurrenceActivityId !=null,true,false)}">
+                <apex:outputLabel style="text-align:left; position:relative; left:-12px;" value="Related Associations" />
+                <apex:outputlink style="margin-left: -14px;" value=""></apex:outputlink>
+            </apex:pageblocksectionItem>
+            <apex:pageblocksectionItem id="relconitem" rendered="{!isTaskRelation}">
+                <apex:outputLabel id="olId" value="Related Contacts" />
+                <apex:repeat value="{!taskWhoIds}" var="tsk">
+                    <span id="relAssoId" class="spanClass">
+                        <apex:outputField value="{!tsk.whoid}" styleClass="whoidfld" />
+                        <apex:outputLabel style="margin-left: -4px;" rendered="{!IF(j==taskWhoIds.size && taskWhoIds.size > 0,false,true)}">,</apex:outputLabel>
+                        <apex:variable var="j" value="{!j+1}" />
+                    </span>
+                </apex:repeat>
+            </apex:pageblocksectionItem>
+        </apex:pageBlockSection>
+    </apex:pageBlock>
+
+    <apex:includeLightning />
+    <div id="LightningArea" style="{!IF(isClassic, 'display:none;', 'display:block;')+ IF(isMobile, 'padding-left:10px;','')}"></div>
+    <script>
+        var callNavigation = function (event) {
+            var redirectUrl = event.getParam("redirectUrl");
+            sforce.one.navigateToURL(redirectUrl, true);
+
+        }
+        var recordId = '{!Task.Id}';
+        $Lightning.use("c:TaskViewApp", function () {
+            $Lightning.createComponent("c:TaskViewComp",
+                { recordId: recordId },
+                "LightningArea",
+                function (component) {
+                    $A.eventService.addHandler({ "event": "c:vfNavigation", "handler": callNavigation });
+                });
+        });
+    </script>
+
+    <script type="text/javascript">
+        window.onload = function (e) {
+            var arrAnchors = document.getElementById('pageId:pageblock1:pageblocksection1').getElementsByTagName("a"), i;
+            for (i = 0; i < arrAnchors.length; i++) {
+                arrAnchors[i].setAttribute("target", "_parent");
+            }
+            var window = document.documentElement.clientHeight;
+            var scroll = document.documentElement.scrollHeight;
+            if (scroll > window) {
+                document.getElementById("pageId:pageblock1:pageblocksection1:relconitem:olId").style = "left:12px ; position:relative";
+                var test = document.getElementsByClassName("spanClass");
+                for (i = 0; i < test.length; i++) {
+                    test[i].classList.add('relConlbl');
+                }
+            }
+        }
+    </script>
+</apex:page>

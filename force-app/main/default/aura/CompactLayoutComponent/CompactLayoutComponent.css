@@ -1,0 +1,84 @@
+.THIS .anchortag .slds-form-element__static{
+    color: rgb(0, 112, 210) !important;
+    padding-top: .0rem !important;
+    min-height: .0rem !important;
+    font-size: .8125rem !important;
+}
+
+.THIS .anchortag1 .slds-form-element__static{
+    color: rgb(0, 112, 210) !important;
+    float: left;
+    padding-top: .0rem !important;
+    min-height: .0rem !important;
+    font-size: .8125rem !important;
+}
+
+.THIS .anchortag .slds-form-element__static:hover {
+    text-decoration: underline !important;
+} 
+
+.THIS .anchortag1 .slds-form-element__static:hover {
+    text-decoration: underline !important;
+    
+} 
+.THIS .anchortag1 .slds-form-element__control{
+    display:inline;
+}
+
+.THIS .slds-text-body_medium a:focus{
+    border:1px dotted rgb(0, 112, 210) !important;
+    text-decoration: underline !important;
+}
+
+@media screen and (-webkit-min-device-pixel-ratio:0)
+    { 
+    .THIS .slds-text-body_medium a:focus{
+        border:1px solid rgb(0, 112, 210) !important;
+        text-decoration: underline !important;
+    } 
+}
+
+.THIS .anchortag1 .slds-form-element__static:focus {
+    text-decoration: underline !important;
+    
+}
+
+.THIS a:focus {
+    text-decoration: underline;
+    
+    
+}
+
+@media  screen and (max-width: 1920px) {
+    .THIS .slds-p-around_medium compactCss{
+        width:100% !important;     
+    }
+    
+}
+
+.THIS .slds-p-bottom_small{
+    padding-bottom: 0.35rem !important; 
+    
+}
+
+.THIS .compactlayoutanchorlink{
+    border-bottom: 0px !important;
+}
+
+.THIS .removedottedline a:hover{
+    
+    text-decoration: none !important;
+    
+}
+
+.THIS .tenLinesScroll{white-space: pre-wrap;
+    max-height: 190px;
+    overflow-y: auto;}
+.THIS.compactCss{
+    position: relative;
+    width: 352px;
+    left: -16px;
+}
+.THIS .nameFieldLinks a:hover{
+    text-decoration:none !important;
+}

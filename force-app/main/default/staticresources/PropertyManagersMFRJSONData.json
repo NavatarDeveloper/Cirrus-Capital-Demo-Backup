@@ -1,0 +1,34 @@
+[
+	{
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Citadel Property Management",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Michelle Chandler",
+	  "interactionNotesType":"Met with Jon from Citadel to discuss this property. He provided me with a history of how the space has been converted from a warehouse to a multi-use facility. Jon had interesting ideas on new revenue streams that could be derived based on the location and the traffic. Am setting up a follow up with our investment team to discuss further",
+	  "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Camelot Realty Group",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Leonardo Meza",
+	  "interactionNotesType":"Call with Peter to catch up on Camelot’s plans for this year. Peter mentioned that they are building a close tie up with Brookfield. Their experience of managing properties in cities is especially appealing to Brookfield given their focus on urban centers globally",
+	  "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Century Operating Corp",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Richard Fisher",
+	  "interactionNotesType":"Jim had a call with Bill from Pacific Hills. The community is undergoing renovations currently with an expected completion this summer. It seems the previous management had neglected several maintenance issues and that had led to lots of complaints from the community",
+	  "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Greystar Real Estate Partners",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Richard Fisher",
+	  "interactionNotesType":"Discussed our interest in Grove Park Properties with Tony. He has been managing this property for the past 5 years. We talked about the impact of the global recession on the property as well as the investments that the owners have been making in the property.",
+	  "lognote":"Log Notes"
+   }
+]

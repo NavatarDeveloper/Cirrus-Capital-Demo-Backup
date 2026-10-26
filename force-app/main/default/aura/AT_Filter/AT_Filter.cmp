@@ -1,0 +1,111 @@
+<aura:component implements="flexipage:availableForAllPageTypes,lightning:isUrlAddressable" access="global">
+    <aura:attribute name="activityLabel" type="String" />
+    <aura:attribute name="activityLabelSingular" type="String" />
+    <aura:attribute name="disablefilterRestore" type="Boolean" default="false" />
+    <aura:attribute name="dateRangeFilter" type="string" default="all" />
+    <aura:attribute name="ownerFilter" type="string" default="all" />
+    <aura:attribute name="typesToFilter" type="List" default="['all']" />
+    <aura:attribute name="typeFilterError" type="Boolean" default="false" />
+    <aura:attribute name="showFilters" type="Boolean" default="false" />
+    <aura:attribute name="ownerFilterList" type="List" default="[
+                                                                {'label': 'All activities', 'value': 'all'},
+                                                                {'label': 'My activities', 'value': 'myActivities'}
+                                                                ]" />
+    <aura:attribute name="dateFilterList" type="List" default="[
+                                                               {'label': 'All time', 'value': 'all'},
+                                                               {'label': 'Last 7 Days', 'value': '-7'},
+                                                               {'label': 'Next 7 Days', 'value': '+7'},
+                                                               {'label': 'Last 30 Days', 'value': '-30'}
+                                                               ]" />
+    <aura:attribute name="typeFilterList" type="List" default="[
+                                                               {'label': 'All types', 'value': 'all','checked':true},
+                                                               {'label': 'List Email', 'value': 'list_email','checked':true},
+                                                               {'label': 'Email', 'value': 'email','checked':true},
+                                                               {'label': 'Logged Calls', 'value': 'call','checked':true},
+                                                               {'label': 'Events', 'value': 'event','checked':true},
+                                                               {'label': 'Tasks', 'value': 'task','checked':true}
+                                                               ]" />
+
+    <aura:registerEvent name="AT_Communicator" type="c:AT_Communicator" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler name="change" value="{!v.pageReference}" action="{!c.doInit}" />
+    <!--added by shashank for bug # 00029459-->
+    <aura:attribute name="partialChecked" type="Boolean" default="false" />
+
+    <aura:if isTrue="{!v.showFilters}">
+        <div class="container">
+            <div class="panel-content scrollable" data-scoped-scroll="true">
+                <lightning:buttonIcon iconName="utility:close" size="medium" variant="bare"
+                    class="slds-float_right slds-popover__close runtime_sales_activitiesActivityTimeline2FilterMenu slds-button_icon-small slds-button_icon-bare"
+                    onclick="{!c.toggleFilterList}" alternativeText="Close this window" />
+
+                <div
+                    class=" slds-m-vertical--medium slds-m-vertical_medium filterMenu runtime_sales_activitiesActivityTimeline2FilterMenu">
+                    <div class="dateFilter slds-col--padded-large slds-col_padded-large ">
+                        <fieldset class="leftAllignedCheckboxes">
+                            <legend class="slds-form-element__legend slds-form-element__label slds-text-title--caps">
+                                DATE RANGE
+                            </legend>
+                            <div>
+                                <lightning:radioGroup name="dateRange" label="" class="typeCheckbox"
+                                    options="{!v.dateFilterList}" value="{! v.dateRangeFilter }" type="radio"
+                                    onchange="{!c.changeDateRange}" />
+                            </div>
+                        </fieldset>
+                    </div>
+                    <br />
+                    <div class="dateFilter slds-col--padded-large slds-col_padded-large">
+                        <fieldset class="leftAllignedCheckboxes">
+                            <legend class="slds-form-element__legend slds-form-element__label slds-text-title--caps">
+                                {!v.activityLabel} TO SHOW
+                            </legend>
+                            <div>
+                                <lightning:radioGroup name="OwnerType" label="" class="typeCheckbox"
+                                    options="{!v.ownerFilterList}" value="{! v.ownerFilter }" type="radio" />
+                            </div>
+                        </fieldset>
+                    </div>
+                    <br />
+                    <div class="entityFilter slds-col--padded-large slds-col_padded-large">
+                        <fieldset class="leftAllignedCheckboxes">
+                            <legend class="slds-form-element__legend slds-form-element__label slds-text-title--caps">
+                                {!v.activityLabelSingular} TYPE
+                            </legend>
+                            <aura:if isTrue="{!v.typeFilterError}">
+                                <lightning:formattedText class="slds-text-color_error"
+                                    value="Select at least one activity type">
+                                </lightning:formattedText>
+                                <br />
+                            </aura:if>
+                            <div>
+                                <!--added Class by shashank for bug # 00029459-->
+                                <aura:iteration items="{!v.typeFilterList}" var="item">
+                                    <span
+                                        class="{!if(and(v.partialChecked,item.value == 'all'),' partialCheckbox ','')}">
+                                        <lightning:input class="typeCheckbox" type="checkbox" label="{!item.label}"
+                                            name="{!item.value}" checked="{!item.checked}"
+                                            onchange="{!c.updateFilterCriteria}" />
+                                    </span>
+
+                                </aura:iteration>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-modal__footer">
+                <lightning:button variant="base" disabled="{!v.disablefilterRestore}" label="Restore Defaults"
+                    title="Restore Defaults" onclick="{! c.handleFilterRestore }" />
+                <button class="slds-button slds-button--neutral slds-button_neutral uiButton" type="button"
+                    data-value="cancel" onclick="{! c.handleFilterSave }">
+                    <span class=" label bBody truncate">Apply &amp; Save</span>
+                </button>
+                <button onclick="{! c.applyfilters }"
+                    class="slds-button slds-button--neutral slds-button_neutral slds-button_brand slds-button--brand uiButton"
+                    type="button" data-aura-class="uiButton">
+                    <span class=" label bBody truncate" dir="ltr">Apply</span>
+                </button>
+            </div>
+        </div>
+    </aura:if>
+</aura:component>

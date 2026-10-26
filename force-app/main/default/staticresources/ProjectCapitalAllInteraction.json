@@ -1,0 +1,34 @@
+[
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Face-to-face meeting at MediaKind's Toronto office with their CFO, Alan Tremblay. Christine Wilkinson and Robert Lozano provided an outline of the restructuring process and its potential benefits",
+      "date":"08/08/2022",
+      "nameName":"Introduction to Financial Restructuring Project with MediaKind",
+      "Participants":"Alan Tremblay",
+      "Tags":"Blackstone, MediaKind, Project Eros"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Video call spearheaded by Richard Fisher with Alan Tremblay to dive deep into MediaKind's financial strengths and areas of concern",
+      "date":"01/08/2022",
+      "nameName":"Reviewing MediaKind's Financials",
+      "Participants":"Alan Tremblay",
+      "Tags":"Blackstone, MediaKind, Project Eros"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Mark Stanley and Michele Chandler met face-to-face with MediaKind's financial team to discuss potential challenges and the opportunities that come with the restructuring",
+      "date":"07/27/2022",
+      "nameName":"Challenges & Opportunities in Restructuring",
+      "Participants":"Jennifer Holmes",
+      "Tags":"Blackstone, MediaKind, Project Eros"
+   },
+   {
+      "dynamicIcon":"utility:email",
+      "Details":"Email thread between Robert Lozano and Alan Tremblay detailing the final strategy for the financial restructuring, along with a proposed timeline",
+      "date":"07/22/2022",
+      "nameName":"Finalizing Restructuring Strategy",
+      "Participants":"Alan Tremblay",
+      "Tags":"Blackstone, MediaKind, Project Eros"
+   }
+]

@@ -1,0 +1,39 @@
+[
+   {
+      "dynamicIcon":"utility:people",
+      "ContactsReferencesUrl":"www.google.com",
+      "ContactsReferences":"Eric Siegert",
+      "role":"Senior Managing Director & Global Co-Head of Financial Restructuring",
+      "dealUrl":"www.google.com",
+      "deal":"5",
+      "MeetingsCallsUrl":"www.google.com",
+      "MeetingsCalls":"2",
+      "eamilUrl":"j.tippett@tlkgroup.com",
+      "eamil":"4"
+   },
+   {
+      "downloadIcon":"utility:download",
+      "dynamicIcon":"utility:people",
+      "ContactsReferencesUrl":"www.google.com",
+      "ContactsReferences":"Lawrence Deangelo",
+      "role":"Managing Director & Head of Business Services",
+      "dealUrl":"www.google.com",
+      "deal":"0",
+      "MeetingsCallsUrl":"www.google.com",
+      "MeetingsCalls":"0",
+      "eamilUrl":"b.steele@tlkgroup.com",
+      "eamil":"4"
+   },
+   {
+      "dynamicIcon":"utility:people",
+      "ContactsReferencesUrl":"www.google.com",
+      "ContactsReferences":"Mark Fisher",
+      "role":"Managing Director, Technology Group & Member of the Data & Analytics Team",
+      "dealUrl":"www.google.com",
+      "deal":"0",
+      "MeetingsCallsUrl":"www.google.com",
+      "MeetingsCalls":"0",
+      "eamilUrl":"c.mcclain@tlkgroup.com",
+      "eamil":"1"
+   }
+]

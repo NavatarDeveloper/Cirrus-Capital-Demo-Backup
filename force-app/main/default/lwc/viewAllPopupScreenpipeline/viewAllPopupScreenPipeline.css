@@ -1,0 +1,15 @@
+.cls_viewAllPopupScreen{
+    right: -10px;
+    top: 34px;
+    width: 150px;
+    z-index: 1;
+}
+.filtr-icon{
+    cursor: pointer;
+}
+.lgc-bg {
+    background-color: rgb(242, 242, 242);
+}
+.cur_point {
+    cursor: pointer;
+}

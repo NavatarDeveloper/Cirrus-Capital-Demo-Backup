@@ -1,0 +1,53 @@
+[
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Met with Margot, Michael and Tiffany. The agenda was to discuss the following co-investment opportunities: - Senture - Aksia - Fund IV They defintely want to move ahead with Senture but are not sure about the Aksia investment. We ran out of time to discuss Fund IV and this will need to be rescheduled. Interestingly Margot mentioned that they will be looking at ESG investments soon",
+      "date":"08/08/2022",
+      "nameName":"Investment Opportunities Follow Up",
+      "subject":"https://cirruscapital--poc2.sandbox.lightning.force.com/lightning/r/Task/00T8c00003xeYqVEAU/view",
+      "participants":"Margot Wirth, Tiffany Black",
+      "tags":"California State Teachers' Retirement System, Cambridge Associates",
+      "peopleuser":"click here to view all people"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Met with Harry at his office. The agenda was to understand their interest in co-investments and to present some of the opportunities that we currently have. Harry mentioned that even though they have not historically looked at co-investments, it is going to be an increased focus for them in the future. We presented an overview of the existing co-investment opportunities for reference. At this time, Calstrs is more in an information gathering phase – we don’t expect any active participation until 2024",
+      "date":"06/08/2022",
+      "nameName":"Discuss Co-Investment Opportunities",
+      "subject":"www.google.com",
+      "participants":"Margot Wirth, Tiffany Black",
+      "tags":"Cirrus IR Fund III, Cirrus IR Fund IV, California State Teachers' Retirement System, Cambridge Associates",
+      "peopleuser":"click here to view all people"
+   },
+   
+   {
+      "dynamicIcon":"utility:email",
+      "Details":"Hi Ralph,\nAs discussed in our call with Harry, I am sending you the PPM for our last fund. This will give you an idea of how the fund was structured and the terms that were offered to investors. Most of our funds follow a similar model. I will set up a follow up call if you have any questions about this.\nThanks\nChristine",
+      "date":"03/15/2022",
+      "nameName":"Email: PPM for Cirrus IR Fund III",
+      "subject":"www.google.com",
+      "participants":"Margot Wirth, Michael Yager, Tiffany Black",
+      "tags":"California State Teachers' Retirement System, Senture, Cambridge Associates, Aksia, ESG Energy",
+      "peopleuser":"click here to view all people"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Met with Margot, Michael and Tiffany. The agenda was to discuss the following co-investment opportunities: - Senture - Aksia - Fund IV They defintely want to move ahead with Senture but are not sure about the Aksia investment. We ran out of time to discuss Fund IV and this will need to be rescheduled. Interestingly Margot mentioned that they will be looking at ESG investments soon",
+      "date":"08/08/2022",
+      "nameName":"Investment Opportunities Follow Up",
+      "subject":"www.google.com",
+      "participants":"Margot Wirth, Michael Yager, Tiffany Black",
+      "tags":"California State Teachers' Retirement System, Senture, Cambridge Associates, Aksia, ESG Energy",
+      "peopleuser":"click here to view all people"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Had an introductory meeting with Harry, who oversees the entire investment team for Europe. He recently joined Calstrs Europe after having spent almost 20+ years managing multiple family offices in Germany and France. Overall the meeting went well and he was engaged in the entire discussion. We presented our standard pitch deck",
+      "date":"01/10/2022",
+      "nameName":"Investment Opportunities",
+      "subject":"www.google.com",
+      "participants":"Michael Yager, Tiffany Black",
+      "tags":"California State Teachers' Retirement System, Senture, Cambridge Associates",
+      "peopleuser":"click here to view all people"
+   }
+]

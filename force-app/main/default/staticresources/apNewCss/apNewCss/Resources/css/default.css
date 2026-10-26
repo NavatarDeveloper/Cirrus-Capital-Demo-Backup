@@ -1,0 +1,106 @@
+@charset "utf-8";
+/* CSS Document */
+
+h1, h2, h3, h4, h5, h6, pre, p, form, {margin:0px; padding:0px}
+.clear {clear:both}
+
+body {font-family:Verdana, Arial, Helvetica, sans-serif; font-size:9pt; color:#666666; margin:0; padding:0;}
+#contaioner {width:100%; margin:0 auto; padding:0px}
+.heading {height:30px; padding:5px 0 5px 25px; margin:0px; color:#FFFFFF; font-size:13pt; font-weight:bold; background:url(../images/heading_bg2.jpg) repeat-x}
+a {text-decoration:none; color:#FFFFFF;}
+#leftpannel {width:30%; border-right:solid 1px #eaeaea; float:left; padding:10px 0 0 0; margin:0px}
+
+#leftpannel #propect{width:95%; border:solid 1px #b5d5e0; margin:0 auto; padding:0}
+#leftpannel #propect .search{background:url(../images/search_bg2.jpg) repeat-x; margin:0px; padding:8px 0 8px 15px; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:9pt;color:#000000; font-weight:bold}
+#leftpannel #propect .button{width:20px; float:left; margin:0px; padding:5px 0 0px 10px}
+#leftpannel #propect .text {font-family:Verdana, Arial, Helvetica, sans-serif; font-size:9pt; color:#666666; margin:0; padding:5px 0 5px 0;}
+
+/*####Right Pannel ###*/
+#rightpannel{width:69%;  padding:10px 0 0 0; margin:0 auto; float:left}
+#rightpannel #searchresult {width:97%; border:solid 1px #b5d5e0; margin:0 auto; padding:0}
+#rightpannel #searchresult .result{float:left;  width:87.2%; margin:0px; padding:8px 0 8px 1%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:9pt;color:#000000; font-weight:bold; background:url(../images/search_bg2.jpg) repeat-x}
+#rightpannel #searchresult .clearresult {background-color:#fe7823;  width:10.5%; margin:0px; padding:8px 1% 8px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:9pt;color:#FFFFFF; font-weight:bold;  float:right; text-align:right	}
+#rightpannel #searchresult .resultbutton{width:4%; height:15px; float:left; margin:0px; padding:7px 0 7px 1%; }
+#rightpannel #searchresult .contantname{width:19%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 1%;}
+#rightpannel #searchresult .accountname{width:29%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 1%;}
+#rightpannel #searchresult .industry{width:16%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 1%; }
+#rightpannel #searchresult .city{width:14%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 1%; }
+#rightpannel #searchresult .blankbox{width:11.4%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 0px; }
+#rightpannel #searchresult .result1{float:left;  width:98%; margin:0px; padding:8px 0 8px 15px; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:9pt;color:#000000; font-weight:bold; background:url(../images/search_bg2.jpg) repeat-x}
+
+/*######-------Next start CSS------##########*/
+.subheading {height:25px; padding:5px 0 0px 2%; margin:0px; color:#000000; font-size:11pt; font-weight:bold; background:url(../images/search_bg2.jpg) repeat-x}
+.blank {width:3%; float:left; padding:8px 0 8px 2%; margin:0px}
+.name {width:33.5%; float:left; padding:8px 0 8px 2%; margin:0 0 0 .3%}
+.type {width:5%; float:left; padding:8px 0 8px 2%; margin:0 0 0 .3%}
+.description {width:42%; float:left; padding:8px 0 8px 2%; margin:0 0 0 .3%}
+.preview {width:5%; float:left; padding:8px 0 8px 2%; margin:0 0 0 .3%}
+
+/*######-------Next end CSS------##########*/
+
+.rightclick {width:20px; height:20px; margin:0px; padding:0px; float:left}
+.finished {width:66px; height:23px; float:right; padding:0 0px 0 5px}
+.send {width:55px; height:23px; float:right; padding:0 5px 0 5px}
+
+
+/*######-------email_prospect_page_start CSS------##########*/
+.alpha {font-family:Verdana, Arial, Helvetica, sans-serif; font-size:12px; color:#666666; }
+.alpha a{font-family:Verdana, Arial, Helvetica, sans-serif; font-size:12px; color:#666666; text-decoration:none }
+.alpha a:hover {text-decoration:underline}
+.field {width:10%; margin:0px; padding:5px 0 5px 0; float:left }
+.operator {width:17%; margin:0px; padding:5px 0 5px 0; float:left}
+.value {width:13%; margin:0px; padding:5px 0 5px 0; float:left}
+.sea_icon {width:22px; height:22px; margin:5px 0 0 0; padding:0px; float:left}
+.search1 { width:55px; height:23px; margin:5px 0 0 0; padding:0px}
+.email_blankrow {width:7%; margin:0px; padding:8px 0 4px 2%; float:left }
+.email_name {width:18.2%; margin:0px 0 0 .3%; padding:8px 0 8px 1%; float:left }
+.email{width:20%; margin:0px 0 0 .3%; padding:8px 0 8px 1%; float:left }
+.email_contact_phone {width:10%; margin:0px 0 0 .3%; padding:8px 0 8px 1%; float:left }
+.email_account_name {width:10%; margin:0px 0 0 .3%; padding:8px 0 8px 1%; float:left }
+.email_marketing_prospect {width:15%; margin:0px 0 0 .3%; padding:8px 0 8px 1%; float:left }
+.email_sent_status{width:10%; margin:0px 0 0 .3%; padding:8px 0 4px 1%; float:left }
+.next {width:55px; height:23px; float:left; padding:0px 1% 0 0; margin:0px}
+
+/*######-------email_prospect_page_end CSS------##########*/
+
+/*######-------target_grod_start CSS------##########*/
+.target_status {width:7%; margin:0px 0 0 .3%; padding:8px 0 8px 1%; float:left }
+.target_name {width:20%; margin:0px 0 0 .3%; padding:8px 0 8px 1%; float:left }
+.target_stage {width:4%; margin:0px 0 0 .3%; padding:8px 0 8px 1%; float:left }
+.target_amount {width:7%; margin:0px 0 0 .3%; padding:8px 0 8px 1%; float:left }
+.target_contact {width:6%; margin:0px 0 0 .3%; padding:8px 0 8px 1%; float:left }
+.target_phone_number {width:5%; margin:0px 0 0 .3%; padding:8px 0 8px 1%; float:left }
+.target_email {width:5%; margin:0px 0 0 .3%; padding:8px 0 8px 1%; float:left }
+.target_treaser_sent {width:8%; margin:0px 0 0 .3%; padding:8px 0 8px 0; text-align:center; float:left }
+.target_nda_sent {width:7%; margin:0px 0 0 .3%; padding:8px 0 8px 0; text-align:center; float:left }
+.target_singned {width:6%; margin:0px 0 0 .3%; padding:8px 0 8px 0; text-align:center; float:left }
+.target_cim_sent {width:7%; margin:0px 0 0 .3%; padding:8px 0 8px 0; text-align:center; float:left }
+.target_loi_recd {width:7%; margin:0px 0 0 .3%; padding:8px 0 8px 0; text-align:center; float:left }
+
+/*######-------target_grod_end CSS------##########*/
+
+/*######-------sendInvitation_start CSS------##########*/
+#rightpannel #searchresult .contantname1{width:29%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 1%;}
+#rightpannel #searchresult .accountname1{width:19%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 1%;}
+#rightpannel #searchresult .industry1{width:13%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 1%; }
+#rightpannel #searchresult .city1{width:17%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 1%; }
+#rightpannel #searchresult .result1{float:left;  width:99%; margin:0px; padding:8px 0 8px 1%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:9pt;color:#000000; font-weight:bold; background:url(../images/search_bg2.jpg) repeat-x}
+
+#rightpannel #searchresult .contantname2{width:25%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 1%;}
+#rightpannel #searchresult .accountname2{width:16%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 1%;}
+#rightpannel #searchresult .industry2{width:13%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 1%; }
+#rightpannel #searchresult .city2{width:14%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 1%; }
+#rightpannel #searchresult .action{width:12%; height:15px; float:right; margin:0 0 0 .3%; padding:7px 0 7px 1%; }
+#rightpannel #searchresult .blankbox1{width:10%; height:15px; float:left; margin:0 0 0 .3%; padding:7px 0 7px 0px; }
+#rightpannel #searchresult .emailaddress{width:15%;float:left; margin:0 0 0 .3%; padding:0px  }
+#rightpannel #searchresult .emailaddress1{width:75%;float:left; margin:0 0 0 .3%; padding:0px  }
+
+#leftpannel_1 {width:30%; float:left; padding:10px 0 0 0; margin:0px}
+#leftpannel_1 #propect1 {width:80%; float:left; margin:0 auto; padding:0px 10% 0 10%}
+#leftpannel_1 #propect1 .button1{width:20px; float:left; margin:0px; padding:5px 0 0px 0px}
+#leftpannel_1 #propect1 .text1{margin:0 auto; padding:5px 0 5px 10px; float:left}
+#leftpannel_1 #propect1 .company_keyword{float:left; width:44%; padding:5px 0 5px 0px}
+#leftpannel_1 #propect1 .company_keyword1{float:left; width:40% ; padding:5px 0 5px 0px}
+
+
+/*######-------sendInvitation_end CSS------##########*/

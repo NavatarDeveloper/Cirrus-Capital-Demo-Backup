@@ -1,0 +1,42 @@
+[
+	{
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Grove Park Properties",
+      "entityTypeUrl":"www.google.com",
+      "tierType":"1",
+	  "interactionNotesType":"During a recent meeting with a potential investor, the unique appeal of Grove Park Properties was a major topic of discussion. They were particularly impressed by the blend of modern architecture with natural landscapes, envisioning the development as a perfect retreat for families seeking a blend of luxury and tranquility. The investor highlighted the strategic location's potential for strong rental yields and long-term capital appreciation. We concluded the meeting with a commitment to explore investment opportunities within the enclave, marking a promising start to a fruitful collaboration.",
+	  "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Holarud Building",
+      "entityTypeUrl":"www.google.com",
+      "tierType":"1",
+	  "interactionNotesType":"A high-profile entrepreneur expressed keen interest in the Holarud Building as a new headquarters for their expanding tech company. They were drawn to the building's cutting-edge facilities and its iconic status in the city's skyline, viewing it as an embodiment of their company's innovative spirit. Discussions focused on the building's green credentials and flexible workspace solutions, aligning perfectly with their vision for a sustainable and collaborative corporate environment. We agreed to arrange a private tour of the facility to further solidify their interest in making Holarud Building their next business home.",
+	  "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Pollo Tropical",
+      "entityTypeUrl":"www.google.com",
+      "tierType":"1",
+	  "interactionNotesType":"During a casual chat with a renowned food critic, Pollo Tropical was lauded for its vibrant atmosphere and unique culinary offerings that fuse tropical flavors with local tastes. The critic was planning a feature on the city's must-visit dining spots and expressed interest in including Pollo Tropical, intrigued by its potential to become a culinary landmark. They were particularly fascinated by the restaurant's commitment to sustainability and its role in promoting cultural diversity through cuisine. Plans were made for an exclusive tasting session, aiming to spotlight Pollo Tropical in an upcoming culinary review.",
+	  "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"River Court",
+      "entityTypeUrl":"www.google.com",
+      "tierType":"1",
+	  "interactionNotesType":"A recent conversation with a real estate broker revealed a growing demand among high-net-worth clients for properties like River Court, thanks to its serene setting and luxurious amenities. The broker was seeking exclusive riverside residences for a discerning clientele, drawn to the development's promise of privacy and elegance. They were especially interested in River Court's unique blend of natural beauty and urban convenience, viewing it as an ideal investment for clients seeking a peaceful haven within the city. We arranged a private viewing of the property, aiming to showcase its potential as a premier residential choice.",
+	  "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Vasa Varme",
+      "entityTypeUrl":"www.google.com",
+      "tierType":"1",
+	  "interactionNotesType":"In a dialogue with a cultural heritage consultant, Vasa Varme was praised for its thoughtful integration of historical elements with modern living spaces. The consultant was exploring potential collaborations to promote the property's unique architectural significance and its contribution to the local heritage conservation efforts. They were impressed by Vasa Varme's ability to offer residents a contemporary lifestyle while respecting the area's rich history. A partnership was proposed to highlight Vasa Varme in an upcoming cultural heritage exhibition, underscoring its role in marrying the past with the present in urban development.",
+	  "lognote":"Log Notes"
+   }
+]

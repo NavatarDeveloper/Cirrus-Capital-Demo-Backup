@@ -1,0 +1,29 @@
+.centerButtons lightning-button-icon{
+    position: relative;
+    top:3.7rem;
+    }
+    .sideButtons lightning-button-icon{
+            top: 0.8rem;
+            position: relative;
+    }
+    .customCombo {
+        display: inline-block !important;
+        min-width: 15rem;
+    }
+    /*.slds-form-element .slds-form-element__icon .slds-button_icon{ 
+        display: none;
+    }*/
+    
+    /*CSS Add Raju - 11-06-2021*/
+    .cls_positonFrmTop {margin: -4px -6px 0 0; background: #fff;} /*changed margin from -8px to -4px and -12px to -6px for 00030328 by Aditya 16 Dec 2021*/
+
+    /* added by nikita*/
+    .searchshowhide{
+        display:none;
+    }
+    .showHide{
+        display:block;
+    }
+    .cur_pointer{
+        cursor: pointer;
+    }

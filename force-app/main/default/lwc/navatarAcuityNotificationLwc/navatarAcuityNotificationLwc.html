@@ -1,0 +1,214 @@
+<!-- new lwc component created on 3 NOV UI-J-->
+<template>
+    <div class="main-cont slds-m-bottom_x-small">
+
+        <!--Start Notification Icon -->
+        <div class="slds-text-align_right slds-is-relative">
+            <lightning-icon icon-name="utility:announcement"
+                class="slds-m-left_x-small clsBlue_icon cur_point nofy-icon" onclick={showCustomNotification}
+                size="small" alternative-text="Notifications" title="Notifications">
+            </lightning-icon>
+            <div class="countDot cur_point" onclick={showCustomNotification}>
+                <template if:true={showBadge}>
+                    <span class="counterLabel">1</span>
+                </template>
+                <template if:true={hideBadge}>
+                    <span class="counterLabel">0</span>
+                </template>
+            </div>
+        </div>
+        <!-- End -->
+
+        <!--Start Notification Popup-->
+        <template if:true={isNotificationShow}>
+            <section aria-label="Dialog title" aria-describedby="popover-body-id"
+                class="slds-popover slds-nubbin_top-right slds-is-absolute cls_popover_position slds-p-around_none slds-popover_large sec-notify"
+                role="dialog">
+                <lightning-layout horizontal-align="spread">
+                    <lightning-layout-item padding="around-small" class="notification_refresh">
+                        <span class="slds-page-header__title slds-text-align_left slds-m-left_x-small"
+                            title="Notifications">Notifications</span>
+                            <lightning-icon icon-name="utility:refresh" size="x-small" alternative-text="Refresh!"
+                            title="Refresh" class="slds-text-link_reset">
+                        </lightning-icon>
+                              
+                    </lightning-layout-item>
+                    <lightning-layout-item padding="around-small">
+                        <lightning-icon icon-name="utility:close" size="x-small" alternative-text="close!" title="Close"
+                            class="slds-text-link_reset icon-position-notify" onclick={closeDialog}>
+                        </lightning-icon>
+                    </lightning-layout-item>
+                </lightning-layout>
+                <div id="popover-body-id"
+                    class="slds-popover__body slds-p-horizontal_none notification-scroll slds-p-around_none">
+                    <!-- Modal/Popup Box body starts here -->
+                    <div class="slds-modal__content min-hght">
+                        <div class="slds-grid slds-wrap slds-border_top  dismiss_notificationcss"
+                            style="align-items:center;">
+                            <template if:true={isNotificationHeading}>
+                                <div
+                                    class="slds-size_1-of-12 slds-p-horizontal_x-small slds-p-vertical_small slds-text-align_center">
+                                    <lightning-icon icon-name="utility:clear" size="x-small" onclick={dismissNotification}
+                                        title="Dismiss Notification" class="cur_point">
+                                    </lightning-icon>
+                                </div>
+                                <div class="slds-size_7-of-12 slds-p-horizontal_xxx-small slds-p-vertical_small ">
+                                    <div class="slds-text-align_left">
+                                        <p class="slds-truncate"><b><a href="javascript:void(0)" onclick={handleHeadingClick}
+                                                    target="_blank" class="noti" title={notificationHeading}>{notificationHeading}</a></b>
+                                        </p>
+                                        <p class="text"></p>
+                                    </div>
+                                </div>
+                                <template if:true={isAddNoteButton}>
+                                    <div class="slds-size_4-of-12">
+                                        <div class="slds-text-align_center">
+                                            <lightning-button variant="brand" label="Add Note" title="Add Note"
+                                                class="customBrandButton" onclick={handleNoteClick}>
+                                            </lightning-button>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template if:true={isEditNoteButton}>
+                                    <div class="slds-size_4-of-12">
+                                        <div class="slds-text-align_center">
+                                            <lightning-button variant="brand" label="Edit Note" title="Edit Note" icon-name="utility:edit"
+                                                class="cls_butonSize1" onclick={handleHeadingClick}>
+                                            </lightning-button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:true={hideNotification}>
+                                <div class="slds-size_7-of-12 slds-p-horizontal_xxx-small slds-p-vertical_small slds-p-horizontal_small">
+                                    <div class="slds-text-align_left">
+                                        <p class="slds-truncate"><b>{noDataDisplay}</b>
+                                        </p>
+                                        <p class="text"></p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- <div class="slds-grid slds-wrap slds-border_top  dismiss_notificationcss"
+                        style="align-items:center;">
+                        <div
+                            class="slds-size_1-of-12 slds-p-horizontal_x-small slds-p-vertical_small slds-text-align_center">
+                            <lightning-icon icon-name="utility:clear" size="x-small" onclick={dismissNotification}
+                                title="Dismiss Notification" class="cur_point">
+                            </lightning-icon>
+                        </div>
+                        <div class="slds-size_7-of-12 slds-p-horizontal_xxx-small slds-p-vertical_small ">
+                            <div class="slds-text-align_left">
+                                <p><b><a href="javascript:void(0)" onclick={handleEventClick} target="_blank"
+                                            class="noti" title="Interesting opportunity">Interesting opportunity</a></b>
+                                </p>
+                                <div class="text"
+                                    title="Talked about Bill Gosling Outsourcing who got development capital from Owner Resources Group, a PE firm based in Texas. Knows the CEO Dave Rae there pretty well">
+                                    <p>Talked about Bill Gosling Outsourcing who got development capital from Owner
+                                        Resources Group, a PE firm based in
+                                        Texas. Knows the CEO Dave Rae there pretty well</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-size_4-of-12">
+                            <div class="slds-text-align_center">
+                                <lightning-button variant="brand" label="Add Note" title="Add Note"
+                                    class="customBrandButton" onclick={handleNoteClick}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-wrap slds-border_top dismiss_notificationcss"
+                        style="align-items:center;">
+                        <div class="slds-grid slds-wrap noti_back_clr clrChange" style="align-items:center;">
+                            <div
+                                class="slds-size_1-of-12 slds-p-horizontal_x-small slds-p-vertical_small slds-text-align_center ">
+                                <lightning-icon icon-name="utility:clear" size="x-small" onclick={dismissNotification}
+                                    title="Dismiss Notification" class="cur_point">
+                                </lightning-icon>
+                            </div>
+                            <div class="slds-size_11-of-12 slds-p-horizontal_xxx-small slds-p-vertical_small">
+                                <div class="slds-text-align_left">
+                                    <p><b><a href="javascript:void(0)" target="_blank" class="noti"
+                                                onclick={handleTaskClick} title="Task on follow up item">Task on follow
+                                                up item</a></b></p>
+                                    <div class="text"
+                                        title="Talked about Bill Gosling Outsourcing who got development capital from Owner Resources Group, a PE firm based in Texas. Knows the CEO Dave Rae there pretty well">
+                                        <p>Talked about Bill Gosling Outsourcing who got development capital from Owner
+                                            Resources Group, a PE firm based in
+                                            Texas. Knows the CEO Dave Rae there pretty well</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-wrap slds-border_top dismiss_notificationcss"
+                        style="align-items:center;">
+                        <div class="slds-grid slds-wrap noti_back_clr clrChange" style="align-items:center;">
+                            <div
+                                class="slds-size_1-of-12 slds-p-horizontal_x-small slds-p-vertical_small slds-text-align_center">
+                                <lightning-icon icon-name="utility:clear" size="x-small" onclick={dismissNotification}
+                                    title="Dismiss Notification" class="cur_point"></lightning-icon>
+                            </div>
+                            <div class="slds-size_11-of-12 slds-p-horizontal_xxx-small slds-p-vertical_small">
+                                <div class="slds-text-align_left">
+                                    <p><b><a href="javascript:void(0)" target="_blank" class="noti"
+                                                onclick={handleClipClick} title="Clips for Xylo Printers">Clips for Xylo
+                                                Printers</a></b></p>
+                                    <div class="text"
+                                        title="Talked about Bill Gosling Outsourcing who got development capital from Owner Resources Group, a PE firm based in Texas. Knows the CEO Dave Rae there pretty well">
+                                        <p>Talked about Bill Gosling Outsourcing who got development capital from Owner
+                                            Resources Group, a PE firm based in
+                                            Texas. Knows the CEO Dave Rae there pretty well</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-wrap slds-border_top dismiss_notificationcss"
+                        style="align-items:center;">
+                        <div class="slds-grid slds-wrap noti_back_clr clrChange" style="align-items:center;">
+                            <div
+                                class="slds-size_1-of-12 slds-p-horizontal_x-small slds-p-vertical_small slds-text-align_center">
+                                <lightning-icon icon-name="utility:clear" size="x-small" onclick={dismissNotification}
+                                    title="Dismiss Notification" class="cur_point"></lightning-icon>
+                            </div>
+                            <div class="slds-size_11-of-12 slds-p-horizontal_xxx-small slds-p-vertical_small">
+                                <div class="slds-text-align_left">
+                                    <p><b><a href="https://www.google.com/" target="_blank" class="noti"
+                                                onclick={clrChange} title="Interesting opportunity">Interesting
+                                                opportunity</a></b></p>
+                                    <div class="text"
+                                        title="Talked about Bill Gosling Outsourcing who got development capital from Owner Resources Group, a PE firm based in Texas. Knows the CEO Dave Rae there pretty well">
+                                        <p>Talked about Bill Gosling Outsourcing who got development capital from Owner
+                                            Resources Group, a PE firm based in
+                                            Texas. Knows the CEO Dave Rae there pretty well</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+                <!-- Modal/Popup Box LWC footer starts here -->
+            </section>
+        </template>
+    </div>
+    <!--End Notification Popup-->
+
+    <c-add-Notes-Popup></c-add-Notes-Popup>
+    <!--Add Note-->
+    <c-add-Note-Meeting-Call-Email-Pop></c-add-Note-Meeting-Call-Email-Pop>
+    <c-add-Note-Meeting-Call-Email-Notification-Pop></c-add-Note-Meeting-Call-Email-Notification-Pop>
+    <c-view-Tasks-Pop onchildmethod={handleNoteClick}></c-view-Tasks-Pop>
+    <c-view-Meeting-Call-Email-Pop record-id={recordId} onchildmethod={handleNoteClick}></c-view-Meeting-Call-Email-Pop>
+    <c-clip-View-Pop onchildmethod={handleNotePopup}></c-clip-View-Pop>
+    <c-suggested-Tag-Notification onchildmethod={handleNotePopup}></c-suggested-Tag-Notification>
+    <c-view-Clip-Pop-Up onchildmethod={handlesendEmailClick}></c-view-Clip-Pop-Up>
+    <c-send-Email-Popup></c-send-Email-Popup>
+
+</template>

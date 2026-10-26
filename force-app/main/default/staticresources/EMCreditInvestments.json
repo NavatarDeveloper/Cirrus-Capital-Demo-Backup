@@ -1,0 +1,41 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Vista Debt Partners III",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Vista Equity Partners",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Initial Review",
+      "description":"The fund focuses predominantly on solar and wind energy startups across North America, with particular attention to the integration of AI in optimizing energy storage solutions.",
+      "lognote":"Log Notes",
+      "interactiondateType":"03/30/2023",
+	  "addToThemeDateType": ""
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Advent International - SolarWave Investment Series",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Advent International",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Management Meeting",
+      "description":"This fund has been at the forefront of investing in emerging solar technologies in the Asia-Pacific region. It particularly emphasizes on decentralized solar grids for rural electrification.",
+      "lognote":"Log Notes",
+      "interactiondateType":"02/10/2023",
+	  "addToThemeDateType": ""
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Silver Lake - WindFrontier Innovations",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Silver Lake",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Closed",
+      "description":"Taking a lead in offshore wind energy projects, this fund is heavily invested in the North Sea and East Asia coastlines. It has collaborated with leading tech firms to innovate in turbine designs and maximize output.",
+      "lognote":"Log Notes",
+      "interactiondateType":"01/04/2022",
+	  "addToThemeDateType": ""
+   }
+]

@@ -1,0 +1,755 @@
+<!--
+    ** Project:      ActivityAssociation Version 2.0
+    ** Created Date: 22-April-2018
+    ** Module:      Advance filter
+    ** call from:   AdvanceFilter_AA_Comp vf Component
+    ** Class use:  NA
+    ** Description:  To Validate Add Row filter logic in Advance filter functionality.
+    ** Developer:   Swati Sharma
+    ** Last Modified:  Swati Sharma (16-May-2018)
+-->
+<apex:component >
+
+         <script>
+                
+            var andremove=true;
+            var checkNullField;                          // Adavce filter
+            
+            var blnFilterValCheck;                       // Advace filter
+            var finalfiltr = new Array();                  // Advace filter
+            var FlagVal = '';
+
+            function clear_filterADD()
+            {          
+                andremove=false;
+                addfilter=1;                              
+                document.getElementById('cmdlink').style.display='none';        
+                document.getElementById('addFilterlogic').style.display='block'; 
+                document.getElementById('clearfilter_1').style.display='block';
+            
+                for(i=0;i<cutomfilterrowid.length-1;i++){
+                    if(i==0){                       
+                        document.getElementById('showCond1').style.display='none'; 
+                    }
+                    else{
+                        document.getElementById('showCond'+cutomfilterrowid[i]).style.display='none';
+                    }
+                }             
+            }
+                        
+            function clear_filterADD_MP()
+            {
+                andremove=false;
+                addfilter=1;                              
+                document.getElementById('cmdlink').style.display='none';        
+                document.getElementById('addFilterlogic_MP').style.display='block'; 
+                document.getElementById('clearfilter_1_MP').style.display='block'; 
+                for(i=0;i<cutomfilterrowidMP.length-1;i++)
+                {
+                    if(i==0){
+                        document.getElementById('showCond1').style.display='none'; 
+                    }
+                    else
+                        document.getElementById('showCond'+cutomfilterrowidMP[i]).style.display='none'; 
+                }             
+            }
+            
+            function hide_filterlogicerror() // when user click on Clear filter logic
+            {   
+                addfilter=0; 
+                finalfiltr = new Array();
+                andremove = true;
+                document.getElementById('cmdlink').style.display='block'; 
+                document.getElementById('textfilt').value = ''; 
+                document.getElementById('filterErrorvalidation').value="";
+                document.getElementById('filterErrorvalidation').style.display='none';
+                document.getElementById('filtererrfracc_conreferenced').value="";
+                document.getElementById('filtererrfracc_conreferenced').style.display="none";                
+                document.getElementById('addFilterlogic').style.display='none';
+                document.getElementById('clearfilter_1').style.display='none'; 
+                for(i=0;i<cutomfilterrowid.length-1;i++)
+                {
+                    if(i==0){
+                        document.getElementById('showCond1').style.display='inline';
+                    }
+                    else
+                        document.getElementById('showCond'+cutomfilterrowid[i]).style.display='inline';
+                }
+
+            }
+            function hide_filterlogicerror_MP() // when user click on Clear filter logic
+            {
+                addfilter=0;
+                andremove=true;
+                finalfiltrlst= new Array();
+                
+                document.getElementById('cmdlink').style.display='block'; 
+                document.getElementById('addFilterlogic_MP').style.display='none';
+                document.getElementById('clearfilter_1_MP').style.display='none'; 
+                for(i=0;i<cutomfilterrowidMP.length-1;i++){
+                if(i==0){
+                document.getElementById('showCond1').style.display='inline';
+                }
+                else
+                document.getElementById('showCond'+cutomfilterrowidMP[i]).style.display='inline';
+                }
+            }
+            
+            function check_value() 
+            {   
+                 
+                 andremove=true;
+                 var statusfrallfilterconditionsdefined=true;
+                 var filter_logic_status=true;
+                 var status=true;
+                 filterstr=document.getElementById('textfilt').value;
+                 if(filterstr!=null)
+                 {
+                     if(filterstr.length>0)
+                     {
+                         statusfrallfilterconditionsdefined=checkallfilterconditionsdefined(filterstr);
+                         if(statusfrallfilterconditionsdefined == true)
+                         {
+                            filter_logic_status=callsubstrcheck(filterstr);
+                         }                                                            
+                     }
+                 }
+                var filterstr_new=document.getElementById('textfilt').value;
+                if(filterstr_new.length==0)
+                {
+                  document.getElementById('filterErrorvalidation').style.display="none"; 
+                  document.getElementById('{!$Component.addprospectid:add_prspct_frm:www}').style.display="none"; 
+                  document.getElementById('filtererrfracc_conreferenced').style.display='none'; 
+                  document.getElementById('cmdlink').style.display='block';       
+                  document.getElementById('addFilterlogic').style.display='none'; 
+                  document.getElementById('clearfilter_1').style.display='none';          
+                  document.getElementById('textfilt').value='';
+                  hide_filterlogicerror();
+                }
+                <!-- validation for filter row  -->   
+                if(statusfrallfilterconditionsdefined==true)
+                {
+                    if(filter_logic_status==false )
+                    {
+                        document.getElementById('filterErrorvalidation').innerHTML= 'Your filter logic is imprecise or incorrect. Please use correct format for<br/> filter logic. e.g.- 1 AND 2 , 1 OR 2, (1 OR 2) AND 3 etc';
+                        document.getElementById('filterErrorvalidation').style.display="block";
+                        document.getElementById('filtererrfracc_conreferenced').innerHTML=''; //06Dec2016
+                        document.getElementById('filtererrfracc_conreferenced').style.display='none'; 
+                        status =false;
+                    }
+                    else
+                    {
+                        status=true; 
+                    }
+                }
+                else
+                {
+                    filter_logic_status=callsubstrcheck(filterstr);
+                    if(filter_logic_status)
+                    {
+                        document.getElementById('filterErrorvalidation').style.display = 'none';
+                        
+                       
+                        document.getElementById('filtererrfracc_conreferenced').innerHTML='Some filter conditions are defined but not referenced in your filter logic.<br/> Please review all the filters in your filter logic.';
+                        
+                        document.getElementById('filtererrfracc_conreferenced').style.display="block";
+                        
+                        blnChckvalMethod= false;
+                        status= false;
+                    }
+                    else
+                    {
+                        document.getElementById('filterErrorvalidation').innerHTML= 'Your filter logic is imprecise or incorrect. Please use correct format for<br/> filter logic. e.g.- 1 AND 2 , 1 OR 2, (1 OR 2) AND 3 etc';
+                        
+                        document.getElementById('filterErrorvalidation').style.display="block";
+                        document.getElementById('filtererrfracc_conreferenced').style.display='none';  
+                        blnChckvalMethod= false;
+                         status= false;
+                    }           
+                }
+                return status;
+                
+            }
+            
+            
+            function check_value_MP() 
+            {
+                
+                andremove=true;
+                 var statusfrallfilterconditionsdefined=true;
+                 var filter_logic_status=true;
+                   var status=true;
+                 filterstr_MP=document.getElementById('textfilt_MP').value;
+                 if(filterstr_MP!=null)
+                 {
+                     if(filterstr_MP.length>0)
+                     {
+                         statusfrallfilterconditionsdefined=checkallfilterconditionsdefined_MP(filterstr_MP);
+                         if(statusfrallfilterconditionsdefined == true)
+                         {
+                            filter_logic_status=callsubstrcheck(filterstr_MP);
+                         }                                                            
+                     }
+                 }
+                var filterstr_new=document.getElementById('textfilt_MP').value;
+                if(filterstr_new.length==0)
+                {
+                  document.getElementById('filterErrorvalidation_MP').style.display="none"; 
+                  document.getElementById('{!$Component.addprospectid:add_prspct_frm:www}').style.display="none"; 
+                  document.getElementById('filtererrfracc_conreferenced_MP').style.display='none'; 
+                  document.getElementById('cmdlink_MP').style.display='block';       
+                  document.getElementById('addFilterlogic_MP').style.display='none'; 
+                  document.getElementById('clearfilter_1_MP').style.display='none';          
+                  document.getElementById('textfilt_MP').value='';
+                  hide_filterlogicerror_MP();
+                }
+                <!-- validation for filter row  -->   
+                if(statusfrallfilterconditionsdefined==true)
+                {
+                    if(filter_logic_status==false )
+                    {
+                        document.getElementById('filterErrorvalidation_MP').innerHTML= 'Your filter logic is imprecise or incorrect. Please use correct format for<br/> filter logic. e.g.- 1 AND 2 , 1 OR 2, (1 OR 2) AND 3 etc';
+                        document.getElementById('filterErrorvalidation_MP').style.display="block";
+                        document.getElementById('filtererrfracc_conreferenced_MP').innerHTML=''; //06Dec2016
+                        document.getElementById('filtererrfracc_conreferenced_MP').style.display='none'; 
+                        status =false;
+                    }
+                    else
+                    {
+                        status=true; 
+                    }
+                }
+                else
+                {
+                    filter_logic_status=callsubstrcheck(filterstr_MP);
+                    if(filter_logic_status)
+                    {
+                        document.getElementById('filterErrorvalidation_MP').style.display = 'none';
+                        
+                         
+                        document.getElementById('filtererrfracc_conreferenced_MP').innerHTML='Some filter conditions are defined but not referenced in your filter logic.<br/> Please review all the filters in your filter logic.';
+                        
+                        document.getElementById('filtererrfracc_conreferenced_MP').style.display="block";
+                        
+                        blnChckvalMethod= false;
+                        status= false;
+                    }
+                    else
+                    {
+                        document.getElementById('filterErrorvalidation_MP').innerHTML= 'Your filter logic is imprecise or incorrect. Please use correct format for<br/> filter logic. e.g.- 1 AND 2 , 1 OR 2, (1 OR 2) AND 3 etc';
+                        
+                        document.getElementById('filterErrorvalidation_MP').style.display="block";
+                        document.getElementById('filtererrfracc_conreferenced_MP').style.display='none';  
+                        blnChckvalMethod= false;
+                         status= false;
+                    }           
+                }
+                return status;
+            }
+
+            function checkallfilterconditionsdefined(flterstr1,searchtype)//function to check filter condition syntax
+            {            
+                var filtrst=flterstr1;
+                var numb = filtrst.match(/\d{1,2}/g);
+                if(numb == null)
+                {
+                numb=new Array();
+                }
+                var statuss=true;
+                var nwArrwithnofrAcc=new Array();
+                var nwArrwithdata=new Array();
+                for(i=0;i<cutomfilterrowid.length;i++){
+                nwArrwithdata.push(document.getElementById('a'+cutomfilterrowid[i]+'aa').value);
+                }    
+                var j=0;
+                for(var i=0;i<nwArrwithdata.length;i++)
+                {
+                    if(nwArrwithdata[i] !='None')
+                    {
+                        nwArrwithnofrAcc[j]=i+1;
+                        j++;
+                    }
+                }
+                var st=false;
+                for(var a=0;a<nwArrwithnofrAcc.length;a++)
+                {
+                    for(var b=0;b<numb.length;b++)
+                    {
+                        st=false;
+                        if(nwArrwithnofrAcc[a] == numb[b])
+                        {
+                           st=true;
+                           break;
+                        }        
+                    }
+                    if(st == false)
+                    {
+                        break;
+                    }
+                }
+                if(st == false)
+                {
+                }
+                statuss=st;
+                return statuss;
+            }
+            function checkallfilterconditionsdefined_MP(flterstr1,searchtype)//function to check filter condition syntax
+            {
+
+                var filtrst=flterstr1;
+                for(i=0;i<cutomfilterrowidMP.length;i++){
+                var numb = filtrst.match(/\d{1,2}/g);
+                }
+                if(numb == null)
+                {
+                numb=new Array();
+                }
+                var statuss=true;
+                var nwArrwithnofrAcc=new Array();
+                var nwArrwithdata=new Array();
+                for(i=0;i<cutomfilterrowidMP.length;i++){
+                nwArrwithdata.push(document.getElementById('b'+cutomfilterrowidMP[i]+'bb').value);
+                }
+                var j=0;
+                for(var i=0;i<nwArrwithdata.length;i++)
+                {
+                    if(nwArrwithdata[i] !='')
+                    {
+                        nwArrwithnofrAcc[j]=i+1;
+                        j++;
+                    }
+                }
+                var st=false;
+                for(var a=0;a<nwArrwithnofrAcc.length;a++)
+                {
+                    for(var b=0;b<numb.length;b++)
+                    {
+                        st=false;
+                        if(nwArrwithnofrAcc[a] == numb[b])
+                        {
+                           st=true;
+                           break;
+                        }        
+                    }
+                    if(st == false)
+                    {
+                        break;
+                    }
+                }
+                if(st == false)
+                {
+                }
+                statuss=st;
+                return statuss;
+            }
+            function replaceSpecialChars(strToChange)
+            {            
+                try
+                {                   
+                    if(strToChange != null || strToChange != '')                  
+                        return strToChange.replace('<br>','').replace('%','&#37;').replace(',','&#44;').replace('/','&#47;').replace('^','&#94;').replace('_','&#95;').replace('`','&#96;').replace('~','&#126;').replace('!','&#33;').replace('*','&#42;').replace('?','&#63;').replace(':','&#58;').replace('|','&#124;').replace('+','&#43;').replace('=','&#61;').replace('[','&#91;').replace(']','&#93;').replace('{','&#123;').replace('}','&#125;').replace('\'',' &#39;').replace('"','&quot').replace('\\','&#92;').replace('€','&#128;').replace('£','&#163;');                                             
+                    else
+                        return '';
+                }
+                catch(ex){ return ''; }
+            }
+
+
+            function callsubstrcheck(filtrstrtotest)//function to check filter condition syntax
+            {           
+                var status=true;
+                var filterstrng=filtrstrtotest.toLowerCase();
+                status=checkfilterlogicfrParenthesis(filterstrng);
+                var trmfilterstrng=filtrstrtotest.toLowerCase().replace(/\(/gi, "").replace(/\)/gi, "");
+                var chckparan=filtrstrtotest.toLowerCase();
+                trmfilterstrng=trim(trmfilterstrng);
+                filterstrng='('+filterstrng+')';
+                if(status == true)
+                {
+                    if(trmfilterstrng.length>1 && ( trmfilterstrng != '10' ))
+                    {
+                        status=substrcheck(filterstrng);   
+                    }
+                    else if(trmfilterstrng == '1' || trmfilterstrng == '2' || trmfilterstrng =='3' || trmfilterstrng == '4' || trmfilterstrng == '5' || trmfilterstrng =='6' || trmfilterstrng == '7' || trmfilterstrng == '8' || trmfilterstrng =='9' || trmfilterstrng == '10' || (trmfilterstrng.length == 0 && chckparan.search(/\(/gi) ==-1 && chckparan.search(/\)/gi) ==-1))
+                    {
+                        status=true;
+                    }   
+                    else
+                    {
+                        status=false;   
+                    } 
+                }
+                return status;
+            }       
+
+            function checkfilterlogicfrParenthesis(filterstr)//function to check filter condition syntax
+            {
+                var str=filterstr.toLowerCase();
+                var paranthesesck=new Array();
+                var status=true;
+                for(var i=0;i<str.length;i++)
+                {
+                    if(str.charAt(i)== '(')
+                        paranthesesck.push(str.charAt(i));
+                    if(str.charAt(i)== ')')
+                    {
+                        if(paranthesesck.length>0)
+                            paranthesesck.pop();
+                        else
+                        {
+                            status=false;  
+                            break;
+                        }      
+                    }    
+                }
+                if(paranthesesck.length>0 || status ==false)
+                {
+                    status=false;   
+                }   
+                else 
+                {
+                
+                }       
+                return status; 
+            }
+
+            function substrcheck(chckstr) //function to check filter condition syntax
+            {
+                var str=chckstr;
+                var clseindx;
+                var opnindx;
+                for(var i=0;i<str.length;i++)
+                {
+                if(str.charAt(i)== ')')
+                {       
+                clseindx=i;
+                break;
+                }
+                }
+                for(var j=clseindx;j>=0;j--)
+                {
+                if(str.charAt(j)== '(')
+                {        
+                opnindx=j;
+                break;
+                }
+                }
+                var substr=str.substring(j+1,i)
+                var starstr=str.substring(0,j);
+                var endrstr=str.substring(i+1);
+                var stat=true;
+                if(trim(substr).length == 0)
+                {
+                stat=false;
+                }
+                if(stat==true && substr!=' 1 ') 
+                {
+                stat=checkfilterwithoutparentheses(substr);        
+                }
+
+                if(stat == true)
+                {
+                var nwstr1=starstr+' 1 '+endrstr;
+                if(nwstr1 !=' 1 ')
+                {
+                    stat = substrcheck(nwstr1); 
+                }
+                else
+                {
+                    stat = true;
+                }
+                }
+                else
+                {
+                stat =false;                
+                }
+                return stat;
+            }    
+            function checkfilterwithoutparentheses(strtotest)//function to check filter condition syntax
+            {
+                var nwstr=strtotest;
+                var strarry=new Array();
+                var finalstrarry=new Array();
+                strarry=nwstr.split(' ');
+                var status=true;
+                var l=0;
+                for(var k=0;k<strarry.length;k++)
+                {    
+                    if(strarry[k]=='1' || strarry[k]=='2' || strarry[k]=='3' || strarry[k]=='4' || strarry[k]=='5' || strarry[k]=='6' || strarry[k]=='7' || strarry[k]=='8' || strarry[k]=='9' || strarry[k]=='10')
+                    {
+                    finalstrarry[l]='number';
+                    l++;
+                    }
+                    else if(strarry[k]=='and' || strarry[k]=='or' )
+                    {
+                    finalstrarry[l]='operator';
+                    l++;
+                    }
+                    else if(strarry[k]=='not')
+                    {
+                    finalstrarry[l]='not';
+                    l++;
+                    }
+                    else if(strarry[k]=='(' || strarry[k]==')' || trim(strarry[k]).length == 0) // Make Use Of Trim Here
+                    {
+                    }
+                    else
+                    {
+                    status=false;
+                    break;
+                    }   
+                }
+                if(status==false)
+                {
+                }   
+                else
+                {
+                    for(var m=0;m<finalstrarry.length;m++)
+                    {
+                        if(m>0 && m<finalstrarry.length-1)
+                        {
+                            if(finalstrarry[m]=='number' && finalstrarry[m+1]=='operator' && (finalstrarry[m-1]=='not' || finalstrarry[m-1] == 'operator'))
+                            {
+                                status=true;
+                            }
+                            else if(finalstrarry[m]=='operator' && finalstrarry[m-1]=='number' && (finalstrarry[m+1]=='not' || finalstrarry[m+1] == 'number'))
+                            {
+                                status=true;
+                            }
+                            else if(finalstrarry[m]=='not' && (finalstrarry[m-1]=='not' || finalstrarry[m-1]=='operator') && (finalstrarry[m+1]=='number' || finalstrarry[m+1] == 'not'))
+                            {
+                                status=true;
+                            }
+                            else
+                            {
+                                status=false;
+                                break;
+                            }
+                        }
+                        else if(m == 0)
+                        {
+                            if(finalstrarry[m]=='number' && finalstrarry[m+1]=='operator')
+                            {
+                                status=true;
+                            }
+                            else if(finalstrarry[m]=='operator')
+                            {
+                                status=false;
+                                break;
+                            }
+                            else if(finalstrarry[m]=='not'  && (finalstrarry[m+1]=='number' || finalstrarry[m+1] == 'not'))
+                            {
+                                status=true;
+                            }
+                            else
+                            {
+                                status=false;
+                                break;
+                            }                              
+                        }
+                        else if(m == finalstrarry.length-1)
+                        {
+                            if(finalstrarry[m]=='number' && (finalstrarry[m-1]=='not' || finalstrarry[m-1] == 'operator'))
+                            {
+                                status=true;
+                            }
+                            else if(finalstrarry[m]=='operator')
+                            {
+                                status=false;
+                                break;
+                            }
+                            else if(finalstrarry[m]=='not' )
+                            {
+                                status=false;
+                                break;
+                            }
+                            else
+                            {
+                                status=false;
+                                break;
+                            }
+                        }
+                    }
+                }   
+            return status;
+            }
+
+            function isNumber(n) {
+              return !isNaN(parseFloat(n)) && isFinite(n);
+            }
+            
+
+            function FilterValCheck(filterstr)
+            {
+                try
+                {
+                    if(filterstr!='') //Check for undefined filter row in filter logic text box 
+                    {
+                        FlagVal = 1;
+                        var finalfiltrlst= new Array();
+                        var FiltrAddedRows= new Array();
+                        blnFilterValCheck=true;
+                        finalfiltrlst=[];
+                        FiltrAddedRows=[];
+                        finalfiltrlst=chckFilter(filterstr);
+                        for(k=0;k<finalfiltrlst.length;k++)
+                        {
+                            var blnIsNumberVal=isNumber(finalfiltrlst[k]);
+                            if(blnIsNumberVal)
+                            {
+                                FiltrAddedRows.push(finalfiltrlst[k]);
+                            }
+                        }
+                        document.getElementById('filterErrorvalidation').style.display='none';
+                        for(i=0;i<FiltrAddedRows.length;i++)
+                        {
+                            for(j=0;j<finalfiltrlst.length;j++)
+                            {
+                                if(finalfiltrlst[j]== ""+FiltrAddedRows[i])
+                                {
+                                    if(document.getElementById('a'+cutomfilterrowid[i]+'aa')!=null)
+                                    {
+                                        if(document.getElementById('a'+cutomfilterrowid[i]+'aa').value=="" )
+                                        {
+                                            document.getElementById('blurred').style.display='none';                                            
+                                            document.getElementById('filterErrorvalidation').innerHTML='The filter logic references an undefined filter: '+(i+1)+'.';
+                                            document.getElementById('filterErrorvalidation').style.display='block';                                         
+                                            document.getElementById('filtererrfracc_conreferenced').style.display='none';
+                                            blnFilterValCheck=false;
+                                            return false;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        document.getElementById('blurred').style.display='none';                                       
+                                        document.getElementById("filterErrorvalidation").innerHTML='The filter logic references an undefined filter: '+FiltrAddedRows[i]+'.';
+                                        //document.getElementById("filterErrorvalidation").innerHTML='Your filter logic is imprecise or incorrect. Please use correct format for filter logic. e.g.- 1 AND 2 , 1 OR 2, (1 OR 2) AND 3 etc.'; 31Oct2017
+                                        document.getElementById('filterErrorvalidation').style.display='block';
+                                        document.getElementById('filtererrfracc_conreferenced').style.display='none';
+                                        blnFilterValCheck=false;
+                                        return false;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    return blnFilterValCheck;
+                }
+                catch(err){  
+                 
+                }
+            }
+            
+            
+            function FilterValCheck_MP(filterValMp)
+            {
+                try
+                {   
+                    if(filterValMp!='') //Check for undefined filter row in filter logic text box 
+                    {
+                        FlagVal = 1;
+                        var finalfiltrlst= new Array();
+                        var FiltrAddedRows= new Array();
+                        blnFilterValCheck=true;
+                        finalfiltrlst=[];
+                        FiltrAddedRows=[];
+                        finalfiltrlst=chckFilter(filterValMp);
+                        for(k=0;k<finalfiltrlst.length;k++)
+                        {
+                            var blnIsNumberVal=isNumber(finalfiltrlst[k]);
+                            if(blnIsNumberVal)
+                            {
+                                FiltrAddedRows.push(finalfiltrlst[k]);
+                            }
+                        }
+                            document.getElementById('filterErrorvalidation_MP').style.display='none';
+                            for(i=0;i<FiltrAddedRows.length;i++)
+                            {
+                                for(j=0;j<finalfiltrlst.length;j++)
+                                {
+                                    if(finalfiltrlst[j]== ""+FiltrAddedRows[i])
+                                    {
+                                        if(document.getElementById('b'+cutomfilterrowidMP[i]+'bb')!=null)
+                                        {
+                                            if(document.getElementById('b'+cutomfilterrowidMP[i]+'bb').value=="" )
+                                            {  
+                                                document.getElementById('blurred').style.display='none';
+                                                document.getElementById('filterErrorvalidation_MP').innerHTML='The filter logic references an undefined filter: '+(i+1)+'.';
+                                                document.getElementById('filterErrorvalidation_MP').style.display='block';
+                                                document.getElementById('filtererrfracc_conreferenced_MP').style.display='none';
+                                                blnFilterValCheck=false;
+                                                return false;
+                                            }                                           
+                                        }
+                                        else
+                                        {
+                                            document.getElementById('blurred').style.display='none';
+                                            document.getElementById('filterErrorvalidation_MP').innerHTML='The filter logic references an undefined filter: '+FiltrAddedRows[i]+'.';
+                                            document.getElementById('filterErrorvalidation_MP').style.display='block';
+                                            document.getElementById('filtererrfracc_conreferenced_MP').style.display='none';
+                                            blnFilterValCheck=false;
+                                            return false;
+                                        }
+                                    }
+                                    
+                                }
+                            }
+                    }
+                    return blnFilterValCheck;
+                
+                }
+                catch(err){
+                //sessionError(err);
+                }
+            }
+
+            function chckFilter(filtertst)
+            {                 
+                var filtr = new Array();
+                finalfiltr= new Array();
+                var requireddata= new Array();
+                for(i=1;i<=10;i++)
+                {
+                    requireddata.push(''+i);
+                }
+                requireddata.push('and');
+                requireddata.push('not');
+                requireddata.push('or');
+                requireddata.push('(');
+                requireddata.push(')');                
+                filtertst=filtertst.toLowerCase();
+                filtertst=filtertst.replace(/\(/gi, "( ").replace(/\)/gi, " )").replace('and',' and ').replace('or',' or ').replace('not',' not ');
+                filtr=filtertst.split(' '); 
+                for(i=0;i<filtr.length;i++)
+                {
+                    for(j=0;j<requireddata.length;j++)
+                    {
+                        if(requireddata[j]==filtr[i])
+                        {
+                            finalfiltr.push(filtr[i]);
+                        }
+                    }
+                }           
+                return finalfiltr;
+            }
+
+            function displaytooltip(getevent)//function for addfilter tooltip
+            {
+                if(getevent=='display')
+                {
+                    if ("ontouchstart" in window)
+                    {
+                    }
+                    else
+                    {
+                        //tooltip.show('Example: (1 OR 2) AND 3 (New Window)'); //show tooltip
+                    }
+                }
+                else
+                {
+                    //tooltip.hide(); //hide tooltip
+                }
+            }
+        </script> 
+              
+</apex:component>

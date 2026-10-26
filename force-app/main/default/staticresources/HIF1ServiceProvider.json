@@ -1,0 +1,26 @@
+[
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Covington & Burling",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": 1,
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Covington & Burling provides critical regulatory and compliance support for Purespringâ€™s cross-border transactions.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "PwC (PricewaterhouseCoopers)",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": 2,
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "PwC offers expert guidance on tax structuring and financial due diligence, ensuring optimal transaction efficiency.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ }
+]

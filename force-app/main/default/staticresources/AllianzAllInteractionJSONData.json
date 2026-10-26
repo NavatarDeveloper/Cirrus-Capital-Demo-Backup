@@ -1,0 +1,103 @@
+[
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Robert and Margot met to discuss fund performance. Cambridge Associates provided analysis on fund returns.",
+      "date":"02/06/2023",
+      "nameName":"Fund Performance Review with Cambridge Associates",
+      "subject":"https://cirruscapital--poc2.sandbox.lightning.force.com/lightning/r/Task/00T8c00003xeYqVEAU/view",
+      "participants":"Robert Lozano, Margot Wirth",
+      "tags":"Cambridge Associates",
+      "peopleuser":"click here to view all people"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Christine met with Christopher and Mercer Consulting to discuss co-investment opportunities in emerging markets.",
+      "date":"10/06/2023",
+      "nameName":"Co-investment Opportunity with Mercer Consulting",
+      "subject":"www.google.com",
+      "participants":"Christine Wilkinson, Christopher Ailman",
+      "tags":"Mercer Consulting",
+      "peopleuser":"click here to view all people"
+   },
+  
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Michele and Harry reviewed co-investment opportunities with Polyzen, discussing risk-reward and growth potential.",
+      "date":"14/06/2023",
+      "nameName":"Intro Meeting with Polyzen for Co-investment",
+      "subject":"www.google.com",
+      "participants":"Michele Chandler, Harry Keiley",
+      "tags":"Polyzen",
+      "peopleuser":"click here to view all people"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Richard collaborated with MVision for due diligence on a potential fund investment.",
+      "date":"22/06/2023",
+      "nameName":"Due Diligence Support from MVision",
+      "subject":"www.google.com",
+      "participants":"Richard Fisher, Margot Wirth",
+      "tags":"Mvision",
+      "peopleuser":"click here to view all people"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Mark and Christopher held a video call to evaluate co-investment with Senture.",
+      "date":"01/07/2023",
+      "nameName":"Co-investment Evaluation with Senture",
+      "subject":"www.google.com",
+      "participants":"Mark Stanley, Christopher Ailman",
+      "tags":"Senture",
+      "peopleuser":"click here to view all people"
+   },
+  {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Christine and Harry met to discuss a co-investment opportunity with Aksia focusing on fintech",
+      "date":"05/07/2023",
+      "nameName":"Aksia Co-investment Briefing",
+      "subject":"www.google.com",
+      "participants":"Christine Wilkinson, Harry Keiley",
+      "tags":"Aksia",
+      "peopleuser":"click here to view all people"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Robert and Margot had a phone call about co-investing with 360Training, assessing the market potential.",
+      "date":"15/07/2023",
+      "nameName":"360Training Co-investment Discussions",
+      "subject":"www.google.com",
+      "participants":"Robert Lozano, Margot Wirth",
+      "tags":"360Training",
+      "peopleuser":"click here to view all people"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Mark and Christopher met with Groundworks to review the potential growth trajectory of the investment.",
+      "date":"20/07/2023",
+      "nameName":"Groundworks Investment Opportunity Review",
+      "subject":"www.google.com",
+      "participants":"Mark Stanley, Christopher Ailman",
+      "tags":"Groundworks",
+      "peopleuser":"click here to view all people"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Michele and Margot met to explore co-investing with Blue Ridge Solutions in digital transformation sectors.",
+      "date":"1/08/2023",
+      "nameName":"Blue Ridge Solutions Investment Discussions",
+      "subject":"www.google.com",
+      "participants":"Michele Chandler, Margot Wirth",
+      "tags":"Blue Ridge Solutions",
+      "peopleuser":"click here to view all people"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Richard and Harry met with Cisive representatives to understand risks and rewards of their co-investment project.",
+      "date":"08/08/2023",
+      "nameName":"Cisive Co-investment Analysis",
+      "subject":"www.google.com",
+      "participants":"Richard Fisher, Harry Keiley",
+      "tags":"Cisive",
+      "peopleuser":"click here to view all people"
+   }
+]

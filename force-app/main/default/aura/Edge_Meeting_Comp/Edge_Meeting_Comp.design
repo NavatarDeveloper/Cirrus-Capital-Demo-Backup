@@ -1,0 +1,7 @@
+<design:component>
+	<design:attribute name="activitybuttons" label="Activities Button API Names"/><!--Phase 3 CR:Activity button label update-->
+    <design:attribute name="status" label="Status" datasource="Open and Completed activities,Completed activities,Open activities" default="Open and Completed activities"/>
+    <design:attribute name="type" label="Type" datasource="Tasks and Events,Tasks,Events" default="Tasks and Events"/>
+    <design:attribute name="taskfilter" label="Task Filter"/>
+    <design:attribute name="activityfilter" label="Activity Filter"/>
+</design:component>

@@ -1,0 +1,28 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Two Sigma CleanTech Alpha",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Two Sigma",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Portfolio Review Meeting",
+      "description":"Two Sigma's CleanTech Alpha fund is leveraging AI to identify high-potential opportunities in renewable energy.",
+      "lognote":"Log Notes",
+      "interactiondateType":"04/10/2022",
+	  "addToThemeDateType": ""
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Citadel GreenWave Ventures",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Citadel",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Formal Due Diligence",
+      "description":"Citadel's GreenWave Ventures prioritizes sustainable energy sources and technologies with potential for scale.",
+      "lognote":"Log Notes",
+      "interactiondateType":"01/04/2022",
+	  "addToThemeDateType": ""
+   }
+]

@@ -1,0 +1,38 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Storm - United States",
+      "entityTypeUrl":"https://navatargroup-ff.lightning.force.com/lightning/r/navmnaI__Deal__c/a0C8a00000vStrtEAC/view",
+      "firmNameUrl":"www.google.com",
+      "firmNameType":"Blackstone",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Closed",
+      "description":"Blackstone engaged our advisory services for comprehensive due diligence on a potential $500 million acquisition of a renewable energy company. Our team meticulously evaluated the target's financials, operational efficiencies, and market positioning. The insights provided were instrumental in Blackstone's strategic decision-making process for the acquisition",
+      "lognote":"Log Notes",
+      "interactiondateType":"11/10/2022"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Purity - Singapore",
+      "entityTypeUrl":"https://navatargroup-ff.lightning.force.com/lightning/r/navmnaI__Deal__c/a0C8a00000vStrtEAC/view",
+      "firmNameUrl":"www.google.com",
+      "firmNameType":"One Equity Partners",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Closed",
+      "description":"M&A integration services following their strategic acquisition of a leading energy platform. Our advisory team facilitated the seamless integration of systems, human resources, and operational processes, ensuring a unified and efficient post-merger environment. This collaboration ensured a smooth transition and positioned the newly merged entity for immediate growth and synergy realization.",
+      "lognote":"Log Notes",
+      "interactiondateType":"11/10/2022"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Daffodils - United States",
+      "entityTypeUrl":"https://navatargroup-ff.lightning.force.com/lightning/r/navmnaI__Deal__c/a0C8a00000vStrtEAC/view",
+      "firmNameUrl":"www.google.com",
+      "firmNameType":"Carlyle Group",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Closed",
+      "description":"Provided advisory expertise for an in-depth due diligence process regarding a high-stakes investment in the energy sector. Our team rigorously assessed the target company's assets, liabilities, and growth potential within the evolving energy landscape. Our detailed analysis provided The Carlyle Group with critical insights, shaping their investment strategy for this pivotal energy transaction.",
+      "lognote":"Log Notes",
+      "interactiondateType":"11/10/2022"
+   }
+]

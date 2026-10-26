@@ -1,0 +1,89 @@
+<!--
+    ** Project: 		ActivityAssociation Version 2.0
+    ** Created Date:	13-April-2018
+    ** Module: 			Activity Tab
+    ** Controller: 		ActivityTabCtrl
+    ** Description:		To view custom tabs on record view page of navatar setup objects
+    ** Developer: 		Rohit Bisht
+    ** Last Modified: 	Raghvendra Jha(14-Oct-2019)
+ ** Description:		added new parameter based on Activity search page changes.
+-->
+<aura:component controller="ActivityTabCtrl"
+    implements="flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName,force:lightningQuickAction"
+    access="global">
+    <aura:attribute name="recordId" type="String" default="" />
+    <aura:attribute name="sObjectName" type="String" default="" />
+    <aura:attribute name="taskLabel" type="String" default="" />
+    <aura:attribute name="eventLabel" type="String" default="" />
+    <aura:attribute name="showErrorMessage" type="Boolean" default="false" />
+    <aura:attribute name="errorMessage" type="String" />
+    <aura:attribute name="auraCompId" type="String" default="act" />
+    <aura:attribute name="buttonsList" type="String" default="" />
+    <ltng:require scripts="{!$Resource.AALex + '/jquery/jquery-3.3.1.js'}" afterScriptsLoaded="{!c.doInit}" />
+    <aura:attribute name="applycss" type="boolean" default="false" />
+    <aura:attribute name="clickedbuttonId" type="String" default="" />
+    <aura:attribute name="displaytype" type="String" default="ViewOne" /> <!--created displaytype for bug no: 00028030 AA 2.5 fixed by Jonson -->
+	<!-- Chnaged due to AA v3.1 -->
+    <aura:attribute name="isPhoneDevice" type="Boolean" default="false" />
+    <aura:attribute name="allButtonsList" type="List" />
+    <aura:attribute name="firstButton" type="object" />
+    <aura:attribute name="dropDownList" type="List" />
+
+
+    <aura:if isTrue="{!v.showErrorMessage}">
+        <!-- error shown on UI-->
+        <div class="slds-notify_container slds-notify_container--inline slds-notify_container_inline"
+            style="position: static !important;">
+            <div class="slds-notify slds-notify--alert slds-notify_alert slds-theme--error slds-theme_error slds-theme--alert-texture slds-theme_alert-texture slds-banner"
+                role="alert">
+                <span class="slds-assistive-text">Error</span>
+                <h2>
+                    {!v.errorMessage}
+                </h2>
+            </div>
+        </div>
+    </aura:if>
+    <!--bug no: 00028030 AA 2.5 fixed by Jonson. Put the If condition in div class, 2nd fix: use displaytype in style to check, wether it is compify or compact layout type-->
+    <!-- Mobile Condition added in AA v3.1 -->
+    <aura:if isTrue="{!!v.isPhoneDevice}">
+        <div class="{!if(v.applycss,'hidetabClass','tabs hidetabClass')}"
+            style="{!if(v.displaytype =='ViewOne' , 'position: relative !important; height:47px !important' , 'position: relative !important; height:44px !important;')}">
+            <div id="{!'mainDiv'+v.recordId+v.auraCompId}"
+                class="slds-col slds-no-flex slds-grid slds-align-middle actionsContainer">
+
+                <ul id="{!'mainList'+v.recordId+v.auraCompId}"
+                    class="branding-actions slds-button-group slds-m-left--xx-small oneActionsRibbon forceActionsContainer"
+                    style="height: 31px; position: absolute; right:0;">
+                </ul>
+                <ul id="{!'dropdownList'+v.recordId+v.auraCompId}"
+                    class="slds-dropdown__list slds-button slds-button--neutral menuCss" role="menu">
+                </ul>
+            </div>
+        </div>
+        <aura:set attribute="else">
+		    <!--buttonGroup is created for Mobile in AA v3.1 -->
+            <div
+                style="{!'padding:12px;'+if(v.displaytype =='ViewOne' , 'position: relative !important; height:47px !important' , 'position: relative !important; height:44px !important;')}">
+                <aura:if isTrue="{!v.firstButton}">
+                    <lightning:buttonGroup class="buttonGroupClass">
+                        <lightning:button variant="neutral" label="{!v.firstButton.label}" value="{!v.firstButton.name}"
+                            onclick="{!c.handleButtonClick}" />
+                        <lightning:buttonMenu alternativeText="Show menu" class="slds-button_last" menuAlignment="auto">
+                            <aura:iteration items="{!v.dropDownList}" var="item">
+                                <lightning:menuItem label="{!item.label}" value="{!item.name}"
+                                    onactive="{!c.handleButtonClick}" />
+                            </aura:iteration>
+                        </lightning:buttonMenu>
+                    </lightning:buttonGroup>
+
+                </aura:if>
+            </div>
+        </aura:set>
+    </aura:if>
+    <button type="button" id="{!'associationClick'+v.recordId+v.auraCompId}" onclick="{!c.associationFunc}"
+        style="display:none;" />
+    <!-- Multiple Association Popup-->
+
+    <div aura:id="MultipleAssociationModal" />
+
+</aura:component>

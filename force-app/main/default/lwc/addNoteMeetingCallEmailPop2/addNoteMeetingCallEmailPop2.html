@@ -1,0 +1,1369 @@
+<template>
+    <div class="main-Container-addnotemeetingemailcall">
+        <template if:true={isModalOpen}>
+            <!-- Modal/Popup Box starts here -->
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open customize">
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Box header here -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                                size="small" title="Close">
+                            </lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 class="header_text slds-text-heading_medium slds-hyphenate header_text">
+                            <!-- <lightning-icon icon-name="utility:call" size="small" alternative-text="calls" title="Calls"></lightning-icon>
+                             <lightning-icon icon-name="utility:email" size="small" alternative-text="emails" title="Emails"></lightning-icon> -->
+                            <lightning-icon icon-name="utility:event" size="small" alternative-text="events"
+                                title="event"></lightning-icon>Events
+                        </h2>
+                        <template if:true={expandIcon}>
+                            <lightning-icon icon-name="utility:expand" size="x-small" alternative-text="event"
+                        title="expand" style="float: right;position: absolute;right: 15px;top: 17px;cursor:pointer;" onclick={expandPopup}></lightning-icon> 
+                        </template> 
+                        <template if:false={expandIcon}>
+                            <lightning-icon icon-name="utility:contract_alt" size="x-small" alternative-text="contract"
+                        title="contract" style="float: right;position: absolute;right: 15px;top: 17px;cursor:pointer;" onclick={expandPopup}></lightning-icon> 
+                        </template>   
+                    </header>
+                    <!-- Modal/Popup Box body starts here -->
+                    <div class="slds-modal__content" id="modal-content-id-1">
+                        <div
+                            class="slds-form-element slds-p-horizontal_medium slds-m-horizontal_medium slds-m-top_small">
+                          
+                            <label class="slds-form-element__label" for="combobox-id-1"
+                                id="combobox-label-id-33">Subject</label>
+                            <div class="slds-form-element__control">
+                                <div class="slds-combobox_container">
+                                    <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click">
+                                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                            role="none">
+                                            <input type="text" onclick={showDropDown}
+                                                class="slds-input slds-combobox__input" data-id="combobox-id-1"
+                                                aria-autocomplete="list" aria-controls="listbox-id-1"
+                                                aria-expanded="false" aria-haspopup="listbox" role="combobox" value={subject} />
+                                            <span
+                                                class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                                                <lightning-icon icon-name="utility:search" size="x-small"
+                                                    title="Warning">
+                                                </lightning-icon>
+                                            </span>
+                                        </div>
+                                        <div data-id="listbox-id-1"
+                                            class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid"
+                                            role="listbox" onclick={hideDropDown}>
+                                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                                <li role="presentation" class="slds-listbox__item">
+                                                    <div id="option1"
+                                                        class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                                        role="option">
+                                                        <span class="slds-media__body">
+                                                            <span
+                                                                class="slds-listbox__option-text slds-listbox__option-text_entity">Burlington
+                                                                Textiles Corp of America</span>
+                                                            <span
+                                                                class="slds-listbox__option-meta slds-listbox__option-meta_entity">Account
+                                                                • Burlington, NC</span>
+                                                        </span>
+                                                    </div>
+                                                </li>
+                                                <li role="presentation" class="slds-listbox__item">
+                                                    <div id="option2"
+                                                        class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                                        role="option">
+                                                        <span class="slds-media__body">
+                                                            <span
+                                                                class="slds-listbox__option-text slds-listbox__option-text_entity">Dickenson
+                                                                plc</span>
+                                                            <span
+                                                                class="slds-listbox__option-meta slds-listbox__option-meta_entity">Account
+                                                                • Lawrence, KS</span>
+                                                        </span>
+                                                    </div>
+                                                </li>
+                                                <li role="presentation" class="slds-listbox__item">
+                                                    <div id="option3"
+                                                        class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                                        role="option">
+                                                        <span class="slds-media__body">
+                                                            <span
+                                                                class="slds-listbox__option-text slds-listbox__option-text_entity">Edge
+                                                                Communications</span>
+                                                            <span
+                                                                class="slds-listbox__option-meta slds-listbox__option-meta_entity">Account
+                                                                • Austin, TX</span>
+                                                        </span>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <lightning-textarea name="input1" value={notesValue} class="slds-m-top_x-small slds-m-horizontal_medium" label="Notes"> -->
+                        <!-- <div style="position:relative" class="slds-p-horizontal_medium">
+                            <lightning-input-rich-text value={notesValue} onkeydown={handleChangeRich}
+                                class="slds-m-horizontal_medium" label="Notes" label-visible="true"
+                                disabled-categories="FORMAT_FONT, FORMAT_TEXT, FORMAT_BODY, ALIGN_TEXT, INSERT_CONTENT, REMOVE_FORMATTING">
+                            </lightning-input-rich-text>
+                        </div> -->
+                        <!-- </lightning-textarea> -->
+
+                        <div style="position:relative" class="slds-p-horizontal_medium">
+                            <!-- <lightning-input-rich-text onchange={handleChangeNotes} value={commentStr} class="slds-m-horizontal_medium texthelp" label="Notes" label-visible="true"
+                        disabled-categories="FORMAT_FONT, FORMAT_TEXT, FORMAT_BODY, ALIGN_TEXT, INSERT_CONTENT, REMOVE_FORMATTING"></lightning-input-rich-text> -->
+                            <label class="slds-form-element__label slds-m-horizontal_medium">Notes</label>
+                            <div>
+                                <textarea onchange={handleChangeNotes} onkeyup={test} oninput={test1}
+                                    class="slds-m-horizontal_medium texthelp"
+                                    style="width: 95%;height: 200px;border-color: #c3c3c3;border-radius: 4px;"> {notesValue} </textarea>
+
+                                    <!-- <lightning-input-rich-text onchange={handleChangeNotes} onkeyup={test} oninput={test1} value={notesValue} formats={formats} class="slds-m-horizontal_medium texthelp"
+                                    style="width: 95%;height: 200px;border-color: #c3c3c3;border-radius: 4px;">
+                                    </lightning-input-rich-text> -->
+                            </div>
+
+                            <div class="hover">
+                                <template if:true={isNoRecordFind}>
+                                    <li class="slds-listbox__item">
+                                        <div onclick={handleNoRecordFound}>
+                                            <div class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta">
+                                                <span style="pointer-events: none;" class="slds-media__body">
+                                                    <span
+                                                        class="slds-listbox__option-text slds-listbox__option-text_entity">No record found</span>
+                                                </span>
+                                            </div>
+                                        </div>                                        
+                                    </li>                                    
+                                </template>
+                                <template for:each={lstResult} for:item="obj">
+                                    <li key={obj.Id} role="presentation" class="slds-listbox__item">
+                                        <div data-recid={obj.Id} onclick={handelSelectedRecord}
+                                            class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                            role="option" title={obj.Name}>
+                                            <span style="pointer-events: none;"
+                                                class="slds-media__figure slds-listbox__option-icon">
+                                                <span class="slds-icon_container">
+                                                    <lightning-icon icon-name={obj.iconName} size="small"
+                                                        alternative-text="icon" class="suggest-css"> </lightning-icon>
+                                                </span>
+                                            </span>
+                                            <span style="pointer-events: none;" class="slds-media__body">
+                                                <span
+                                                    class="slds-listbox__option-text slds-listbox__option-text_entity">{obj.Name}</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </div>
+                        </div>
+                        <lightning-layout>
+                            <lightning-layout-item class="slds-m-top_xx-small slds-p-left_medium">
+                                <lightning-icon icon-name="standard:quotes"
+                                    class="topic2 cur_point pillClass slds-m-left_medium slds-m-right_xx-small mt15"
+                                    variant="brand" size="small" onclick={handleTag} alternative-text="Tag" title="Tag">
+                                </lightning-icon>
+                            </lightning-layout-item>
+                            <lightning-layout-item  class="mt_1">
+                                <!-- <lightning-file-upload
+                                name="fileUploader"
+                                accept={acceptedFormats}
+                                record-id={myRecordId}
+                                onuploadfinished={handleUploadFinished}
+                                multiple>
+                                </lightning-file-upload> -->
+
+                                <!-- <div class="image-upload slds-p-around_x-small">
+                                    <label for="file-input">
+                                        <lightning-icon icon-name="standard:attach"
+                                            class="slds-m-top_small topic2 cur_point pillClass cur_pointer"
+                                            variant="brand" size="small" title="Attachment">
+                                        </lightning-icon>
+                                    </label>
+                                    <input id="file-input" type="file" />
+                                </div> -->
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <lightning-layout>
+                            <lightning-layout-item size="12" class="slds-p-horizontal_medium mt_1">
+                                <div style="position: relative;">
+                                <div if:true={isTag}>
+                                    <!-- <lightning-input type="text" placeholder="Search Firms, People or Deals">
+                                    </lightning-input> -->
+                                    <div onkeyup={handleKeyUp} class="slds-p-horizontal_medium">
+                                        <lightning-input name="enter-search" type="search" class="icon-right-css"
+                                            placeholder={myPlaceHolder} onblur={handleChange}
+                                            value={value}>
+                                        </lightning-input>
+
+                                    </div>
+                                    <!--<lightning-layout>
+                                        <lightning-layout-item size="12" class="slds-p-horizontal_medium slds-m-top_x-small myPillIcon">
+                                            <lightning-pill label={tag} class="cur_pointer">
+                                                <lightning-icon icon-name={iconTag1} alternative-text="Account"></lightning-icon>
+                                            </lightning-pill>
+                                            <lightning-pill label={tag2} class="cur_pointer slds-m-left_x-small">
+                                                <lightning-icon icon-name={iconTag1} alternative-text="Account"></lightning-icon>
+                                            </lightning-pill>
+                                            <lightning-pill label={tag3} class="cur_pointer slds-m-left_x-small">
+                                                <lightning-icon icon-name={iconTag1} alternative-text="Account"></lightning-icon>
+                                            </lightning-pill>
+                                        </lightning-layout-item>
+                                    </lightning-layout>-->
+                                </div>
+                                    <template if:true={islistvisible}>
+                                        <ul class="drop_ul slds-m-horizontal_medium">
+                                            <template for:each={finalOption} for:item='item'>
+                                                <template if:true={item.isSelected}>
+                                                    <div key={item.value} class="slds-p-around_x-small dropLists"
+                                                        onclick={itemSelect}>
+                                                        <lightning-icon icon-name={item.iconName} size="small"
+                                                            onclick={itemSelect}>
+                                                        </lightning-icon>
+                                                        <li class="slds-nav-vertical__item " role="listitem"
+                                                            onclick={itemSelect}>{item.value}</li>
+                                                    </div>
+                                                </template>
+                                                <template if:false={item.isSelected}>
+                                                    <div key={item.value} class="slds-p-around_x-small dropLists"
+                                                        onclick={itemSelect}>
+                                                        <lightning-icon icon-name={item.iconName} size="small"
+                                                            onclick={itemSelect}>
+                                                        </lightning-icon>
+                                                        <li class="slds-nav-vertical__item " role="listitem"
+                                                            onclick={itemSelect}>{item.value}</li>
+                                                    </div>
+                                                </template>
+                                            </template>
+                                        </ul>
+                                    </template>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <div class="slds-grid slds-m-top_xx-small slds-m-horizontal_medium jag">
+                            <div class="slds-size_12-of-12 slds-p-horizontal_medium">
+                                <template if:true={isPills}>
+                                    <ul class="slds-list_horizontal">
+                                        <template for:each={tempOptions} for:item='e'>
+                                            <li key={e.value}>
+                                                <template if:true={e.isSelected}>
+                                                    <!-- <div key={e.value}> -->
+                                                    <lightning-pill label={e.label} onremove={handleRemoveOnly}
+                                                        data-value={e.value} onclick={handleClick}>
+                                                        <lightning-icon icon-name={e.iconName}
+                                                            alternative-text={e.label}>
+                                                        </lightning-icon>
+                                                    </lightning-pill>
+                                                    <!-- </div> -->
+                                                </template>
+                                            </li>
+                                        </template>
+                                        <li>
+                                           
+                                            <lightning-pill label={tag} class="cur_pointer slds-m-left_x-small">
+                                                <lightning-icon icon-name={iconTag1} alternative-text="Account"></lightning-icon>
+                                            </lightning-pill>
+                                            <lightning-pill label={tag2} class="cur_pointer slds-m-left_x-small">
+                                                <lightning-icon icon-name={iconTag1} alternative-text="Account"></lightning-icon>
+                                            </lightning-pill>
+                                            <lightning-pill label={tag3} class="cur_pointer slds-m-left_x-small">
+                                                <lightning-icon icon-name={iconTag1} alternative-text="Account"></lightning-icon>
+                                            </lightning-pill>
+                                            <template for:each={allTaggedRecords} for:item="obj">
+                                   
+                                                <lightning-pill label={obj.Name} key={obj.Id} name={obj.Id}
+                                                    data-id={obj.Name} variant="plain"
+                                                    class="cur_pointer slds-m-left_x-small">
+                                                    <lightning-icon icon-name={obj.iconName}
+                                                        alternative-text={obj.objectName}></lightning-icon>
+                                                </lightning-pill>
+                                        </template>
+                                        </li>
+                                    </ul>
+                                </template>                                
+                            </div>
+                        </div>
+                        <div class="slds-grid slds-p-horizontal_medium mainContainer">
+                            <div class="slds-size_1-of-1">
+                                <lightning-accordion class="example-accordion" allow-multiple-sections-open onclick={handleAdvance}
+                                    active-section-name="A">
+                                    <lightning-accordion-section name="A" label="Advanced" class="advance-font cls_leftSpace">
+                                        <lightning-layout class="slds-p-horizontal_large">
+                                            <lightning-layout-item size="6" flexibility="auto"
+                                                class="slds-m-right_small">
+                                                <lightning-input name="Assigned-to" label="User" value={isAssign} type="text"
+                                                    class="icon-right-css" onclick={alertmsglookup}>
+                                                </lightning-input>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="6" flexibility="auto">
+                                                <lightning-input type="date" value={datevalAssignTo} name="input1" label="Date"
+                                                    onclick={tobottom}>
+                                                </lightning-input>
+                                            </lightning-layout-item>
+                                        </lightning-layout>
+
+                                        <!--Add New Custom Field-->
+                                        <lightning-layout class="slds-p-horizontal_large">
+                                            <lightning-layout-item size="6" class="slds-m-right_small">
+                                                <lightning-combobox
+                                                        name="progress"
+                                                        label="Interaction Type"
+                                                        value={value}
+                                                        placeholder="Select Progress"
+                                                        options={interactionTypeOption}>
+                                                </lightning-combobox>                                               
+                                            </lightning-layout-item>
+                                        </lightning-layout>
+
+                                        <lightning-layout class="slds-p-left_large slds-p-right_small">
+                                            <lightning-layout-item size="12" class="slds-m-right_small">
+                                                <lightning-textarea name="input1" label="Summary" ></lightning-textarea>
+                                            </lightning-layout-item>
+                                        </lightning-layout>
+                                        <!--Add New Custom Field-->
+                                        <!-- <lightning-layout class="slds-m-top_small slds-p-horizontal_large">
+                                            <lightning-layout-item size="6" flexibility="auto"
+                                                class="slds-m-right_small">
+                                                <lightning-combobox label="Classification" dropdown-alignment="auto"
+                                                    value={priorityValue} options={priority}>
+                                                </lightning-combobox>
+                                            </lightning-layout-item>
+                                        </lightning-layout> -->
+                                        <lightning-accordion  allow-multiple-sections-open active-section-name={activeSections}
+                                            class="slds-p-horizontal_x-small slds-p-vertical_none example-accordion2">
+                                            <lightning-accordion-section name="Task" label="Tasks"
+                                                class="slds-p-around_none">
+                                                <div class="slds-box slds-theme_shade slds-m-top_x-small"
+                                                    if:true={closefirsttask}>
+                                                    <div class="slds-grid">
+                                                        <div class="slds-size_1-of-1">
+                                                            <div class="slds-clearfix">
+                                                                <div class="slds-float_right">
+                                                                    <lightning-icon icon-name="utility:close"
+                                                                        class="cur_point slds-m-right_xx-small slds-floar_right"
+                                                                        size="x-small" alternative-text="Close"
+                                                                        title="Close" onclick={closefirstTaskmethod}>
+                                                                    </lightning-icon>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="slds-grid">
+                                                        <div class="slds-size_1-of-2" role="listitem">
+                                                            <div class="slds-m-horizontal_x-small">
+                                                                <lightning-input value={isAssign} type="text" class="icon-right-css"
+                                                                    name="input1" label="User" onclick={alertmsglookup}>
+                                                                </lightning-input>
+                                                            </div>
+                                                        </div>
+                                                        <div class=" slds-size_1-of-2" role="listitem">
+                                                            <div class="slds-m-horizontal_x-small">
+                                                                <lightning-input label="Subject">
+                                                                </lightning-input>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="slds-grid slds-m-top_x-small">
+                                                        <div class="slds-size_1-of-2" role="listitem">
+                                                            <div class="slds-m-horizontal_x-small">
+                                                                <lightning-input type="date" value={dateValue} name="input1" label="Date"
+                                                                    onclick={tobottom}>
+                                                                </lightning-input>
+                                                            </div>
+                                                        </div>
+                                                        <div class=" slds-size_1-of-2" role="listitem">
+                                                            <div class="slds-m-horizontal_x-small">
+                                                                <lightning-combobox label="Priority"
+                                                                    dropdown-alignment="auto" value={priorityValue}
+                                                                    options={priority}>
+                                                                </lightning-combobox>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <template if:true={moreTask}>
+                                                    <div class="slds-box slds-theme_shade slds-m-top_x-small">
+                                                        <div class="slds-grid">
+                                                            <div class="slds-size_1-of-1">
+                                                                <div class="slds-clearfix">
+                                                                    <div class="slds-float_right">
+                                                                        <lightning-icon icon-name="utility:close"
+                                                                            class="cur_point slds-m-right_xx-small slds-floar_right"
+                                                                            size="x-small" alternative-text="Close"
+                                                                            title="Close" onclick={closeMoreTask}>
+                                                                        </lightning-icon>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="slds-grid">
+                                                            <div class="slds-size_1-of-2" role="listitem">
+                                                                <div class="slds-m-horizontal_x-small">
+                                                                    <lightning-input value={isAssign} type="text"
+                                                                        class="icon-right-css" name="input1"
+                                                                        label="User">
+                                                                    </lightning-input>
+                                                                </div>
+                                                            </div>
+                                                            <div class=" slds-size_1-of-2" role="listitem">
+                                                                <div class="slds-m-horizontal_x-small">
+                                                                    <lightning-input label="Subject">
+                                                                    </lightning-input>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="slds-grid slds-m-top_x-small">
+                                                            <div class="slds-size_1-of-2" role="listitem">
+                                                                <div class="slds-m-horizontal_x-small">
+                                                                    <lightning-input type="date" name="input1"
+                                                                        label="Date" value={dateValue} class="mydate" onclick={tobottom}>
+                                                                    </lightning-input>
+                                                                </div>
+                                                            </div>
+                                                            <div class=" slds-size_1-of-2" role="listitem">
+                                                                <div class="slds-m-horizontal_x-small">
+
+                                                                    <lightning-combobox label="Priority"
+                                                                        value={priorityValue} dropdown-alignment="auto"
+                                                                        options={priority}>
+                                                                    </lightning-combobox>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                                <div class="slds-grid slds-m-top_small">
+                                                    <div class="slds-size_1-of-1">
+                                                        <lightning-button label="Add More" title="Add More"
+                                                            icon-name="utility:add" class="slds-m-left_x-small"
+                                                            onclick={showmoreTask}></lightning-button>
+                                                    </div>
+                                                </div>
+                                            </lightning-accordion-section>
+                                        </lightning-accordion>
+                                    </lightning-accordion-section>
+                                </lightning-accordion>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal/Popup Box LWC footer starts here -->
+                    <footer class="slds-modal__footer cutomFooter">
+                        <!--Start Demo Popup-->
+                        <!-- <lightning-button variant="brand" label="Add Deal" title="Add Deal" onclick={addDeal} class="slds-m-left_x-small">
+                        </lightning-button>
+                        <lightning-button variant="brand" label="@ Save" title="@ Save" onclick={handleQuickCreateAccountContact} class="slds-m-left_x-small">
+                        </lightning-button> -->
+                        <!--End Demo Popup-->
+              
+                    <!-- <lightning-file-upload
+                        label="Import Notes"
+                        name="fileUploader"
+                        accept={acceptedFormats}
+                        record-id={myRecordId}
+                        file-field-name="Guest_Record_fileupload__c"
+                        file-field-value={encryptedToken}
+                        onuploadfinished={handleUploadFinished}
+                        multiple
+                    >
+                    </lightning-file-upload> -->
+
+                        <lightning-button variant="brand" label="Import Notes" onclick={handleImportNote} title="Import Notes" class="slds-m-left_x-small customBrandButton cur_point pillClass cur_pointer" style="float:left"></lightning-button>
+
+                        <lightning-button label="Cancel" title="Cancel" onclick={closeModal}
+                            class="slds-m-left_x-small">
+                        </lightning-button>
+
+                        <lightning-button variant="brand" label="Save" title="Save" onclick={handleSave}
+                            class="slds-m-left_x-small customBrandButton"></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+
+        <template if:true={isImportNote}>
+            <!-- Modal/Popup Box starts here -->
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-014" aria-modal="true"
+                aria-describedby="modal-content-id-14" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Box header here -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={closeImportModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                                size="small" title="Close">
+                            </lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-023" class="slds-text-heading_medium slds-hyphenate"
+                            style="line-height: 38px;">Import</h2>
+                            <!-- <template if:true={expandIcon}>
+                                <lightning-icon icon-name="utility:expand" size="x-small" alternative-text="event"
+                            title="expand" style="float: right;position: absolute;right: 15px;top: 17px;cursor:pointer;" onclick={expandPopup}></lightning-icon> 
+                            </template> 
+                            <template if:false={expandIcon}>
+                                <lightning-icon icon-name="utility:contract_alt" size="x-small" alternative-text="contract"
+                            title="contract" style="float: right;position: absolute;right: 15px;top: 17px;cursor:pointer;" onclick={expandPopup}></lightning-icon> 
+                            </template>     -->
+                    </header>
+                    <!-- Modal/Popup Box body starts here -->
+                    <div class="slds-modal__content slds-p-around_x-small " id="modal-content-id-14">
+                        <div class="slds-form-element__control slds-m-horizontal_medium slds-grow ">
+                            <p class="slds-align_absolute-center">Choose to upload the content of the file as notes using the given upload button.</p>
+                                         
+                            <lightning-layout multiple-rows="allow">
+                                <lightning-layout-item size="12">
+                                    <div class="slds-m-top_small">
+                                        <div class="slds-form-element">
+                                             <div class="slds-form-element__control slds-align_absolute-center">
+                                            
+                                                <lightning-file-upload
+                                                    label=""
+                                                    name="fileUploader"
+                                                    accept={acceptedFormats}
+                                                    record-id={recordId}
+                                                    onuploadfinished={handleUploadFinished}
+                                                    multiple>
+                                            </lightning-file-upload>
+                                            </div>
+                                          </div>
+                                    </div>
+                                </lightning-layout-item>
+                                
+                            </lightning-layout>
+                        </div>
+                    </div>
+
+                    <!-- Modal/Popup Box LWC footer starts here -->
+                    <footer class="slds-modal__footer cutomFooter">
+                        <lightning-button label="Close" title="Close" onclick={closeImportModal}
+                            class="slds-m-left_x-small">
+                        </lightning-button>
+                       
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <template if:true={isDiscoverOpen}>
+            <!-- Modal/Popup Box starts here -->
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Box header here -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                                size="small" title="Close">
+                            </lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate"
+                            style="line-height: 38px;">Suggested Tags</h2>
+                            <!-- <template if:true={expandIcon}>
+                                <lightning-icon icon-name="utility:expand" size="x-small" alternative-text="event"
+                            title="expand" style="float: right;position: absolute;right: 15px;top: 17px;cursor:pointer;" onclick={expandPopup}></lightning-icon> 
+                            </template> 
+                            <template if:false={expandIcon}>
+                                <lightning-icon icon-name="utility:contract_alt" size="x-small" alternative-text="contract"
+                            title="contract" style="float: right;position: absolute;right: 15px;top: 17px;cursor:pointer;" onclick={expandPopup}></lightning-icon> 
+                            </template>     -->
+                    </header>
+                    <!-- Modal/Popup Box body starts here -->
+                    <div class="slds-modal__content slds-p-around_x-small " id="modal-content-id-2">
+                        <div class="slds-form-element__control slds-m-horizontal_medium slds-grow ">
+                            <lightning-layout multiple-rows="allow">
+                                <lightning-layout-item size="12">
+                                    <div class="slds-border_left slds-border_right slds-border_top slds-m-top_small">
+                                        <lightning-datatable key-field="id" data={data} resize-column-disabled="true"
+                                            columns={columns} selected-rows={selectedRows}
+                                            onrowselection={getSelectedRec} class="seletedtag-datatable">
+                                        </lightning-datatable>
+                                    </div>
+                                    <p class="slds-m-top_small"> {itemCount} Items Selected</p>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="12">
+                                    <lightning-accordion class="example-accordion" allow-multiple-sections-open
+                                    active-section-name="">
+                                    <lightning-accordion-section name="A" label="Details" class="advance-font detailsAccor">
+                                        <div class="slds-form-element slds-m-horizontal_small">
+                                            <label class="slds-form-element__label" style="font-weight:700" for="combobox-id-1"
+                                            >Subject</label>
+                                            <p class="slds-truncate">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolo</p>    
+                                        </div>
+                                        <div class="slds-form-element slds-m-horizontal_small">
+                                            <label class="slds-form-element__label" style="font-weight:700" for="combobox-id-1"
+                                            >Notes</label>
+                                            <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante,</p>    
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div class="slds-size_1-of-1">
+                                                <lightning-layout class="slds-p-horizontal_small">
+                                                    <lightning-layout-item size="6" flexibility="auto" class="slds-m-right_small">
+                                                        <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">User</label>
+                                                        <p>Tim Lemont</p>
+                                                    </lightning-layout-item>
+                                                    <lightning-layout-item size="6" flexibility="auto">
+                                                        <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Date</label>
+                                                        <p>10/2/22</p>
+                                                    </lightning-layout-item>
+                                                </lightning-layout>
+                                                
+                                                <lightning-layout class="slds-m-top_x-small slds-p-horizontal_small">
+                                                    <lightning-layout-item size="12" flexibility="auto" class="slds-m-right_small">
+                                                        <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Tags</label>
+                                                        <lightning-layout>
+                                                            <lightning-layout-item size="12">
+                                                                <lightning-pill label="Pill Label" disable>
+                                                                    <lightning-icon icon-name="standard:account" alternative-text="Account"></lightning-icon>
+                                                                </lightning-pill>
+                                                                <lightning-pill label="Pill Label" class="slds-m-left_xx-small">
+                                                                    <lightning-icon icon-name="standard:account" alternative-text="Account"></lightning-icon>
+                                                                </lightning-pill>
+                                                            </lightning-layout-item>
+                                                        </lightning-layout>
+                                                    </lightning-layout-item>
+                                                </lightning-layout>
+                                                <template if:true={filesDisplay}>
+                                                    <lightning-layout class="slds-m-top_x-small slds-p-horizontal_small">
+                                                        <lightning-layout-item size="6" flexibility="auto" class="slds-m-right_small">
+                                                            <!-- <lightning-layout style="align-items:center;gap:10px;">
+                                                                <lightning-layout-item> -->
+                                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Files</label>
+                                                                <!-- </lightning-layout-item>
+                                                            </lightning-layout> -->
+                                                            <div style="width:15rem" class="slds-m-top_x-small">
+                                                                <div class="slds-file slds-file_card slds-file_loading slds-has-title">
+                                                                <figure>
+                                                                    <figcaption class="slds-file__title" style="background:#f3f3f3;padding: 0px 5px;">
+                                                                        <div class="slds-media slds-media_small slds-media_center">
+                                                                            <div class="slds-media__figure slds-line-height_reset">
+                                                                                <span class="slds-icon_container" title="image">
+                                                                                    <lightning-icon icon-name="doctype:ppt" alternative-text="ppt" title="Close" size="small">
+                                                                                    </lightning-icon>
+                                                                                </span>
+                                                                            </div>
+                                                                             <div class="slds-media__body">
+                                                                                <span class="slds-file__text slds-truncate" title="Image Title">Image Title</span>
+                                                                                <span class="slds-file__text slds-truncate" title="Image Title">2 MB</span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </figcaption>
+                                                                </figure>
+                                                                </div>
+                                                            </div>
+                                                        </lightning-layout-item>
+                                                    </lightning-layout>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </lightning-accordion-section>
+                                </lightning-accordion>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                    </div>
+
+                    <!-- Modal/Popup Box LWC footer starts here -->
+                    <footer class="slds-modal__footer cutomFooter">
+                        <lightning-button label="Cancel" title="Cancel" onclick={closeModal}
+                            class="slds-m-left_x-small">
+                        </lightning-button>
+                        <!--<lightning-button variant="brand" label="Tag" title="Tag"
+                            onclick={handleQuickCreateAccountContact} class="slds-m-left_x-small customBrandButton">
+                        </lightning-button>-->
+                        <lightning-button variant="brand" label="Tag" title="Tag"
+                            onclick={closeModal} class="slds-m-left_x-small customBrandButton">
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <template if:true={isQuickAccountContact}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container creat-pop">
+                    
+                    <lightning-layout>
+                        <lightning-layout-item size="12" class="slds-text-align_right">
+                            <lightning-icon variant="inverse" size="small" icon-name="utility:close"
+                                alternative-text="Close!" title="Close"
+                                class="slds-text-link_reset slds-m-bottom_medium" onclick={closeQuickAccountContact}>
+                            </lightning-icon>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                    <!--Start Header-->
+                    <div class="slds-modal__header">
+                        <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Create Records</h1>
+                    </div>
+                    <!--End Header-->
+
+                    <div class="slds-modal__content slds-p-around_medium"
+                        style="overflow: initial !important;">
+
+                        <!--Start Header-->
+                        <lightning-layout class="slds-grid slds-wrap slds-theme_shade slds-border_around">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12"></lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12"></lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_2-of-12" title="Firm"><strong>Firm</strong>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_2-of-12" title="Contact">
+                                <strong>Contact</strong></lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_4-of-12"></lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Header-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-m-top_small picklist-ht">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" checked={Item} name="input1"></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12 label_empty slds-p-right_medium">
+                                <lightning-input type="text" variant="label-hidden" value="Fuze"></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_2-of-12 min_32">
+
+                                <fieldset class="slds-form-element slds-p-left_x-small">
+                                    <div class="slds-form-element__control">
+                                        <span class="slds-radio">
+                                            <input type="radio" id="radio-1" value="radio-1" name="default1"
+                                                onchange={handleRadioButton1} />
+                                            <label class="slds-radio__label" for="radio-1">
+                                                <span class="slds-radio_faux"></span>
+                                            </label>
+                                        </span>
+                                    </div>
+                                </fieldset>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_2-of-12 min_32">
+                                <fieldset class="slds-form-element slds-p-left_x-small">
+                                    <div class="slds-form-element__control">
+                                        <span class="slds-radio">
+                                            <input type="radio" id="radio-2" value="radio-2" name="default1"
+                                                onchange={handleRadioButton1} />
+                                            <label class="slds-radio__label" for="radio-2">
+                                                <span class="slds-radio_faux"></span>
+                                            </label>
+                                        </span>
+                                    </div>
+                                </fieldset>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_4-of-12">
+
+                                <template if:true={isAccountPiclist}>
+                                    <lightning-combobox variant="label-hidden" name="progress" label="Status"
+                                        value={value} dropdown-alignment="auto" class="dropdown-ht"
+                                        placeholder="Select Record Type" options={options1} onchange={handleChecked}>
+                                    </lightning-combobox>
+                                </template>
+
+                                <template if:true={isContactLookup}>
+                                    <div class="slds-form-element">
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-combobox_container">
+                                                <div
+                                                    class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                                                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right cls_Icon_lookupSearch"
+                                                        role="none">
+                                                        <input type="text"
+                                                            class="slds-input slds-combobox__input"
+                                                            id="combobox-id-2" aria-autocomplete="list"
+                                                            aria-controls="listbox-id-2" aria-expanded="true"
+                                                            aria-haspopup="listbox" role="combobox"
+                                                            placeholder="Select Firm" onclick={alertmsglookup}/>
+                                                        <lightning-icon size="x-small" icon-name="utility:search"
+                                                            alternative-text="search!" title="search"
+                                                            class="cls_SearchIconPosition"></lightning-icon>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <!--<lightning-layout class="slds-m-top_small picklist-ht">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" checked={Item2} name="input1"></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12 label_empty slds-p-right_medium">
+                                <lightning-input type="text" value="Insightly"></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_2-of-12 min_32">
+
+                                <fieldset class="slds-form-element slds-p-left_x-small">
+                                    <div class="slds-form-element__control">
+                                        <span class="slds-radio">
+                                            <input type="radio" id="radio-3" value="radio-3" name="default2"
+                                                onchange={handleRadioButton2} />
+                                            <label class="slds-radio__label" for="radio-3">
+                                                <span class="slds-radio_faux"></span>
+                                            </label>
+                                        </span>
+                                    </div>
+                                </fieldset>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_2-of-12 min_32">
+                                <fieldset class="slds-form-element slds-p-left_x-small">
+                                    <div class="slds-form-element__control">
+                                        <span class="slds-radio">
+                                            <input type="radio" id="radio-4" value="radio-4" name="default2"
+                                                onchange={handleRadioButton2} />
+                                            <label class="slds-radio__label" for="radio-4">
+                                                <span class="slds-radio_faux"></span>
+                                            </label>
+                                        </span>
+                                    </div>
+                                </fieldset>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_4-of-12">
+
+                                <template if:true={isAccountPiclist2}>
+                                    <lightning-combobox variant="label-hidden" name="progress" label="Status"
+                                        value={value} dropdown-alignment="auto" class="dropdown-ht"
+                                        placeholder="Select Record Type" options={options}>
+                                    </lightning-combobox>
+                                </template>
+
+                                <template if:true={isContactLookup2}>
+                                    <div class="slds-form-element">
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-combobox_container">
+                                                <div
+                                                    class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                                                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right cls_Icon_lookupSearch"
+                                                        role="none">
+                                                        <input type="text"
+                                                            class="slds-input slds-combobox__input"
+                                                            aria-autocomplete="list" aria-controls="listbox-id-2"
+                                                            aria-expanded="true" aria-haspopup="listbox" role="combobox"
+                                                            placeholder="Select Firm" onclick={alertmsglookup}/>
+                                                        <lightning-icon size="x-small" icon-name="utility:search"
+                                                            alternative-text="search!" title="search"
+                                                            class="cls_SearchIconPosition"></lightning-icon>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </lightning-layout-item>
+                        </lightning-layout>-->
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <!--<lightning-layout class="slds-m-top_small picklist-ht">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" checked={Item3} name="input1"></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12 label_empty slds-p-right_medium">
+                                <lightning-input type="text" value="Shutterfly"></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_2-of-12 min_32">
+
+                                <fieldset class="slds-form-element slds-p-left_x-small">
+                                    <div class="slds-form-element__control">
+                                        <span class="slds-radio">
+                                            <input type="radio" id="radio-5" value="radio-5" name="default3"
+                                                onchange={handleRadioButton3} />
+                                            <label class="slds-radio__label" for="radio-5">
+                                                <span class="slds-radio_faux"></span>
+                                            </label>
+                                        </span>
+                                    </div>
+                                </fieldset>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_2-of-12 min_32">
+                                <fieldset class="slds-form-element slds-p-left_x-small">
+                                    <div class="slds-form-element__control">
+                                        <span class="slds-radio">
+                                            <input type="radio" id="radio-6" value="radio-6" name="default3"
+                                                onchange={handleRadioButton3} />
+                                            <label class="slds-radio__label" for="radio-6">
+                                                <span class="slds-radio_faux"></span>
+                                            </label>
+                                        </span>
+                                    </div>
+                                </fieldset>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_4-of-12">
+                                <template if:true={isAccountPiclist3}>
+                                    <lightning-combobox variant="label-hidden" name="progress" label="Status"
+                                        dropdown-alignment="auto" class="dropdown-ht" value={value}
+                                        placeholder="Select Record Type" options={options}>
+                                    </lightning-combobox>
+                                </template>
+
+                                <template if:true={isContactLookup3}>
+                                    <div class="slds-form-element">
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-combobox_container">
+                                                <div
+                                                    class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                                                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right cls_Icon_lookupSearch"
+                                                        role="none">
+                                                        <input type="text"
+                                                            class="slds-input slds-combobox__input"
+                                                            aria-autocomplete="list" aria-controls="listbox-id-2"
+                                                            aria-expanded="true" aria-haspopup="listbox" role="combobox"
+                                                            placeholder="Select Firm" onclick={alertmsglookup}/>
+                                                        <lightning-icon size="x-small" icon-name="utility:search"
+                                                            alternative-text="search!" title="search"
+                                                            class="cls_SearchIconPosition"></lightning-icon>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </lightning-layout-item>
+                        </lightning-layout>-->
+                        <!--End Row-->
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" aria-label="Ignore" title="Ignore"
+                            onclick={handleaAddContactToDealTeam}>Ignore</button>
+                        <button class="slds-button slds-button_brand" title="Create" onclick={addDeal}>Create</button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+            <!--End Modal-->
+        </template>
+
+        <template if:true={isaddContactToDealTeam}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                                size="small" title="Close">
+                            </lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate"
+                            style="line-height: 38px;">Add Contacts To Deal Team</h2>
+                    </header>
+                    
+                    <!--End Header-->
+
+                    <div class="slds-modal__content slds-p-around_medium">
+
+                        <!--Start Header-->
+                        <lightning-layout class="slds-grid slds-wrap slds-theme_shade slds-border_around">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" onchange={handleCheck}
+                                    class="cls_marginLeftMinus"></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12 cls_header" title="Name">
+                                <strong>Name</strong></lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12 cls_header" title="Firm">
+                                <strong>Firm</strong></lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12 cls_header" title="Role">
+                                <strong>Role</strong></lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Header-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Adam Smith</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Sumo Logix</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" dropdown-alignment="auto"
+                                    value={value} placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Matt Long</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Insightly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" title="Cancel"
+                            onclick={closeModal}>Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={openDiscover} title="Add">Add</button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+            <!--End Modal-->
+        </template>
+
+        <template if:true={isaddContactToFundraising}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open ">
+                <div class="slds-modal__container">
+                    <lightning-icon variant="inverse" size="small" icon-name="utility:close" alternative-text="Close!"
+                        title="Close" class="slds-text-align_right slds-text-link_reset slds-m-bottom_medium"
+                        onclick={closeModal}></lightning-icon>
+
+                    <!--Start Header-->
+                    <div class="slds-modal__header">
+                        <h1 class="slds-modal__title slds-hyphenate">Add To Fundraising Contacts</h1>
+                    </div>
+                    <!--End Header-->
+
+                     <div class="slds-modal__content slds-p-around_medium">
+
+                        <!--Start Header-->
+                        <lightning-layout class="slds-grid slds-wrap slds-theme_shade slds-border_around">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" onchange={handleCheck}
+                                    class="cls_marginLeftMinus"></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12 cls_header" title="Name">
+                                <strong>Name</strong></lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12 cls_header" title="Firm">
+                                <strong>Firm</strong></lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12 cls_header" title="Role">
+                                <strong>Role</strong></lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Header-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Adam Smith</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Sumo Logix</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" dropdown-alignment="auto"
+                                    value={value} placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Matt Long</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Insightly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+                        <!--Start Row-->
+                        <lightning-layout class="slds-p-around_x-small align_center clrChange">
+                            <lightning-layout-item class="slds-col slds-size_1-of-12">
+                                <lightning-input type="checkbox" name="input1" data-id="checkbox" onchange={clrChange}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Stacey Horm
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_3-of-12">Shutterfly</lightning-layout-item>
+                            <lightning-layout-item class="slds-col slds-size_5-of-12">
+                                <lightning-combobox name="progress" variant="label-hidden" value={value}
+                                    dropdown-alignment="auto" placeholder="Select Progress" options={optionsDeal}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!--End Row-->
+
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" title="Cancel"
+                            onclick={closeModal}>Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={closeModal} title="Add">Add</button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+            <!--End Modal-->
+        </template>
+    </div>
+</template>

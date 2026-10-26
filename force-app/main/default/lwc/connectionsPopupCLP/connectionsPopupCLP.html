@@ -1,0 +1,49 @@
+<template>
+    <div class="slds-page-header slds-m-bottom_small">
+        <div class="slds-page-header__row">
+          <div class="slds-page-header__col-title">
+            <div class="slds-media" style="align-items: center;">
+              <div class="slds-media__figure">
+                <lightning-icon  icon-name="standard:groups"></lightning-icon>
+              </div>
+              <div class="slds-media__body">
+                <div class="slds-page-header__name">
+                  <div class="slds-page-header__name-title">
+                    <h1>
+                      <span class="slds-page-header__title slds-truncate" title={headerText}>{headerText}</span>
+                    </h1>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>         
+<lightning-layout class="slds-box slds-theme_shade">
+    <lightning-layout-item size="12" padding="horizontal-small" class="slds-text-align_center">
+        <lightning-radio-group name="radioGroupss" options={optionsInternalExternal} onchange={handleInternal} value={Connectionvalue} type="button" class="radioBtnsInterExter" ></lightning-radio-group>
+    </lightning-layout-item>
+</lightning-layout>
+<lightning-layout>
+    <lightning-layout-item size="12">
+        <div class="slds-box slds-box_x-small slds-p-around_none main-Container slds-m-bottom_small">
+            <template if:true={isInternal}>
+                <div>
+                    <lightning-datatable key-field="id" class="contactnewDataTable tabcont con-data-tble power-btn " data={dataInternal} columns={columnsInternal} onrowaction={handleRowActions} hide-checkbox-column>
+                     </lightning-datatable>
+                </div>
+            </template>
+            <template if:true={isexrnal}>
+              <div>
+                
+                <lightning-datatable key-field="id" class="contactnewDataTable contactnewDataTableExternal tabcont con-data-tble1 power-btn" data={dataExternal} columns={columnsExternal} onrowaction={handleContactRow}   hide-checkbox-column>
+                </lightning-datatable>
+                </div>
+            </template>
+        </div>
+    </lightning-layout-item>
+</lightning-layout> 
+      <c-view-Meeting-Call-Email-Pop  onchildmethod={handleNoteClick}></c-view-Meeting-Call-Email-Pop>     
+      <!-- <c-new-Contact-Popup></c-new-Contact-Popup>  -->
+      <c-add-Note-Meeting-Call-Email-Pop></c-add-Note-Meeting-Call-Email-Pop>
+</template>

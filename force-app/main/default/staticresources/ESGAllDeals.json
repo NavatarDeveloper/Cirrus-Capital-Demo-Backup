@@ -1,0 +1,67 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Eagle",
+      "firmNameUrl":"https://cirruscapital.lightning.force.com/lightning/r/Account/0018c00002TNXjcAAH/view",
+      "entityTypeUrl":"https://cirruscapital.lightning.force.com/lightning/r/navpeII__Pipeline__c/a0F8c00000jfUxmEAE/view",
+      "firmNameType":"Alorica",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Closed",
+      "description":"BPO company that provides customer experience and back-office solutions to businesses across various industries. Their services include customer service, tech support, sales, collections, and data entry. Alorica has a global presence with over 100 locations worldwide and employs over 100,000 people",
+      "lognote":"Log Notes",
+      "interactiondateType":"10/08/2022",
+	  "addToThemeDateType": "10/11/2022"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Blue",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"https://cirruscapital.lightning.force.com/lightning/r/navpeII__Pipeline__c/a0F8c00000jfUxlEAE/view",
+      "firmNameType":"Conduent",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Declined",
+      "description":"Company that provides digital platforms and services for businesses and governments. Their services include customer care, HR services, transportation solutions, and digital payments. Conduent has a global presence with over 300 locations worldwide and employs over 68,000 people.",
+      "lognote":"Log Notes",
+      "interactiondateType":"08/07/2022",
+	  "addToThemeDateType": "10/11/2022"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Green",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Startek",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Declined",
+      "description":"Provides customer engagement services to businesses across various industries. Their services include customer service, tech support, sales, collections, and social media management. Startek has a global presence with over 50 locations worldwide and employs over 45,000 people.",
+      "lognote":"Log Notes",
+      "interactiondateType":"07/20/2022",
+	  "addToThemeDateType": "10/11/2022"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Falcon",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"TTEC",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Declined",
+      "description":"Customer experience, digital consulting, and technology services to businesses across various industries. Their services include customer service, tech support, sales, marketing, and consulting. TTEC has a global presence with over 50 locations worldwide and employs over 56,000 people.",
+      "lognote":"Log Notes",
+      "interactiondateType":"10/11/2022",
+	  "addToThemeDateType": "10/11/2022"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Alpha",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Sykes Enterprises",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Declined",
+      "description":"Providor of customer engagement services to businesses across various industries. Their services include customer service, tech support, sales, and social media management. Sykes has a global presence with over 80 locations worldwide and employs over 55,000 people.",
+      "lognote":"Log Notes",
+      "interactiondateType":"08/16/2022",
+	  "addToThemeDateType": "10/11/2022"
+   }
+]

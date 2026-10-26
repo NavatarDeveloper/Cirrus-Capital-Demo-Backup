@@ -1,0 +1,81 @@
+<!--
+    ** Project: ActivityAssociation Version 2.0
+    ** Start: 25-April-2018
+    ** Module: HoverDetailPopup
+    ** Class use: HoverDetailPopupCtrl
+    ** Call From: on Hover Any LookupField in Activity Timeline.
+    ** Developer: Qadir Khan
+    ** Last Modified: Qadir Khan (16-05-2018)
+    ** Version StartDate(YYYY-MM-DD)
+    ** 2.0     2018-04-25            
+-->
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" access="global"
+                controller="HoverDetailPopupCtrl">
+    <ltng:require scripts="{!$Resource.AALex + '/jquery/jquery-3.3.1.js'}" />
+    <aura:attribute name="sObjectLst" type="sObject" />
+    <aura:attribute name="isRefrence" type="boolean" default="false" />
+    <aura:attribute name="executeClass" type="boolean" default="true" />
+    <aura:attribute name="isTimeOutDone" type="boolean" default="false" />
+    <aura:attribute name="recId" type="id" />
+    <aura:attribute name="pastrecId" type="id" />
+    <aura:attribute name="recordName" type="string" />
+    <aura:attribute name="activityId" type="id" />
+    <aura:attribute name="emailAddress" type="string" />
+    <aura:attribute name="fromTimeline" type="boolean" default="false" />
+    <aura:attribute name="topPopup" type="boolean" default="false" />
+    <aura:attribute name="leftPopup" type="boolean" default="false" />
+    <aura:attribute name="topleftPopup" type="boolean" default="false" />
+    <aura:attribute name="toprightPopup" type="boolean" default="false" />
+    <aura:attribute name="bottomPopup" type="boolean" default="false" />
+    <aura:attribute name="topStyle" type="String" default="" />
+    <aura:attribute name="callingContext" type="String" default="self" />
+    <aura:attribute name="nameCounts" type="String" />
+    <aura:method name="testHoverCallFromParent" action="{!c.doInit}" access="PUBLIC" />
+    <aura:attribute name="width" type="String" />
+    <aura:attribute name="isPhoneDevice" type="Boolean" default="false" />
+    <lightning:flexipageRegionInfo width="{!v.width}" />
+    <span
+          class="{!if(v.fromTimeline,'compaq_layout2',if(v.width == 'SMALL',' compaq_layout compaq_layout_width',' compaq_layout'))}"
+          id="{!'anchor'+v.callingContext+v.recId+v.activityId}"
+          aura:id="{!'anchor'+v.callingContext+v.recId+v.activityId}">
+        <span id="{!'aWidth'+v.callingContext+v.recId+v.activityId}"
+              class="{!if(v.fromTimeline,'slds-truncate CustomTruncate','slds-truncate '+v.width+'Truncate')}">
+            <aura:if isTrue="{!v.recordName != ''}">
+                <a href="javascript:void(0)" data-url="{!v.recId}" onclick="{!c.navigateToRecordPage}"
+                   onmouseover="{!c.doInit}">
+                    {!v.recordName}
+                </a>
+                <aura:if isTrue="{!v.nameCounts}">
+                    <span class="uiOutputRichText" style="color:black;">{!v.nameCounts}
+                    </span>
+                </aura:if>
+                <aura:set attribute="else">
+                    <div onclick="{!c.navigateToRecordPage}" onmouseover="{!c.doInit}" style="cursor: pointer;">
+                        <lightning:recordViewForm recordId="{!v.recId}">
+                            <span class="slds-text-body_medium slds-truncate">
+                                <lightning:outputField fieldName="Name" />
+                            </span>
+                        </lightning:recordViewForm>
+                    </div>
+                    
+                </aura:set>
+            </aura:if> <span style="color: black;">{!v.emailAddress}</span>
+        </span>
+        <section
+                 class="{!if(v.topPopup,'slds-popover slds-popover_tooltip slds-nubbin_bottom slds-nubbin--bottom compaq_layout_inner2 ',if(v.leftPopup,'slds-popover slds-popover_tooltip slds-nubbin_left compaq_layout_inner3 ',if(v.topleftPopup,'slds-popover slds-popover_tooltip slds-nubbin_bottom slds-nubbin--bottom compaq_layout_inner4',if(v.toprightPopup,'slds-popover slds-popover_tooltip slds-nubbin_bottom slds-nubbin--bottom compaq_layout_inner5','slds-popover slds-popover_tooltip slds-nubbin_right compaq_layout_inner1'))))}"
+                 sytle="display:none" role="dialog" aria-label="Dialog Title" aria-describedby="dialog-body-id-2"
+                 id="{!'hoverPopup'+v.callingContext+v.recId+v.activityId}">
+            <div class="slds-popover__body">
+                <button
+                        class="slds-button slds-button_icon slds-button_icon-small slds-float_right slds-popover__close slds-button_icon "
+                        id="{!'close'+v.callingContext+v.recId+v.activityId}" title="Close"
+                        style="top: -11px;right: -16px;padding: 0;">
+                    <img src="/resource/AALex/img/closeImg.png" style="width: 67%;" title="Close" />
+                </button>
+                <div id="{!'taskId'+v.callingContext+v.recId+v.activityId}" class="slds-truncate"></div>
+                <ul class="slds-list_horizontal slds-wrap" id="{!'ulId'+v.callingContext+v.recId+v.activityId}"
+                    style="top: 14px; position:relative;"></ul>
+            </div>
+        </section>
+    </span>
+</aura:component>

@@ -1,0 +1,24 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+   <aura:html tag="style">    
+        
+        
+        .slds-utility-panel__body{
+        /*background: #f9f9fa !important;*/
+        background: #f9f9fa !important;       			
+        } 
+        .panel{background: transparent !important;
+        }
+        
+        
+       
+        
+        
+        
+    </aura:html> 
+    
+    
+    <lightning:overlayLibrary aura:id="overlayLib"/>
+    <div style="background: #f9f9fa !important;">
+    <c:editClipPopup onopensaveclipmodal="{!c.handelopenmodalclip}"></c:editClipPopup>
+    </div>
+</aura:component>

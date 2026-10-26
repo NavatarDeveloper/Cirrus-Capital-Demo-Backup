@@ -1,0 +1,1544 @@
+<template>
+
+    <!--Start Upper Section-->
+    <div
+        class="slds-p-bottom_none slds-m-bottom_small slds-theme_shade slds-box slds-p-horizontal_none main-Container main-cont">
+        <div class="slds-grid slds-p-bottom_medium slds-wrap slds-p-horizontal_small slds-theme_shade"
+            style="align-items:center;">
+            <div class="slds-col slds-size_8-of-12">
+                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                    <li>
+                        <span class="slds-page-header__title slds-text-align_left slds-m-left_xx-small"
+                            title="Interactions">Interactions</span>
+                    </li>
+                    <li>
+                        <lightning-helptext content="Lorem ipsum dolor sit amet, consectetur ullamcorper aliquam"
+                            class="help_txt"></lightning-helptext>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="slds-col slds-size_4-of-12 slds-text-align_right">
+                <lightning-icon icon-name="utility:new_direct_message" onclick={callViewpopup}
+                    alternative-text="new_direct_message" size="x-small" title="Log a Call"
+                    class="cur_point logcallbtn bg-color-blue"></lightning-icon>
+            </div>
+        </div>
+        <!--End Header-->
+        <div class="slds-grid allcardheight">            
+            
+            <template if:true={isMargot}>
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="03/08/2023" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="calls" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss" title="Quarterly Catchup with Calstrs"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup}>Quarterly Catchup with Calstrs</a>
+
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="">
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/10/2022" class="dat_time_badge"></lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="calls" title="Meetings">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Discuss Fund IV and Fund III"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup1}>Discuss Fund IV and Fund III</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Had a productive call with Margot at CalSTRS team
+
+                                Main discussion points:
+                                
+                                • We discussed Cirrus IR Fund III performance
+                                
+                                • We then discussed their possible commitment to Cirrus IR Fund IV
+                                
+                                Margot was happy with the performance of Fund III while had some concerns that there was too much exposure to the renewables sector.
+                                
+                                We then discussed their commitment to Fund IV, Margot said the team were only given access to the data room this week, it will take another few days before they’ve finished reviewing the first set of documents. Margot they they’re getting close to their allocation limits for private equity and needs to decide how much they can commit.
+                                
+                                The meeting ran over – most likely they will schedule a follow up next month">
+                                "Had a productive call with Margot at CalSTRS team
+
+                                Main discussion points:
+                                
+                                • We discussed Cirrus IR Fund III performance
+                                
+                                • We then discussed their possible commitment to Cirrus IR Fund IV
+                                
+                                Margot was happy with the performance of Fund III while had some concerns that there was too much exposure to the renewables sector.
+                                
+                                We then discussed their commitment to Fund IV, Margot said the team were only given access to the data room this week, it will take another few days before they’ve finished reviewing the first set of documents. Margot they they’re getting close to their allocation limits for private equity and needs to decide how much they can commit.
+                                
+                                The meeting ran over – most likely they will schedule a follow up next month"
+</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="12/01/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="call" title="Meetings">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Email: RE: Catching Up"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup2}>Email: RE: Catching Up</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="From: rfisher@cirruscapitals.com
+                                To: Margot Wirth [mailto:mwirth@calstrs.com]
+                                Great. Tomorrow at 1pm ET works well. Will send invite now.
+                                
+                                Look forward to connecting.
+                                
+                                Richard Fisher
+                                Partner
+                                
+                                Cirrus Capitals
+                                
+                                O: 310.228.9579 |M: 650.464.0793
+                                
+                                rfisher@cirruscapitals.com <mailto:rfisher@cirruscapitals.com> | www.cirruscapitals.com
+                                
+                                From: Margot Wirth [mailto:mwirth@calstrs.com]
+                                Sent: Tuesday, October 31, 2017 12:55 PM
+                                To: Fisher, Richard <rfisher@cirruscapitals.com>
+                                Subject: RE: Catching Up
+                                
+                                Hi Margot,
+                                
+                                Good to hear from you. I am free tomorrow before 130pm ET or Thursday afternoon ET. Let me know if any of these times work for you. Look forward to catching up.
+                                
+                                Regards,
+                                
+                                Margot">
+                                "From: rfisher@cirruscapitals.com
+                                To: Margot Wirth [mailto:mwirth@calstrs.com]
+                                Great. Tomorrow at 1pm ET works well. Will send invite now.
+                                
+                                Look forward to connecting.
+                                
+                                Richard Fisher
+                                Partner
+                                
+                                Cirrus Capitals
+                                
+                                O: 310.228.9579 |M: 650.464.0793
+                                
+                                rfisher@cirruscapitals.com &#60;mailto:rfisher@cirruscapitals.com&#62; | www.cirruscapitals.com
+                                
+                                From: Margot Wirth [mailto:mwirth@calstrs.com]
+                                Sent: Tuesday, October 31, 2017 12:55 PM
+                                To: Fisher, Richard &#60;rfisher@cirruscapitals.com&#62;
+                                Subject: RE: Catching Up
+                                
+                                Hi Margot,
+                                
+                                Good to hear from you. I am free tomorrow before 130pm ET or Thursday afternoon ET. Let me know if any of these times work for you. Look forward to catching up.
+                                
+                                Regards,
+                                
+                                Margot"
+</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12 pr_2_150">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="slds-clearfix col-grid1">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="09/08/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="tasks" title="Tasks">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="Quarterly Catchup with Calstrs">
+                                <a href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup3}>Quarterly Catchup with Calstrs</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Met with Margot to discuss our overall performance. Spent the first half of the meeting discussing our portfolio and investment pipeline. Margot was quite interested in the kind of companies we are targeting. She said that they are bring on a new investment officer focused on direct investments. I mentioned Polyzen and Cisive as examples of two innovating companies.
+
+                                Margot also mentioned that they are talking with Mercer Consulting to assist them with investments next year">Met with Margot to discuss our overall performance. Spent the first half of the meeting discussing our portfolio and investment pipeline. Margot was quite interested in the kind of companies we are targeting. She said that they are bring on a new investment officer focused on direct investments. I mentioned Polyzen and Cisive as examples of two innovating companies.
+
+                                Margot also mentioned that they are talking with Mercer Consulting to assist them with investments next year
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+
+            <template if:true={isTiffanyBlack}>
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="03/08/2023" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="calls" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Add Note" title="Add Note" variant="brand" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss" title="Quarterly Catchup with Calstrs"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup}>Quarterly Catchup with Calstrs</a>
+
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="">
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/10/2022 " class="dat_time_badge"></lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="calls" title="Meetings">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Discuss Fund IV and Fund III"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup1}>Discuss Fund IV and Fund III</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Had a productive call with Margot at CalSTRS team
+
+                                Main discussion points:
+                                
+                                • We discussed Cirrus IR Fund III performance
+                                
+                                • We then discussed their possible commitment to Cirrus IR Fund IV
+                                
+                                Margot was happy with the performance of Fund III while had some concerns that there was too much exposure to the renewables sector.
+                                
+                                We then discussed their commitment to Fund IV, Margot said the team were only given access to the data room this week, it will take another few days before they’ve finished reviewing the first set of documents. Margot they they’re getting close to their allocation limits for private equity and needs to decide how much they can commit.
+                                
+                                The meeting ran over – most likely they will schedule a follow up next month">
+                                "Had a productive call with Margot at CalSTRS team
+
+                                Main discussion points:
+                                
+                                • We discussed Cirrus IR Fund III performance
+                                
+                                • We then discussed their possible commitment to Cirrus IR Fund IV
+                                
+                                Margot was happy with the performance of Fund III while had some concerns that there was too much exposure to the renewables sector.
+                                
+                                We then discussed their commitment to Fund IV, Margot said the team were only given access to the data room this week, it will take another few days before they’ve finished reviewing the first set of documents. Margot they they’re getting close to their allocation limits for private equity and needs to decide how much they can commit.
+                                
+                                The meeting ran over – most likely they will schedule a follow up next month"
+</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="08/08/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="call" title="Meetings">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Investment Opportunities Follow Up"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup2}>Investment Opportunities Follow Up</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Met with Margot, Michael and Tiffany. The agenda was to discuss the following co-investment opportunities:
+                                - Senture
+                                - Aksia
+                                - Fund IV
+                                
+                                They defintely want to move ahead with Senture but are not sure about the Aksia investment. We ran out of time to discuss Fund IV and this will need to be rescheduled. Interestingly Margot mentioned that they will be looking at ESG investments soon
+                                ">
+                                Met with Margot, Michael and Tiffany. The agenda was to discuss the following co-investment opportunities:
+- Senture
+- Aksia
+- Fund IV
+
+They defintely want to move ahead with Senture but are not sure about the Aksia investment. We ran out of time to discuss Fund IV and this will need to be rescheduled. Interestingly Margot mentioned that they will be looking at ESG investments soon
+
+</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12 pr_2_150">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="slds-clearfix col-grid1">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="07/20/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="tasks" title="Tasks">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="Investment Opportunities">
+                                <a href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup3}>Investment Opportunities</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Presented the Senture opportunity to Michael and Tiffany. They mentioned that the renewables sector is of interest to them. They had read up the documents we had shares and had specific questions about the investment horizon, covenents, management fees etc. While we answered many of the questions, we also told them that we will set up a followup meeting in a few week with all the closing documents">Presented the Senture opportunity to Michael and Tiffany. They mentioned that the renewables sector is of interest to them. They had read up the documents we had shares and had specific questions about the investment horizon, covenents, management fees etc. While we answered many of the questions, we also told them that we will set up a followup meeting in a few week with all the closing documents
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+
+            <template if:true={isChris}>
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="08/08/2022 " class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="calls" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                          
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss" title="BPO Connect"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup}>BPO Connect</a>
+
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Spoke to Chris.
+                                
+                                He's recovered from a bad back which he injured while skiiing. 
+                                
+                                Chris mentioned he's been talking to Danny Gross (CEO) at TLK Group. Looking like there could be a deal within the next 6 months. Chris thinks there are good synergies with other BPO companies. 
+
+                                Will connect again in a month.">
+                                Spoke to Chris.
+
+                                He's recovered from a bad back which he injured while skiiing.
+
+                                Chris mentioned he's been talking to Danny Gross (CEO) at TLK Group. Looking like there
+                                could be a deal within the next 6 months. Chris thinks there are good synergies with
+                                other BPO companies.
+
+                                Will connect again in a month.
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/08/2022 "
+                                                    class="dat_time_badge"></lightning-badge>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="events" title="Emails">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Add Note" title="Add Note" icon-name="utility:add"
+                                            onclick={handleAddNoteClick} variant="brand" class="cls_butonSize1">
+                                        </lightning-button>
+
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="EMAIL: Senture"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup}>EMAIL:
+                                    Senture</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="From: tbattersby@HL.com To: cwilkinson@cirruscapitals.com 
+                                Christine, hope all is well. 
+                                
+                                I want to let you know that I've been talking to a BPO company, Senture. The talks are getting serious where I think the company will be on the market soon. 
+                                
+                                Give me a call if you want to chat about Senture 
+                                
+                                Best, 
+                                Tom Battersby 
+                                Director">
+                                From: tbattersby@HL.com To: cwilkinson@cirruscapitals.com
+                                Christine, hope all is well.
+
+                                I want to let you know that I've been talking to a BPO company, Senture. The talks are
+                                getting serious where I think the company will be on the market soon.
+
+                                Give me a call if you want to chat about Senture
+
+                                Best,
+                                Tom Battersby
+                                Director</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="25/07/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="event" title="Emails">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="RE: Bill Gosling Outsourcing"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup}>RE: Bill
+                                    Gosling Outsourcing</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="From: tbattersby@HL.com To: cwilkinson@cirruscapitals.com
+                                cc: tcarter@hl.com
+                                Hey Jordan.
+
+                                Nice quiet weekend for me. Hope you got to relax a little too.
+
+                                Todd Carter is closest to this one. I understand nothing is going on at this very
+                                moment, but they can make sure your interest is registered.
+
+                                Thanks!
+                                Best,
+                                Tom Battersby
+                                Christine Wilkinson
+                                Partner">
+                                From: tbattersby@HL.com To: cwilkinson@cirruscapitals.com
+                                cc: tcarter@hl.com
+                                Hey Jordan.
+
+                                Nice quiet weekend for me. Hope you got to relax a little too.
+
+                                Todd Carter is closest to this one. I understand nothing is going on at this very
+                                moment, but they can make sure your interest is registered.
+
+                                Thanks!
+                                Best,
+                                Tom Battersby
+                                Christine Wilkinson
+                                Partner</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="slds-clearfix col-grid1">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="10/03/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="tasks" title="Emails">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Email:RE: Cirrus Capital - Catching Up"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={taskViewpopup}>Email:RE: Cirrus
+                                    Capital - Catching Up</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="From: cpowers@HL.com To: cwilkinson@cirruscapitalng.com
+                                Subject: Cirrus Capital - Catch Up Call
+                                Body: Hi Christine,
+                                Hope you are doing well and had a good ski trip to Aspen. I’m still dreaming about the
+                                dinner we had in download LA.
+                                Congrats on the announced purchase of Norit Activated Carbon and Acquire Rosboro, both
+                                look like a great outcome.
+                                We realized it has been quite some time since we last connected and wanted to reach out.
+                                It would be great to update you on our latest activity over lunch or dinner, ill be in
+                                LA
+                                Best,
+                                Chris Powers">
+                                From: cpowers@HL.com To: cwilkinson@cirruscapitalng.com
+                                Subject: Cirrus Capital - Catch Up Call
+                                Body: Hi Christine,
+                                Hope you are doing well and had a good ski trip to Aspen. I’m still dreaming about the
+                                dinner we had in download LA.
+                                Congrats on the announced purchase of Norit Activated Carbon and Acquire Rosboro, both
+                                look like a great outcome.
+                                We realized it has been quite some time since we last connected and wanted to reach out.
+                                It would be great to update you on our latest activity over lunch or dinner, ill be in
+                                LA
+                                Best,
+                                Chris Powers </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+
+            <template if:true={isClstrEurope}>
+                
+                <!--Start box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="12/01/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Allianz South Korea - Investment Opportunities"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>Allianz South Korea - Investment Opportunities</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="From: rfisher@cirruscapitals.com To: Margot Wirth [mailto:mwirth@calstrs.com] Great. Tomorrow at 1pm ET works well. Will send invite now. Look forward to connecting. Richard Fisher Partner Cirrus Capitals O: 310.228.9579 |M: 650.464.0793 rfisher@cirruscapitals.com &#60;mailto:rfisher@cirruscapitals.com&#62; | www.cirruscapitals.com From: Margot Wirth [mailto:mwirth@calstrs.com] Sent: Tuesday, October 31, 2017 12:55 PM To: Fisher, Richard &#60;rfisher@cirruscapitals.com&#62; Subject: RE: Catching Up Hi Margot, Good to hear from you. I am free tomorrow before 130pm ET or Thursday afternoon ET. Let me know if any of these times work for you. Look forward to catching up. Regards, Margot">
+                                From: rfisher@cirruscapitals.com
+                                To: Margot Wirth [mailto:mwirth@calstrs.com]
+                                Great. Tomorrow at 1pm ET works well. Will send invite now.
+                                
+                                Look forward to connecting.
+                                
+                                Richard Fisher
+                                Partner
+                                
+                                Cirrus Capitals
+                                
+                                O: 310.228.9579 |M: 650.464.0793
+                                
+                                rfisher@cirruscapitals.com &#60;mailto:rfisher@cirruscapitals.com&#62; | www.cirruscapitals.com
+                                
+                                From: Margot Wirth [mailto:mwirth@calstrs.com]
+                                Sent: Tuesday, October 31, 2017 12:55 PM
+                                To: Fisher, Richard &#60;rfisher@cirruscapitals.com&#62;
+                                Subject: RE: Catching Up
+                                
+                                Hi Margot,
+                                
+                                Good to hear from you. I am free tomorrow before 130pm ET or Thursday afternoon ET. Let me know if any of these times work for you. Look forward to catching up.
+                                
+                                Regards,
+                                
+                                Margot
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End box-->
+
+                <!--Start box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="06/08/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meeting" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Allianz South Korea - Co-Investment Opportunities"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>Allianz South Korea - Co-Investment Opportunities</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Met with Harry at his office. The agenda was to understand their interest in co-investments and to present some of the opportunities that we currently have. Harry mentioned that even though they have not historically looked at co-investments, it is going to be an increased focus for them in the future. We presented an overview of the existing co-investment opportunities for reference. At this time, Calstrs is more in an information gathering phase – we don’t expect any active participation until 2024">
+                                Met with Harry at his office. The agenda was to understand their interest in co-investments and to present some of the opportunities that we currently have. Harry mentioned that even though they have not historically looked at co-investments, it is going to be an increased focus for them in the future. We presented an overview of the existing co-investment opportunities for reference. At this time, Calstrs is more in an information gathering phase – we don’t expect any active participation until 2024
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End box-->
+
+                <!--Start box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="03/15/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Allianz South Korea - PPM for Cirrus IR Fund III"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>Allianz South Korea - PPM for Cirrus IR Fund III</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Hi Ralph,
+                                As discussed in our call with Harry, I am sending you the PPM for our last fund. This will give you an idea of how the fund was structured and the terms that were offered to investors. Most of our funds follow a similar model. I will set up a follow up call if you have any questions about this
+                                Thanks
+                                Christine
+                                ">
+                                Hi Ralph,
+As discussed in our call with Harry, I am sending you the PPM for our last fund. This will give you an idea of how the fund was structured and the terms that were offered to investors. Most of our funds follow a similar model. I will set up a follow up call if you have any questions about this
+Thanks
+Christine
+
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End box-->
+
+                  <!--Start box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/10/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meeting" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Allianz South Korea - Introductory Meeting"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>Allianz South Korea - Introductory Meeting</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Had an introductory meeting with Harry, who oversees the entire investment team for Europe. He recently joined Calstrs Europe after having spent almost 20+ years managing multiple family offices in Germany and France. Overall the meeting went well and he was engaged in the entire discussion. We presented our standard pitch deck">
+                                Had an introductory meeting with Harry, who oversees the entire investment team for Europe. He recently joined Calstrs Europe after having spent almost 20+ years managing multiple family offices in Germany and France. Overall the meeting went well and he was engaged in the entire discussion. We presented our standard pitch deck
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End box-->	
+
+               
+
+            </template>
+
+
+            <template if:true={isCalstrsDot}>
+                
+                <!--Start box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="08/08/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meeting" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Investment Opportunities Follow Up"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>Investment Opportunities Follow Up</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Met with Margot, Michael and Tiffany. The agenda was to discuss the following co-investment opportunities: - Senture - Aksia - Fund IV They defintely want to move ahead with Senture but are not sure about the Aksia investment. We ran out of time to discuss Fund IV and this will need to be rescheduled. Interestingly Margot mentioned that they will be looking at ESG investments soon">
+                                Met with Margot, Michael and Tiffany. The agenda was to discuss the following co-investment opportunities: - Senture - Aksia - Fund IV They defintely want to move ahead with Senture but are not sure about the Aksia investment. We ran out of time to discuss Fund IV and this will need to be rescheduled. Interestingly Margot mentioned that they will be looking at ESG investments soon
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End box-->
+
+                <!--Start box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="06/08/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meeting" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Discuss Co-Investment Opportunities"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>Discuss Co-Investment Opportunities</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Met with Harry at his office. The agenda was to understand their interest in co-investments and to present some of the opportunities that we currently have. Harry mentioned that even though they have not historically looked at co-investments, it is going to be an increased focus for them in the future. We presented an overview of the existing co-investment opportunities for reference. At this time, Calstrs is more in an information gathering phase – we don’t expect any active participation until 2024">
+                                Met with Harry at his office. The agenda was to understand their interest in co-investments and to present some of the opportunities that we currently have. Harry mentioned that even though they have not historically looked at co-investments, it is going to be an increased focus for them in the future. We presented an overview of the existing co-investment opportunities for reference. At this time, Calstrs is more in an information gathering phase – we don’t expect any active participation until 2024
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End box-->
+
+                <!--Start box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="03/15/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Email: PPM for Cirrus IR Fund III"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>Email: PPM for Cirrus IR Fund III</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Hi Ralph,
+                                As discussed in our call with Harry, I am sending you the PPM for our last fund. This will give you an idea of how the fund was structured and the terms that were offered to investors. Most of our funds follow a similar model. I will set up a follow up call if you have any questions about this.
+                                Thanks
+                                Christine                                
+                                ">
+                                Hi Ralph,
+As discussed in our call with Harry, I am sending you the PPM for our last fund. This will give you an idea of how the fund was structured and the terms that were offered to investors. Most of our funds follow a similar model. I will set up a follow up call if you have any questions about this.
+Thanks
+Christine
+
+
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End box-->
+
+                  <!--Start box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/10/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meeting" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Introductory Meeting"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>Introductory Meeting</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Had an introductory meeting with Harry, who oversees the entire investment team for Europe. He recently joined Calstrs Europe after having spent almost 20+ years managing multiple family offices in Germany and France. Overall the meeting went well and he was engaged in the entire discussion. We presented our standard pitch deck">
+                                Had an introductory meeting with Harry, who oversees the entire investment team for Europe. He recently joined Calstrs Europe after having spent almost 20+ years managing multiple family offices in Germany and France. Overall the meeting went well and he was engaged in the entire discussion. We presented our standard pitch deck
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End box-->
+            </template>
+
+            <template if:true={isTop100Intuitional}>
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="03/08/2023" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss"
+                                title="Warm Holiday Greetings and Best Wishes for the New Year!"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={WarmHolidayGreetingsCarousal}>Warm Holiday Greetings and Best Wishes for the New Year!</a>
+
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Dear Margot,
+
+                                As the year ends, we wanted to take a moment to express our sincerest gratitude for your continued trust and support throughout this year. It has been a pleasure working with you and having you as our valued partner in the world of investments.
+                                
+                                The holiday season is a time for reflection, celebration, and connection with our loved ones. It also offers an opportunity to extend our warmest wishes to you and your team. We hope this festive season brings joy, peace, and rejuvenation to your lives, allowing you to cherish special moments with family and friends.
+                                
+                                Looking back at the past year, we are grateful for the collaborative efforts, insights, and expertise you have shared with us. Your partnership has been instrumental in our success, and we genuinely appreciate the trust you have placed in our firm. We remain committed to delivering exceptional results and creating long-term value for our investors.
+                                
+                                As we eagerly anticipate the new year, we recognize the challenges and opportunities that lie ahead. Together, we will navigate the ever-evolving investment landscape and strive for continued growth and prosperity. We are excited about the possibilities that await us and the potential to achieve even greater milestones together.
+                                
+                                Once again, we extend our heartfelt thanks for your unwavering support and wish you a joyous holiday season filled with laughter, love, and cherished memories. May the coming year be one of renewed hope, abundance, and remarkable achievements for you and your organization.
+                                
+                                Warmest regards,
+                                
+                                Peter Griffin
+                                Managing Parnter
+                                Cirrus IR
+                                ">
+                                Dear Margot,
+
+As the year ends, we wanted to take a moment to express our sincerest gratitude for your continued trust and support throughout this year. It has been a pleasure working with you and having you as our valued partner in the world of investments.
+
+The holiday season is a time for reflection, celebration, and connection with our loved ones. It also offers an opportunity to extend our warmest wishes to you and your team. We hope this festive season brings joy, peace, and rejuvenation to your lives, allowing you to cherish special moments with family and friends.
+
+Looking back at the past year, we are grateful for the collaborative efforts, insights, and expertise you have shared with us. Your partnership has been instrumental in our success, and we genuinely appreciate the trust you have placed in our firm. We remain committed to delivering exceptional results and creating long-term value for our investors.
+
+As we eagerly anticipate the new year, we recognize the challenges and opportunities that lie ahead. Together, we will navigate the ever-evolving investment landscape and strive for continued growth and prosperity. We are excited about the possibilities that await us and the potential to achieve even greater milestones together.
+
+Once again, we extend our heartfelt thanks for your unwavering support and wish you a joyous holiday season filled with laughter, love, and cherished memories. May the coming year be one of renewed hope, abundance, and remarkable achievements for you and your organization.
+
+Warmest regards,
+
+Peter Griffin
+Managing Parnter
+Cirrus IR
+
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/10/2022"
+                                                    class="dat_time_badge"></lightning-badge>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Add Note" title="Add Note" icon-name="utility:add"
+                                                onclick={handleAddNoteClick} variant="brand" class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Warm Holiday Greetings and Best Wishes for the New Year! "><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={WarmHolidayGreetingsCarousal}>Warm Holiday Greetings and Best Wishes for the New Year!</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Dear Tiffany,
+
+                                As the year ends, we wanted to take a moment to express our sincerest gratitude for your continued trust and support throughout this year. It has been a pleasure working with you and having you as our valued partner in the world of investments.
+                                
+                                The holiday season is a time for reflection, celebration, and connection with our loved ones. It also offers an opportunity to extend our warmest wishes to you and your team. We hope this festive season brings joy, peace, and rejuvenation to your lives, allowing you to cherish special moments with family and friends.
+                                
+                                Looking back at the past year, we are grateful for the collaborative efforts, insights, and expertise you have shared with us. Your partnership has been instrumental in our success, and we genuinely appreciate the trust you have placed in our firm. We remain committed to delivering exceptional results and creating long-term value for our investors.
+                                
+                                As we eagerly anticipate the new year, we recognize the challenges and opportunities that lie ahead. Together, we will navigate the ever-evolving investment landscape and strive for continued growth and prosperity. We are excited about the possibilities that await us and the potential to achieve even greater milestones together.
+                                
+                                Once again, we extend our heartfelt thanks for your unwavering support and wish you a joyous holiday season filled with laughter, love, and cherished memories. May the coming year be one of renewed hope, abundance, and remarkable achievements for you and your organization.
+                                
+                                Warmest regards,
+                                
+                                Peter Griffin
+                                Managing Parnter
+                                Cirrus IR
+                                ">
+                                
+                                Dear Tiffany,
+
+As the year ends, we wanted to take a moment to express our sincerest gratitude for your continued trust and support throughout this year. It has been a pleasure working with you and having you as our valued partner in the world of investments.
+
+The holiday season is a time for reflection, celebration, and connection with our loved ones. It also offers an opportunity to extend our warmest wishes to you and your team. We hope this festive season brings joy, peace, and rejuvenation to your lives, allowing you to cherish special moments with family and friends.
+
+Looking back at the past year, we are grateful for the collaborative efforts, insights, and expertise you have shared with us. Your partnership has been instrumental in our success, and we genuinely appreciate the trust you have placed in our firm. We remain committed to delivering exceptional results and creating long-term value for our investors.
+
+As we eagerly anticipate the new year, we recognize the challenges and opportunities that lie ahead. Together, we will navigate the ever-evolving investment landscape and strive for continued growth and prosperity. We are excited about the possibilities that await us and the potential to achieve even greater milestones together.
+
+Once again, we extend our heartfelt thanks for your unwavering support and wish you a joyous holiday season filled with laughter, love, and cherished memories. May the coming year be one of renewed hope, abundance, and remarkable achievements for you and your organization.
+
+Warmest regards,
+
+Peter Griffin
+Managing Parnter
+Cirrus IR
+
+                                </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="12/01/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Warm Holiday Greetings and Best Wishes for the New Year!"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={WarmHolidayGreetingsCarousal}>Warm Holiday Greetings and Best Wishes for the New Year!</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Dear Patricia,
+
+                                As the year ends, we wanted to take a moment to express our sincerest gratitude for your continued trust and support throughout this year. It has been a pleasure working with you and having you as our valued partner in the world of investments.
+                                
+                                The holiday season is a time for reflection, celebration, and connection with our loved ones. It also offers an opportunity to extend our warmest wishes to you and your team. We hope this festive season brings joy, peace, and rejuvenation to your lives, allowing you to cherish special moments with family and friends.
+                                
+                                Looking back at the past year, we are grateful for the collaborative efforts, insights, and expertise you have shared with us. Your partnership has been instrumental in our success, and we genuinely appreciate the trust you have placed in our firm. We remain committed to delivering exceptional results and creating long-term value for our investors.
+                                
+                                As we eagerly anticipate the new year, we recognize the challenges and opportunities that lie ahead. Together, we will navigate the ever-evolving investment landscape and strive for continued growth and prosperity. We are excited about the possibilities that await us and the potential to achieve even greater milestones together.
+                                
+                                Once again, we extend our heartfelt thanks for your unwavering support and wish you a joyous holiday season filled with laughter, love, and cherished memories. May the coming year be one of renewed hope, abundance, and remarkable achievements for you and your organization.
+                                
+                                Warmest regards,
+                                
+                                Peter Griffin
+                                Managing Parnter
+                                Cirrus IR
+                                ">
+                                Dear Patricia,
+
+As the year ends, we wanted to take a moment to express our sincerest gratitude for your continued trust and support throughout this year. It has been a pleasure working with you and having you as our valued partner in the world of investments.
+
+The holiday season is a time for reflection, celebration, and connection with our loved ones. It also offers an opportunity to extend our warmest wishes to you and your team. We hope this festive season brings joy, peace, and rejuvenation to your lives, allowing you to cherish special moments with family and friends.
+
+Looking back at the past year, we are grateful for the collaborative efforts, insights, and expertise you have shared with us. Your partnership has been instrumental in our success, and we genuinely appreciate the trust you have placed in our firm. We remain committed to delivering exceptional results and creating long-term value for our investors.
+
+As we eagerly anticipate the new year, we recognize the challenges and opportunities that lie ahead. Together, we will navigate the ever-evolving investment landscape and strive for continued growth and prosperity. We are excited about the possibilities that await us and the potential to achieve even greater milestones together.
+
+Once again, we extend our heartfelt thanks for your unwavering support and wish you a joyous holiday season filled with laughter, love, and cherished memories. May the coming year be one of renewed hope, abundance, and remarkable achievements for you and your organization.
+
+Warmest regards,
+
+Peter Griffin
+Managing Parnter
+Cirrus IR
+
+</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="slds-clearfix col-grid1">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="09/08/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClickTask}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Warm Holiday Greetings and Best Wishes for the New Year!"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={WarmHolidayGreetingsCarousal}>Warm Holiday Greetings and Best Wishes for the New Year!</a>
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Dear Heather,
+
+                                As the year ends, we wanted to take a moment to express our sincerest gratitude for your continued trust and support throughout this year. It has been a pleasure working with you and having you as our valued partner in the world of investments.
+                                
+                                The holiday season is a time for reflection, celebration, and connection with our loved ones. It also offers an opportunity to extend our warmest wishes to you and your team. We hope this festive season brings joy, peace, and rejuvenation to your lives, allowing you to cherish special moments with family and friends.
+                                
+                                Looking back at the past year, we are grateful for the collaborative efforts, insights, and expertise you have shared with us. Your partnership has been instrumental in our success, and we genuinely appreciate the trust you have placed in our firm. We remain committed to delivering exceptional results and creating long-term value for our investors.
+                                
+                                As we eagerly anticipate the new year, we recognize the challenges and opportunities that lie ahead. Together, we will navigate the ever-evolving investment landscape and strive for continued growth and prosperity. We are excited about the possibilities that await us and the potential to achieve even greater milestones together.
+                                
+                                Once again, we extend our heartfelt thanks for your unwavering support and wish you a joyous holiday season filled with laughter, love, and cherished memories. May the coming year be one of renewed hope, abundance, and remarkable achievements for you and your organization.
+                                
+                                Warmest regards,
+                                
+                                Peter Griffin
+                                Managing Parnter
+                                Cirrus IR
+                                ">
+                                Dear Heather,
+
+As the year ends, we wanted to take a moment to express our sincerest gratitude for your continued trust and support throughout this year. It has been a pleasure working with you and having you as our valued partner in the world of investments.
+
+The holiday season is a time for reflection, celebration, and connection with our loved ones. It also offers an opportunity to extend our warmest wishes to you and your team. We hope this festive season brings joy, peace, and rejuvenation to your lives, allowing you to cherish special moments with family and friends.
+
+Looking back at the past year, we are grateful for the collaborative efforts, insights, and expertise you have shared with us. Your partnership has been instrumental in our success, and we genuinely appreciate the trust you have placed in our firm. We remain committed to delivering exceptional results and creating long-term value for our investors.
+
+As we eagerly anticipate the new year, we recognize the challenges and opportunities that lie ahead. Together, we will navigate the ever-evolving investment landscape and strive for continued growth and prosperity. We are excited about the possibilities that await us and the potential to achieve even greater milestones together.
+
+Once again, we extend our heartfelt thanks for your unwavering support and wish you a joyous holiday season filled with laughter, love, and cherished memories. May the coming year be one of renewed hope, abundance, and remarkable achievements for you and your organization.
+
+Warmest regards,
+
+Peter Griffin
+Managing Parnter
+Cirrus IR
+</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+
+        </div>
+
+        <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-around_x-small">
+            <div class="slds-page-header__col-actions ">
+                <a href="javascript:void(0)" onclick={viewallPop} target="_blank" title="View All"
+                    style="width: max-content;display: inline-block;">View All</a>
+            </div>
+        </div>
+
+    </div>
+    <!--End Upper Section-->
+
+    <!--End-->
+    <c-add-Notes-Popup></c-add-Notes-Popup>
+    <c-view-Tasks-Pop onchildmethod={handleNoteClickTask}></c-view-Tasks-Pop>
+    <c-add-Note-Meeting-Call-Email-Pop></c-add-Note-Meeting-Call-Email-Pop>
+    <c-view-Meeting-Call-Email-Pop-Carousal record-id={recordId}></c-view-Meeting-Call-Email-Pop-Carousal>
+    <c-view-Meeting-Call-Email-Pop record-id={recordId} onchildmethod={handleNoteClickTask}></c-view-Meeting-Call-Email-Pop>
+    <c-view-Call-Popup></c-view-Call-Popup>
+
+</template>

@@ -1,0 +1,48 @@
+<template>
+
+    <template if:true={isLoading}>
+        <lightning-card style="position:relative;">
+            <lightning-spinner alternative-text=" Loading" variant="brand" size="small"
+                class="slds-align_absolute-center">
+            </lightning-spinner>
+        </lightning-card>
+    </template>
+
+
+    <!--Start Main Container-->
+    <div class="cls_wrapper cls_borderRadius cls_background " style={outerStyleClass}>
+        <template if:true={title}><!--Modified by Anshika Ahuja for the Connection Title 17-6-21-->
+            <div style="background-color: white;border-radius:50%;">
+                <p class="slds-p-around_small" style="color:black;font-weight:700;font-size:1rem;text-transform: capitalize;
+                letter-spacing: normal;">
+                    {title}</p>
+            </div>
+        </template>
+        <div class="cls_main cls_border cls_borderRadius" style={mainStyleClass}>
+            <div class="slds-grid slds-wrap">
+                <template if:true={showData}>
+                    <div class="slds-grid slds-wrap" style="width:100%">
+                        <template for:each={childList} for:item="item">
+                            <div class={item.className} key={item.value.id} id={item.value.id}>
+                                <!--Added is-image-field-present={isImageFieldPresent} by Lakshya on 20210630 as per CR to hide/show image panel if "Image Field" design attribute value is absent/present-->
+                                <c-connectionwidgetlwc record={item.value} max-row={maxRowLength} uniqueid={uniqueId}
+                                    show-touchpoint={showTouchpoint} is-three-col-layout={isThreeColLayout}
+                                    title={title} is-image-field-present={isImageFieldPresent}>
+                                </c-connectionwidgetlwc>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="slds-col slds-size_12-of-12 slds-text-align_center">
+                        <a class={viewMoreClass} onclick={handleViewMore} title="View More">View More</a>
+                    </div>
+                </template>
+                <template if:true={showNoRecordCard}>
+                    <p class="slds-p-around_small" style="color:black">
+                        <!--Replaced error msg with approved error msg by Lakshya on 20210623-->
+                        No data to display.</p>
+                </template>
+            </div>
+        </div>
+    </div>
+
+</template>

@@ -1,0 +1,173 @@
+<template>
+    <div>
+        <!-- Modal/Popup Box header here -->
+        <header class="slds-modal__header">
+           
+            <ul class="slds-grid slds-wrap" style="align-items: center;display: flex;">
+                <li>
+                    <b class="slds-card__header-title">Notifications</b>
+                    <!-- <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate fit-width-content"
+                        title="Notifications" style="margin: auto;">
+                        Notifications</h2> -->
+                </li>
+            </ul>
+        </header>
+   
+                <!-- Modal/Popup Box body starts here -->
+                <div class="slds-modal__content min-hght" id="modal-content-id-1">
+                    <lightning-layout vertical-align="center"
+                        class="slds-border_top slds-p-horizontal_small dismiss_notificationcss">
+                        <lightning-layout-item size="1" class="slds-text-align_center">
+                            <lightning-icon icon-name="utility:clear" class="cur_point" size="x-small"
+                                onclick={dismissNotification} title="Dismiss Notification"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="8">
+                            <p class="slds-truncate"><b>
+                                    <a href="javascript:void(0)" onclick={viewallPop} target="_blank" class="noti"
+                               >Quarterly Catchup with Allianz</a></b></p>
+                            <p class="slds-truncate"> </p>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="3" class="slds-text-align_right">
+                            <lightning-button variant="brand" label="Add Note" title="Add Note"
+                                class="customBrandButton" onclick={handleNoteClick}></lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                    <lightning-layout vertical-align="center"
+                        class="slds-border_top slds-p-horizontal_small dismiss_notificationcss">
+                        <lightning-layout-item size="1" class="slds-text-align_center">
+                            <lightning-icon icon-name="utility:clear" class="cur_point" size="x-small"
+                                onclick={dismissNotification} title="Dismiss Notification"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="8">
+                            <p class="slds-truncate"><b><a href="https://cirruscapital--poc3.sandbox.lightning.force.com/one/one.app#eyJjb21wb25lbnREZWYiOiJjOmdsb2JhbF9zZWFyY2giLCJhdHRyaWJ1dGVzIjp7InByb3BlcnR5VmFsdWUiOiI1MDAiLCJhZHZhbmNlU2VhcmNoIjoiZmFsc2UifSwic3RhdGUiOnt9fQ%3D%3D"  class="noti"
+                                        onclick={clrChange} title="Call with Chris Powers">Call with Chris Powers</a></b></p>
+                            <p class="slds-truncate"></p>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="3" class="slds-text-align_right">
+                            <lightning-button variant="brand" label="Add Note" title="Add Note"
+                                class="customBrandButton" onclick={handleNoteClick2}></lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                    <lightning-layout vertical-align="center"
+                        class="slds-border_top slds-p-horizontal_small dismiss_notificationcss">
+                        <lightning-layout-item size="1" class="slds-text-align_center">
+                            <lightning-icon icon-name="utility:clear" class="cur_point" size="x-small"
+                                onclick={dismissNotification} title="Dismiss Notification"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="8">
+                            <p class="slds-truncate"><b><a href="https://cirruscapital--poc3.sandbox.lightning.force.com/one/one.app#eyJjb21wb25lbnREZWYiOiJjOmdsb2JhbF9zZWFyY2giLCJhdHRyaWJ1dGVzIjp7InByb3BlcnR5VmFsdWUiOiI1MDAiLCJhZHZhbmNlU2VhcmNoIjoiZmFsc2UifSwic3RhdGUiOnt9fQ%3D%3D"  class="noti"
+                                        onclick={clrChange} title="Catch up meeting with Steve Parsel">Catch up meeting with Steve Parsel</a></b></p>
+                            <p class="slds-truncate"></p>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="3" class="slds-text-align_right">
+                            <lightning-button variant="brand" label="Add Note" title="Add Note"
+                                class="customBrandButton" onclick={handleNoteClick3}></lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                    <!--<lightning-layout vertical-align="center"
+                        class="slds-border_top slds-p-horizontal_small dismiss_notificationcss">
+                        <lightning-layout-item size="1" class="slds-text-align_center">
+                            <lightning-icon icon-name="utility:clear" class="cur_point" size="x-small"
+                                onclick={dismissNotification} title="Dismiss Notification"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="8">
+                            <p class="slds-truncate"><b><a href="https://cirruscapital--poc3.sandbox.lightning.force.com/one/one.app#eyJjb21wb25lbnREZWYiOiJjOmdsb2JhbF9zZWFyY2giLCJhdHRyaWJ1dGVzIjp7InByb3BlcnR5VmFsdWUiOiI1MDAiLCJhZHZhbmNlU2VhcmNoIjoiZmFsc2UifSwic3RhdGUiOnt9fQ%3D%3D"  class="noti"
+                                        onclick={clrChange} title="Interesting
+                                opportunityInteresting opportunityInteresting opportunityInteresting
+                                opportunity">Email: Initial Draft of Project Screen IOI</a></b></p>
+                            <p class="slds-truncate">
+                                A new interaction was entered for one of your deals
+                            </p>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="3" class="slds-text-align_right">
+                            <lightning-button variant="brand" label="Add Note" title="Add Note"
+                                class="customBrandButton" onclick={handleNoteClick}></lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>-->
+
+                    <lightning-layout vertical-align="center"
+                        class="slds-border_top slds-p-horizontal_small dismiss_notificationcss">
+                        <lightning-layout-item size="1" class="slds-text-align_center">
+                            <lightning-icon icon-name="utility:clear" class="cur_point" size="x-small"
+                                onclick={dismissNotification} title="Dismiss Notification"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="8">
+                            <p class="slds-truncate"><b><a href="https://cirruscapital--poc3.sandbox.lightning.force.com/one/one.app#eyJjb21wb25lbnREZWYiOiJjOmdsb2JhbF9zZWFyY2giLCJhdHRyaWJ1dGVzIjp7InByb3BlcnR5VmFsdWUiOiI1MDAiLCJhZHZhbmNlU2VhcmNoIjoiZmFsc2UifSwic3RhdGUiOnt9fQ%3D%3D"  class="noti"
+                                        onclick={clrChange} title="Email: Investment in NorthWind Energy Corp">Email: Investment in NorthWind Energy Corp</a></b></p>
+                            <p class="slds-truncate">
+                                Dear Alex – with increasing demand for renewable energy, we believe NorthWind
+                            </p>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="3" class="slds-text-align_right">
+                            <lightning-button variant="brand" label="Review" title="Review Tags"
+                                class="customBrandButton" onclick={handleNoteClick_reviewTag}></lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                    <lightning-layout vertical-align="center"
+                        class="slds-border_top slds-p-horizontal_small dismiss_notificationcss noti_back_clr">
+                        <lightning-layout-item size="1" class="slds-text-align_center">
+                            <lightning-icon icon-name="utility:clear" class="cur_point" size="x-small"
+                                onclick={dismissNotification} title="Dismiss Notification"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="11">
+                            <p class="slds-truncate"><b><a href="https://cirruscapital--poc3.sandbox.lightning.force.com/one/one.app#eyJjb21wb25lbnREZWYiOiJjOmdsb2JhbF9zZWFyY2giLCJhdHRyaWJ1dGVzIjp7InByb3BlcnR5VmFsdWUiOiI1MDAiLCJhZHZhbmNlU2VhcmNoIjoiZmFsc2UifSwic3RhdGUiOnt9fQ%3D%3D"  class="noti"
+                                        onclick={clrChange} title="Phone conversation with Jim Thome">Phone conversation with Jim Thome</a></b></p>
+                            <p class="slds-truncate">
+                                A new interaction was entered for one of your themes
+                            </p>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                    <lightning-layout vertical-align="center"
+                        class="slds-border_top slds-p-horizontal_small dismiss_notificationcss noti_back_clr">
+                        <lightning-layout-item size="1" class="slds-text-align_center">
+                            <lightning-icon icon-name="utility:clear" class="cur_point" size="x-small"
+                                onclick={dismissNotification} title="Dismiss Notification"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="11">
+                            <p class="slds-truncate"><b><a href="#"  class="noti"
+                                onclick={modelpopup_clip} title="Renewables Q&A">Renewables Q&A</a></b></p>
+                            <p class="slds-truncate">
+                                You have been added to a new clip
+                            </p>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                    <lightning-layout vertical-align="center"
+                        class="slds-border_top slds-p-horizontal_small dismiss_notificationcss noti_back_clr">
+                        <lightning-layout-item size="1" class="slds-text-align_center">
+                            <lightning-icon icon-name="utility:clear" class="cur_point" size="x-small"
+                                onclick={dismissNotification} title="Dismiss Notification"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="11">
+                            <p class="slds-truncate"><b><a href="https://cirruscapital.lightning.force.com/lightning/r/Theme__c/a0p8c000006CTNtAAO/view"  class="noti"
+                                        onclick={clrChange} title="Discussion on T-Mobile">Discussion on T-Mobile</a></b></p>
+                            <p class="slds-truncate">
+                                A new interaction was entered for one of your themes
+                            </p>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                </div>
+                </div>
+              
+    <!--Add Note-->
+    <c-add-Notes-Popup></c-add-Notes-Popup>
+    <!--Add Note-->
+    <c-add-Note-Meeting-Call-Email-Home-Notification-Pop></c-add-Note-Meeting-Call-Email-Home-Notification-Pop>
+    <c-add-Note-Meeting-Call-Email-Home-Notification-Pop-H-F></c-add-Note-Meeting-Call-Email-Home-Notification-Pop-H-F>
+    <c-add-Note-Meeting-Call-Email-Pop-Cirrus-Capital></c-add-Note-Meeting-Call-Email-Pop-Cirrus-Capital>
+    <c-add-Note-Meeting-Call-Email-Pops></c-add-Note-Meeting-Call-Email-Pops>
+    <c-add-Note-Meeting-Call-Email-Pop-Tag></c-add-Note-Meeting-Call-Email-Pop-Tag>
+    <c-view-Tasks-Pop onchildmethod={handleNoteClick}></c-view-Tasks-Pop>
+    <c-view-Meeting-Call-Email-Pop onchildmethod={handleNoteClick}></c-view-Meeting-Call-Email-Pop>
+    <c-clip-View-Pop onchildmethod={handleNotePopup}></c-clip-View-Pop>
+    <!-- <c-suggested-Tag-Notification onchildmethod={handleNotePopup}></c-suggested-Tag-Notification> -->
+    <c-view-Clip-Pop-Up onchildmethod={handlesendEmailClick}></c-view-Clip-Pop-Up>
+    <c-send-Email-Popup></c-send-Email-Popup>
+
+</template>

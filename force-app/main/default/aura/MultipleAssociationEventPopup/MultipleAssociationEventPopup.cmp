@@ -1,0 +1,324 @@
+<!--
+    ** Project: 		ActivityAssociation Version 2.0
+    ** Created Date:	25-April-2018
+    ** Module: 			Multiple Association Popup
+    ** Controller: 		MultipleAssociationPopupCtrl
+    ** Description:		To create task, edit task and assign multiple association task
+    ** Developer: 		Rohit Bisht
+    ** Last Modified: 	Rohit Bisht (18-May-2018)
+-->
+<aura:component
+    implements="flexipage:availableForRecordHome,force:hasRecordId,lightning:actionOverride,lightning:isUrlAddressable"
+    controller="MultipleAssociationEventPopupCtrl" access="global">
+    <aura:attribute name="showEditError" type="boolean" default="false" />
+    <aura:attribute name="changeRecordType" type="boolean" default="false" />
+    <aura:attribute name="actName" type="String" default="" />
+    <aura:attribute name="recordId" type="String" default="" />
+    <aura:attribute name="assignTaskId" type="String" default="" />
+    <aura:attribute name="parentRecordId" type="String" default="" />
+    <aura:attribute name="parentObjectName" type="String" default="" />
+    <aura:attribute name="label" type="String" default="New Event" />
+    <aura:attribute name="subject" type="String" />
+    <aura:attribute name="timelineEdit" type="boolean" default="false" />
+    <aura:attribute name="fieldList" type="List" />
+    <aura:attribute name="recordTypeId" type="String" default="012000000000000AAA" />
+    <aura:attribute name="sharedTask" type="boolean" default="false" />
+    <aura:attribute name="recTypeName" type="String" default="" />
+    <aura:attribute name="recordtypeExist" type="boolean" default="true" />
+    <aura:attribute name="depenVSctrlMap" type="map" default="" />
+    <aura:attribute name="defaultValueMap" type="map" default="" />
+    <aura:attribute name="taskDetail" type="MultipleAssociationPopupCtrl" />
+    <aura:attribute name="newTask" type="task" />
+    <aura:attribute name="taskId" type="String" default="" />
+    <aura:attribute name="setRelConIds" type="List" />
+    <aura:attribute name="IsReminderAvailable" type="boolean" default="false" />
+    <aura:attribute name="isDescriptionFieldAvailable" type="boolean" default="false" />
+    <aura:attribute name="errorMsg" type="boolean" default="false" />
+    <aura:attribute name="requiredFld" type="string" default="" />
+    <aura:attribute name="requiredFldAPI" type="string" default="" />
+    <aura:attribute name="errorMsg1" type="boolean" default="false" />
+    <aura:attribute name="validationerror" type="string" default="" />
+    <aura:attribute name="currentDate" type="Date" default="" />
+    <aura:attribute name="currentDateTime" type="DateTime" default="" />
+    <aura:attribute name="lstDates" type="list" default="" />
+    <aura:attribute name="lstDateTime" type="list" default="" />
+    <aura:attribute name="applyCss" type="boolean" default="false" />
+    <aura:attribute name="saveType" type="string" default="upsert" />
+
+
+    <aura:attribute name="Attendees" type="list" default="" />
+    <aura:attribute name="currentRecordRA" type="string" default="" />
+    <aura:attribute name="sobjectName" type="string" default="" />
+    <aura:attribute name="OwnerId" type="string" />
+    <aura:attribute name="isPhone" type="Boolean" default="false" />
+    <aura:attribute name="redirectUrl" type="string" />
+    <aura:attribute name="redirectBack" type="Boolean" default="false" />
+    <!--<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>-->
+    <aura:handler name="onSaveSuccess" event="force:recordSaveSuccess" action="{!c.handleSaveSuccess}" />
+    <!-- Added by Shashank for Owner Change Scenario-->
+    <aura:handler name="selectedOwnerEvent" event="c:SelectedOwnerEvent" action="{!c.handleOwnerChange}" />
+    <aura:handler name="updateStartDate" event="c:DateToggleEvent" action="{!c.handledateToggle}" />
+    <aura:handler event="c:panelDestroyEvent" action="{!c.doInit}" />
+
+
+    <!--declare events hendlers-->
+    <aura:handler name="picklistEvent" event="c:PicklistValueEvent" action="{!c.handleComponentEvent}" />
+
+    <aura:registerEvent name="addNewActivity" type="c:AddActivityToTimeline" />
+    <aura:registerEvent name="rfrshTimeline" type="c:RefreshTimeline" />
+    <!--Added by shashank for bug # 00029463-->
+    <aura:handler name="change" value="{!v.pageReference}" action="{!c.refreshCmp}" />
+    <ltng:require scripts="{!$Resource.AALex + '/jquery/jquery-3.3.1.js'}" afterScriptsLoaded="{!c.doInit}" />
+
+    <!-- Start multiple association popup-->
+    <div class="{!if(v.applyCss,'slds-hide','')+if(v.isPhone,' Theme4t','')}" id="parentContainer"
+        ontouchmove="{!c.handleTouchMove}">
+        <aura:if isTrue="{!v.showEditError}">
+            <div class="errorDiv">
+                <div class="slds-m-around--xx-large">
+                    <div role="dialog" class="panel slds-modal slds-fade-in-open">
+                        <div class="modal-container slds-modal__container editErrorPopup">
+                            <!-- ###### MODAL BOX HEADER Part Start From Here ######-->
+                            <div class="modal-header slds-modal__header">
+                                <button class="slds-button slds-modal__close slds-button--icon-inverse"
+                                    title="Close this window" onclick="{!c.closeModal}">
+                                    <lightning:buttonIcon iconName="utility:close" variant="bare-inverse" size="large"
+                                        onclick="{!c.closeModal}" alternativeText="Close this window" />
+                                </button>
+                                <h2 class="slds-text-heading--medium">
+                                    <aura:if isTrue="{!v.saveType == 'upsert'}">
+                                        Edit Event
+                                        <aura:set attribute="else">
+                                            Follow Up
+                                        </aura:set>
+                                    </aura:if>
+                                </h2>
+                            </div>
+                            <!--MODAL BOX BODY Part Start From Here-->
+                            <div class="modal-body scrollable slds-modal__content slds-p-around--medium">
+                                <div class="slds-clearfix slds-card forceDetailPanelDesktop">
+                                    <div class="errorMessage">
+                                        <div class="error strength_3 pOne uiMessage forceMessage" role="alert">
+                                            <div class="uiBlock">
+                                                <div class="bBody">
+                                                    <p class="summary">
+                                                        Looks like there's a problem.</p>
+                                                    <p class="detail">
+                                                        <span class="uiOutputText">
+                                                            You do not have the level of access necessary to perform the
+                                                            operation you requested. Please contact the owner of the
+                                                            record or your administrator if access is necessary.
+                                                            <br />
+                                                        </span>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--###### MODAL BOX Part END Here ######-->
+                    <div class="slds-backdrop slds-backdrop--open"></div>
+                </div>
+            </div>
+            <aura:set attribute="else">
+                <aura:if isTrue="{!!v.isPhone}">
+                    <div class="DESKTOP uiModal--medium uiModal forceModal open active" id="mulPopup"
+                        style="position:absolute">
+                        <div style="height: 300px !important;" id="popupOpenId">
+                            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open"
+                                style="z-index:999999">
+                                <div class="focusguard" id="focusguard-1" tabindex="0"></div>
+                                <div class="{!'modal-container slds-modal__container '+if(v.applyCss,'popupCss','')}"
+                                    id="containerBody" style="position:relative;top:36px;">
+                                    <div style="position: relative;">
+
+                                        <header class="slds-modal__header">
+                                            <aura:if
+                                                isTrue="{!and(or(!equals(v.recordId,''),!equals(v.assignTaskId,'')),equals(v.saveType,'upsert'))}">
+                                                <h2 id="modal-heading-01"
+                                                    class="slds-text-heading_medium slds-hyphenate">
+                                                    Edit {!v.taskDetail.taskInfo.Subject}
+                                                </h2>
+                                                <aura:set attribute="else">
+                                                    <h2 id="modal-heading-01"
+                                                        class="slds-text-heading_medium slds-hyphenate">
+                                                        <aura:if isTrue="{!equals(v.recTypeName,'Master')}">
+                                                            <aura:if isTrue="{!v.saveType == 'upsert'}">
+                                                                {!v.label}
+                                                                <aura:set attribute="else">
+                                                                    Follow Up
+                                                                </aura:set>
+                                                            </aura:if>
+                                                            <aura:set attribute="else">
+                                                                <aura:if isTrue="{!v.saveType == 'upsert'}">
+                                                                    {!v.label} {!v.recTypeName}  <!-- BugID-00028166, Fixed by Anirudh in AA v3.0 on 11-02-2021  -->
+                                                                    <aura:set attribute="else">
+                                                                        Follow Up
+                                                                    </aura:set>
+                                                                </aura:if>
+                                                            </aura:set>
+                                                        </aura:if>
+                                                    </h2>
+                                                </aura:set>
+                                            </aura:if>
+                                            <button id="firstInput" tabindex="0"
+                                                class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                                title="Close this window" onclick="{!c.closePopup}">
+                                                <lightning:icon variant="inverse" iconName="utility:close"
+                                                    size="small" />
+                                                <span class="slds-assistive-text">Close</span>
+                                            </button>
+                                        </header>
+                                        <div class="slds-modal__content modal_container_box" id="modal-content-id-1">
+                                            <aura:if isTrue="{!or(v.errorMsg,v.errorMsg1)}">
+                                                <div class="pageLevelErrors" tabindex="-1">
+                                                    <div class="desktop forcePageError">
+                                                        <div class="genericNotification">
+                                                            <span class="genericError uiOutputText">Review the errors on
+                                                                this page.</span>
+                                                        </div>
+                                                        <ul class="errorsList">
+                                                            <aura:if isTrue="{!v.errorMsg}">
+                                                                <li>These required fields must be completed:
+                                                                    {!v.requiredFld}</li>
+                                                                <aura:set attribute="else">
+                                                                    <li>{!v.validationerror}</li>
+                                                                </aura:set>
+                                                            </aura:if>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </aura:if>
+
+                                            <!-- Show page layout inside of the task-->
+                                            <div class="mainDiv">
+                                                <a id="dummyInput"></a>
+                                                {!v.body}
+                                            </div>
+                                            <br></br>
+                                            <aura:if isTrue="{!v.taskDetail.isStnTask}">
+                                                <force:recordEdit aura:id="stnEdit" recordId="{!v.recordId}" />
+                                            </aura:if>
+
+                                            <!-- Dummy Component to maintain the sequence-->
+                                            <c:DynamicPicklist fieldName="test" class="demoCls" />
+                                            <c:DateToggleComponent aura:id="test" class="demoCls" />
+                                            <c:CustomLookup class="demoCls" objectAPIName="dummyobj" />
+                                            <lightning:input class="demoCls" label="Name" name="myname" />
+                                            <c:CustomMultipleLookup class="demoCls" aura:id="test" />
+                                            <lightning:textarea name="myText" maxlength="32000" label="Your Name"
+                                                class="demoCls" />
+                                        </div>
+                                        <footer class="slds-modal__footer">
+                                            <lightning:button label="Cancel" title="Cancel"
+                                                onclick="{! c.closePopup }" />
+                                            <lightning:button variant="brand" label="Save" title="Save"
+                                                onclick="{! c.savePopup }" />
+
+                                            <div class="focusguard" id="focusguard-2" tabindex="0"></div>
+                                        </footer>
+                                    </div>
+                                </div>
+                            </section>
+                            <div class="{!'slds-backdrop slds-backdrop_open '+if(v.applyCss,'backdropCss','')}"></div>
+                        </div>
+                    </div>
+                    <aura:set attribute="else">
+
+                        <div class="taskDiv mobileContent slds-card">
+                            <div class="slds-grid slds-wrap slds-p-top_xx-small slds-p-bottom_xx-small"
+                                style="text-align:center;border-bottom:2px solid rgb(221,219,218)!important;">
+                                <div class="slds-col slds-size_2-of-12">
+                                    <a onclick="{!c.closePopup}" href="javascript:void(0)" title="Cancel"
+                                        style="font-size: 17px;">Cancel</a>
+                                    <!-- <lightning:button variant="base" label="Cancel" title="Cancel"
+                                        onclick="{! c.closePopup }" /> -->
+                                </div>
+                                <div class="slds-col slds-size_8-of-12">
+                                    <aura:if
+                                        isTrue="{!and(or(!equals(v.recordId,''),!equals(v.assignTaskId,'')),equals(v.saveType,'upsert'))}">
+                                        <span id="modal-heading-01"
+                                            class="slds-p-left_medium slds-p-right_medium slds-hyphenate">
+                                            Edit {!v.taskDetail.taskInfo.Subject}
+                                        </span>
+                                        <aura:set attribute="else">
+                                            <span id="modal-heading-01" class="slds-hyphenate">
+                                                <aura:if isTrue="{!equals(v.recTypeName,'Master')}">
+                                                    <aura:if isTrue="{!v.saveType == 'upsert'}">
+                                                        {!v.label}
+                                                        <aura:set attribute="else">
+                                                            Follow Up
+                                                        </aura:set>
+                                                    </aura:if>
+                                                    <aura:set attribute="else">
+                                                        <aura:if isTrue="{!v.saveType == 'upsert'}">
+                                                            {!v.label}: {!v.recTypeName}
+                                                            <aura:set attribute="else">
+                                                                Follow Up
+                                                            </aura:set>
+                                                        </aura:if>
+
+                                                    </aura:set>
+                                                </aura:if>
+                                            </span>
+                                        </aura:set>
+                                    </aura:if>
+                                </div>
+                                <div class="slds-col slds-size_2-of-12">
+                                    <a onclick="{!c.savePopup}" href="javascript:void(0)" title="Save"
+                                        style="font-size: 17px;" class="saveButtonClass">Save</a>
+                                    <!-- <lightning:button variant="base" label="Save" title="Save" class="saveButtonClass"
+                                        onclick="{! c.savePopup }" /> -->
+                                </div>
+                            </div>
+                            <div class="slds-card__body" style="margin-top:0;" id="modal-content-id-1">
+                                <aura:if isTrue="{!or(v.errorMsg,v.errorMsg1)}">
+                                    <div class="pageLevelErrors" tabindex="-1">
+                                        <div class="desktop forcePageError">
+                                            <div class="genericNotification">
+                                                <span class="genericError uiOutputText">Review the errors on this
+                                                    page.</span>
+                                            </div>
+                                            <ul class="errorsList">
+                                                <aura:if isTrue="{!v.errorMsg}">
+                                                    <li>These required fields must be completed: {!v.requiredFld}</li>
+                                                    <aura:set attribute="else">
+                                                        <li>{!v.validationerror}</li>
+                                                    </aura:set>
+                                                </aura:if>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </aura:if>
+
+                                <!-- Show page layout inside of the task-->
+                                <aura:if isTrue="{!!v.taskDetail.isStnTask}">
+                                    <div class="mainDiv">
+                                        <a id="dummyInput"></a>
+                                        {!v.body}
+                                    </div>
+                                    <br></br>
+                                </aura:if>
+                                <!-- standard Task Component-->
+                                <aura:if isTrue="{!v.taskDetail.isStnTask}">
+                                    <force:recordEdit aura:id="stnEdit" recordId="{!v.recordId}" />
+                                </aura:if>
+                                <!-- Dummy Component to maintain the sequence-->
+                                <c:DynamicPicklist fieldName="test" class="demoCls" />
+                                <c:DateToggleComponent aura:id="test" class="demoCls" />
+                                <c:CustomLookup class="demoCls" objectAPIName="dummyobj" />
+                                <lightning:input class="demoCls" label="Name" name="myname" />
+                                <c:CustomMultipleLookup class="demoCls" aura:id="test" />
+                                <lightning:textarea name="myText" maxlength="32000" label="Your Name" class="demoCls" />
+                            </div>
+                        </div>
+                    </aura:set>
+                </aura:if>
+            </aura:set>
+        </aura:if>
+        <lightning:spinner variant="brand" size="medium" aura:id="mySpinner" class="spinnerCls" />
+    </div>
+</aura:component>

@@ -1,0 +1,62 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Blackstone Green Tower Fund",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Blackstone Real Estate",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Deal In Market",
+      "description":"Blackstone's venture focuses on sustainable housing, integrating solar and wind energy in urban environments.",
+      "lognote":"Log Notes",
+      "interactiondateType":"03/30/2023 "
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"CBRE Sustainable Estates I",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"CBRE Global Investors",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"CA Executed",
+      "description":"Emphasizing eco-friendly materials and energy conservation, CBRE showcases its commitment to greener urban living.",
+      "lognote":"Log Notes",
+      "interactiondateType":"02/10/2023 "
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Tishman Clean Energy Realty",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Tishman Speyer",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Diligence",
+      "description":"Noteworthy is Tishman's approach to embed renewable power sources, notably geothermal, into its residential projects.",
+      "lognote":"Log Notes",
+      "interactiondateType":"11/15/2022 "
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Brookfield GreenSpace Portfolio",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Brookfield Asset Management",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Bid Submitted",
+      "description":"With a focus on large-scale solar installations and efficient design, Brookfield's commercial spaces are turning greener.",
+      "lognote":"Log Notes",
+      "interactiondateType":"04/10/2022 "
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Hines Solar Ventures",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Hines",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Closed",
+      "description":"Hines leverages solar and wind energy for mixed-use projects, significantly reducing the carbon footprint.",
+      "lognote":"Log Notes",
+      "interactiondateType":"01/04/2022"
+   }
+]

@@ -1,0 +1,59 @@
+.Left_bgcolor {background: #587983 !important; box-shadow: inset #4f6e77 -10px 0px 5px -5px; border-right:none; }       
+#LeftMenuSection {background: none !important; box-shadow:none !important; }
+#LeftMenuSection a {color: #16325c !important; border-bottom: #4f6e77 1px solid;}
+.selected {background:#f4f6f9 !important; color: #16325c !important}
+.fancybox_background {background:#97a3ad !important; position:fixed !important;}
+/*CSS for specific this page only and its for select piclist*/
+.slds-form-element {margin:10px 0 !important;}
+/*.slds td, .slds th {
+padding: 5px 0;
+}*/
+.slds .slds-select_container .slds-select {font-size:14px;}
+.td1 {
+	font-weight: normal;
+	padding-right: 0px !important;
+	text-align: right;
+	position: relative;
+	word-break: break-all;
+}
+
+.td2 {
+	display: inline;
+	vertical-align: middle;
+	font-size: .875rem !important;
+	color: #54698d;
+}
+table.TopBottomSpace td {padding-top:8px !important;}
+
+/* THIS CSS USE SOLVE THOSE ERROR WHICH OCCUR AFTER USE APEX CODE*/
+.slds .slds-select {height:34px !important;}
+.slds .slds-page-header {
+	padding: 24px 15px 12px !important;
+}
+ 
+::-webkit-input-placeholder { color:#16325c !important; }
+::-moz-placeholder { color:#16325c !important; opacity: 1;  } /* firefox 19+ */
+:-ms-input-placeholder { color:#16325c !important; } /* ie */
+input:-moz-placeholder { color:#16325c !important; opacity: 1;  }
+
+#LeftMenuSection ul li a:focus{
+	outline:0 !important;
+}
+.slds-select_container select {padding-right:22px !important;}
+.popupLayoutHeading {padding: 12px 16px; /*background: #dbe7ea ; color:#5c7d87 !important*/ color:#fff !important; background: rgba(92, 125, 135, 0.6) !important}
+.popupLayoutHeading_Top {background: #fff !important;}
+.popupLayoutHeading_Top .title {color:#5c7d87 !important}
+
+body #AppBodyHeader .phHeaderCustomLogo {line-height: 0 !important;}
+.mbrMenuItems {line-height:normal !important;}   
+#temp {background:#fcb141 !important; border-radius: 0px;}
+
+#LeftMenuSection ul li a {color:#e9f0f2 !important; box-shadow: inset #4f6e77 -10px 0px 5px -5px; text-shadow:#666 1px 1px 0;}
+#LeftMenuSection ul a:hover { background:#5f7e88;  color:#fcb141 !important;}
+#LeftMenuSection ul a:active { background:#65858f; color:#fcb141 !important;  }
+#LeftMenuSection ul a.selected { color:#fcb141 !important;  text-shadow:#666 1px 1px 0; background:#65858f !important; box-shadow:inset #4f6e77 -10px 0px 5px -5px; }
+.selected {
+		background: #73929c !important;
+		color:#fcb141 !important;
+	}
+.slds-text-heading--small {color:#5c7d87 !important}

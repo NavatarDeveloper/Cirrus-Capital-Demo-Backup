@@ -1,0 +1,32 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Blackstone Group – Next-Gen Technology Fund",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"Emily Carter, a prominent fund manager at Blackstone, is at the helm of the upcoming Future Tech Fund, set to launch in 2025. This fund aims to capitalize on next-generation technologies, including AI, quantum computing, and biotech innovations. During the presentation, Carter outlined the fund's strategy to partner with cutting-edge tech startups and established companies driving technological advancements. She emphasized Blackstone's commitment to leading the digital transformation across industries, leveraging the firm's extensive network and resources to foster innovation and drive significant returns for investors.",
+      "date":"01/12/2023",
+      "tags":"Future Tech Fund, Blackstone, 2025 Investments, Technology",
+	  "rowID":1
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Apollo Global – Sustainable Infrastructure Fund",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"Mark Liu, a visionary fund manager at Apollo Global, is preparing to launch the Sustainable Infrastructure Fund in 2025. The fund focuses on investments in renewable energy, green transportation, and sustainable water and waste management systems. Liu's presentation highlighted Apollo's approach to identifying infrastructure projects with long-term environmental and economic benefits. The fund aims to meet the growing demand for sustainable solutions while offering stable returns to investors, aligning financial goals with positive environmental impact.",
+      "date":"20/11/2023",
+      "tags":"Sustainable Infrastructure Fund, Apollo Global, 2025 Investments, ESG",
+	  "rowID":2
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"KKR – Global Healthcare Opportunities Fund",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"Sarah Kim, leading the charge at KKR, introduces the Global Healthcare Opportunities Fund, targeting a 2025 launch. This fund is dedicated to investing in healthcare innovation, including telemedicine, personalized medicine, and healthcare IT solutions. Kim’s presentation showcased KKR’s strategy to leverage global trends and demographic shifts, aiming to invest in companies and technologies that are redefining patient care and healthcare delivery. The fund seeks to not only generate superior returns but also contribute to the advancement of global healthcare standards.",
+      "date":"15/10/2023",
+      "tags":"Global Healthcare Opportunities Fund, KKR, 2025 Investments, Healthcare Innovation",
+	  "rowID":3
+   }
+]

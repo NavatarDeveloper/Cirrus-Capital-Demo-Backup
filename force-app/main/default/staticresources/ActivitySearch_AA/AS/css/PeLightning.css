@@ -1,0 +1,210 @@
+@charset "utf-8";
+/* CSS Document */
+
+body { /*line-height:22px;*/ }
+#temp { min-width: 1024px; width:auto; min-height:500px; height: auto; margin: 0; padding: 0; padding-bottom:10px; background:#f2f5fa; font-size:14px; line-height:20px; letter-spacing: 0.1px; border-radius:6px; }
+.cl { clear:both; }
+.float_l { float:left; }
+.float_r { float:right; }
+#temp ul, li, h1, h2, h3, h4, h5, h6, p { margin:0; padding:0; list-style:none; }
+
+#temp a { cursor:pointer; }
+#temp a.btn_white { display:inline-block; background:#FFFFFF; border:#e2e6ef 1px solid; padding:6px 16px; border-radius:5px; cursor:pointer; text-decoration:none !important;  }
+#temp a.btn_blue { display:inline-block; /*background:#00a1e0; border:#018ac0 1px solid;*/ background:#213f6c; /*border:#031229 1px solid;*/ color:#fff !important; padding:6px 16px; border-radius:5px; cursor:pointer; text-decoration:none !important;  }
+#temp a.btn_blue:hover { background:#16325c; }
+
+#temp input.btn_white { display:inline-block; background:#FFFFFF; border:#e2e6ef 1px solid; padding:6px 16px; border-radius:5px; cursor:pointer; text-decoration:none !important;  line-height:0; font-weight:normal; }
+#temp input.btn_blue { display:inline-block; /*background:#00a1e0; border:#018ac0 1px solid;*/ background:#213f6c; border:none; color:#fff !important; padding:6px 16px; border-radius:5px; cursor:pointer; text-decoration:none !important; line-height:0; font-weight:normal; }
+#temp input.btn_blue:hover { background:#16325c; }
+
+#temp .btn_active {opacity:1;}
+#temp .btn_deactive {opacity:0.3;}
+ 
+
+ 
+ 
+ 
+ 
+ /*for close button
+ .close_white_60{position:absolute; right:0; top:-41px;}
+  .close_white_60 a img{width:34px; height:34px; cursor:pointer;}
+  .close_white_60 a img:hover{border:none !important; opacity:0.8; outline:none !important; background:none !important}*/
+		  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+select.icon_1 { background:url(https://na30.salesforce.com/img/icon/sun24.png) top 5px left 5px #fff no-repeat; padding: 7px 7px 7px 28px !important; }
+select.icon_1 option { background:url(https://na30.salesforce.com/img/icon/sun24.png) top 5px left 5px #fff no-repeat; padding: 7px 7px 7px 32px !important; }
+select.icon_2 { background:url(https://na30.salesforce.com/img/sprites/master.png) top -356px left 5px #fff no-repeat; padding: 7px 7px 7px 28px !important; }
+select.icon_2 option { background:url(https://na30.salesforce.com/img/sprites/master.png) top -356px left 5px #fff no-repeat; padding: 7px 7px 7px 32px !important; }
+select.icon_3 { background:url(https://na30.salesforce.com/img/sprites/master.png) top -356px left 5px #fff no-repeat; padding: 7px 7px 7px 28px !important; }
+select.icon_3 option { background:url(https://na30.salesforce.com/img/sprites/master.png) top -356px left 5px #fff no-repeat; padding: 7px 7px 7px 32px !important; }
+select.icon_4 { background:url(https://na30.salesforce.com/img/icon/custom51_100/buildingBlock24.png) top 5px left 5px #fff no-repeat; padding: 7px 7px 7px 28px !important; }
+select.icon_4 option { background:url(https://na30.salesforce.com/img/icon/custom51_100/buildingBlock24.png) top 5px left 5px #fff no-repeat; padding: 7px 7px 7px 32px !important; }
+select.icon_5 { background:url(https://na30.salesforce.com/img/icon/desk24.png) top 5px left 5px #fff no-repeat; padding: 7px 7px 7px 28px !important; }
+select.icon_5 option { background:url(https://na30.salesforce.com/img/icon/desk24.png) top 5px left 5px #fff no-repeat; padding: 7px 7px 7px 32px !important; }
+
+/*.btn_icon_delete { cursor:pointer; background:url(https://cdn1.iconfinder.com/data/icons/linecon/512/cross-16.png) no-repeat; padding:1px 8px; opacity:1 }
+.btn_icon_add { cursor:pointer; background:url(https://cdn4.iconfinder.com/data/icons/linecon/512/add-16.png) no-repeat; padding:1px 8px; opacity:1 }*/
+.btn_icon_delete { cursor:pointer; background:url(../images/cross-16.png) no-repeat; padding:1px 8px; opacity:1 }
+.btn_icon_add { cursor:pointer; background:url(../images/add-16.png) no-repeat; padding:1px 8px; opacity:1 }
+.btn_icon_delete:hover { opacity:1 }
+.btn_icon_add:hover { opacity:1 }
+
+.icon_heading { width:50px; height:50px; background:#fff; border:#eee 1px solid;text-align:center;vertical-align:middle; border-radius:5px; line-height:46px; color:#FFFFFF; font-weight:bold; font-size:50px; }
+/*.icon_heading { width:50px; height:50px; background:#ef6e64;border:#ee564a 1px solid;text-align:center;vertical-align:middle; border-radius:5px; line-height:46px; color:#FFFFFF; font-weight:bold; font-size:50px; }
+.icon_left_menu { width:20px; height:20px; background:#ef6e64;border:#ee564a 1px solid;text-align:center;vertical-align:middle; border-radius:2px; line-height:18px; color:#FFFFFF; font-weight:normal; font-size:18px; position:relative; top:14px; margin-right:7px; }
+.icon_left_menu.skyblue { background:#00a1e0;border:#018ac0 1px solid; }
+.icon_left_menu.green { background:#00c417;border:#019712 1px solid; }
+.icon_left_menu.yellow { background:#e6e304;border:#bebc01 1px solid; }
+.icon_left_menu.red { background:#e40808;border:#b80404 1px solid; }
+.icon_left_menu.purple { background:#b620ee;border:#8f0bc0 1px solid; }*/
+
+/*#LeftMenuSection { width:16%; min-height:auto; max-height:2000px; background:#16325c; color:#FFFFFF; box-shadow:inset #031229 -10px 0px 5px -5px; }*/
+.Left_bgcolor {background:#16325c; color:#FFFFFF; box-shadow:inset #031229 -10px 0px 5px -5px;}
+#LeftMenuSection { width:100%; min-height:auto; max-height:2000px; background:#16325c; color:#FFFFFF; box-shadow:inset #031229 -10px 0px 5px -5px; }
+#LeftMenuSection a { color:#FFFFFF; cursor:pointer; text-decoration:none; width:auto; display:block; border-bottom:#122c53 1px solid; margin:0; line-height:50px; padding:0 15px; font-size: 15px; }
+#LeftMenuSection ul li { margin:0; }
+#LeftMenuSection ul a:hover { background:#f2f5fa; color:#16325c; }
+/*#LeftMenuSection ul a:active { background:#add79c; color:#fff; }*/
+#LeftMenuSection ul a.selected { background:#f2f5fa; color:#16325c; }
+/*#LeftMenuSection ul a.selected:active { background:#add79c; color:#fff; }*/
+
+/*#RightMenuContentSection { width:84%; min-height:500px; }*/
+#RightMenuContentSection { width:100%; min-height:500px; }
+
+#MainContentSection { width:100%; min-height:300px; }
+
+.ContentStart { width:auto; margin:0px; }
+
+.heading_section { border-bottom:#e2e6ef 1px solid; background:#f7f9fb; padding:15px; color:#5d7193; position:relative; border-top-left-radius:6px; border-top-right-radius:6px; }
+
+.heading_section span { font-size:16px; color:#5d7193; }
+.heading_section .icon_heading { margin-right:15px; }
+.heading_section h1 { line-height: 24px; }
+.heading_section p { margin-top:5px;}
+.heading_section .btn_white { position:absolute; right: 15px; top:15px;}
+
+.ContentBox { background:#FFFFFF; border:#e2e6ef 1px solid; margin:10px 15px; padding:14px !important; border-radius:5px; position:relative; }
+/*.ContentBox:hover { border:#c7cedf 1px solid; }*/
+.ContentBox h2 { border-bottom:#eff2f7 1px solid; padding-bottom:10px !important; float:left; width:100%; }
+/*.ContentBox .table { margin-top:50px; }*/
+
+.table { line-height:26px; position: relative; }
+.table .td1 { font-weight:normal; padding-right:10px; color:#5d7193; text-align:right; position: relative;   }
+.table .td2 { font-weight:normal; /*color:#5d7193;*/ text-align:left; padding-left:0px; position: relative;  }
+
+.icon_move_up {background:url(https://cdn3.iconfinder.com/data/icons/faticons/32/arrow-up-01-20.png) no-repeat; padding:10px; position: absolute;top: 7px; right:5px; opacity:0.1; cursor:pointer; }
+.icon_move_down {background:url(https://cdn3.iconfinder.com/data/icons/faticons/32/arrow-down-01-20.png) no-repeat; padding:10px; position: absolute;top: 19px; right:5px; opacity:0.1; cursor:pointer; }
+.icon_move_up:hover { opacity:0.5; }
+.icon_move_down:hover { opacity:0.5; }
+.icon_i { opacity:0.6; }
+.icon_i:hover { opacity:1; }
+
+.Popup { min-width:300px; width:auto; min-height:100px; height:auto; background:#fff; padding-bottom:25px; box-shadow: 0 8px 10px -5px rgba(0,0,0,.14),0 16px 24px 2px rgba(0,0,0,.098),0 6px 30px 5px rgba(0,0,0,.084); border-radius:5px; }
+.Popup .heading_section { padding:15px; }
+.Popup .heading_section h1 { font-size:24px !important; line-height:24px; }
+.Popup .PopupContentStart { margin:15px; font-size:14px;   cursor:auto; }
+.Popup .btns_section { text-align:center; margin-top:10px; }
+.Popup_window_bg { background-color: #ff0000; opacity: .48; position:fixed;top: 0;bottom: 0;left: 0;right: 0; z-index:998; }
+.fancybox_background {opacity:0.8 !important;}
+.Popup.Medium { width:600px; }
+.Popup.Large { width:900px; }
+
+
+
+
+.datePicker { line-height:auto !important; width:20em; padding: 10px 0px 3px; background: #fff; box-shadow: #ccc 0px 2px 8px; border:none; }
+.datePicker select { width: auto;padding: 2px;height: auto;}
+.datePicker .dateBar img {position: relative;top: 4px;}
+.datePicker .calDays .todayDate {border-radius: 4px;}
+
+.error { margin:0px 15px 0 15px !important; padding: 0px !important; }
+.success { margin:0px 15px 0 15px !important; padding: 0px !important; }
+
+.apexDefaultPageBlock { background: none !important; border: none !important; }
+
+
+/* Search Section Final*/
+
+ .select-editable select {background:url(../images/lightning-dropdown.png) no-repeat;}
+
+.SearchSectionFinal { width:auto; height:25px; }
+.SearchSectionFinal .input_txt_box { width:200px; height:auto; padding:0 34px 0 10px; border:#ddd 1px solid; float:left; /*box-shadow:inset 0px 1px 5px #e5e5e5; */background-position:0 -1px; border-radius:3px; -moz-border-radius:3px; -webkit-border-radius:3px; position:relative; }
+.SearchSectionFinal .input_txt_box a.icon_clear_search { padding:10px 10px 9px 9px; background:url(../images/Clear-Icon.png) no-repeat; cursor:pointer; position:absolute; top:5px; right:6px; }
+.SearchSectionFinal .input_txt_box a.icon_clear_search_active { padding:10px 10px 9px 9px; background:url(../images/icon_cross_active.png) no-repeat; cursor:pointer; position:absolute; top:5px; right:6px; }
+.SearchSectionFinal .input_txt_box .input_txt_search { width:100%; padding:0px; margin:0; margin-right:30px; border:none; }
+.SearchSectionFinal a.icon_btn_search { padding:9px; background:url(../images/btn_search.png) no-repeat; cursor:pointer; float:left; position:relative; top:8px; left:5px; }
+
+.pagination { width:auto; height:30px; /*height:24px; border:#e5e5e5 1px solid;*/ background: #fcfdfe url(../images/heading-box-bg-gradient.jpg) top left repeat-x; /*background: #fff url(../images/heading-box-bg.gif) bottom left repeat-x;*/ padding:0 6px 0px 7px; /*border-radius:5px; -moz-border-radius:5px; -webkit-border-radius:5px;*/ border-bottom-left-radius:0px; border-bottom-right-radius:0px; position:relative; line-height:28px; }
+.pagination .head { float:left; font-weight:normal; color:#0d6b99; font-size:14px; font-family:Century Gothic; }
+.pagination .head img { margin-left:2px; }
+.pagination .center { position:absolute; right:44%; width:180px; }
+.pagination .page_no { background: #fff url(../images/bg-page-no.png) top left repeat-x; padding:2px 2px; border:#b8dff3 1px solid; border-radius:3px; -moz-border-radius:3px; -webkit-border-radius:3px; }
+.pagination .page_no input	{width: 30px;font-size: 100%;border: medium none;padding: 0px;height: auto;text-align: center;}
+.pagination .center img { float:left; margin:4px 5px; /*margin-top: 16px;*/ margin-top: 12px; }
+.pagination .center img.Previus_img { position:relative; bottom:6px;  }
+.pagination .center img.Next_img { position:relative; bottom:6px;  }
+.pagination .center img.left:active { position:relative; right:1px; }
+.pagination .center img.right:active { position:relative; left:1px; }
+.pagination .icons { float:right; position:relative; top:2px; font-size:12px; }
+.pagination .icons img { margin-left:5px; }
+.pagination select { min-width:200px; position:relative; top:8px; left:5px; }
+
+
+
+
+/* for Salesforce Styling 
+.bPageHeader { background: #fff; padding: 20px 0 0 0; }
+.bPageHeader #phHeaderLogoImage { position: relative; left: 15px;}
+.bPageHeader .zen .zen-headerBottom {background:none; border-radius:none !important; }
+.bPageHeader .zen .zen-tabMenu > li { height: 40px; line-height: 40px; }
+
+.bodyDiv { margin-top: 20px; border: none; }
+.bodyDiv .noSidebarCell, .sidebarCell .fixed {padding:0;}
+.bodyDiv .outerNoSidebar { padding:0; }*/
+
+/*.bPageHeader .zen .zen-headerBottom { border-radius:5px !important; }
+.bPageHeader .zen .zen-tabMenu > li { height: 46px; line-height: 46px;  font-family: 'Ubuntu Condensed', sans-serif; padding: 0 9px !important;}
+.bPageHeader .zen .zen-tabMenu > li a { font-size: 1.37em; font-weight: normal;}
+.bPageHeader .zen .zen-moreTabs b { top: 21px; }
+.bPageHeader #tsidButton, #helpNavButton, #notificationsNavButton, #userNavButton {height: 28px;line-height: 28px; border-radius: 4px;}
+
+.bodyDiv { margin-top: 10px; border: none; border-radius:5px !important;  }
+.bodyDiv .noSidebarCell, .sidebarCell .fixed {padding:0;}
+.bodyDiv .outerNoSidebar { padding:0; }*/
+
+/*Create CSS by Raju 29-02-2016*/
+.checkboxInput {height:auto !important;}
+.disable_txt {color:#ddd;}
+.padding_left_18px {padding-left:18px !important;}
+input.delete2 { border:none; cursor:pointer; padding:0px 1px 4px 18px; background: url(../images/cross-16.png) no-repeat; background-position:0 0px; position:relative; left:1px; top:1.5px; }
+input.delete2A { border:none; cursor:pointer; padding:0px 1px 4px 18px; background: url(../images/cross-16.png) no-repeat; background-position:0 0px; position:relative; left:3px; top:6px; }
+input.delete2_deactive { border:none; cursor:pointer; padding:0px 1px 4px 18px; background: url(../images/icon_cross_search.png) no-repeat; background-position:0 0px; position:relative; left:1px; top:-1px; }
+.icon_edit_pencil {background:url(../images/icon_edit_pen_16x16.png) no-repeat; background-position:1px 7px; padding:9px;}
+
+.icon_3 { background:url(https://na30.salesforce.com/img/sprites/master.png) top -358px left 4px #fff no-repeat; padding: 1px 8px 0px 32px !important; }
+.icon_3 option { background:url(https://na30.salesforce.com/img/sprites/master.png) top -356px left 5px #fff no-repeat; padding: 7px 7px 7px 32px !important; }
+.table  tr td h2 { background:#f7f9fb;padding:4px 0 !important;border-radius:5px; }
+.icon_3a option { background:url(https://na30.salesforce.com/img/sprites/master.png) top -359px left 4px #fff no-repeat; padding: 1px 8px 0px 32px !important; }
+.icon_3Light { background:url(../images/icon_folder.png) 6px #fff no-repeat; padding: 1px 8px 0px 32px !important; }
+
+table.tableData td {height:27px !important; padding-left:3px;}
+table.tableData tr.bgBlueColr {background:#f9fcfd;}	
+table.tableData tr.bgHeader {background:#f5f6f8; }
+table.tableData tr.bgHeader td {height:31px !important; border-left:1px solid #fff;}
+table.tableData tr.bgBlueColr:hover {background:#e9f2f7;}
+
+.SearchSectionFinal .input_txt_box {  border: #c7cede 1px solid;  height:auto;  background-position:0 -1px; border-radius:3px; -moz-border-radius:3px; -webkit-border-radius:3px; position:relative; }
+.SearchSectionFinal .input_txt_box a.icon_clear_search_active { padding:10px 10px 9px 9px; background:url(https://cdn0.iconfinder.com/data/icons/slim-square-icons-basics/100/basics-22-16.png); cursor:pointer; position:absolute; top:7px; right:6px; }
+.SearchSectionFinal .input_txt_box .input_txt_search {padding-left:20px;  }
+

@@ -1,0 +1,452 @@
+<template>
+    <!--Start Modal-->
+    <template if:true={isDealRecord}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="width:30rem;">
+                <lightning-icon variant="inverse" size="small" icon-name="utility:close" alternative-text="close!"
+                    title="Close" class="slds-text-align_right slds-m-bottom_small slds-text-link_reset"
+                    onclick={closeDealCreateRecord}></lightning-icon>
+                <div class="slds-modal__header">
+                    <h1 class="slds-modal__title slds-hyphenate">New Fund</h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium ">
+                    <lightning-layout class="slds-m-bottom_x-small">
+                        <lightning-layout-item size="12">
+                            <h2><b>Enter Fund Name</b></h2>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <lightning-layout>
+                        <lightning-layout-item size="12">
+                            <lightning-input type="text" label="Fund Name" required placeholder="Fund Name">
+                            </lightning-input>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                    <!--<lightning-layout>
+                        <lightning-layout-item size="12">
+                            <lightning-input name="enter-search" label="Company Name" type="search"></lightning-input>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                    <lightning-layout>
+                        <lightning-layout-item size="12">
+                            <lightning-combobox name="progress" label="Record Type" value={value}
+                                placeholder="Select an Option" options={recordOptions}></lightning-combobox>
+                        </lightning-layout-item>
+                    </lightning-layout>-->
+
+
+                    <lightning-layout class="main-Container slds-m-top_small">
+                        <lightning-layout-item size="12">
+                            <div class="slds-section slds-is-open slds-m-vertical_none">
+                                <button aria-controls="expando-unique-id" aria-expanded="true"
+                                    class="slds-button expandablebtn" onclick={isExpandadvance}>
+                                    <lightning-icon icon-name="utility:chevronright" size="xx-small"
+                                        alternative-text="Advanced" title="Advanced"
+                                        class="slds-m-right_xx-small hovLink" if:true={isCollapse}></lightning-icon>
+                                    <lightning-icon icon-name="utility:chevrondown" size="xx-small"
+                                        alternative-text="Advanced" title="Advanced"
+                                        class="slds-m-right_xx-small hovLink" if:true={isExpand}></lightning-icon>
+                                    <span class="slds-truncate" title="Advanced" style="font-size:14px;">Advanced</span>
+                                </button>
+                                <div class="slds-section__content slds-p-horizontal_small"
+                                    if:true={isExpandCollapseBox}>
+                                    <lightning-layout>
+                                        <lightning-layout-item size="12">
+                                            <div class="slds-border_left slds-border_right slds-border_top">
+                                                <lightning-datatable key-field="id" data={dataCatogry}
+                                                    resize-column-disabled="true" columns={columnsCatogry}
+                                                    selected-rows={selectedRows} onrowselection={getSelectedRec}>
+                                                </lightning-datatable>
+                                            </div>
+                                            <!-- <lightning-input class="slds-text-align_right slds-m-top_x-small"
+                                                type="checkbox" label="Include all contacts for each firm"
+                                                name="input1"></lightning-input> -->
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel" title="Cancel"
+                        onclick={closeDealCreateRecord}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handelCreate} title="Create">Create</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!--End Modal-->
+
+    <!--Start Modal-->
+    <template if:true={isAddToDeal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="width:30rem;">
+                <lightning-icon variant="inverse" size="small" icon-name="utility:close" alternative-text="close!"
+                    title="Close" class="slds-text-align_right slds-m-bottom_small slds-text-link_reset"
+                    onclick={closeAddToDeal}></lightning-icon>
+                <div class="slds-modal__header">
+                    <h1 class="slds-modal__title slds-hyphenate">Add To Fund</h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-layout>
+                        <lightning-layout-item size="12">
+                            <lightning-input name="enter-search" label="Fund" type="search" placeholder="Search">
+                            </lightning-input>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <lightning-layout class="main-Container slds-m-top_small">
+                        <lightning-layout-item size="12">
+                            <div class="slds-section slds-is-open">
+                                <button aria-controls="expando-unique-id" aria-expanded="true"
+                                    class="slds-button expandablebtn" onclick={isExpandadvance}>
+                                    <lightning-icon icon-name="utility:chevronright" size="xx-small"
+                                        alternative-text="Advanced" title="Advanced"
+                                        class="slds-m-right_xx-small hovLink" if:true={isCollapse}></lightning-icon>
+                                    <lightning-icon icon-name="utility:chevrondown" size="xx-small"
+                                        alternative-text="Advanced" title="Advanced"
+                                        class="slds-m-right_xx-small hovLink" if:true={isExpand}></lightning-icon>
+                                    <span class="slds-truncate" title="Advanced" style="font-size:14px;">Advanced</span>
+                                </button>
+                                <div class="slds-section__content slds-p-horizontal_small"
+                                    if:true={isExpandCollapseBox}>
+                                    <lightning-layout>
+                                        <lightning-layout-item size="12">
+                                            <div class="slds-border_left slds-border_right slds-border_top">
+                                                <lightning-datatable key-field="id" data={dataCatogry}
+                                                    resize-column-disabled="true" columns={columnsCatogry}
+                                                    selected-rows={selectedRows} onrowselection={getSelectedRec}>
+                                                </lightning-datatable>
+                                            </div>
+                                            <!-- <lightning-input class="slds-text-align_right slds-m-top_x-small"
+                                                type="checkbox" label="Include all contacts for each firm"
+                                                name="input1"></lightning-input> -->
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel"
+                        onclick={closeAddToDeal}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handelCreate}>Save</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!--End Modal-->
+
+    <!--Start Modal-->
+    <template if:true={isConfirm}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="width:15rem;">
+                <lightning-icon variant="inverse" size="small" icon-name="utility:close" alternative-text="close!"
+                    title="Close" class="slds-text-align_right slds-m-bottom_small slds-text-link_reset"
+                    onclick={closeCreate}></lightning-icon>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-layout>
+                        <lightning-layout-item size="12">
+                            <!-- <lightning-input type="text" label="Theme" placeholder="Enter Name"></lightning-input> -->
+
+                            <div class="slds-align_absolute-center slds-text-body_regular">
+
+                                Do You want to Add Contacts?
+
+
+                            </div>
+
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel" title="No"
+                        onclick={handleNo}>No</button>
+                    <button class="slds-button slds-button_brand" onclick={handleYes} title="Yes">Yes</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!--End Modal-->
+
+    <!--Start Modal-->
+    <template if:true={isAddContact}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container" style="width: 900px;">
+                <lightning-icon variant="inverse" size="small" icon-name="utility:close" alternative-text="close!"
+                    title="Close" class="slds-text-align_right slds-m-bottom_small slds-text-link_reset"
+                    onclick={onCloseContact}></lightning-icon>
+                <!-- <div class="slds-modal__header">
+                    <h1 class="slds-modal__title slds-hyphenate">Add To Deal</h1>
+                </div> -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-layout>
+                        <lightning-layout-item size="12">
+                            <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small"
+                                style="align-items:center">
+                                <div class="slds-col slds-size_12-of-12">
+                                    <span
+                                        class="slds-page-header__title slds-text-align_left slds-m-left_xx-small fit-width-content"
+                                        title="Add Contacts to Project Screen
+                                                    ">Add Contacts to Project Screen
+                                    </span>
+
+                                </div>
+
+                                <div class="slds-col slds-size_12-of-12 slds-m-left_x-small">
+
+                                    <span if:false={isFilter}
+                                        class="slds-m-right_x-small slds-text-align_left slds-text-link_reset slds-text-link"
+                                        style="font-weight:400;font-size:14px;" onclick={handleFilter}
+                                        title="Filter">Filter</span>
+                                    <template if:true={isFilter}>
+                                        <div class="slds-section slds-is-open">
+                                            <div class="slds-section__content slds-p-horizontal_xx-large back_grey"
+                                                style="border:none ;">
+                                                <p class="slds-text-heading_small slds-p-top_small"
+                                                    style="font-weight:500;position:relative">Search By Field
+                                                    Parameters
+                                                    <!-- <lightning-icon size="xx-small" class="slds-m-left_small" onclick={openRangePop} icon-name="utility:custom_apps" alternative-text="custom" title="custom"></lightning-icon> -->
+                                                    <c-wrenchlwc style="position:absolute;" class="slds-m-left_x-small"> </c-wrenchlwc>
+                                                </p>
+                                                <lightning-layout
+                                                    class="slds-border_bottom slds-p-bottom_medium">
+                                                    <lightning-layout-item size="12" data-id="myLayoutItem">
+
+                                                        <!-- <template if:true={addSpecficRecordRow}> -->
+                                                        <template for:each={listOfAccountsPara} for:item="rec">
+                                                            <lightning-layout data-id="myLayout" key={rec}
+                                                                class="slds-m-top_small dnone myLayoutc">
+                                                                <lightning-layout-item size="3">
+                                                                    <lightning-combobox name="progress"
+                                                                        label="Field" value={value}
+                                                                        placeholder="Select Field"
+                                                                        variant="label-hidden"
+                                                                        options={options1}>
+                                                                    </lightning-combobox>
+                                                                </lightning-layout-item>
+                                                                <lightning-layout-item size="3"
+                                                                    class="slds-m-left_medium">
+                                                                    <lightning-combobox name="progress"
+                                                                        label="Operator"
+                                                                        placeholder="Select Operator"
+                                                                        variant="label-hidden"
+                                                                        value={value}
+                                                                        options={optionsOperator}>
+                                                                    </lightning-combobox>
+                                                                    <!-- <lightning-input type="text" label="Operator"
+                                                                        placeholder="Select Operator" variant="label-hidden">
+                                                                    </lightning-input> -->
+                                                                </lightning-layout-item>
+                                                                <lightning-layout-item size="3"
+                                                                    class="slds-m-left_medium">
+                                                                    <lightning-input type="text" label="Value"
+                                                                        placeholder="Value"
+                                                                        variant="label-hidden">
+                                                                    </lightning-input>
+                                                                </lightning-layout-item>
+                                                                <lightning-layout-item size="3"
+                                                                    class="addMinus">
+                                                                    <lightning-button-icon
+                                                                        icon-name="utility:add"
+                                                                        class="slds-m-left_xx-small"
+                                                                        alternative-text="Add" title="Add"
+                                                                        onclick={addNewRowpara}>
+                                                                    </lightning-button-icon>
+                                                                    <lightning-button-icon
+                                                                        if:true={rec.hideBtnpara}
+                                                                        icon-name="utility:ban"
+                                                                        class="slds-m-left_xx-small"
+                                                                        alternative-text="Remove" title="Remove"
+                                                                        onclick={removeRow}>
+                                                                    </lightning-button-icon>
+                                                                </lightning-layout-item>
+                                                            </lightning-layout>
+                                                        </template>
+                                                        <!-- </template> -->
+
+                                                    </lightning-layout-item>
+
+                                                </lightning-layout>
+
+                                                <lightning-layout
+                                                    class="slds-m-top_medium slds-text-align_center">
+                                                    <lightning-layout-item size="12">
+                                                        <lightning-button variant="brand" label="Filter"
+                                                            title="Filter">
+                                                        </lightning-button>
+                                                        <lightning-button label="Close" title="Close"
+                                                            onclick={closeFilter} class="slds-m-left_x-small">
+                                                        </lightning-button>
+                                                    </lightning-layout-item>
+                                                </lightning-layout>
+                                            </div>
+                                        </div>
+
+                                    </template>
+
+                                </div>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                    <div class="slds-grid slds-wrap main-Container">
+                        <div class="slds-col slds-size_12-of-12 main-Container">
+                            <div
+                                class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-m-top_small">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <!--<div class="sep_border"></div>-->
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_11-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                <!-- <li>
+                                                    <lightning-icon icon-name="action:add_contact" size="x-small"
+                                                        alternative-text="Contact" title="Contact"
+                                                        class="slds-text-align_left ">
+                                                    </lightning-icon>
+                                                </li> -->
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Select Contacts">Select Contacts </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <lightning-layout-item size="1" class="slds-p-top_xx-small slds-float_right">
+                                            <!-- <lightning-icon icon-name="utility:settings" alternative-text="Add"
+                                                onclick={addThemeRecordPop} title="Add" size="small"
+                                                class="cur_point slds-m-right_x-small slds-float_right"></lightning-icon> -->
+
+                                            <c-wrenchlwc ></c-wrenchlwc>
+
+                                        </lightning-layout-item>
+
+                                        
+
+                                        <!-- <lightning-layout
+                                            class="slds-box slds-theme_default slds-m-vertical_small main-Container">
+                                            <lightning-layout-item size="12" class="back_grey">
+                                                
+                                            </lightning-layout-item>
+                                        </lightning-layout> -->
+                                    </div>
+                                    <!--End Header-->
+                                </div>
+                            </div>
+                            <!--Start-->
+                            <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                        <div>
+                                            <lightning-datatable class="heightDataTable power-btn" key-field="id"
+                                                data={data_Intermediatory} columns={columns_Contacts}
+                                                onrowaction={handleContactRow}>
+                                            </lightning-datatable>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-text-align_left slds-p-right_x-small slds-theme_shade">
+                                        <div class="slds-page-header__col-actions slds-m-top_medium">
+                                            <lightning-button variant="brand" label="Add To Contact List"
+                                                title="Add To Contact List" onclick={handleClick}
+                                                class="slds-m-left_x-small"></lightning-button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <!--End-->
+                            <!--End Grid-->
+
+                            <div
+                                class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-m-top_small">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <!--<div class="sep_border"></div>-->
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_11-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                <!-- <li>
+                                                    <lightning-icon icon-name="action:add_contact" size="x-small"
+                                                        alternative-text="Contact" title="Contact"
+                                                        class="slds-text-align_left ">
+                                                    </lightning-icon>
+                                                </li> -->
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Review Contact List">Review Contact List </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <lightning-layout-item size="1"
+                                            class="addto addMinus slds-p-top_xx-small slds-float_right">
+                                            <!-- <lightning-icon icon-name="utility:new" alternative-text="Add"
+                                                onclick={addThemeRecordPop} title="Add" size="x-small"
+                                                class="cur_point slds-m-right_x-small slds-float_right"></lightning-icon> -->
+
+                                        </lightning-layout-item>
+
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul
+                                                class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Header-->
+                                </div>
+                            </div>
+                            <!--Start-->
+                            <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                        <div>
+                                            <lightning-datatable class="heightDataTable power-btn" key-field="id"
+                                                data={data_reviewList} columns={columns_ContactList}
+                                                onrowaction={handleContactRow}>
+                                            </lightning-datatable>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="slds-col slds-size_1-of-1 slds-text-align_left slds-p-right_x-small slds-theme_shade">
+                                        <div class="slds-page-header__col-actions slds-m-top_medium">
+                                            <lightning-button variant="brand" label="Add  Contacts"
+                                                title="Add  Contacts" onclick={handleClick} class="slds-m-left_x-small">
+                                            </lightning-button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <!--End-->
+                            <!--End Grid-->
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel"
+                        onclick={onCloseContact}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={onCloseContact}>Save</button>
+                </div> -->
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!--End Modal-->
+
+
+</template>

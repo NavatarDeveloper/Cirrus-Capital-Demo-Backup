@@ -1,0 +1,137 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,force:lightningQuickAction"
+    access="global" controller="sdgpopupController">
+    <aura:attribute name="SVGName" type="String" default="" />
+    <aura:attribute name="HideOnError" type="Boolean" default="true" />
+    <aura:attribute name="PreventResponsiveness" type="Boolean" default="true" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="ModalTitle" type="String" />
+    <aura:attribute name="UseCache" type="Boolean" default="true" />
+    <aura:attribute name="SDGConfiguration" type="String" default="" />
+    <aura:attribute name="Title" type="String" default="" />
+    <aura:attribute name="SDGConfigurationList" type="String" default="" />
+    <aura:attribute name="showModal" type="Boolean" default="false" />
+    <aura:attribute name="enableTabs" type="Boolean" default="false" />
+    <aura:attribute name="sdgConfigs" type="String" />
+    <aura:attribute name="toggleButtons" type="String" />
+    <aura:attribute name="setIdsToFilter" type="List" />
+    <!-- Einstein themes-->
+    <aura:attribute name="EinsteinTheme" type="String" />
+    <aura:attribute name="record" type="object" />
+    <aura:attribute name="touchpointQuery" type="String" />
+    <aura:attribute name="additionalInfo" type="String" default="" />
+    <aura:attribute name="selectedRecordId" type="String" />
+    <aura:attribute name="maxRow" type="Integer" />
+
+
+    <aura:attribute type="String" name="uniqueId" />
+    <aura:attribute type="Boolean" name="isLoading" default="false" />
+    <aura:attribute name="selectedRecord" type="Object" />
+
+
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <aura:if isTrue="{!v.showModal}">
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-modal_medium slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <lightning:buttonIcon iconName="utility:close" onclick="{! c.closeModel }" alternativeText="close"
+                        size="large" variant="bare-inverse" class="slds-modal__close" />
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{!v.ModalTitle}</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-left_large slds-p-left_large slds-p-right_large slds-p-top_x_small slds-is-relative"
+                    id="modal-content-id-1" style=" min-height: 90px;">
+                    <aura:if isTrue="{! v.isLoading }">
+                        <lightning:spinner alternativeText="Loading" />
+                    </aura:if>
+                    <div class="slds-grid">
+                        <!--Modified by Yash on 2021-06-25 to resolve button scrolling issue; 8-of-12-->
+                        <div class="slds-wrap slds-size_3-of-7">
+                            <aura:if isTrue="{!v.record}">
+                                <div class="slds-col slds-size_12-of-12 titleCard">
+                                    <div class="slds-grid slds-wrap">
+                                        <div
+                                            class="slds-col slds-size_3-of-12 slds-text-align_center slds-p-vertical_medium">
+                                            <aura:if isTrue="{!v.record.imageUrl}">
+                                                <img src="{!v.record.imageUrl}" class="clsImgRound" />
+                                                <aura:set attribute="else">
+                                                    <img src="/img/icon/t4v35/standard/user_120.png"
+                                                        style="background:#80808057" class="clsImgRound" />
+                                                </aura:set>
+                                            </aura:if>
+                                        </div>
+                                        <div class="slds-col slds-size_9-of-12 slds-p-vertical_medium">
+                                            <div class="cls_relativePosition">
+                                                <aura:if isTrue="{!v.record.showStar}">
+                                                    <img src="{!$Resource.DR_CRMFinal + '/DR_CRMFinal/images/icon_star.png'}"
+                                                        class="cls_starIcon" />
+                                                </aura:if>
+                                                <p class="slds-text-heading_small">
+                                                    <a href="{!'/'+v.record.id}" target="_blank"
+                                                        title="{!v.record.name}">{!v.record.name}</a>
+                                                </p>
+                                                <div class="slds-grid slds-wrap cls_description">
+                                                    <aura:iteration items="{!v.record.rows}" var="row" indexVar="index">
+                                                        <div class="{!'slds-col '+ if(index%2 == 0 ,' slds-medium-size_4-of-12',' slds-medium-size_8-of-12')}"
+                                                            style="min-height: 18px;">
+                                                            <span class="slds-float_left cls_threeDotText">
+                                                                <aura:if isTrue="{!row.id}">
+                                                                    <a href="{!'/'+row.id}"
+                                                                        target="_blank">{!row.value}</a>
+                                                                    <aura:set attribute="else">
+                                                                        {!row.value}
+                                                                    </aura:set>
+                                                                </aura:if>
+                                                            </span>
+                                                        </div>
+                                                    </aura:iteration>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_6-of-12">
+                                </div>
+                            </aura:if>
+
+                            <aura:if isTrue="{!v.selectedRecord}">
+                                <!--Modified by Yash on 2021-06-25 to resolve button scrolling issue; 8-of-12-->    
+                                <div class="slds-col slds-size_11-of-12">
+                                    <c:connectionwidgetlwc record="{!v.selectedRecord}" max-row="{!v.maxRow}"
+                                        callingContext="sdgPopup" hidelinks="true" is-three-col-layout="false">
+                                    </c:connectionwidgetlwc>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12">
+                                </div>
+                            </aura:if>
+                        </div><br />
+                        <!--Modified by Yash on 2021-06-25 to resolve button scrolling issue; 4-of-12-->
+                        <div class="slds-col slds-m-bottom_x-small slds-size_4-of-7"
+                            style="{!if(v.record,'margin-top: 3%;text-align: right;','')}">
+                            <aura:if isTrue="{!v.enableTabs &amp;&amp; v.sdgConfigs}">
+                                <span class="cls_topMargin">
+                                    <c:sdgSwitcher sdgConfigs="{!v.sdgConfigs}" />
+                                </span>
+                            </aura:if>
+                        </div>
+                    </div>
+                    <aura:if isTrue="{!v.SDGConfigurationList.length>0}">
+                        <aura:iteration items="{!v.SDGConfigurationList}" var="item">
+                            <c:sdg SVGName="{!v.SVGName}" Title="{!item.sdgTitle}" HideOnError="{!v.HideOnError}"
+                                PreventResponsiveness="{!v.PreventResponsiveness}" UseCache="{!v.UseCache}"
+                                recordId="{!v.recordId}" SDGConfiguration="{!'CustomObject:'+item.sdgName}"
+                                EinsteinTheme="{!v.EinsteinTheme}" enableToggle="{!v.enableTabs}"
+                                setIdsToFilter="{!v.setIdsToFilter}" connectionid="{!v.selectedRecordId}" />
+                        </aura:iteration>
+                    </aura:if>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning:button variant="neutral" label="Close" title="Close" onclick="{! c.closeModel }" />
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+</aura:component>

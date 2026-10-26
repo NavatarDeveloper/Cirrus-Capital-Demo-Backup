@@ -1,0 +1,40 @@
+<!-- NEW LWC COMPONENT CREATED ON 22 -OCT  UI-J for fund-pipeline on fund -->
+
+<template>
+    <div class="slds-grid slds-wrap slds-m-top_medium">
+    <!--Start-->
+        <div class="slds-col slds-size_12-of-12 slds-p-right_small">
+            <div class="sep_border"></div>
+            <div class="slds-m-top_small slds-m-bottom_xx-small">
+                <!--Start Header-->
+                <div class="slds-grid slds-wrap slds-p-vertical_xx-small slds-box slds-theme_shade"
+                style="align-items:center">
+                    <div class="slds-col slds-size_3-of-12">
+                        <span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small" title="Fund">
+                            Fund
+                        </span>
+                    </div>
+                </div>
+                <!--End Header-->
+
+                <!--Start-datatable -->
+                <div class="slds-box slds-box_x-small slds-p-around_none">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div class="cont-tab-height">
+                                <lightning-datatable class="tabcont funddatatable" 
+                                                     key-field="id" 
+                                                     data={fundData}
+                                                     hide-checkbox-column="true" 
+                                                     columns={fundColumns}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--End-->
+            </div>
+        </div>
+    <!--End-->
+    </div>
+</template>

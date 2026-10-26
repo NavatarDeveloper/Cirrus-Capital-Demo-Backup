@@ -1,0 +1,110 @@
+[
+   {
+      "summary":"Q1 Insights",
+      "notesUrl":"www.google.com",
+      "notes":"RM’s are seeing positive interest from investors based in the US and Asia, while EU investors are mixed. \n\n Seems most of the money will come from the US and Asia with weak investment from EU.\n\n Will communicate with the RM in EU to dig deeper on the reasons why interest is low and report back.",
+      "date":"03/24/2023",
+      "entityType":"Buyout Update",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Management Overview, Laura Coquis",
+      "createdby":"Mihir Kothari",
+	  "id":1
+   },
+   {
+      "summary":"Product Feedback",
+      "notesUrl":"www.google.com",
+      "notes":"Investor community is sending mixed signals.\n\nInvestors with technical backgrounds express lots of interest and want to learn more about our strategy. There is a strong pipeline of investors, but the movement of the pipeline is slower than expected. While some of it can be attributable to the market turbulence, the RMs are running into more risk and governance related compliance issues with some of the larger pension funds. It is a time consuming process, with lots of internal approvals needed before the response can be submitted back to the investors\n\nInvestors that don’t invest in technology or technology expertise think the fund is too risky due to recent Crypto news, exposure to money-laundering, and other funds closing.\n\nI think we need to enable the RM’s with additional materials to educate non-technical investors on the strategy and bring in an expert they can use to educate themselves and the investors. In addition, a larger support team is needed that can take over the administrative tasks from the RMs. This will allow an RM to focus their time more on selling related activities",
+      "date":"01/05/2023",
+      "entityType":"Emerging Tech Fund",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Management Overview, Laura Coquis",
+      "createdby":"Mihir Kothari",
+	  "id":2
+   },
+   {
+      "summary":"Co-Investment Intel for the Deal Team",
+      "notesUrl":"www.google.com",
+      "notes":"Hey Christine,\n\nFound some interesting insights from recent meetings with Investors.\n\nCalSTRS\n\nMargot indicate that their appetite for Co-Investments has increased, they're main interest is in manufacturing, retail, real estate and transportation.\n\nHandrymon\n\nJermone indicated that they're starting to look for additional returns by doing Co-Investments in Tech companies.",
+      "date":"12/22/2022",
+      "entityType":"Investor Insights",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Scott Goldchain, Christine Wilkinson",
+      "createdby":"Scott Goldchain",
+	  "id":3
+   },
+   {
+      "summary":"Analysis of US Investors",
+      "notesUrl":"www.google.com",
+      "notes":"The US RM team have been interacting with 70% of our US investor base. We’re currently pitching 15 different products with 12 products moving through the fundraising process with low declines and overwhelmingly positive feedback from meetings and calls.\nThree of the 15 products that are getting little interest seems to stem from the strategy, Pre-IPO and Asian / Chinese Investment focus. We need to evaluate internally what we would expect from offering these types of funds to our US based Investor, since the winds seem to be blowing in the opposite direction.\nWe are also seeing a marked shift overall across the investors as they are looking to put more money into the alternative market. That is reflecting in larger ticket sizes especially from the public pension funds.\nAnother trend we are seeing is the reliance on investment consultants, especially the larger institutional investors. These investors use consultants for both strategic as well as execution services. This has provided a bit of a challenge for us since we have traditionally maintained relationships directly with investors. RMs currently do not have any outreach or communication strategy for consultants. While the strong market has mitigated that risk, we will need to invest in these consulting relationships seriously to be able to manage this in the long run",
+      "date":"03/20/2022",
+      "entityType":"US Report",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Management Overview, Laura Coquis",
+      "createdby":"Mihir Kothari",
+	  "id":4
+   },
+   {
+      "summary":"Feedback from Investors",
+      "notesUrl":"www.google.com",
+      "notes":"Market response has been mixed after speaking to multiple existing investors about our new Blockchain product.\n\nMajority of investors are confused about the technology and how it's different from bitcoin. People who have good technical background seem bullish and want to learn more.\n\nThe firms that are confused on the technology need some educating on the fund's strategy, the underlying technology, and the capaiblities beyond crypto.",
+      "date":"03/15/2021",
+      "entityType":"Blockchain Fund",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Scott Goldchain",
+      "createdby":"Scott Goldchain",
+	  "id":5
+   },
+   {
+      "summary":"Fundraising Thoughts",
+      "notesUrl":"www.google.com",
+      "notes":"AI fundraising has been interesting, a lot of existing investors are interested after seeing so much news.\n\nMost investors have defined allocations for technology but specific allocations for cutting edge technology which AI sits.",
+      "date":"02/22/2021",
+      "entityType":"AI Fund",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Scott Goldchain",
+      "createdby":"Scott Goldchain",
+	  "id":6
+   },
+   {
+      "summary":"Credit Investors",
+      "notesUrl":"www.google.com",
+      "notes":"Credit was hot during covid, a lot of investors were asking if our credit fund was investing in special situations. Now Covid restrictions have lifted there is still strong interest due to companies struggling to return to normal or have pivoted to hard.",
+      "date":"06/17/2020",
+      "entityType":"Credit",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Scott Goldchain",
+      "createdby":"Scott Goldchain",
+	  "id":7
+   },
+   {
+      "summary":"Summary",
+      "notesUrl":"www.google.com",
+      "notes":"CalSTRS have been very responsive to all the product pitch other than Blockchain. Since they're a public pension fund they won't be investing in Blockchain Product, due it being too risky.",
+      "date":"03/14/2020",
+      "entityType":"CalSTRS",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Scott Goldchain",
+      "createdby":"Scott Goldchain",
+	  "id":8
+   },
+   {
+      "summary":"List of open questions that we need help on",
+      "notesUrl":"www.google.com",
+      "notes":"1. Does anyone have knowledge about the regulation that congress passed last year about privacy in the CX industry? 2. What are some conferences / events our team should attend? 3. Besides Peter Walter, are there any other experts we know in this sector? 4. Is there any application of AI technology (or something like ChatGPT) in this sector?",
+      "date":"11/10/2019",
+      "entityType":"Renewables Q&A",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Scott Goldchain",
+      "createdby":"Scott Goldchain",
+	  "id":9
+   }
+]

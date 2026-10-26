@@ -1,0 +1,63 @@
+[
+   {
+      "summary":"Blackstone and Goldman Sachs make significant global real estate capital raises.",
+      "notesUrl":"www.google.com",
+      "notes":"Recent global real estate private capital raises have been significant, with Blackstone Inc raising $30.4 billion for its latest fund, marking it as the largest real estate or private equity drawdown fund ever raised. The global capital raising for non-listed real estate investment in 2021 reached €254 billion, a 107% increase from 2020, and surpassed the pre-pandemic record of €196 billion in 2019. Goldman Sachs Group’s asset-management arm also raised $3.5 billion for its West Street Real Estate Investment Partners fund, indicating a strong investor interest in global real estate.",
+      "date":"08/25/2023",
+      "entityType":"Blackstone and Goldman Sachs update",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Global Investors, Blackstone, Cirrus IR Real Estate IV",
+      "createdby":"Mihir Kothari",
+	  "id":"1"
+   },
+   {
+      "summary":"CDC Group likely to invest in South African real estate, expanding its African portfolio.",
+      "notesUrl":"www.google.com",
+      "notes":"CDC Group Plc, the development finance wing of the UK government, is considering expanding its investments in the African housing and construction sector, focusing on South Africa. This move signifies CDC's commitment to the region, as it has already backed more than three dozen companies and funds there. The investment is a strategic decision aligning with the group's broader investment objectives in emerging markets.",
+      "date":"09/9/2023",
+      "entityType":"CDC Group",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Global Investors, CDC Group, Cirrus IR Real Estate IV",
+      "createdby":"Mihir Kothari",
+	  "id":"2"
+   },
+   {
+      "summary":"Diverse set of investors committed to Cirrus IR Real Estate III.",
+      "notesUrl":"www.google.com",
+      "notes":"Investors in Cirrus IR Real Estate III included RAAY Global Investments, CDC Group, Premji Invest, Partners Group, Burman Family Holding, University of Chicago Endowment, Teachers Retirement System of the State of Illinois, Utah School and Institutional Trust Funds, Wyoming State Loan and Investment Board. Each investor's commitment demonstrates a diverse interest in real estate investment strategies, highlighting their confidence in the fund's potential.",
+      "date":"07/14/2023",
+      "entityType":"Investor Insights",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Global Investors, Cirrus IR Real Estate III",
+      "createdby":"Scott Goldchain",
+	  "id":"3"
+   },
+   {
+      "summary":"Savills Investment Management expands European real estate portfolio with a new acquisition.",
+      "notesUrl":"www.google.com",
+      "notes":"Savills Investment Management recently acquired a business park in Germany for its European Urban Logistics & Industrial Fund, marking its first asset for this fund. The fund focuses on high-quality urban logistics and light industrial properties in Europe. Savills IM’s approach involves acquiring and improving existing assets and developing new ones, indicating a strategic expansion in European real estate.",
+      "date":"09/18/2023",
+      "entityType":"Savills Investment",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Global Investors, Savill Investment Management, Cirrus IR Real Estate IV",
+      "createdby":"Mihir Kothari",
+	  "id":"4"
+   },
+   {
+      "summary":"APAC region sees varied investor interest with a focus on Japan and Australia, amid capital-raising challenges.",
+      "notesUrl":"www.google.com",
+      "notes":"In the APAC region, Japan and Australia are expected to be the most attractive markets for institutional investors. However, capital-raising in APAC is currently under pressure due to global market dynamics. There is a growing interest in private credit and bespoke investment products, reflecting a shift in investment strategies. Environmental, Social, and Governance (ESG) considerations have also become increasingly important in investment decisions within the APAC real estate market.",
+      "date":"08/24/2023",
+      "entityType":"APAC Region",
+	  "entityTypeUrl":"www.google.com",
+      "tags":"www.google.com",
+      "tagName":"Global Investors, Asian Private Equity LPs, Cirrus IR Real Estate IV",
+      "createdby":"Scott Goldchain",
+	  "id":"5"
+   }
+   
+]

@@ -1,0 +1,142 @@
+<template>
+    <template if:true={isModalOpen}>
+        <!-- Modal/Popup Box starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box header here -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small" title="Close">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">New Deal</h2>
+                </header>
+                <!-- Modal/Popup Box body starts here -->
+                <div class="slds-modal__content slds-p-vertical_medium" id="modal-content-id-1">
+                    <lightning-layout class="slds-p-horizontal_large">
+                        <lightning-layout-item size="6" flexibility="auto" class="slds-m-right_small">
+                            <lightning-input name="deal-name" label="Deal Name" type="text"
+                                class="icon-right-css">
+                            </lightning-input>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="6" flexibility="auto" class="slds-p-right_small">
+                            <lightning-input name="account-name" label="Account Name" type="text"
+                                class="icon-right-css">
+                            </lightning-input>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <lightning-layout class="slds-p-horizontal_large slds-p-bottom_x-small">
+                        <lightning-layout-item size="6" flexibility="auto" class="slds-m-right_small slds-m-top_small">
+                            <lightning-input type="checkbox" label="Create company with deal name" name="input1"></lightning-input>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="6" flexibility="auto" class="slds-m-top_small slds-p-right_small">
+                            <lightning-combobox label="Record Type" value={statusValue} options={options}>
+                            </lightning-combobox>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+
+                <!-- Modal/Popup Box LWC footer starts here -->
+                <footer class="slds-modal__footer cutomFooter">
+                    <lightning-button label="Cancel" title="Cancel" onclick={closeModal} class="slds-m-left_x-small">
+                    </lightning-button>
+                    <lightning-button variant="brand" label="Save" title="Save" onclick={handleSave}
+                        class="slds-m-left_x-small customBrandButton"></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <template if:true={isDiscoverOpen}>
+        <!-- Modal/Popup Box starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open" style="max-width:25rem;margin:auto;">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box header here -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small" title="Close">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate" style="line-height: 38px;">New Deal</h2>
+                </header>
+                <!-- Modal/Popup Box body starts here -->
+                <div class="slds-modal__content slds-p-around_small " id="modal-content-id-2">
+                    <div class="slds-form-element__control slds-m-horizontal_medium slds-grow ">
+                        <lightning-layout>
+                            <lightning-layout-item size="12">
+                                <div class="slds-border_left slds-border_right slds-border_top slds-m-top_small">
+                                    <lightning-datatable class="slds-table_striped" key-field="id" data={data}
+                                        resize-column-disabled="true" columns={columns} selected-rows={selectedRows}
+                                        onrowselection={getSelectedRec}>
+                                    </lightning-datatable>
+                                </div>
+                                <p class="slds-m-top_small"> {itemCount} items selected</p>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </div>
+
+                <!-- Modal/Popup Box LWC footer starts here -->
+                <footer class="slds-modal__footer cutomFooter">
+                    <lightning-button label="Cancel" title="Cancel" onclick={closeModal} class="slds-m-left_x-small">
+                    </lightning-button>
+                    <lightning-button variant="brand" label="Save" title="Save" onclick={handleSave2}
+                        class="slds-m-left_x-small customBrandButton"></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <template if:true={isDiscoverOpen3}>
+        <!-- Modal/Popup Box starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open" style="max-width:60rem;margin:auto;">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box header here -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small" title="Close">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate" style="line-height: 38px;">New Deal 3</h2>
+                </header>
+                <!-- Modal/Popup Box body starts here -->
+                <div class="slds-modal__content slds-p-around_small " id="modal-content-id-3">
+                    <div class="slds-form-element__control slds-m-horizontal_medium slds-grow ">
+                        <lightning-layout>
+                            <lightning-layout-item size="12">
+                                <div class="slds-border_left slds-border_right slds-border_top slds-m-top_small">
+                                    <lightning-datatable class="slds-table_striped" key-field="id" data={dataContact}
+                                        resize-column-disabled="true" columns={columnsContact} selected-rows={selectedRows3}
+                                        onrowselection={getSelectedRec}>
+                                    </lightning-datatable>
+                                </div>
+                                <p class="slds-m-top_small"> {itemCount} items selected</p>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </div>
+
+                <!-- Modal/Popup Box LWC footer starts here -->
+                <footer class="slds-modal__footer cutomFooter">
+                    <lightning-button label="Cancel" title="Cancel" onclick={closeModal} class="slds-m-left_x-small">
+                    </lightning-button>
+                    <lightning-button variant="brand" label="Save" title="Save" onclick={closeModal}
+                        class="slds-m-left_x-small customBrandButton"></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

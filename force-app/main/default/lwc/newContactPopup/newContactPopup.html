@@ -1,0 +1,140 @@
+<template>
+
+    <template if:true={isModalOpen}>
+        <!-- Modal/Popup Box starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_small">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box header here -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small" title="Close">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">New Contact</h2>
+                </header>
+                <!-- Modal/Popup Box body starts here -->
+                <div class="slds-modal__content slds-p-around_medium " id="modal-content-id-1">
+                    <div class="slds-section slds-is-open">
+                        <h3 class="slds-section__title slds-theme_shade">
+                            <span class="slds-truncate slds-p-horizontal_small" title="Contact Information">Contact
+                                Information</span>
+                        </h3>
+                        <div class="slds-m-horizontal_large">
+
+                            <div class="slds-form " role="list">
+                                <div class="slds-form__row slds-m-top_small">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_stacked ">
+                                            <lightning-input-name label="Name" first-name="" required middle-name=""
+                                                last-name="" informal-name="" suffix="" salutation=""
+                                                options={salutationOptions}></lightning-input-name>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_stacked ">
+                                            <p>Contact Owner</p>
+                                            <div class="slds-m-top_small slds-grid">
+                                            <span class=" slds-avatar slds-avatar_profile-image-small slds-avatar_small">
+                                                <span class="slds-assistive-text"></span>
+                                              </span>.<h3><b> PE Admin</b></h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-form " role="list">
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_stacked ">
+                                            <lightning-input type="text" label="Title"></lightning-input>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_stacked ">
+                                            <lightning-input type="date" label="Last Touchpoint"></lightning-input>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="slds-form slds-m-top_medium" role="list">
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_stacked ">
+                                            <lightning-record-edit-form object-api-name="Contact"
+                                                onsuccess={handleSuccess} onsubmit={handleSubmit}>
+                                                <lightning-input-field field-name='AccountId'></lightning-input-field>
+                                            </lightning-record-edit-form>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_stacked ">
+                                            <lightning-formatted-text value={ownerName}></lightning-formatted-text>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-form slds-m-top_medium" role="list">
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_stacked ">
+                                            <h2 class="header">Primary Contact </h2>
+                                            <lightning-input type="checkbox" name="input1">
+                                            </lightning-input>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_stacked ">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-section slds-is-open">
+                        <h3 class="slds-section__title slds-theme_shade">
+                            <span class="slds-truncate slds-p-horizontal_small" title="Contact Information">Sourcing
+                                Details</span>
+                        </h3>
+                        <div class="slds-m-horizontal_large">
+                            <div class="slds-form slds-m-top_medium" role="list">
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_stacked ">
+                                            <lightning-combobox name="Tier" label="Tier" value={value}
+                                                placeholder="--None--" options={options} onchange={handleChange}>
+                                            </lightning-combobox>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_stacked ">
+                                            <lightning-dual-listbox name="languages" label="Industry Focus"
+                                                source-label="Available" selected-label="Chosen" options={option}
+                                                onchange={handleChanged}></lightning-dual-listbox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal/Popup Box LWC footer starts here -->
+                <footer class="slds-modal__footer  cutomFooter">
+                    <div class="slds-grid slds-grid_align-center">
+                        <lightning-button label="Save and Close" title="Save and Close" onclick={closeModal} class="slds-m-left_x-small">
+                        </lightning-button>
+                        <lightning-button variant="brand" label="Save and Next" onclick={closeModal} title="Save and Next"
+                            class="slds-m-left_x-small customBrandButton"></lightning-button>
+                    </div>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

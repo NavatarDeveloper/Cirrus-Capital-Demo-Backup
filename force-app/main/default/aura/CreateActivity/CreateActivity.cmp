@@ -1,0 +1,3 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName,force:lightningQuickActionWithoutHeader" access="global" >
+    <c:LogCallNotes actionName="Log_a_Call_with_Multiple_Associations" recordId="{!v.recordId}" sobjectName="{!v.sObjectName}"/>
+</aura:component>

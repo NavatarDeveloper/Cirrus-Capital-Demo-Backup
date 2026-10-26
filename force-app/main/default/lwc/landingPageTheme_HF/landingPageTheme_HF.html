@@ -1,0 +1,1198 @@
+<template>
+    <div class="slds-grid slds-wrap slds-theme_default main-Container">
+        <div class="slds-col slds-size_1-of-1 slds-m-bottom_x-small"><c-navatar-acuity-notification-lwc-H-F record-id={recordId}></c-navatar-acuity-notification-lwc-H-F></div>
+        <div class="slds-col slds-size_3-of-12"> <c-description-Theme-H-F record-id={recordId} class="slds-p-right_small"></c-description-Theme-H-F></div>
+        <div class="slds-col slds-size_9-of-12">
+            <template if:true={isAdvisorTable}>
+                <c-advisors-Table record-id={recordId}></c-advisors-Table>
+            </template> 
+            <template if:true={isIntractionTiles}>
+                <c-interactions-Tiles record-id={recordId}></c-interactions-Tiles>
+            </template> 
+            <template if:true={isIntractionCard}>
+                <c-interaction-Card-H-F record-id={recordId}></c-interaction-Card-H-F>
+            </template>            
+        </div>
+    </div>
+    <div class="slds-grid slds-wrap main-Container clsScrollClass">
+        <div class="slds-col slds-size_3-of-12">
+            <div class="slds-theme_shade clsFullHeight tabhead slds-m-right_small border_nav">
+                <lightning-vertical-navigation selected-item="allgrids" class="removeHyperlink">
+                    <lightning-vertical-navigation-section label="Categories" title="Categories">
+                        <lightning-vertical-navigation-item-badge data-id="all_id" label="All" name="allgrids"
+                            badge-count="41" onclick={onAllClick} title="All">
+                        </lightning-vertical-navigation-item-badge> 
+                        
+                        <lightning-vertical-navigation-item-badge data-id="clips_id" label="Clips" name="clips"
+                            badge-count={clipCount} onclick={onClipsClick} title="Clips">
+                        </lightning-vertical-navigation-item-badge>
+
+                        <lightning-vertical-navigation-item-badge data-id="investors_id" label="Investors" name="Investors"
+                            badge-count={InvestorsCount} onclick={onInvestorsClcik} title="Investors" class="remove-btn">
+                        </lightning-vertical-navigation-item-badge>
+
+                        <lightning-vertical-navigation-item-badge data-id="consultants_id" label="Consultants" name="Consultants"
+                            badge-count={consultantsCount} onclick={onConsultantsClcik} title="Consultants" class="remove-btn">
+                        </lightning-vertical-navigation-item-badge>
+
+                        <!--Firm Become Bank by raju on dated 02-09-2024-->
+                        <lightning-vertical-navigation-item-badge data-id="company_id" label="Banks" name="Banks"
+                            badge-count={companyCount} onclick={onCompanyClcik} title="Banks" class="remove-btn">
+                        </lightning-vertical-navigation-item-badge>
+
+                        <lightning-vertical-navigation-item-badge data-id="contact_id" label="Contacts" name="contact"
+                            badge-count={contactCount} onclick={onContactClick} title="Contacts" class="remove-btn">
+                        </lightning-vertical-navigation-item-badge>
+
+                        <lightning-vertical-navigation-item-badge data-id="products_id" label="Products"
+                            class="removeHyperlink remove-btn" name="Products" badge-count={securityCount}
+                            onclick={onSecuritiesClick} style="text-decoration:none ;" title="Products">
+                        </lightning-vertical-navigation-item-badge>
+
+                        <lightning-vertical-navigation-item-badge label="Ideas"
+                            class="removeHyperlink remove-btn" name="Ideas" badge-count={ideaCount}
+                            data-id="ideas_id" onclick={onIdeasClick} style="text-decoration:none ;"
+                            title="Ideas">
+                        </lightning-vertical-navigation-item-badge>
+
+                        
+
+                        <!-- <lightning-vertical-navigation-item-badge data-id="Files_id" label="Files" name="Files"
+                            badge-count="0" onclick={onFilesClick} title="Files">
+                        </lightning-vertical-navigation-item-badge> -->
+
+                        
+                    </lightning-vertical-navigation-section>
+                </lightning-vertical-navigation>
+            </div>
+        </div>
+        <template if:true={isDeafultGrid}>
+            <div class="slds-col slds-size_9-of-12 main-Container">
+               
+
+                <!--Start Clip-->
+                <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium ht_css">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_8-of-12">
+                                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                    <li><span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                            title="Clips ({clipCount})">Clips ({clipCount})</span></li> </ul>
+                                    <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                        <li><span>Sorted by</span> </li>
+                                        <li><lightning-combobox class="sortedbycss" name="progress" value={valuesorting}
+                                                placeholder="Select Progress" options={optionsforsorting}
+                                                onchange={handleChangesorting}></lightning-combobox>
+                                        </li>
+                                    </ul>
+                            </div>
+                            <lightning-layout-item size="4" class="addto addMinus slds-p-top_xx-small">
+                                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                    
+                                    <li><lightning-icon icon-name="utility:new" alternative-text="Add"
+                                            onclick={addThemeRecordPop} title="Add" size="x-small"
+                                            class="cur_point slds-m-right_x-small"></lightning-icon>
+                                        <lightning-icon icon-name="utility:ban" class="slds-m-left_xx-small cur_point"
+                                            alternative-text="Settings" title="Remove" onclick={delClips}
+                                            size="x-small">
+                                        </lightning-icon></li>
+                                </ul>
+                            </lightning-layout-item>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div> <lightning-datatable class="heightDataTable power-btn" key-field="id" data={clipData}
+                                    columns={columns_Clips} hide-checkbox-column="true" onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_x-small">
+                            <div class="slds-page-header__col-actions">
+                                <lightning-button variant="base" label="View All" title="View All"
+                                    class="slds-m-left_x-small view-hover" onclick={onClipsClick}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--End Clip-->
+
+                <!--Start Investors-->
+                <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium ht_css slds-m-top_small pd_8">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_8-of-12">
+                                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                    <li><span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                            title="Investors ({InvestorsCount})">Investors ({InvestorsCount})</span></li> </ul>
+                                    <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                        <li><span>Sorted by</span> </li>
+                                        <li><lightning-combobox class="sortedbycss" name="progress" value={valuesorting}
+                                                placeholder="Select Progress" options={optionsforsorting}
+                                                onchange={handleChangesorting}></lightning-combobox>
+                                        </li>
+                                    </ul>
+                            </div>
+                            <lightning-layout-item size="4" class="addto addMinus slds-p-top_xx-small">
+                                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                    
+                                    <li><lightning-icon icon-name="utility:new" alternative-text="Add"
+                                            onclick={addThemeRecordPop} title="Add" size="x-small"
+                                            class="cur_point slds-m-right_x-small"></lightning-icon>
+                                        <lightning-icon icon-name="utility:ban" class="slds-m-left_xx-small cur_point"
+                                            alternative-text="Settings" title="Remove" onclick={delInvestor}
+                                            size="x-small">
+                                        </lightning-icon></li>
+                                </ul>
+                            </lightning-layout-item>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div> <lightning-datatable class="heightDataTable power-btn" key-field="id" data={InvestorsData}
+                                    columns={InvestorsColumns} hide-checkbox-column="true" onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_x-small">
+                            <div class="slds-page-header__col-actions">
+                                <lightning-button variant="base" label="View All" title="View All"
+                                    class="slds-m-left_x-small view-hover" onclick={onInvestorsClcik}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--End Investors-->
+
+                <!--Start Consultants-->
+                <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium ht_css slds-m-top_small pd_8">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_8-of-12">
+                                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                    <li><span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                            title="Consultants ({consultantsCount})">Consultants ({consultantsCount})</span></li> </ul>
+                                    <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                        <li><span>Sorted by</span> </li>
+                                        <li><lightning-combobox class="sortedbycss" name="progress" value={valuesorting}
+                                                placeholder="Select Progress" options={optionsforsorting}
+                                                onchange={handleChangesorting}></lightning-combobox>
+                                        </li>
+                                    </ul>
+                            </div>
+                            <lightning-layout-item size="4" class="addto addMinus slds-p-top_xx-small">
+                                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                    
+                                    <li><lightning-icon icon-name="utility:new" alternative-text="Add"
+                                            onclick={addThemeRecordPop} title="Add" size="x-small"
+                                            class="cur_point slds-m-right_x-small"></lightning-icon>
+                                        <lightning-icon icon-name="utility:ban" class="slds-m-left_xx-small cur_point"
+                                            alternative-text="Settings" title="Remove" onclick={delConsultants}
+                                            size="x-small">
+                                        </lightning-icon></li>
+                                </ul>
+                            </lightning-layout-item>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div> <lightning-datatable class="heightDataTable power-btn" key-field="id" data={ConsultantsData}
+                                    columns={ConsultantsColumns} hide-checkbox-column="true" onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_x-small">
+                            <div class="slds-page-header__col-actions">
+                                <lightning-button variant="base" label="View All" title="View All"
+                                    class="slds-m-left_x-small view-hover" onclick={onConsultantsClcik}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--End Consultants-->
+                
+                <!--Start Banks-->
+                <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium ht_css slds-m-top_small pd_8">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_8-of-12">
+                                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                    <li><span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                            title="Banks ({companyCount})">Banks ({companyCount})</span></li> </ul>
+                                    <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                        <li><span>Sorted by</span> </li>
+                                        <li><lightning-combobox class="sortedbycss" name="progress" value={valuesorting}
+                                                placeholder="Select Progress" options={optionsforsorting}
+                                                onchange={handleChangesorting}></lightning-combobox>
+                                        </li>
+                                    </ul>
+                            </div>
+                            <lightning-layout-item size="4" class="addto addMinus slds-p-top_xx-small">
+                                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                    
+                                    <li><lightning-icon icon-name="utility:new" alternative-text="Add"
+                                            onclick={addThemeRecordPop} title="Add" size="x-small"
+                                            class="cur_point slds-m-right_x-small"></lightning-icon>
+                                        <lightning-icon icon-name="utility:ban" class="slds-m-left_xx-small cur_point"
+                                            alternative-text="Settings" title="Remove" onclick={delClips}
+                                            size="x-small">
+                                        </lightning-icon></li>
+                                </ul>
+                            </lightning-layout-item>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div> <lightning-datatable class="heightDataTable power-btn" key-field="id" data={companyData}
+                                    columns={companyColumns} hide-checkbox-column="true" onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_x-small">
+                            <div class="slds-page-header__col-actions">
+                                <lightning-button variant="base" label="View All" title="View All"
+                                    class="slds-m-left_x-small view-hover" onclick={onCompanyClcik}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--End Banks-->
+
+                <!--Start Contacts-->
+                <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-m-top_small pd_8">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="slds-grid slds-wrap" style="align-items:center;">
+                            <div class="slds-col slds-size_8-of-12">
+                                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                    <li><span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                            title="Contacts ({contactCount})">Contacts ({contactCount})</span></li></ul>
+                                            <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                                <li><span>Sorted by</span> </li>
+                                                <li><lightning-combobox class="sortedbycss" name="progress" value={valuesortingCompany}
+                                                        placeholder="Select Progress" options={optionsforsortingContact}
+                                                        onchange={handleChangesortingContact}></lightning-combobox>
+                                                </li></ul></div>
+                            <lightning-layout-item size="4" class="addto addMinus slds-p-top_xx-small">
+                                <lightning-icon icon-name="utility:new" alternative-text="Add"
+                                            onclick={addThemeRecordPop} title="Add" size="x-small"
+                                            class="cur_point slds-m-right_x-small"></lightning-icon>
+                                        <lightning-icon icon-name="utility:ban" class="slds-m-left_xx-small cur_point"
+                                            alternative-text="Settings" title="Remove" onclick={delContacts}
+                                            size="x-small">
+                                        </lightning-icon>
+                            </lightning-layout-item>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div><lightning-datatable class="heightDataTable power-btn" key-field="id"
+                                    data={data_contact} hide-checkbox-column="true" columns={columns_contact}
+                                    onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_right slds-p-right_x-small slds-theme_shade">
+                            <div class="slds-page-header__col-actions">
+                                <lightning-button variant="base" label="View All" title="View All"
+                                    class="slds-m-left_x-small view-hover" onclick={onContactClick}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--End Contacts-->
+
+                <!--Start Securites-->
+                <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-m-top_small pd_8">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="slds-grid slds-wrap" style="align-items: center;">
+                            <div class="slds-col slds-size_8-of-12">
+                                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                    <li> 
+                                        <span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                            title="Products ({securityCount})">Products ({securityCount})</span>
+                                    </li></ul>
+                                            <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                                <li><span>Sorted by</span></li>
+                                                <li><lightning-combobox class="sortedbycss" name="progress" value={valuesortingIntermediary}
+                                                        placeholder="Select Progress" options={optionsforsortingIntermediary}
+                                                        onchange={handleChangesorting}></lightning-combobox></li></ul>
+                            </div>
+                            <lightning-layout-item size="4" class="addto addMinus slds-p-top_xx-small">
+                                   <lightning-icon icon-name="utility:new" data-id="clsCompClass" alternative-text="Add"
+                                            onclick={addThemeRecordPop} title="Add" size="x-small"
+                                            class="cur_point slds-m-right_x-small"></lightning-icon>
+                                        <lightning-icon icon-name="utility:ban" class="slds-m-left_xx-small cur_point"
+                                            alternative-text="Settings" title="Remove" onclick={securities}
+                                            size="x-small">
+                                        </lightning-icon>
+                            </lightning-layout-item>
+                            <div class="slds-col slds-size_6-of-12">
+                                <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right"> </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div>
+                                <lightning-datatable class="heightDataTable power-btn" key-field="id"
+                                    data={securityData} hide-checkbox-column="true"
+                                    columns={columns_Securities} onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_right slds-p-right_x-small slds-theme_shade">
+                            <div class="slds-page-header__col-actions">
+                                <lightning-button variant="base" label="View All" title="View All"
+                                    class="slds-m-left_x-small view-hover" name="viewall"
+                                    onclick={onSecuritiesClick}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--End Securites-->
+
+
+                <!--Start Idea-->
+                <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-m-top_small pd_8">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="slds-grid slds-wrap" style="align-items: center;">
+                            <div class="slds-col slds-size_8-of-12">
+                                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                    <li> 
+                                        <span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                            title="Ideas ({ideaCount})">Ideas ({ideaCount})</span>
+                                    </li></ul>
+                                            <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                                <li><span>Sorted by</span></li>
+                                                <li><lightning-combobox class="sortedbycss" name="progress" value={valuesortingIntermediary}
+                                                        placeholder="Select Progress" options={optionsforsortingIntermediary}
+                                                        onchange={handleChangesorting}></lightning-combobox></li></ul>
+                            </div>
+                            <lightning-layout-item size="4" class="addto addMinus slds-p-top_xx-small">
+                                   <lightning-icon icon-name="utility:new" alternative-text="Add"
+                                            onclick={addThemeRecordPop} title="Add" size="x-small"
+                                            class="cur_point slds-m-right_x-small"></lightning-icon>
+                                        <lightning-icon icon-name="utility:ban" class="slds-m-left_xx-small cur_point"
+                                            alternative-text="Settings" title="Remove" onclick={ideasFun}
+                                            size="x-small">
+                                        </lightning-icon>
+                            </lightning-layout-item>
+                            <div class="slds-col slds-size_6-of-12">
+                                <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right"> </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div>
+                                <lightning-datatable class="heightDataTable power-btn" key-field="id"
+                                    data={ideaData} hide-checkbox-column="true"
+                                    columns={columns_idea} onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_right slds-p-right_x-small slds-theme_shade">
+                            <div class="slds-page-header__col-actions">
+                                <lightning-button variant="base" label="View All" title="View All"
+                                    class="slds-m-left_x-small view-hover" name="viewall"
+                                    onclick={onIdeasClick}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--End Idea-->
+
+                
+
+                <!--Start Files-->
+                <!-- <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium ht_css">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_8-of-12">
+                                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                    <li><span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                            title="Files ({clipCount})">Files ({clipCount})</span></li> </ul>
+                                    <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                        <li><span>Sorted by</span> </li>
+                                        <li><lightning-combobox class="sortedbycss" name="progress" value={valuesorting}
+                                                placeholder="Select Progress" options={optionsforsorting}
+                                                onchange={handleChangesorting}></lightning-combobox>
+                                        </li>
+                                    </ul>
+                            </div>
+                            <lightning-layout-item size="4" class="addto addMinus slds-p-top_xx-small">
+                                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                    
+                                    <li><lightning-icon icon-name="utility:new" alternative-text="Add"
+                                            onclick={addThemeRecordPop} title="Add" size="x-small"
+                                            class="cur_point slds-m-right_x-small"></lightning-icon>
+                                        <lightning-icon icon-name="utility:ban" class="slds-m-left_xx-small cur_point"
+                                            alternative-text="Settings" title="Remove" onclick={delClips}
+                                            size="x-small">
+                                        </lightning-icon></li>
+                                </ul>
+                            </lightning-layout-item>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div> <lightning-datatable class="heightDataTable power-btn" key-field="id" data={clipData}
+                                    columns={columns_Clips} hide-checkbox-column="true" onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_x-small">
+                            <div class="slds-page-header__col-actions">
+                                <lightning-button variant="base" label="View All" title="View All"
+                                    class="slds-m-left_x-small view-hover" onclick={onFilesClick}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <!--End Files-->
+
+
+            </div>
+        </template>
+        
+        <template if:true={isDataTable}>
+            <div class="slds-col slds-size_9-of-12 ">
+                <div class="slds-page-header slds-page-header_record-home slds-p-horizontal_none">
+                    <div class="slds-page-header__row slds-p-horizontal_medium">
+                        <div class="slds-page-header__col-title">
+                            <div class="slds-media">
+                                <div class="slds-media__body">
+                                    <div class="slds-page-header__name">
+                                        <div class="slds-page-header__name-title slds-m-bottom_medium">
+                                            <h1><span class="slds-page-header__title slds-truncate"
+                                                    title="Acme - 1,200 Widgets">Advisors</span>
+                                                <span>0 Result</span>
+                                            </h1>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <lightning-card class="clsCard">
+                            <div><lightning-datatable hide-checkbox-column="true" key-field="id" data={data}
+                                    columns={columns} class="heightDataTable power-btn">
+                                </lightning-datatable>
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <template if:true={isPreviewIamge}>
+            <div class="slds-col slds-size_9-of-12 clsFullHeight">
+                <div class="slds-page-header slds-page-header_record-home slds-p-horizontal_none clsFullRightColumnHeight">
+                    <div class="noResults slds-p-vertical--xx-large slds-m-top--large slds-align--absolute-center slds-grid--vertical slds-text-align--center slds-text-color--weak"
+                        data-aura-rendered-by="465:8941;a">
+                        <figure class="slds-p-bottom--xx-large" data-aura-rendered-by="466:8941;a"><span
+                                data-aura-rendered-by="469:8941;a" class="uiImage" data-aura-class="uiImage"><img
+                                    data-aura-rendered-by="467:8941;a" src="/img/search/no-results.png" class=""
+                                    alt=""></span></figure>
+                        <div class="slds-text-heading--large noResultsTitle slds-p-bottom--large"
+                            data-aura-rendered-by="470:8941;a">No results for {resultText}</div>
+                        <div class="slds-text-heading--small noResultsMessage" data-aura-rendered-by="472:8941;a">
+                            <div class="slds-hide" data-aura-rendered-by="473:8941;a">
+                            </div>
+                            <div class="tips" data-aura-rendered-by="476:8941;a">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+    
+        <template if:true={isCompanyTable}>
+            <div class="slds-col slds-size_9-of-12 ">
+                <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box pd_8">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div>
+                            <div class="slds-grid slds-wrap center_align">
+                                <div class="slds-col slds-size_4-of-12">
+                                    <ul class="slds-list_horizontal slds-has-block-links_space"
+                                        style="align-items:center;">
+                                        <template if:true={isCompaniesGPO}>
+                                            <li>
+                                                <span class="slds-page-header__title slds-text-align_left slds-m-top_x-small"
+                                                title="Banks ({companyCount})">Banks  ({companyCount})</span>
+                                            </li>
+                                        </template>
+                                        <template if:true={isCompaniesCX}>
+                                            <li>
+                                                <span class="slds-page-header__title slds-text-align_left slds-m-top_x-small"
+                                                title="Companies ({companyCount})">Companies ({companyCount})</span>
+                                            </li>
+                                        </template>
+                                            
+                                            </ul>
+                                                <ul class="slds-list_horizontal slds-has-block-links_space"
+                                        style="align-items:center;">
+                                        <li><span>Sorted by</span></li>
+                                        <li><lightning-combobox class="sortedbycss" name="progress" value={valuesorting}
+                                                placeholder="Select Progress" options={optionsforsorting}
+                                                onchange={handleChangesorting}></lightning-combobox></li></ul>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12">
+                                    <template if:true={cancelSave}>
+                                        <div  class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_x-small">
+                                            <div class="slds-page-header__col-actions slds-align_absolute-center">
+                                                <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                                    class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                                </lightning-button>
+                                                <lightning-button variant="brand" label="Remove" title="Remove"
+                                                    class="slds-m-left_x-small" onclick={CompanyClick}>
+                                                </lightning-button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12"><lightning-layout-item size="2"
+                                                class="addto addMinus slds-p-top_xx-small slds-float_right">
+                                                <template if:true={addDisableinter}>
+                                                    <lightning-icon icon-name="utility:new" alternative-text="Add"
+                                                        onclick={addThemeRecordPop} title="Add" size="x-small"
+                                                        class="cur_point slds-m-right_x-small"></lightning-icon>
+                                                </template>
+                                                <lightning-icon icon-name="utility:ban"
+                                                    class="slds-m-left_xx-small cur_point" alternative-text="Settings"
+                                                    title="Remove" onclick={delCompanies} size="x-small">
+                                                </lightning-icon>
+                                            </lightning-layout-item>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-box slds-box_x-small slds-p-around_none">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div>
+                                <lightning-datatable class="heightDataTable power-btn"
+                                    hide-checkbox-column={chckBoxAdvisor} key-field="id" data={companyDataMain}
+                                    columns={companyColumns} onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <template if:true={cancelSave}>
+                            <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_medium slds-p-bottom_small">
+                                <div class="slds-page-header__col-actions slds-align_absolute-center">
+                                    <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                        class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                    </lightning-button>
+                                    <lightning-button variant="brand" label="Remove" title="Remove"
+                                        class="slds-m-left_x-small" onclick={CompanyClick}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!--Investor Main Categories-->
+        <template if:true={isInvestors}>
+            <div class="slds-col slds-size_9-of-12 ">
+                <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box pd_8">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div>
+                            <div class="slds-grid slds-wrap center_align">
+                                <div class="slds-col slds-size_4-of-12">
+                                    <ul class="slds-list_horizontal slds-has-block-links_space"
+                                        style="align-items:center;">
+                                        <template if:true={isCompaniesGPO}>
+                                            <li>
+                                                <span class="slds-page-header__title slds-text-align_left slds-m-top_x-small"
+                                                title="Investors ({InvestorsCount})">Investors  ({InvestorsCount})</span>
+                                            </li>
+                                        </template>
+                                        <template if:true={isCompaniesCX}>
+                                            <li>
+                                                <span class="slds-page-header__title slds-text-align_left slds-m-top_x-small"
+                                                title="Investors ({InvestorsCount})">Investors ({InvestorsCount})</span>
+                                            </li>
+                                        </template>
+                                            
+                                            </ul>
+                                                <ul class="slds-list_horizontal slds-has-block-links_space"
+                                        style="align-items:center;">
+                                        <li><span>Sorted by</span></li>
+                                        <li><lightning-combobox class="sortedbycss" name="progress" value={valuesorting}
+                                                placeholder="Select Progress" options={optionsforsorting}
+                                                onchange={handleChangesorting}></lightning-combobox></li></ul>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12">
+                                    <template if:true={cancelSave}>
+                                        <div  class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_x-small">
+                                            <div class="slds-page-header__col-actions slds-align_absolute-center">
+                                                <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                                    class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                                </lightning-button>
+                                                <lightning-button variant="brand" label="Remove" title="Remove"
+                                                    class="slds-m-left_x-small" onclick={InvestorClick}>
+                                                </lightning-button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12"><lightning-layout-item size="2"
+                                                class="addto addMinus slds-p-top_xx-small slds-float_right">
+                                                <template if:true={addDisableinter}>
+                                                    <lightning-icon icon-name="utility:new" alternative-text="Add"
+                                                        onclick={addThemeRecordPop} title="Add" size="x-small"
+                                                        class="cur_point slds-m-right_x-small"></lightning-icon>
+                                                </template>
+                                                <lightning-icon icon-name="utility:ban"
+                                                    class="slds-m-left_xx-small cur_point" alternative-text="Settings"
+                                                    title="Remove" onclick={delInvestor} size="x-small">
+                                                </lightning-icon>
+                                            </lightning-layout-item>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-box slds-box_x-small slds-p-around_none">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div>
+                                <lightning-datatable class="heightDataTable power-btn"
+                                    hide-checkbox-column={chckBoxAdvisor} key-field="id" data={investorDataMain}
+                                    columns={InvestorsColumns} onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <template if:true={cancelSave}>
+                            <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_medium slds-p-bottom_small">
+                                <div class="slds-page-header__col-actions slds-align_absolute-center">
+                                    <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                        class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                    </lightning-button>
+                                    <lightning-button variant="brand" label="Remove" title="Remove"
+                                        class="slds-m-left_x-small" onclick={InvestorClick}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <!--Investor Main Categories-->
+
+         <!--Consultants Main Categories-->
+         <template if:true={isConsultants}>
+            <div class="slds-col slds-size_9-of-12 ">
+                <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box pd_8">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div>
+                            <div class="slds-grid slds-wrap center_align">
+                                <div class="slds-col slds-size_4-of-12">
+                                    <ul class="slds-list_horizontal slds-has-block-links_space"
+                                        style="align-items:center;">
+                                        <template if:true={isCompaniesGPO}>
+                                            <li>
+                                                <span class="slds-page-header__title slds-text-align_left slds-m-top_x-small"
+                                                title="Consultants ({consultantsCount})">Consultants  ({consultantsCount})</span>
+                                            </li>
+                                        </template>
+                                        <template if:true={isCompaniesCX}>
+                                            <li>
+                                                <span class="slds-page-header__title slds-text-align_left slds-m-top_x-small"
+                                                title="Consultants ({consultantsCount})">Consultants ({consultantsCount})</span>
+                                            </li>
+                                        </template>
+                                            
+                                            </ul>
+                                                <ul class="slds-list_horizontal slds-has-block-links_space"
+                                        style="align-items:center;">
+                                        <li><span>Sorted by</span></li>
+                                        <li><lightning-combobox class="sortedbycss" name="progress" value={valuesorting}
+                                                placeholder="Select Progress" options={optionsforsorting}
+                                                onchange={handleChangesorting}></lightning-combobox></li></ul>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12">
+                                    <template if:true={cancelSave}>
+                                        <div  class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_x-small">
+                                            <div class="slds-page-header__col-actions slds-align_absolute-center">
+                                                <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                                    class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                                </lightning-button>
+                                                <lightning-button variant="brand" label="Remove" title="Remove"
+                                                    class="slds-m-left_x-small" onclick={ConsultantsClick}>
+                                                </lightning-button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12"><lightning-layout-item size="2"
+                                                class="addto addMinus slds-p-top_xx-small slds-float_right">
+                                                <template if:true={addDisableinter}>
+                                                    <lightning-icon icon-name="utility:new" alternative-text="Add"
+                                                        onclick={addThemeRecordPop} title="Add" size="x-small"
+                                                        class="cur_point slds-m-right_x-small"></lightning-icon>
+                                                </template>
+                                                <lightning-icon icon-name="utility:ban"
+                                                    class="slds-m-left_xx-small cur_point" alternative-text="Settings"
+                                                    title="Remove" onclick={delConsultants} size="x-small">
+                                                </lightning-icon>
+                                            </lightning-layout-item>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-box slds-box_x-small slds-p-around_none">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div>
+                                <lightning-datatable class="heightDataTable power-btn"
+                                    hide-checkbox-column={chckBoxAdvisor} key-field="id" data={consultantsDataMain}
+                                    columns={ConsultantsColumns} onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <template if:true={cancelSave}>
+                            <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_medium slds-p-bottom_small">
+                                <div class="slds-page-header__col-actions slds-align_absolute-center">
+                                    <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                        class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                    </lightning-button>
+                                    <lightning-button variant="brand" label="Remove" title="Remove"
+                                        class="slds-m-left_x-small" onclick={ConsultantsClick}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <!--Consultants Main Categories-->
+
+        
+        <template if:true={isIdeas}>
+            <div class="slds-col slds-size_9-of-12">
+                <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box pd_8">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div>
+                            <div class="slds-grid slds-wrap center_align">
+                                <div class="slds-col slds-size_4-of-12">
+                                    <ul class="slds-list_horizontal slds-has-block-links_space"
+                                        style="align-items:center;">
+                                        <li><span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                title="Ideas ({ideaCount})">Ideas ({ideaCount})</span></li>
+                                    </ul>
+                                    <ul class="slds-list_horizontal slds-has-block-links_space"
+                                        style="align-items:center;">
+                                        <li><span>Sorted by</span></li>
+                                        <li><lightning-combobox class="sortedbycss" name="progress" value={valuesorting}
+                                                placeholder="Select Progress" options={optionsforsorting}
+                                                onchange={handleChangesorting}></lightning-combobox></li></ul>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12">
+                                    <template if:true={cancelSave}>
+                                        <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_x-small">
+                                            <div class="slds-page-header__col-actions slds-align_absolute-center">
+                                                <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                                    class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                                </lightning-button>
+                                                <lightning-button variant="brand" label="Remove" title="Remove"
+                                                    class="slds-m-left_x-small" onclick={ideaClick}>
+                                                </lightning-button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12"><lightning-layout-item size="2"
+                                                class="addto addMinus slds-p-top_xx-small slds-float_right">
+                                                <template if:true={addDisableinter}>
+                                                    <lightning-icon icon-name="utility:new" alternative-text="Add"
+                                                        onclick={addThemeRecordPop} title="Add" size="x-small"
+                                                        class="cur_point slds-m-right_x-small"></lightning-icon>
+                                                </template>
+                                                <lightning-icon icon-name="utility:ban"
+                                                    class="slds-m-left_xx-small cur_point" alternative-text="Settings"
+                                                    title="Remove" onclick={ideaClick} size="x-small">
+                                                </lightning-icon>
+                                            </lightning-layout-item>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-box slds-box_x-small slds-p-around_none">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div><lightning-datatable class="heightDataTable power-btn"
+                                    hide-checkbox-column={chckBoxAdvisor} key-field="id" data={ideaDataMain}
+                                    columns={columns_idea} onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <template if:true={cancelSave}>
+                            <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_medium slds-p-bottom_small">
+                                <div class="slds-page-header__col-actions slds-align_absolute-center">
+                                    <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                        class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                    </lightning-button>
+                                    <lightning-button variant="brand" label="Remove" title="Remove"
+                                        class="slds-m-left_x-small" onclick={InstitutionsClick}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </template>
+        
+        <template if:true={isSecuritiesClick}>
+            <div class="slds-col slds-size_9-of-12 ">
+                <div class="slds-grid slds-wrap slds-p-around_medium slds-box slds-theme_shade slds-box pd_8">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div>
+                            <div class="slds-grid slds-wrap center_align">
+                                <div class="slds-col slds-size_4-of-12">
+                                    <ul class="slds-list_horizontal slds-has-block-links_space"
+                                        style="align-items:center;">
+                                        <li>
+                                            <template if:true={isintermediaryGpo}>
+                                                <span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                title="Products ({securityCount})">Products ({securityCount})</span>
+                                            </template>
+                                            <template if:true={isintermediaryCX}>
+                                                <span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                title="Products ({securityCount})">Products ({securityCount})</span>
+                                            </template>
+                                             
+                                        </li>
+                                    </ul>
+                                    <ul class="slds-list_horizontal slds-has-block-links_space"
+                                    style="align-items:center;">
+                                    <li><span >Sorted by</span></li>
+                                    <li><lightning-combobox class="sortedbycss" name="progress" value={valuesorting}
+                                            placeholder="Select Progress" options={optionsforsorting}
+                                            onchange={handleChangesorting}></lightning-combobox>
+                                    </li></ul>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12">
+                                    <template if:true={cancelSave}>
+                                        <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_x-small slds-align_absolute-center">
+                                            <div class="slds-page-header__col-actions">
+                                                <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                                    class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                                </lightning-button>
+                                                <lightning-button variant="brand" label="Remove" title="Remove"
+                                                    class="slds-m-left_x-small" onclick={securityClick}>
+                                                </lightning-button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12"><lightning-layout-item size="2"
+                                                class="addto addMinus slds-p-top_xx-small slds-float_right">
+                                                <template if:true={addDisableinter}>
+                                                    <lightning-icon icon-name="utility:new" alternative-text="Add"
+                                                        onclick={addThemeRecordPop} title="Add" size="x-small"
+                                                        class="cur_point slds-m-right_x-small"></lightning-icon>
+                                                </template>
+                                                <lightning-icon icon-name="utility:ban"
+                                                    class="slds-m-left_xx-small cur_point" alternative-text="Settings"
+                                                    title="Remove" onclick={securities} size="x-small">
+                                                </lightning-icon>
+                                            </lightning-layout-item>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-box slds-box_x-small slds-p-around_none">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div><lightning-datatable class="heightDataTable power-btn"
+                                    hide-checkbox-column={chckBoxAdvisor} key-field="id" data={securityMainData}
+                                    columns={columns_Securities} onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <template if:true={cancelSave}>
+                            <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_medium slds-p-bottom_small">
+                                <div class="slds-page-header__col-actions slds-align_absolute-center">
+                                    <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                        class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                    </lightning-button>
+                                    <lightning-button variant="brand" label="Remove" title="Remove"
+                                        class="slds-m-left_x-small" onclick={IntermediaryClick}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </template>
+        
+        <template if:true={isDataTableContactClick}>
+            <div class="slds-col slds-size_9-of-12">
+                <div class="slds-grid slds-wrap slds-p-around_medium slds-box slds-theme_shade slds-box pd_8">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div>
+                            <div class="slds-grid slds-wrap center_align">
+                                <div class="slds-col slds-size_4-of-12">
+                                    <ul class="slds-list_horizontal slds-has-block-links_space"
+                                        style="align-items:center;">
+                                        <li><span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                title="Contacts ({contactCount})">Contacts ({contactCount})</span></li>
+                                    </ul>
+                                    <ul class="slds-list_horizontal slds-has-block-links_space"
+                                        style="align-items:center;">
+                                        <li><span>Sorted by</span></li>
+                                        <li><lightning-combobox class="sortedbycss" name="progress" value={valuesortingCompany}
+                                                placeholder="Select Progress" options={optionsforsortingContact}
+                                                onchange={handleChangesorting}></lightning-combobox>
+                                        </li></ul>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12">
+                                    <template if:true={cancelSave}>
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_x-small slds-align_absolute-center">
+                                            <div class="slds-page-header__col-actions">
+                                                <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                                    class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                                </lightning-button>
+                                                <lightning-button variant="brand" label="Remove" title="Remove"
+                                                    class="slds-m-left_x-small" onclick={ContactClick}>
+                                                </lightning-button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12">
+                                    <lightning-layout-item size="2"
+                                                class="addto addMinus slds-p-top_xx-small slds-float_right">
+                                                <template if:true={addDisableinter}>
+                                                    <lightning-icon icon-name="utility:new" alternative-text="Add"
+                                                        onclick={addThemeRecordPop} title="Add" size="x-small"
+                                                        class="cur_point slds-m-right_x-small"></lightning-icon>
+                                                </template>
+                                                <lightning-icon icon-name="utility:ban"
+                                                    class="slds-m-left_xx-small cur_point" alternative-text="Settings"
+                                                    title="Remove" onclick={delContacts} size="x-small">
+                                                </lightning-icon>
+                                            </lightning-layout-item>
+                                </div></div> </div></div>
+                </div>
+                <div class="slds-box slds-box_x-small slds-p-around_none">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div>
+                                <lightning-datatable class="heightDataTable power-btn"
+                                    hide-checkbox-column={chckBoxAdvisor} key-field="id" data={contactDataMain}
+                                    columns={columns_contact} onrowaction={handleContactRow}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                        <template if:true={cancelSave}>
+                            <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_medium slds-p-bottom_small">
+                                <div class="slds-page-header__col-actions slds-align_absolute-center">
+                                    <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                        class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                    </lightning-button>
+                                    <lightning-button variant="brand" label="Remove" title="Remove"
+                                        class="slds-m-left_x-small" onclick={ContactClick}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+                
+        
+        <template if:true={isDataTableClipClick}>
+            <div class="slds-col slds-size_9-of-12 ">
+                <div class="slds-grid slds-wrap slds-p-around_medium slds-box slds-theme_shade slds-box ht_css">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div>
+                            <div class="slds-grid slds-wrap center_align">
+                                <div class="slds-col slds-size_4-of-12">
+                                    <ul class="slds-list_horizontal slds-has-block-links_space"
+                                        style="align-items:center;">
+                                        <li><span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                title="Clips ({clipCount})">Clips ({clipCount})</span></li> </ul>
+                                    <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                                        <li><span>Sorted by</span></li>
+                                        <li><lightning-combobox class="sortedbycss" name="progress" value={valuesortingCompany}
+                                                placeholder="Select Progress" options={optionsforsortingCompany}
+                                                onchange={handleChangesorting}></lightning-combobox></li>
+                                    </ul>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12">
+                                    <template if:true={cancelSave}>
+                                        <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_x-small slds-align_absolute-center">
+                                            <div class="slds-page-header__col-actions">
+                                                <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                                    class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                                </lightning-button>
+                                                <lightning-button variant="brand" label="Remove" title="Remove"
+                                                    class="slds-m-left_x-small" onclick={ClipsClick}>
+                                                </lightning-button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12">
+                                    <ul class="slds-list_horizontal slds-has-block-links_space"
+                                        style="align-items:center;float: right;">
+                                        <!-- <li><span class="slds-m-left_small">Sorted by</span></li>
+                                        <li><lightning-combobox class="sortedbycss" name="progress" value={valuesorting}
+                                                placeholder="Select Progress" options={optionsforsorting}
+                                                onchange={handleChangesorting}></lightning-combobox> </li> -->
+                                        <li><lightning-layout-item size="2"
+                                                class="addto addMinus slds-p-top_xx-small slds-float_right">
+                                                <template if:true={addDisableinter}>
+                                                    <lightning-icon icon-name="utility:new" alternative-text="Add"
+                                                        onclick={addThemeRecordPop} title="Add" size="x-small"
+                                                        class="cur_point slds-m-right_x-small"></lightning-icon>
+                                                </template>
+                                                <lightning-icon icon-name="utility:ban"
+                                                    class="slds-m-left_xx-small cur_point" alternative-text="Settings"
+                                                    title="Remove" onclick={delClips} size="x-small"></lightning-icon>
+                                            </lightning-layout-item>
+                                        </li>
+                                    </ul>
+                                </div></div></div></div></div>
+                <div class="slds-box slds-box_x-small slds-p-around_none">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                            <div> <lightning-datatable class="heightDataTable power-btn"
+                                    hide-checkbox-column={chckBoxAdvisor} key-field="id" data={clipDataMain}
+                                    columns={columns_Clips} onrowaction={handleContactRow}>
+                                </lightning-datatable> </div>
+                        </div>
+                        <template if:true={cancelSave}>
+                            <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_medium slds-p-bottom_small">
+                                <div class="slds-page-header__col-actions slds-align_absolute-center">
+                                    <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                        class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                    </lightning-button>
+                                    <lightning-button variant="brand" label="Remove" title="Remove"
+                                        class="slds-m-left_x-small" onclick={ClipsClick}>
+                                    </lightning-button>
+                                </div></div></template></div></div></div> </template>
+
+
+                                <!-- <template if:true={isDataTableFilesClick}>
+                                <div class="slds-col slds-size_9-of-12">
+                                    <div class="slds-grid slds-wrap slds-p-around_medium slds-box slds-theme_shade slds-box pd_8">
+                                        <div class="slds-col slds-size_1-of-1">
+                                            <div>
+                                                <div class="slds-grid slds-wrap center_align">
+                                                    <div class="slds-col slds-size_4-of-12">
+                                                        <ul class="slds-list_horizontal slds-has-block-links_space"
+                                                            style="align-items:center;">
+                                                            <li><span class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                                    title="Files ({contactCount})">Files ({contactCount})</span></li>
+                                                        </ul>
+                                                        <ul class="slds-list_horizontal slds-has-block-links_space"
+                                                            style="align-items:center;">
+                                                            <li><span>Sorted by</span></li>
+                                                            <li><lightning-combobox class="sortedbycss" name="progress" value={valuesortingCompany}
+                                                                    placeholder="Select Progress" options={optionsforsortingContact}
+                                                                    onchange={handleChangesorting}></lightning-combobox>
+                                                            </li></ul>
+                                                    </div>
+                                                    <div class="slds-col slds-size_4-of-12">
+                                                        <template if:true={cancelSave}>
+                                                            <div
+                                                                class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_x-small slds-align_absolute-center">
+                                                                <div class="slds-page-header__col-actions">
+                                                                    <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                                                        class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                                                    </lightning-button>
+                                                                    <lightning-button variant="brand" label="Remove" title="Remove"
+                                                                        class="slds-m-left_x-small" onclick={ContactClick}>
+                                                                    </lightning-button>
+                                                                </div>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                    <div class="slds-col slds-size_4-of-12">
+                                                        <lightning-layout-item size="2"
+                                                                    class="addto addMinus slds-p-top_xx-small slds-float_right">
+                                                                    <template if:true={addDisableinter}>
+                                                                        <lightning-icon icon-name="utility:new" alternative-text="Add"
+                                                                            onclick={addThemeRecordPop} title="Add" size="x-small"
+                                                                            class="cur_point slds-m-right_x-small"></lightning-icon>
+                                                                    </template>
+                                                                    <lightning-icon icon-name="utility:ban"
+                                                                        class="slds-m-left_xx-small cur_point" alternative-text="Settings"
+                                                                        title="Remove" onclick={delContacts} size="x-small">
+                                                                    </lightning-icon>
+                                                                </lightning-layout-item>
+                                                    </div></div> </div></div>
+                                    </div>
+                                    <div class="slds-box slds-box_x-small slds-p-around_none">
+                                        <div class="slds-grid slds-wrap">
+                                            <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                                <div>
+                                                    <lightning-datatable class="heightDataTable power-btn"
+                                                        hide-checkbox-column={chckBoxAdvisor} key-field="id" data={contactDataMain}
+                                                        columns={columns_contact} onrowaction={handleContactRow}>
+                                                    </lightning-datatable>
+                                                </div>
+                                            </div>
+                                            <template if:true={cancelSave}>
+                                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small slds-p-top_medium slds-p-bottom_small">
+                                                    <div class="slds-page-header__col-actions slds-align_absolute-center">
+                                                        <lightning-button variant="neutral" label="Cancel" title="Cancel"
+                                                            class="slds-m-left_x-small" onclick={backtoOrignaladv}>
+                                                        </lightning-button>
+                                                        <lightning-button variant="brand" label="Remove" title="Remove"
+                                                            class="slds-m-left_x-small" onclick={ContactClick}>
+                                                        </lightning-button>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template> -->
+                                
+
+    </div>
+    <template if:true={RenewablesEnergyPage3}>
+        <c-on-Load-Theme-Pop record-id={recordId}></c-on-Load-Theme-Pop>
+    </template>
+    <c-add-Record-To-Theme-H-F></c-add-Record-To-Theme-H-F><c-add-Notes-Popup></c-add-Notes-Popup>
+    <c-view-Meeting-Call-Email-Pop></c-view-Meeting-Call-Email-Pop><c-view-call-popup></c-view-call-popup>
+    <c-clip-view-pop-carousel record-id={recordId}></c-clip-view-pop-carousel>
+    <c-clip-view-pop-carousel-H-F record-id={recordId}></c-clip-view-pop-carousel-H-F>
+    <c-clip-View-Pop  record-id={recordId}></c-clip-View-Pop>
+</template>

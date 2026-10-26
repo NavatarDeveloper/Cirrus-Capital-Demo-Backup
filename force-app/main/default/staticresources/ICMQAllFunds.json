@@ -1,0 +1,26 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Cirrus IR Fund IV",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2024",
+      "closingDate":"05/01/2024",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Grove Park Properties",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2023",
+      "closingDate":"06/15/2024",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Cirrus European Living Fund III",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2024",
+      "closingDate":"04/10/2024",
+      "lognote":"Log Notes"
+   }
+]

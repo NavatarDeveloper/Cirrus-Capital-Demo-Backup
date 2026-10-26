@@ -1,0 +1,26 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Airwolf - Canada",
+      "entityTypeUrl":"https://navatargroup-ff.lightning.force.com/lightning/r/navmnaI__Deal__c/a0C8a00000xUyR0EAK/view",
+      "firmNameUrl":"www.google.com",
+      "firmNameType":"Fortunet",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "TypeofService":"Sell Side",
+      "ExpectedClosedate":"09/22/2023",
+      "lognote":"Log Notes",
+      "ExpectedFee":"2,250,000"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Intelligence – United States",
+      "entityTypeUrl":"www.google.com",
+      "firmNameUrl":"www.google.com",
+      "firmNameType":"Fleishman-Hillard Group",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "TypeofService":"Sell Side",
+      "ExpectedClosedate":"10/10/2023",
+      "lognote":"Log Notes",
+      "ExpectedFee":"3,250,000"
+   }
+]

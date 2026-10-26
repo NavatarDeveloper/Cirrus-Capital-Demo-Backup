@@ -1,0 +1,63 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityTypeUrl":"www.google.com",
+      "entityType":"ServiceNow (NYS: NOW)",
+      "descriptionUrl":"www.google.com",
+      "descriptionType":"ServiceNow provides software solutions to structure and automate various business processes via a SaaS delivery model. The company primarily focuses on the IT function for enterprise customers. ServiceNow began with IT service management (ITSM), expanded within the IT function, and more recently directed its workflow automation logic to functional areas beyond IT, notably customer service, HR service delivery, and security operations. ServiceNow also offers an application development platform as a service (PaaS).",
+      "interactiondateType":"",
+      "interactionNotesUrl":"www.google.com",
+      "interactionNotesType":"",
+      "addedToThemeOnType":"12/10/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityTypeUrl":"www.google.com",
+      "entityType":"Nvidia (NAS: NVDA)",
+      "descriptionUrl":"www.google.com",
+      "descriptionType":"Nvidia is the top designer of discrete graphics processing units that enhance the experience on computing platforms. The firm's chips are used in a variety of end markets, including high-end PCs for gaming, data centers, and automotive infotainment systems. In recent years, the firm has broadened its focus from traditional PC graphics applications such as gaming to more complex and favorable opportunities, including artificial intelligence and autonomous driving, which leverage the high-performance capabilities of the firm's products.",
+      "interactiondateType":"",
+      "interactionNotesUrl":"www.google.com",
+      "interactionNotesType":"",
+      "addedToThemeOnType":"12/10/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityTypeUrl":"www.google.com",
+      "entityType":"Autodesk (NAS: ADSK)",
+      "descriptionUrl":"www.google.com",
+      "descriptionType":"Founded in 1982, Autodesk is an application software company that serves industries in architecture, engineering, and construction; product design and manufacturing; and media and entertainment. Autodesk software enables the design, modeling, and rendering needs of these industries. The company has over 4 million paid subscribers across 180 countries.",
+      "interactiondateType":"",
+      "interactionNotesUrl":"www.google.com",
+      "interactionNotesType":"",
+      "addedToThemeOnType":"12/10/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityTypeUrl":"www.google.com",
+      "entityType":"Ansys (NAS: ANSS)",
+      "descriptionUrl":"www.google.com",
+      "descriptionType":"Ansys is an engineering software company that provides simulation capabilities for structural, fluids, semiconductor power, embedded software, optical, and electromagnetic properties. Ansys employs over 4,000 people and serves over 50,000 customers globally, including those in aerospace defense and automotive.",
+      "interactiondateType":"",
+      "interactionNotesUrl":"www.google.com",
+      "interactionNotesType":"",
+      "addedToThemeOnType":"12/10/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityTypeUrl":"www.google.com",
+      "entityType":"CrowdStrike Holdings (NAS: CRWD)",
+      "descriptionUrl":"www.google.com",
+      "descriptionType":"CrowdStrike Holdings provides cybersecurity products and services aimed at protecting organizations from cyber threats. It offers cloud-delivered protection across endpoints, cloud workloads, identity data and threat intelligence, managed security services, information technology operations management, threat hunting, identity protection, and log management. CrowdStrike went public in 2019 and serves customers worldwide.",
+      "interactiondateType":"",
+      "interactionNotesUrl":"www.google.com",
+      "interactionNotesType":"",
+      "addedToThemeOnType":"12/10/2022",
+      "lognote":"Log Notes"
+   }
+   
+]

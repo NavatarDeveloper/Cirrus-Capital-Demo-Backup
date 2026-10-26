@@ -1,0 +1,17 @@
+<template>
+    <lightning-layout>
+        <lightning-layout-item size="4" class="box bg-gray" data-id="1">1</lightning-layout-item>
+        <lightning-layout-item size="4" class="box bg-red" data-id="2">2</lightning-layout-item>
+        <lightning-layout-item size="4" class="box bg-green" data-id="3">3</lightning-layout-item>
+    </lightning-layout>
+
+    <lightning-layout>
+        <lightning-layout-item size="4">
+            <lightning-button variant="Neutral" label="Previous" title="Primary action" onclick={previous}></lightning-button>
+            <lightning-button variant="brand" label="Next" title="Primary action" onclick={next} class="slds-m-left_x-small"></lightning-button>
+        </lightning-layout-item>
+        
+    </lightning-layout>
+
+    
+</template>

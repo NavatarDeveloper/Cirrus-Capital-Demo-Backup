@@ -1,0 +1,802 @@
+.THIS .statusIcon {
+    margin-left: 8px;
+    /* START fix for bug 00024523 Clock icon is not aligned with activity subject.*/
+    margin-bottom: 3px;
+    /* END fix for bug 00024523 Clock icon is not aligned with activity subject.*/
+}
+
+.THIS .iconFill svg {
+    fill: rgb(194, 57, 52) !important;
+}
+
+.THIS .overDueTask {
+    color: rgb(194, 57, 52);
+    font-weight: 700;
+}
+
+.THIS .capitalize {
+    text-transform: capitalize;
+}
+
+.THIS .subjectLink {
+    font-size: .938rem;
+}
+
+.THIS .disabledMenu a {
+    color: rgb(221, 219, 218) !important;
+}
+
+.THIS .newTabHyperlink a:hover {
+    background-image: url(/resource/AALex/img/newWindow.png);
+    background-repeat: no-repeat;
+    background-position: 95% 40%;
+    background-size: 16px 16px;
+}
+
+/* For Main Section Css */
+.THIS .Section_Padding {
+    padding: 0px 11px 10px 11px !important;
+	}
+
+/* End Main Section Css */
+
+/* For Filterlist Css */
+
+.THIS .filter_container {
+    display: none;
+    z-index: 9999999;
+    top: 44px;
+    left: -139px;
+    position: absolute;
+    visibility: visible;
+    outline: medium none currentcolor;
+}
+
+.THIS .date_range {
+    width: 135px;
+    text-align: left !important
+}
+
+/* End Filterlist Css */
+
+/* For Next steps Css */
+.THIS .Next_steps {
+    position: relative;
+    margin: -4px 14px 0px 11px !important;
+    padding: 10px 0 10px 0px;
+}
+
+.THIS .Heading {
+    position: relative;
+    background-color: white;
+    padding-right: 6px !important;
+    display: inline-block;
+    z-index: 1;
+}
+
+.THIS .moresteps_btn {
+    position: relative;
+    float: right;
+    top: -04px;
+}
+
+/*.THIS .moresteps_btn{position:relative; position: relative; background-color: white; float:right; display:inline-block; cursor:default; color: rgb(219, 216, 215); z-index: 1; top:-04px;}*/
+.THIS .Next_steps h2 {
+    padding: 3px 0 3px 0;
+}
+
+.THIS .Next_steps h2:hover {
+    background: #eef1f6;
+    padding: 3px 0 3px 0;
+}
+
+/* End  Next steps Css */
+
+/* For Past Activity Css */
+.THIS .past_activity {
+    position: relative;
+    margin: 0px 14px 0px 11px !important;
+    padding: 10px 0 10px 0px;
+}
+
+.THIS .past_activity .heading {
+    position: relative;
+    background-color: white;
+    padding-right: 6px !important;
+    display: inline-block;
+    z-index: 1;
+}
+
+.THIS .past_activity h2 {
+    padding: 3px 0 3px 0;
+}
+
+.THIS .past_activity h2:hover {
+    background: #eef1f6;
+    padding: 3px 0 3px 0;
+}
+
+/* End Past Activity Css */
+
+.THIS .slds-timeline__trigger:hover {
+    background-color: #f3f2f2 !important;
+    border-radius: 4px;
+}
+
+.THIS .parentDiv .slds-dropdown--left {
+    position: absolute;
+    left: -155px;
+    max-height: 200px;
+    overflow: auto;
+    width: 180px;
+    color: #255a9b !important;
+    
+}
+
+/*START Changes for Summer Release */
+.THIS .parentDiv .slds-dropdown_left {
+    position: absolute;
+    left: -155px;
+    max-height: 200px;
+    overflow: auto;
+    width: 180px;
+    color: #255a9b !important;
+    
+}
+
+.THIS .slds-tabs_scoped__link {
+    font-size: .875rem !important;
+}
+
+.THIS .slds-tabs_scoped__link.active {
+    text-decoration: none;
+}
+
+/*END Changes for Summer Release */
+.THIS .STPPDiv .slds-dropdown_left {
+    position: absolute;
+    top: -185px !important;
+    left: -95px !important;
+
+}
+.THIS .mobileButtonCss .slds-dropdown_left {
+    position: absolute;
+    top: -148px !important;
+    left: -116px !important;
+
+}
+
+.THIS .STPPDiv .slds-dropdown--left {
+    position: absolute;
+    top: -185px !important;
+    left: -95px !important;
+}
+.THIS .slds-tabs--scoped__link {
+    font-size: .875rem !important;
+}
+
+.THIS .slds-tabs--scoped__link.active {
+    text-decoration: none;
+}
+
+.THIS .slds-tab__scroll-controls {
+    
+    padding-top: 12px;
+}
+
+.THIS .slds-button--icon-x-small {
+    width: 1.25rem;
+    height: 1.25rem;
+    line-height: 1;
+}
+.THIS  .STPPDiv .slds-button_icon-border {
+
+    color: rgb(0, 112, 210);
+
+}
+/*START Changes for Summer Release */
+.THIS .slds-button_icon-x-small {
+    width: 1.25rem;
+    height: 1.25rem;
+    line-height: 1;
+}
+
+
+.THIS .slds-tabs_scoped__link {
+    
+    height: 3.5rem !important;
+    line-height: 3.5rem !important;
+}
+
+/*END Changes for Summer Release */
+.THIS .slds-tabs--scoped__link {
+    
+    height: 3.5rem !important;
+    line-height: 3.5rem !important;
+}
+
+.THIS .blue {
+    color: blue;
+}
+
+.THIS .deactive {
+    
+    display: none;
+}
+
+
+
+.THIS .icon-height {
+    position: relative;
+    left: 3px;
+    top: 2px;
+}
+
+.THIS .cursorPointer {
+    cursor: pointer;
+}
+
+.THIS .uiModal--medium .modal-container {
+    width: 70%;
+    max-width: 840px;
+    min-width: 480px;
+}
+
+/*START changes for Summer release*/
+.THIS .uiModal_medium .modal-container {
+    width: 70%;
+    max-width: 840px;
+    min-width: 480px;
+}
+
+/*END changes for Summer release*/
+
+.THIS .parentDiv .uiInput--input .input {
+    background-color: rgb(255, 255, 255);
+    color: rgb(62, 62, 60);
+    border: 1px solid rgb(221, 219, 218);
+    border-radius: .25rem;
+    width: 100%;
+    -webkit-transition: border .1s linear, background-color .1s linear;
+    transition: border .1s linear, background-color .1s linear;
+    display: inline-block;
+    padding: 0 1rem 0 .75rem;
+    line-height: 1.875rem;
+    min-height: calc(2.125rem + 2px);
+}
+
+/*START changes for Summer release*/
+.THIS .parentDiv .uiInput_input .input {
+    background-color: rgb(255, 255, 255);
+    color: rgb(62, 62, 60);
+    border: 1px solid rgb(221, 219, 218);
+    border-radius: .25rem;
+    width: 100%;
+    -webkit-transition: border .1s linear, background-color .1s linear;
+    transition: border .1s linear, background-color .1s linear;
+    display: inline-block;
+    padding: 0 1rem 0 .75rem;
+    line-height: 1.875rem;
+    min-height: calc(2.125rem + 2px);
+}
+
+/*END changes for Summer release*/
+
+.THIS .slds-gutters .slds-col {
+    padding-right: .75rem;
+    padding-left: 0;
+}
+
+.THIS .parentDiv .slds-dropdown__item a {
+    color: #28609e;
+    
+}
+
+.THIS .parentDiv .slds-icon_small,
+.THIS.slds-icon--small {
+    
+    line-height: 0 !important;
+}
+
+.THIS .slds-section__title1 {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    left: 0;
+    margin-top: -1px;
+    border-bottom: 1px dashed rgb(221, 219, 218);
+    content: ' ';
+    
+    
+}
+
+.THIS .slds-button slds-button--icon-border {
+    width: 2rem;
+    height: 2rem;
+    
+}
+
+/*START changes for Summer release*/
+.THIS .slds-button slds-button_icon-border {
+    width: 2rem;
+    height: 2rem;
+    
+}
+
+/*END changes for Summer release*/
+
+.THIS .red {
+    color: rgb(194, 57, 52);
+    font-weight: 700;
+}
+
+.THIS .parentDiv .slds-button--icon-border {
+    width: 20px;
+    height: 20px;
+}
+
+.THIS .parentDiv .slds-dropdown-trigger_click .slds-button--icon-border {
+    height: 2rem;
+    width: 2rem;
+}
+
+.THIS .padding-right {
+    position: relative;
+    left: 20px;
+    
+}
+
+
+
+/*START changes for Summer release*/
+
+
+
+/*END changes for Summer release*/
+
+.THIS  .STPPDiv .dropdown__list li a,.THIS  .mobileButtonCss .dropdown__list li a {
+    color: rgb(62, 62, 60);
+}
+
+.THIS  .STPPDiv .load,.THIS  .mobileButtonCss .load {
+    color: rgb(62, 62, 60);
+    padding: 10px 10px 7px 10px;
+    text-align: left;
+}
+
+.THIS .STPPDiv .slds-dropdown {
+    width: 126px !important;
+}
+.THIS .slds-dropdown {
+    /*width: 126px !important;
+    border: 1px solid #ff0000 !important;
+    position: relative;*/
+    
+}
+.THIS .mobileButtonCss .slds-dropdown {
+    width: 200px !important;   /* Issue-text is not appearing in full line in mobile app so increases the width of dropdown from 140px to 200px, Issue fixed by Anirudh Raturi */
+
+}
+.THIS .slds-timeline li:last-of-type .mobileButtonCss .slds-dropdown-trigger {
+    position: relative !important;
+}
+
+.THIS .slds-timeline li:last-of-type .mobileButtonCss .slds-dropdown {
+    position: absolute !important;
+    right: 28px !important;
+    top:-55px !important;
+    z-index: 99999;
+}
+.THIS  .STPPDiv .slds-icon-text-default,.THIS .mobileButtonCss .slds-icon-text-default {
+    fill: rgba(0, 0, 0, 0.4);
+}
+.THIS  .STPPDiv .slds-button--icon-border,.THIS  .mobileButtonCss .slds-button--icon-border {
+
+    color: rgb(0, 112, 210);
+
+}
+
+/* Load More Past DropDown End*/
+
+.THIS .parentDiv .uiMenuItem a {
+    
+    color: red !important;
+    
+}
+
+.THIS .parentDiv .slds-tabs--default__content {
+    margin-top: 17px;
+}
+
+/*START changes for Summer release*/
+.THIS .parentDiv .slds-tabs_default__content {
+    margin-top: 17px;
+}
+
+/*END changes for Summer release*/
+
+
+.THIS .flag_icon .slds-icon-text-default {
+    fill: rgb(194, 57, 52) !important;
+}
+
+.THIS .slds-timeline__item_expandable {
+    position: relative;
+    padding-bottom: .3rem;
+}
+
+@media screen and (max-width: 1600px) {
+    .THIS .Tab-Input-width {
+        width: 86%;
+        float: left;
+    }
+    
+}
+
+@media screen and (max-width: 1366px) {
+    .THIS .Tab-Input-width {
+        width: 84%;
+        float: left;
+    }
+    
+}
+
+.THIS .font-sizeA {
+    font-size: .875rem !important;
+}
+
+.THIS .cursorPointer {
+    cursor: pointer;
+}
+
+.THIS .slds-timeline .slds-p-bottom_x-small {
+    padding-bottom: 0.1rem;
+}
+
+.THIS .parentDiv .slds-m-horizontal_xx-small a {
+    text-decoration: none;
+    border-bottom: 1px rgb(0, 112, 210) dotted;
+}
+
+.THIS .slds-timeline__item_details a {
+    text-decoration: none;
+}
+
+
+.THIS .align-center {
+    position: relative;
+    right: 0px;
+    display: block;
+    width: 100%;
+    text-align: center;
+    
+}
+
+.THIS .align-right {
+    position: relative;
+    right: 6px;
+    float: right;
+}
+
+.THIS .slds-p-horizontal_medium_rgt {
+    padding-right: 0.7rem !important;
+}
+
+.THIS .slds-p-horizontal_medium_lft {
+    padding-left: 0.7rem !important;
+}
+
+
+.THIS .parentDiv .slds-grid_pull-padded-medium {
+    margin-right: 0 !important;
+    
+}
+
+@media not all and (min-resolution:.001dpcm) {
+    .THIS .popupHeight {
+        height: 320px !important;
+    }
+}
+
+
+.THIS .slds-timeline__item_details a:hover {
+    
+    text-decoration: underline !important;
+    
+}
+
+.THIS .ReMobile a:hover {
+    
+    text-decoration: none !important;
+}
+
+.THIS ::-webkit-input-placeholder {
+    /* Chrome/Opera/Safari */
+    color: rgb(62, 62, 60) !important;
+}
+
+.THIS ::-moz-placeholder {
+    /* Firefox 19+ */
+    color: rgb(62, 62, 60) !important;
+}
+
+.THIS :-ms-input-placeholder {
+    /* IE 10+ */
+    color: rgb(62, 62, 60) !important;
+}
+
+.THIS ::-ms-input-placeholder {
+    /* Microsoft Edge */
+    color: rgb(62, 62, 60) !important;
+}
+
+
+.THIS .parentDiv .slds-icon_small,
+.THIS .slds-icon--small {
+    
+    height: 22px !important;
+    line-height: 1;
+}
+
+.THIS .parentDiv .slds-tabs_card {
+    padding: 1rem;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important
+}
+
+.THIS .More_steps_right {
+    
+    right: 47%;
+    
+}
+
+.THIS .slds-timeline__item_expandable .slds-icon-text-default {
+    fill: #5c7092;
+}
+
+
+.THIS .parentDiv .slds-popover {
+    max-width: 380px !important;
+    width: 380px !important;
+    border: 1px solid #d8dde6 !important;
+    -webkit-filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.16)) !important;
+    -webkit-filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.16)) !important;
+    box-shadow: none !important;
+}
+
+.THIS .slds-popover_tooltip,
+.THIS .slds-popover--tooltip {
+    background: rgb(243, 242, 242) !important;
+}
+
+.THIS .slds-popover_tooltip .THIS .slds-popover__body,
+.THIS .slds-popover--tooltip .THIS .slds-popover__body {
+    color: rgb(112, 110, 107) !important;
+}
+
+.THIS .slds-popover__body {
+    color: rgb(112, 110, 107) !important;
+    font-size: 0.813rem !important;
+}
+
+.THIS .slds-popover__body table tr td {
+    vertical-align: top !important;
+}
+
+.THIS .HoverPoupArrow_header ul li {
+    margin-right: 12px !important;
+    float: left !important;
+}
+
+.THIS .HoverPoupArrow_header ul li a {
+    color: rgb(0, 95, 178) !important;
+    font-size: 24px !important;
+    font-weight: 300 !important;
+    position: relative !important;
+    top: 11px !important;
+}
+
+.THIS .crossIcon {
+    position: absolute !important;
+    top: 3px !important;
+    right: 5px !important;
+    cursor: pointer !important;
+}
+
+.THIS .slds-button_icon-border-filled,
+.THIS .slds-button--icon-border-filled {
+    background-color: transparent !important;
+}
+
+.THIS .positionTd {
+    position: relative;
+    top: -11px;
+}
+
+.THIS .slds-tabs_card,
+.THIS .slds-tabs_card.slds-tabs_card {
+    padding: 1rem;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+    border: 1px solid rgb(221, 219, 218);
+    border-radius: .25rem;
+}
+
+.THIS .slds-nubbin_bottom-left::before {
+    width: calc(1.25rem + .0625rem) !important;
+    height: calc(1.25rem + .0625rem) !important;
+}
+
+.THIS .slds-nubbin_bottom-left:hover .compaq_layout_inner {
+    display: block !important;
+}
+
+.THIS .strikedText {
+    text-decoration: line-through;
+}
+
+.THIS .parentDiv {
+    background: white;
+    padding: 0 !important;
+    /*box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1) !important;*/
+    /*border: 1px solid rgb(221, 219, 218) !important;*/
+    border-radius: .25rem !important;
+    position: relative !important;
+}
+
+.THIS .editErrorPopup {
+    margin-left: 263px;
+    margin-right: 263px;
+    max-width: 80rem !important;
+    width: auto !important;
+}
+
+.THIS .fixedSpinner {
+    position: absolute;
+    top: 0% !important;
+    background-color: rgb(0 0 0 / 0%);
+    z-index: 2 !important;
+}
+
+.THIS .transparentSpinner {
+    position: absolute;
+    top: 0 !important;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 2 !important;
+}
+
+.THIS .parentDiv .transparentSpinner .slds-spinner_medium {
+    top: 50% !important;
+}
+
+.THIS .parentDiv .slds-spinner--medium {
+    top: 10rem !important;
+}
+
+/*START changes for Summer release*/
+.THIS .parentDiv .slds-spinner_medium {
+    top: 10rem !important;
+}
+
+/*END changes for Summer release*/
+
+.THIS .emptyListContent {
+    font-size: 0.825rem !important;
+}
+
+.THIS .noSpacing {
+    padding: 0px !important;
+    margin: 0px !important;
+}
+
+.THIS .leftAllignedCheckboxes {
+    text-align: left;
+    padding-right: 15px;
+}
+
+.THIS .filterLabel {
+    width: 108px;
+}
+
+.THIS .filterOption {
+    float: left;
+    padding-right: 0px;
+    padding-left: 0px;
+    width: 100px;
+}
+
+.THIS .subjectCenter {
+    padding-top: 2px !important;
+}
+.THIS  .STPPDiv .slds-button_icon-border,.THIS  .mobileButtonCss .slds-button_icon-border {
+    color: rgb(112, 110, 107);
+}
+
+.THIS  .STPPDiv .slds-button_icon-border:hover,.THIS  .mobileButtonCss .slds-button_icon-border:hover {
+    color: rgba(27, 82, 151, 1.0);
+}
+
+.THIS .fireFoxDiv .headerLink a:focus {
+    border: 1px dotted rgb(0, 95, 178);
+}
+
+.THIS .fireFoxDiv .subjectLink:focus {
+    border: 1px dotted rgb(0, 95, 178);
+}
+
+.THIS .parentDiv .filterLabelTruncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+}
+
+.THIS .slds-form-element__legend {
+    float: none !important;
+}
+
+.THIS {
+    height: 100%;
+}
+
+.THIS.deletePopup .detail span {
+    text-transform: lowercase;
+}
+
+.THIS.deletePopup {
+    width: 100%;
+    height: 100%;
+    top: 0;
+    position: absolute;
+}
+
+.THIS .mobileCss:before,
+.THIS .mobileCss:after {
+    left: 88%
+}
+
+.THIS .mobileCss .slds-form-element__label {
+    display: inline !important;
+}
+.THIS .STPPDiv .slds-dropdown-trigger_click .slds-button_icon-border {
+    height: 2rem;
+    width: 2rem;
+}
+.THIS .mobileButtonCss .slds-dropdown-trigger_click .slds-button_icon-border {
+    height: 1.5rem !important;
+    width: 1.5rem !important;
+}
+.THIS .mobileButtonCss .slds-button {
+    height: 1.5rem !important;
+}
+.THIS .menuItem .slds-truncate{
+    white-space:normal !important;
+}
+.THIS .slds-nubbin_top:after, .THIS .slds-nubbin_top:before{
+    margin-left: 8.8rem !important;
+    top:-8px !important;
+}
+.THIS .headerTextClass{
+    font-size: 13px;
+    font-weight: 600;
+}
+.THIS .typeCheckbox .slds-radio,.THIS .typeCheckbox .slds-checkbox,
+.THIS .typeCheckbox{
+    display:inline-block !important;
+    min-width: 127px;
+    padding-left: 6px
+}
+.THIS .partialCheckbox .slds-checkbox_faux:after{
+    content: '';
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width:0.5rem;
+    height: 2px;
+    background: rgb(0, 112, 210);
+    border: 0 !important;
+    transform: translate3d(-50%, -50%, 0);
+}

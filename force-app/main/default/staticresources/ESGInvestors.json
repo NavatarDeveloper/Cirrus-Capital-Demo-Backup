@@ -1,0 +1,68 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"William Pringle",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Lauren Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Met William at the annual charity golf event in Scottsdale. He mentioned that he had been traveling the past few months and hadn’t been able to dedicate any time to the materials we had sent. He does not expect to do any more investing this year but plans to do some beginning of next year",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"John Grypton Family Office",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Robert Lozano",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"We met with John and Linda to go over the details of Project Jewel. They are looking to invest about $1.5 million in this deal. However, they are first waiting for us to sign a lead investor for the deal before they think about committing",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Timothy Vanderbilt Family Office",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Lauren Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"3",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Had a call with Stacey about their interest in Project Icarus. She mentioned that they had not had time to go over the CIM yet and needed a few more weeks to get back to us. She reiterated that they are very interested in investing in renewables and asked me to follow up in two weeks",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Benjamin Sinclair",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Mark Stanley",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Lunch with Ben at La Peirela in NYC. It was a general catch up meeting. Ben mentioned that he is looking to set up a family office later this year and was asking if I knew any good lawyers who specialize in this setup. He is also looking to hire an investment manager. It seems like he will only actively look to invest once the family office is in place",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Barbara Stenson Family Office",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Mark Stanley",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"3",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Had an introductory meeting with Josh Stenson, Barbara’s son. Josh will be taking a more active role in managing the finances of the family office. We may need to spend more time with him to educate him about our firm and the kinds of investments we look to do",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   }
+   
+]

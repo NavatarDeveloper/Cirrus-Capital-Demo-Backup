@@ -1,0 +1,17 @@
+.THIS.demoCls {
+    display: none;
+}
+
+.THIS .errorBdr {
+    border: 2px solid rgb(194, 57, 52) !important;
+    border-radius: 0.25rem;
+}
+
+.THIS .errMsg {
+    color: rgb(194, 57, 52) !important;
+}
+
+.THIS lightning-datepicker,.THIS lightning-timepicker {
+    width: 100%;
+    
+}

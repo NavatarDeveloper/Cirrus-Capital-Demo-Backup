@@ -1,0 +1,53 @@
+[
+   {
+	   "entityType":"Mobile Communications America",
+	   "entityTypeUrl":"www.google.com",
+	   "description":"Provider of electronically oriented communications solutions to public safety, education, healthcare, hospitality, manufacturing, commercial and government entities. The company provides a full suite of communication products including two-way radios, dispatch systems, mass notification systems, microwave systems and other solutions."
+	},
+	{
+	   "entityType":"Vispero",
+	   "entityTypeUrl":"www.google.com",
+	   "description":"Provider of assistive technology products intended for those with vision impairments. The company offers computer users with low-vision, blindness and learning disabilities with screen magnification, screen reading and use of refreshable braille displays with modern computers intended to develop and deliver innovative solutions, enabling blind and low-vision individuals to reach their full potential, gain education, obtain employment, succeed in professional careers and live independently throughout their lives."
+	},
+	{
+	   "entityType":"CommerceHub",
+	   "entityTypeUrl":"https://cirruscapital.lightning.force.com/lightning/r/Account/0018a00001vkThmAAE/view",
+	   "description":"Developer of supply chain software intended for large retailers, marketplaces, consumer brands and their suppliers. The company offers cloud-based e-commerce fulfillment and marketing solutions for connecting supply as well as creating meaningful operational efficiencies in their e-commerce supply chain with customized business rules and processes, thereby enabling clients to expand their product offering, eliminate inventory risk and implement strategies that increase revenue."
+	},
+	{
+	   "entityType":"Brillio Technologies",
+	   "entityTypeUrl":"www.google.com",
+	   "description":"Provider of technology advisor intended for banking & finance, utilities, CPG, retail, technology, media and entertainment industries. The company offers technology consulting, product engineering and data analytics in the areas of emerging technologies for digital transformation, innovation and application modernization, helping businesses define internal and external transformation objectives and turn them into actionable market strategies."
+	},
+	{
+	   "entityType":"Thrive Operations",
+	   "entityTypeUrl":"www.google.com",
+	   "description":"Provider of corporate IT and managed services designed to drive business outcomes through application enablement and optimization. The company's offerings include a range of products from email services, onsite and remote support, dedicated hosting, hosted file sharing and hosted cloud services and it also provides cybersecurity, disaster recovery and global network management services, enabling businesses to get access to technology platforms and managed IT services."
+	},
+	{
+	   "entityType":"Empower AI",
+	   "entityTypeUrl":"www.google.com",
+	   "description":"Provider of information technology (IT) and professional services intended for United States defense, intelligence, health and civilian government agencies. The company offers services including agile development, cybersecurity, big data, data analytics and engineering and management, that are of critical importance in the federal space and to the nation, enabling its clients to fulfill essential mission requirements and reduce overall costs."
+	},
+	{
+	   "entityType":"VertexOne",
+	   "entityTypeUrl":"www.google.com",
+	   "description":"Developer of business process optimization software intended for utilities and energy companies. The company specializes in digital transformation, customer engagement, automation and data analytics, providing cloud-based security and resilience system."
+	},
+	{
+	   "entityType":"Danoffice IT",
+	   "entityTypeUrl":"www.google.com",
+	   "description":"Operator of information technology company intended to serve national and international organizations, public institutions and private companies. The company offers managed services, tech infrastructure, IT recycling, print and backup assistance along with computer parts, printers and servers, enabling companies to avail professional and efficient and turnkey technical tools."
+	},
+	{
+	   "entityType":"Computer Design & Integration",
+	   "entityTypeUrl":"www.google.com",
+	   "description":"Provider of IT infrastructure hardware and software, consulting and managed services intended for businesses of all sizes. The company's cloud and managed services portfolio includes hybrid cloud management, a complete integrated suite of business continuity solutions, software-as-a-service offerings, IT service management and digital transformation services, helping to solve complex business challenges as well as enhance business workflow."
+	},
+	{
+	   "entityType":"RealD",
+	   "entityTypeUrl":"www.google.com",
+	   "description":"Provider and licensor of stereoscopic (3D) and other visual technologies intended for use in the cinema, at home and on personal electronic devices. The company operates as a leading visual experience firm offering a unique 3D cinema platform and installed screens across its exhibition partners, enabling customers with a premium viewing experience."
+	}
+	
+]

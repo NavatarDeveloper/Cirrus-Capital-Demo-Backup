@@ -1,0 +1,173 @@
+<!--
+    ** Project: ActivityAssociation Version 2.0
+    ** Start: 25-April-2018
+    ** Module: CompactLayout for TimeLine
+    ** Class use: DynamicCompactLayoutCtrl
+    ** Description: show Compact Layout fields of Related Sobject in TimeLine on Expand/Collapse and Collapse All functionality..
+    ** Developer: Swati Sharma
+    ** Version StartDate(YYYY-MM-DD)
+    ** 2.0     2018-04-25            
+-->
+<aura:component controller="DynamicCompactLayoutCtrl" implements="force:hasRecordId">
+    <aura:handler name='init' value='{!this}' action='{!c.doInit}' />
+    <aura:attribute name="detailRecord" type="ActivityWrapper"
+        default="{ 'sobjectType': 'ActivityWrapper','recordId': ''}" />
+    <aura:attribute name="finaldataarray" type="List"></aura:attribute>
+    <aura:attribute name="fieldsapisarray" type="List"></aura:attribute>
+    <aura:attribute name="objecttolayoutmap" type="Map"></aura:attribute>
+    <aura:attribute name="recorddescriptionLabel" type="String"></aura:attribute>
+    <aura:attribute name="recorddescription" type="String"></aura:attribute>
+    <aura:attribute name="isEmail" type="boolean"></aura:attribute>
+    <aura:attribute name="isEmailAccess" type="boolean" default="false"></aura:attribute>
+    <aura:attribute name="recordIds" type="String"></aura:attribute>
+    <aura:attribute name="recordId" type="String"></aura:attribute>
+    <aura:attribute name="activityId" type="String"></aura:attribute>
+
+    <aura:attribute name="descriptionDetail" type="String"></aura:attribute>
+    <aura:attribute name="isTextbodyBlank" type="boolean" default="false"></aura:attribute>
+    <aura:attribute name="displayDensity" type="String" default="Comfy"></aura:attribute> <!--added displayType for bug -00028157 AAv3.0 by Aditya on 11 Feb 2021-->
+
+    <article
+        class="slds-box slds-timeline__item_details slds-m-top_x-small slds-m-horizontal_xx-small slds-p-around_medium compactCss"
+        id="task-item-base" aria-hidden="false"
+        style="height: 100%;width: 100% !important; margin-top: auto; margin-left: 16px;">
+            <ul class="{!if(v.displayDensity == 'Comfy' , 'slds-list_horizontal slds-wrap' , 'slds-list_vertical slds-wrap')}" style="margin-top: -4px;" >
+            <aura:iteration items="{!v.finaldataarray}" var="lst">
+                    <li class="{!if(v.displayDensity == 'Comfy' , 'slds-grid slds-grid--vertical slds-size_1-of-1 slds-p-bottom_small' , 'slds-text-body_medium')}" > <!--style="padding-bottom: 1.5rem; "   -->
+                    <!--style="padding-bottom: 1.5rem; "   -->
+                    <span class="slds-text-title slds-truncate" title="{!lst.label}">{!lst.label}</span>
+                    <span class="slds-text-body_medium slds-truncate" style="{!if(v.displayDensity == 'Comfy' , '' , 'margin-left:25px;')}">                      
+					<aura:if isTrue="{!and((lst.api!= 'Related_Associations__c'),and((lst.fielddatatype == 'string'),(lst.value!= null)))}">
+                            <span class="slds-text-body_medium slds-truncate"> {!lst.value} </span>
+                            <aura:set attribute="else">
+                                <aura:if
+                                    isTrue="{!and((lst.fielddatatype == 'string'),(lst.api == 'Related_Associations__c'),(lst.value!= null))}">
+                                    <aura:iteration items="{!lst.relatedAssociationIds}" var="lstid" indexVar="index">
+                                        <lightning:recordViewForm recordId="{!lstid}">
+                                            <aura:if isTrue="{!lst.relatedAssociationIds.length > index+1}">
+                                                <span class="slds-text-body_medium slds-truncate">
+                                                    <a href="{!'/' +lstid}" style="border:none">
+                                                        <lightning:outputField fieldName="Name" variant="label-hidden"
+                                                            class="anchortag" />,
+                                                    </a>
+                                                </span>
+                                                <aura:set attribute="else">
+                                                    <span class="slds-text-body_medium slds-truncate">
+                                                        <a href="{!'/' +lstid}" title="{!lst.recName}"
+                                                            style="border:none">
+                                                            <lightning:outputField fieldName="Name"
+                                                                variant="label-hidden" class="anchortag" />
+                                                        </a>
+                                                    </span>
+                                                </aura:set>
+                                            </aura:if>
+                                        </lightning:recordViewForm>
+                                    </aura:iteration>
+                                </aura:if>
+                                <aura:if
+                                    isTrue="{!and((not(lst.isEmail)),and((lst.dateappendstr == ''),and((lst.fielddatatype == 'reference'),and((lst.value!= ''),and((lst.fielddatatype!= 'boolean'),(not(lst.isCustomRefrence)))))))}">
+                                    <span class="slds-text-body_medium nameFieldLinks">
+
+                                        <c:HoverDetailPopup recId="{!lst.value}" recordName="{!lst.recName}"
+                                            nameCounts="{!lst.nameCounts}" activityId="{!v.activityId}"
+                                            fromTimeline="false" callingContext="compactLayout" />
+
+                                        <!--  <a href="{!'/' +lst.value}" title="{!lst.recName}" style="float: left; border:none;border-bottom: 1px dotted;" class="slds-truncate nameFieldLinks">
+                                            {!lst.recName}
+                                        </a> --> &nbsp;
+
+                                    </span>
+
+                                </aura:if>
+                                <aura:if
+                                    isTrue="{!and(or(lst.isEmail,lst.isCustomRefrence),and((lst.fielddatatype == 'reference'),and((lst.dateappendstr == ''),and((lst.value!= ''),(lst.fielddatatype!= 'boolean')))))}">
+                                    <div class="slds-text-body_medium slds-truncate removedottedline">
+                                        <c:HoverDetailPopup recId="{!lst.value}" recordName="{!lst.recName}"
+                                            activityId="{!lst.actvityId}" emailAddress="{!lst.emailaddresses}" />
+                                    </div><br></br>
+                                </aura:if>
+                                <aura:if
+                                    isTrue="{!and(lst.isEmail,and((lst.dateappendstr == ','),and((lst.fielddatatype == 'reference'),and(or(lst.api == 'CreatedById',lst.api == 'LastModifiedById'),and((lst.value!= ''),(lst.fielddatatype!= 'boolean'))))))}">
+
+                                    <span class="slds-text-body_medium slds-truncate">
+                                        <a href="{!'/' +lst.value}" title="{!lst.recName}"
+                                            style="float: left; border:none;" class="slds-truncate">
+                                            {!lst.recName}
+                                        </a>
+                                        <div style="padding-top: 1px;" class="slds-truncate">{!lst.dateappendstr}</div>
+                                    </span>
+
+                                </aura:if>
+                                <aura:if
+                                    isTrue="{!and(and((lst.dateappendstr != ','),(lst.dateappendstr != '')),and((lst.fielddatatype == 'reference'),and((lst.value!= ''),(lst.fielddatatype!= 'boolean'))))}">
+
+                                    <span class="slds-text-body_medium slds-truncate">
+                                        <a href="{!'/' +lst.value}" title="{!lst.recName}"
+                                            style="float: left; border:none;" class="slds-truncate">
+                                            {!lst.recName}
+                                        </a>
+                                        <div style="padding-top: 1px;" class="slds-truncate">, {!lst.dateappendstr}
+                                        </div>
+                                    </span>
+
+                                </aura:if>
+                                <aura:if
+                                    isTrue="{!and((lst.fielddatatype == 'boolean'),and((lst.value!= null),(lst.fielddatatype!= 'email')))}">
+                                    <span class="slds-text-body_medium slds-truncate">
+                                        <ui:outputCheckbox value="{!lst.value}" />
+                                    </span>
+                                </aura:if>
+                                <aura:if isTrue="{!and((lst.fielddatatype == 'email'),(lst.value!= null))}">
+                                    <span class="slds-text-body_medium slds-truncate"><a
+                                            href="{!'mailto:'+'/' +lst.value}" target="_top"
+                                            style="border:none">{!lst.value}</a>
+                                        <div id="contactlistdiv"
+                                            style="white-space: nowrap !important;max-width: 45% !important;overflow: hidden !important;text-overflow: ellipsis !important;padding-top: 0px;position: relative;top: 5px;left: 5px;">
+                                            {!lst.emailaddresses}</div>
+                                    </span>
+                                </aura:if>
+                                <aura:if isTrue="{!and((lst.fielddatatype == 'url'),(lst.value!= null))}">
+                                    <span class="slds-text-body_medium slds-truncate"><a href="{!lst.value}"
+                                            target="_blank" style="border:none" class="anchortag">{!lst.value}</a>
+                                    </span>
+                                </aura:if>
+                                <aura:if isTrue="{!and((lst.fielddatatype == 'currency'),(lst.value!= null))}">
+                                    <span class="slds-text-body_medium slds-truncate"
+                                        style="font-style: italic !important;"> {!lst.value}</span>
+                                </aura:if>
+                                <aura:if isTrue="{!and((lst.fielddatatype == 'phone'),(lst.value!= null))}">
+                                    <span class="slds-text-body_medium slds-truncate"> {!lst.value}</span>
+                                </aura:if>
+                                <aura:if isTrue="{!and((lst.fielddatatype == 'percent'),(lst.value!= null))}">
+                                    <span class="slds-text-body_medium slds-truncate"> {!lst.value}</span>
+                                </aura:if>
+
+                            </aura:set>
+                        </aura:if>
+                    </span>
+                </li>
+            </aura:iteration>
+        </ul>
+        <div class="slds-grid slds-wrap">
+            <div class=" slds-col slds-size--2-of-2 slds-p-bottom--medium">
+                <aura:if isTrue="{!(v.isTextbodyBlank != true)}">
+                    <aura:if isTrue="{!v.isEmail}">
+                 	 <span class="slds-text-title slds-truncate" title="Text Body">Text Body</span> <!-- added title by Aditya in AA v3.0 on 09-02-2021-->
+                        <aura:set attribute="else">
+                            <div class="slds-text-title slds-text-color--weak slds-truncate recordCell"
+                                title="{!v.recorddescriptionLabel}" style="margin-top:0px !important;">
+                                {!v.recorddescriptionLabel}</div> <!-- style="margin-top:-2px !important;" -->
+                        </aura:set>
+                    </aura:if>
+                    <div class="slds-item--detail description bodyText tenLinesScroll">{!v.recorddescription}</div>
+                    <!--><a target="_blank" style="border:none ;"></a></div> -->
+                </aura:if>
+            </div>
+            <aura:if isTrue="{!and(v.isEmail,v.isEmailAccess)}">
+                <div style="float:right;top: -4px;position: relative;"><a class="compactlayoutanchorlink"
+                        href="{!'/'+v.recordIds}" target="_blank">Click Here </a>To Respond</div>
+            </aura:if>
+        </div>
+    </article>
+
+</aura:component>

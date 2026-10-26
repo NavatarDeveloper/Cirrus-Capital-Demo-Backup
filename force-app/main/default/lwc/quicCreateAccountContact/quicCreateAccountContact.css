@@ -1,0 +1,13 @@
+.cls_Icon_lookupSearch{
+    display: flex;
+    align-items: center;
+}
+.cls_SearchIconPosition {    
+    margin-left: -20px;
+}
+.slds-border_around{
+    padding: 5px 10px;
+}
+.min_32{
+    min-height:32px;
+}

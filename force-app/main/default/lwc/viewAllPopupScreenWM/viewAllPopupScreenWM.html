@@ -1,0 +1,84 @@
+<template>
+    
+    <div class="slds-page-header slds-m-bottom_small">
+        <div class="slds-page-header__row">
+          <div class="slds-page-header__col-title"> 
+            <div class="slds-media" style="align-items: center;">
+              <div class="slds-media__figure">
+                <lightning-icon  icon-name="standard:groups"></lightning-icon>
+              </div>
+              <div class="slds-media__body">
+                <div class="slds-page-header__name">
+                  <div class="slds-page-header__name-title">
+                    <h1>
+                      <span class="slds-page-header__title slds-truncate" title="Rohde Corp - 80,000 Widgets">{headerText}</span>
+                    </h1>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="slds-theme_shade slds-m-bottom_small main-Container-alltheme">
+        <lightning-layout>
+            <lightning-layout-item size="12" padding="around-small">
+                <div class="slds-grid ">
+                    <div class="slds-size_3-of-12">
+                        <div onkeyup={handleKeyUp}>
+                            <lightning-input
+                                name="Search"
+                                variant="label-hidden"
+                                type="search"
+                            ></lightning-input>
+                        </div>
+                    </div>
+                    <div class="slds-size_9-of-12 slds-float_right">
+                        <div class="slds-is-relative">
+                            <lightning-icon icon-name="utility:filterList" size="x-small" onclick={popoverHandleClick} alternative-text="Filter" title="Filter" class="slds-float_right filtr-icon"></lightning-icon>
+                            
+                            <template if:true={popoverFilterCheckbox}>
+                                <section aria-label="Dialog title" id="toHide" aria-haspopup="true"  aria-describedby="popover-body-id" class="slds-popover slds-nubbin_top-right slds-is-absolute cls_viewAllPopupScreen slds-popover_small myfilter" role="dialog">
+                                    <div class="slds-grid slds-m-around_small ">
+                                        <div class="slds-size_1-of-2">
+                                            <h3>Filters</h3>
+                                        </div>
+                                        <div class="slds-size_1-of-2">
+                                            <lightning-icon icon-name="utility:close" size="x-small" alternative-text="close" title="Close" class="slds-float_right slds-text-link_reset cur_point" onclick={closepopoverHandleClick}></lightning-icon>
+                                        </div>
+                                    </div>
+                                    
+                                    <div id="popover-body-id" class="slds-popover__body  slds-border_top">
+                                        <lightning-input type="checkbox" label="All Type" onchange={handleCheck} name="input1" checked></lightning-input>
+                                        <lightning-input type="checkbox" label="Emails" data-id="checkbox" name="Emails" checked></lightning-input>
+                                        <lightning-input type="checkbox" label="Meetings" data-id="checkbox" name="input1" checked></lightning-input>
+                                        <lightning-input type="checkbox" label="Calls" data-id="checkbox" name="input1" checked></lightning-input>
+                                        <lightning-input type="checkbox" label="Tasks" data-id="checkbox" name="input1" checked></lightning-input>
+                                        <lightning-input if:true={isInteraction} type="checkbox" data-id="checkbox" label="Events" name="input1" checked></lightning-input>
+                                    </div>
+                                </section>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </lightning-layout-item>
+        </lightning-layout>
+        <lightning-layout>
+            <lightning-layout-item size="12" padding="vertical-small">
+                <div class="slds-border_left slds-border_right slds-border_top">
+                    <lightning-datatable key-field="id" data={data} columns={columns} onrowaction={handleRowActions}
+                        hide-checkbox-column class="viewallScreen">
+                    </lightning-datatable>
+                </div>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+
+    <!-- <div class="slds-m-top_xx-large">
+        <c-clips></c-clips>
+    </div> -->
+    <c-all-Interaction-View-Pop-W-M record-id={recordId} onchildmethod={handleNoteClick}></c-all-Interaction-View-Pop-W-M>
+    <c-add-Note-Meeting-Call-Email-Pop></c-add-Note-Meeting-Call-Email-Pop>
+    <c-all-Interaction-Pop></c-all-Interaction-Pop>
+
+</template>

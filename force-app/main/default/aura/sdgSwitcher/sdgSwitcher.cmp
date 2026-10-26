@@ -1,0 +1,19 @@
+<aura:component implements="flexipage:availableForAllPageTypes,force:hasRecordId" access="global" >
+    <aura:attribute name="sdgConfigs" type="String"/>
+    <aura:attribute name="sdgWrapper" type="List" />
+    <aura:attribute name="defaultSdg" type="string"/>
+    <aura:attribute name="currentTab" type="Integer" />
+    <aura:attribute name="activeSdgs" type="List" />
+    
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <div class="slds-grid slds-wrap" style="margin-top: 30px;overflow:auto;">
+        <div class='slds-col cls_customnowrap'>
+            <lightning:buttonGroup>
+                <aura:iteration items="{!v.sdgWrapper}" var="item" indexVar="index">
+                    <lightning:button label="{!item.title}"  title="{!item.title}" name="{!item.title}" variant="{!(v.currentTab == index)? 'brand':'Neutral'}" onclick="{!c.updateCurrentTitle}" />
+                </aura:iteration>
+            </lightning:buttonGroup>
+        </div>
+    </div>
+</aura:component>

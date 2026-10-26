@@ -1,0 +1,67 @@
+[
+	{
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Goldman Sachs",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Laruen Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Engaged with Diane on Goldman's offerings tailored to renewable investments. Diane highlighted their analytical tools and platforms specifically designed for green tech and energy sectors. They have recently expanded their lending services for firms wanting to invest heavily in solar and wind projects in the Asia-Pacific region.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Morgan Stanley",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Christine Wilkinson",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Richard shed light on Morgan Stanley's suite of financing solutions for institutional investors interested in renewables. He particularly emphasized their keen interest in emerging battery technologies and European wind farms. Morgan Stanley has also launched a new advisory service for ESG strategies",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Credit Suisse",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Christine Wilkinson",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Linda shared insights into Credit Suisse's efforts to support clients in navigating the renewables market. They are ramping up their collateral management services for firms eyeing green bonds. Their team is also keen on exploring hydropower opportunities in South America",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"J.P. Morgan",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Mark Stanley",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"3",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Sam highlighted J.P. Morgan's commitment to offering specialized services for clients looking to venture into renewable energy. Their research team has been extensively covering the advances in the hydrogen fuel sector. They have also expanded their securities lending program for firms betting big on green tech",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"UBS",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Michele Chandler",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Jessica elaborated on UBS's endeavors in the renewable space. Their platform has been recalibrated to offer detailed analytics on solar and wind energy trends, and they're considering a seminar series to educate clients about the emerging geothermal market in Northern Europe",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   }
+]

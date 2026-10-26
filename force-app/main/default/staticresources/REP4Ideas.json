@@ -1,0 +1,29 @@
+[
+   {
+      "entityType":"Renewable Revolution",
+      "entityTypeUrl":"www.google.com",
+      "descriptionType":"Capitalize on the shift towards sustainable energy with investments in solar, wind, and hydroelectric power projects. This strategy targets innovations in energy storage and grid solutions to facilitate a cleaner future.",
+      "dateType":"01/04/2024",
+      "dateUrl":"www.google.com",
+	  "lognoteIcon":"utility:new_direct_message",
+	  "lognote": "Log Notes"
+   },
+   {
+      "entityType":"Tech Frontier",
+      "entityTypeUrl":"www.google.com",
+      "descriptionType":"Explore frontier technology investments in AI, blockchain, and next-gen computing, harnessing their potential to disrupt industries from finance to manufacturing.",
+      "dateType":"12/05/2023",
+      "dateUrl":"www.google.com",
+	  "lognoteIcon":"utility:new_direct_message",
+	  "lognote": "Log Notes"
+   },
+   {
+      "entityType":"Sustainable Building",
+      "entityTypeUrl":"www.google.com",
+      "descriptionType":"Promote eco-friendly construction practices with investments in green building projects that use sustainable materials and technologies to reduce environmental impact.",
+      "dateType":"10/15/2023",
+      "dateUrl":"www.google.com",
+	  "lognoteIcon":"utility:new_direct_message",
+	  "lognote": "Log Notes"
+   }
+]

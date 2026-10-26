@@ -1,0 +1,92 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Vertex One Co-Invest",
+      "entityTypeUrl":"https://navatar48.lightning.force.com/lightning/r/navpeII__Fund__c/a0B3t00000eeYQwEAM/view",
+      "vintage":"2022",
+      "closingDate":"10/04/2023",
+      "interactiondateType":"05/02/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Senture Co-Invest",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2022",
+      "closingDate":"09/02/2022",
+      "interactiondateType":"05/02/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"TalkDesk Co-Invest",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2022",
+      "closingDate":"05/11/2022",
+      "interactiondateType":"05/02/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Brillio Technologies Co-Invest",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2022",
+      "closingDate":"12/07/2022",
+      "interactiondateType":"05/02/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"CommerceHub Co-Invest",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2022",
+      "closingDate":"05/11/2022",
+      "interactiondateType":"05/02/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Accusite Surgical Co-Invest",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2022",
+      "closingDate":"11/16/2022",
+      "interactiondateType":"05/02/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Polyzen Co-Invest",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2021",
+      "closingDate":"10/04/2023",
+      "interactiondateType":"05/02/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Fuze Co-Invest",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2021",
+      "closingDate":"09/02/2022",
+      "interactiondateType":"05/02/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Cloudity Co-Invest",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2021",
+      "closingDate":"05/11/2022",
+      "interactiondateType":"05/02/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"MomentumHR Co-Invest",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2021",
+      "closingDate":"12/07/2022",
+      "interactiondateType":"05/02/2022",
+      "lognote":"Log Notes"
+   }
+]

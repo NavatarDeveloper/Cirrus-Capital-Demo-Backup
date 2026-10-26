@@ -1,0 +1,35 @@
+.custom_table td{
+    border-top:1px solid #ccc;
+    padding:7px;
+    text-align: left;
+}
+.custom_table th{
+    border:1px solid #ccc;
+    padding:7px;
+    text-align: left;
+    background-color: #f3f3f3;
+    color: #444;
+}
+.custom_table{
+ border-collapse: collapse;
+ border:1px solid #ccc;
+ background-color: #fff;
+}
+/* .lgc-id_content-toggle{
+    display:none;
+} */
+.slds-d_none{
+    display:none;
+}
+.lgc-bg {
+    background-color: rgb(242 242 242);
+}
+.bod_top_null{
+    border-top:none !important;
+}
+.d_flex{
+    display:flex;
+}
+.cur_point{
+    cursor:pointer;
+}

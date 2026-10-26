@@ -1,0 +1,30 @@
+[
+   
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"PwC",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Laruen Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Meeting with Anil to discuss Project Nexter. He mentioned that his team will be sending the project report in the next couple of weeks. Anil also mentioned that their Crypto practice has been gaining traction and is currently PwC’s fastest growing service.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Cravath Swaine & Moore",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Christine Wilkinson",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Carbon Footprint Reduction - You may have discussed strategies for reducing the carbon footprint of your portfolio companies, and how this can improve ESG metrics. This may have included topics such as carbon offset programs, supply chain optimization, and employee engagement programs.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   }
+   
+]

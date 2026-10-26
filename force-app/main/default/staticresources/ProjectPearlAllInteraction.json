@@ -1,0 +1,34 @@
+[
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Robert Lozano and Mark Stanley held a face-to-face meeting at USNR's US headquarters with its COO, Stephen Black. The purpose, scope, and methodology of the diligence process were outlined.",
+      "date":"08/08/2022",
+      "nameName":"Kick-Off Meeting: USNR Diligence Project",
+      "Participants":"Stephen Black",
+      "Tags":"Blackstone, USNR, Project Eros"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Video call spearheaded by Richard Fisher with Alan Tremblay to dive deep into MediaKind's financial strengths and areas of concern",
+      "date":"01/08/2022",
+      "nameName":"Clarification on USNR's Operational Insights",
+      "Participants":"Clara Winters",
+      "Tags":"Blackstone, USNR, Project Eros"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Michele Chandler and Robert Lozano presented the initial findings of the diligence process in a face-to-face meeting, highlighting key insights and areas of interest",
+      "date":"07/27/2022",
+      "nameName":"Presentation of Preliminary Diligence Findings",
+      "Participants":"Stephen Black",
+      "Tags":"Blackstone, USNR, Project Eros"
+   },
+   {
+      "dynamicIcon":"utility:email",
+      "Details":"Email communication between Mark Stanley and Stephen Black detailing the final steps in the diligence process and how the insights would be used for USNR's strategic initiatives",
+      "date":"07/22/2022",
+      "nameName":"Final Steps & Forward Strategy for USNR",
+      "Participants":"Stephen Black",
+      "Tags":"Blackstone, USNR, Project Eros"
+   }
+]

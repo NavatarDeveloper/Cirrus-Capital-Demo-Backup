@@ -1,0 +1,62 @@
+[
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Bain Capital",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Robert Lozano",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Our interactions with Bain Capital are focused on exploring high-potential companies in their portfolio that match Purespring’s expansion goals.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "TPG Capital",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Christine Wilkinson",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "2",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Purespring is discussing co-investment possibilities with TPG Capital to broaden our reach in biotech.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Blackstone Group",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "In conversations with Blackstone Group, Purespring is assessing portfolio companies that offer strategic fits with our therapeutic areas.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "KKR",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Richard Fisher",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "2",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Purespring is discussing co-investment possibilities with KKR to broaden our reach in biotech.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "CVC Capital Partners",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Mark Stanley",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "CVC Capital Partners shared valuable insights into companies that could provide complementary capabilities to Purespring’s offerings.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ }
+]

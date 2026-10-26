@@ -1,0 +1,17 @@
+.text_non_decor{
+    text-decoration: none;
+    color:#333435;
+}
+.text_non_decor:hover{
+    color:#0176d3;
+}
+.last_block{
+    margin: 25px 0px 0px;
+    background: #f3f3f3;
+    padding: 10px;
+    border-radius: 4px;
+}
+.d_flex{
+    display:flex;
+    justify-content: center;
+}

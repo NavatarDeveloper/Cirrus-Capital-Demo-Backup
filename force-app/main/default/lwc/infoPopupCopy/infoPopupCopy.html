@@ -1,0 +1,173 @@
+<template>
+    <template if:true={isModalOpen}>
+        <!-- Modal/Popup Box starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open" style="z-index:16001">
+            <div class="slds-modal__container">
+                     <!-- Modal/Popup Box header here -->
+                <header class="slds-modal__header">
+                     <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                          title="Close" onclick={closeModal}>
+                          <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                              size="small" title="Close">
+                          </lightning-icon>
+                         <span class="slds-assistive-text">Close</span>
+                     </button>
+                     <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Deal Summary</h2>
+                </header>
+                <!-- Modal/Popup Box body starts here -->
+                <div class="slds-modal__content slds-p-around_x-large " id="modal-content-id-1">
+                    <div class="slds-grid slds-wrap slds-m-bottom_x-large">
+                       <div class="slds-col slds-size_3-of-12">
+                          <span
+                             class="slds-page-header__title-cust slds-text-align_left slds-m-left_xx-small fit-width-content"
+                             >Medco Tools</span> 
+                       </div>
+                       <div class="slds-col slds-size_9-of-12">
+                          <p>Providers of comprehensive contact center service support to government agencies, commercial customers and large system integrators.</p>
+                          <span></span>
+                       </div>
+                    </div>
+                    <div class="slds-grid slds-wrap slds-m-bottom_medium">
+                       <div class="slds-col slds-size_6-of-12">
+                          <div class="slds-grid slds-wrap">
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="slds-modal_popup_fields slds-text-align_left slds-m-left_xx-small">
+                                   <span>Source Firm:</span>
+                                </div>
+                             </div>
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="">
+                                   <span>Houlihan Lokey</span>
+                                </div>
+                             </div>
+                          </div>
+                       </div>
+                       <div class="slds-col slds-size_6-of-12">
+                          <div class="slds-grid slds-wrap">
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="slds-modal_popup_fields slds-text-align_left slds-m-left_xx-small">
+                                   <span>LTM Revenues:</span>
+                                </div>
+                             </div>
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="">
+                                   <span>$94,000,000</span>
+                                </div>
+                             </div>
+                          </div>
+                       </div>
+                    </div>
+                    <div class="slds-grid slds-wrap slds-m-bottom_medium">
+                       <div class="slds-col slds-size_6-of-12">
+                          <div class="slds-grid slds-wrap">
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="slds-modal_popup_fields slds-text-align_left slds-m-left_xx-small">
+                                   <span>Source Contact:</span>
+                                </div>
+                             </div>
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="">
+                                   <span>Chris Powers</span>
+                                </div>
+                             </div>
+                          </div>
+                       </div>
+                       <div class="slds-col slds-size_6-of-12">
+                          <div class="slds-grid slds-wrap">
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="slds-modal_popup_fields slds-text-align_left slds-m-left_xx-small">
+                                   <span>LTM EBITDA:</span>
+                                </div>
+                             </div>
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="">
+                                   <span>$15,000,000</span>
+                                </div>
+                             </div>
+                          </div>
+                       </div>
+                    </div>
+                    <div class="slds-grid slds-wrap slds-m-bottom_medium">
+                       <div class="slds-col slds-size_6-of-12">
+                          <div class="slds-grid slds-wrap">
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="slds-modal_popup_fields slds-text-align_left slds-m-left_xx-small">
+                                   <span>Date Received:</span>
+                                </div>
+                             </div>
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="">
+                                   <span>4/19/2023</span>
+                                </div>
+                             </div>
+                          </div>
+                       </div>
+                       <div class="slds-col slds-size_6-of-12">
+                          <div class="slds-grid slds-wrap">
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="slds-modal_popup_fields slds-text-align_left slds-m-left_xx-small">
+                                   <span>Investment Size:</span>
+                                </div>
+                             </div>
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="">
+                                   <span>$75,000,000</span>
+                                </div>
+                             </div>
+                          </div>
+                       </div>
+                    </div>
+                    <div class="slds-grid slds-wrap slds-m-bottom_x-large">
+                       <div class="slds-col slds-size_6-of-12">
+                          <div class="slds-grid slds-wrap">
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="slds-modal_popup_fields slds-text-align_left slds-m-left_xx-small">
+                                   <span>Industry:</span>
+                                </div>
+                             </div>
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="">
+                                   <span>Industrial</span>
+                                </div>
+                             </div>
+                          </div>
+                       </div>
+                       <div class="slds-col slds-size_6-of-12">
+                          <div class="slds-grid slds-wrap">
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="slds-modal_popup_fields slds-text-align_left slds-m-left_xx-small">
+                                   <span>Region:</span>
+                                </div>
+                             </div>
+                             <div class="slds-col slds-size_6-of-12">
+                                <div class="">
+                                   <span>Southeast</span>
+                                </div>
+                             </div>
+                          </div>
+                       </div>
+                    </div>
+                    <div class="slds-grid slds-wrap">
+                       <div class="slds-modal_popup_fields slds-col slds-size_3-of-12">
+                          <span class="slds-text-align_left slds-m-left_xx-small fit-width-content">Pipeline Notes:</span> 
+                       </div>
+                       <div class="slds-col slds-size_9-of-12">
+                          <p>This is an Add On deal that will open up opportunities for us in the CX space. There have been some concerns about the management team experience and we are following up to get better insights. The other area of concern is the cost structure.</p>
+                          <span></span>
+                       </div>
+                    </div>
+                    <div>    
+                    </div>
+                 </div>
+
+                <!-- Modal/Popup Box LWC footer starts here -->
+                <footer class="slds-modal__footer cutomFooter">
+                    <lightning-button label="Close" title="Close" onclick={closeModal} class="slds-m-left_x-small">
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" style="z-index:16000"></div>
+    </template>
+</template>

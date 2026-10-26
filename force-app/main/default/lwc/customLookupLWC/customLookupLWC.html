@@ -1,0 +1,37 @@
+<template>
+    <div>
+        <div class="slds-form-element">
+            <div class="slds-form-element__control">
+                <div class="slds-combobox_container">
+                    <div id="box" class={boxClass} aria-expanded="true" aria-haspopup="listbox" role="combobox">
+                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                            <div class="slds-p-top_none">
+                                <lightning-input class={inputClass} type="search" id="input" value={searchTerm}
+                                                    onblur={onBlur} onchange={onChange}
+                                                    variant="label-hidden" autocomplete="off" placeholder={searchPlaceholder}>    <!-- onclick={handleClick} -->
+                                </lightning-input>
+                            </div>
+                        </div>
+                        <template if:true={isRecordsFound}>
+                            <ul class="drop_ul">
+                                <template for:each={records} for:item="record">
+                                    <div key={record.Id} class="slds-p-around_x-small dropLists"  onclick={onSelect} data-id={record.Id} data-name={record.Name}>
+                                        <lightning-icon  icon-name={record.iconName} size="small" ></lightning-icon>
+                                        <li class="slds-nav-vertical__item " role="listitem" onclick={itemSelect}>{record.Name}</li>
+                                    </div>
+
+                                    <!-- <li key={record.Id} onclick={onSelect} data-id={record.Id} role="presentation" data-name={record.Name}>
+                                        <span class="slds-lookup__item-action slds-lookup__item-action--label" role="option">
+                                            <lightning-icon class="slds-icon slds-icon--small slds-icon-text-default" icon-name={record.iconName} alternative-text={record.objectName} size="small"></lightning-icon>
+                                            <span class="slds-truncate">{record.Name}</span>
+                                        </span>
+                                    </li> -->
+                                </template>
+                            </ul>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

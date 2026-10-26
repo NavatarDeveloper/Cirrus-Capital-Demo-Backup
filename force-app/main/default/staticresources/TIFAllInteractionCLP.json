@@ -1,0 +1,83 @@
+[
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"During our recent meeting, the investor relations representative from Blackstone Group presented an attractive co-investment opportunity in their latest fund, focusing on technology and healthcare sectors. They highlighted past fund performances, demonstrating a consistent track record of above-market returns. The discussion also covered detailed strategies for value creation in their portfolio companies, including operational improvements and market expansion. Plans for the upcoming investment cycle were shared, emphasizing sustainable and ESG-compliant investments.",
+      "date":"01/30/2023",
+      "nameName":"Co-Investment Opportunity with Blackstone Group",
+      "Participants":"Alice Williams",
+      "Tags":"Blackstone Technology Fund, Investor Relations"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Apollo Global Management’s outlined their new real estate fund's strategy, focusing on distressed properties in urban areas. They shared insights into the fund's past performance, showcasing their expertise in turning around undervalued assets for substantial gains. The presentation included case studies of recent successes and plans for leveraging Apollo's global network for unique investment opportunities. The conversation also touched on the importance of environmental sustainability in their redevelopment projects.",
+      "date":"01/30/2023",
+      "nameName":"Apollo Global's Real Estate Co-Investment Plans",
+      "Participants":"James Thompson",
+      "Tags":"Apollo Real Estate Fund, Investor Relations"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"KKR's investor relations team presented a compelling opportunity to co-invest in their Green Energy Fund. They detailed the fund's strategy to invest in renewable energy projects and sustainable infrastructure, highlighting past successes in solar and wind energy investments. The presentation included an analysis of market trends and regulatory changes supporting green energy, with KKR's approach to mitigating risks and capitalizing on government incentives. Discussion on ESG factors was central, reflecting KKR's commitment to responsible investing.",
+      "date":"03/30/2023",
+      "nameName":"KKR Co-Investment in Green Energy",
+      "Participants":"Benjamin Clarke",
+      "Tags":"KKR Green Energy Fund, Investor Relations"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"The Carlyle Group offered an in-depth look at their infrastructure fund, focusing on telecommunications and transportation. The investor relations contact shared the fund's performance history, emphasizing the strategic acquisitions and growth initiatives that have driven returns. They presented upcoming co-investment opportunities, detailing the due diligence process and the value-add strategies employed by Carlyle to enhance portfolio company performance. The discussion also included Carlyle's perspective on the evolving infrastructure landscape.",
+      "date":"03/30/2023",
+      "nameName":"Carlyle Group Infrastructure Investment Insight",
+      "Participants":"Rachel Gray",
+      "Tags":"Carlyle Infrastructure Fund, Investor Relations"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Discussed the promising growth sectors in Latin America and potential funds focusing on the region.",
+      "date":"01/05/2023",
+      "nameName":"Growth Potential in LATAM",
+      "Participants":"Michael Stevens",
+      "Tags":"Bain Capital"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"An update on the major players and trends in the infrastructure fund sector.",
+      "date":"01/04/2023",
+      "nameName":"Infrastructure Fund Landscape",
+      "Participants":"Sophia Martin",
+      "Tags":"Brookfield Asset Management"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Shedding light on emerging real estate investment areas and new fund launches.",
+      "date":"07/22/2022",
+      "nameName":"Upcoming Real Estate Opportunities",
+      "Participants":"Sophia Martin",
+      "Tags":"Tishman Speyer"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Understanding the major shifts and funds targeting the Asian market post-pandemic.",
+      "date":"06/03/2022",
+      "nameName":"Asian Market Dynamics",
+      "Participants":"Olivia Lee",
+      "Tags":"GreenRock Investments"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Insights on the secondariness market and potential collaboration areas.",
+      "date":"01/25/2022",
+      "nameName":"Deep Dive into Secondariness",
+      "Participants":"Jake Foster",
+      "Tags":"Horizon Equity Group"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"A comprehensive discussion on trends, challenges, and opportunities in the North American market.",
+      "date":"12/12/2021",
+      "nameName":"North American Market Overview",
+      "Participants":"Natalie Parker",
+      "Tags":"Apax Partners"
+   }
+   
+]

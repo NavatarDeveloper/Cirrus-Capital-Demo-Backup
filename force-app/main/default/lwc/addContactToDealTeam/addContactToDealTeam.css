@@ -1,0 +1,11 @@
+.cls_header {
+    font-size: 12px;
+    color: #3E3E3C;
+    font-weight: 700;
+}
+.slds-border_around{
+    padding:5px 10px;
+}
+.align_center{
+    align-items: center;
+}

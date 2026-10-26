@@ -1,0 +1,26 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:attribute name="recordId" type="String" default=""/>
+    <aura:attribute name="redirectId" type="String" default=""/>
+    <aura:attribute name="isModalOpen" type="boolean" default="true"/>
+    <aura:attribute name="taskType" type="String" default=""/>
+    <aura:attribute name="isRedirectToRecord" type="boolean" default="true"/>
+    <aura:attribute name="isFollowup" type="boolean" default="false"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <!--Added by LK on 2024-02-26 for M&A Urgent Demo Task-->
+    <aura:attribute name="displayPrefilledData" type="boolean" default="false"/>
+    <aura:attribute name="tag1" type="String" default=""/>
+    <aura:attribute name="tag2" type="String" default=""/>
+    <aura:attribute name="tag3" type="String" default=""/>
+    <aura:attribute name="tag4" type="String" default=""/>
+    <c:viewCallPopupSDG    
+                          objectName="Task" recordId="{!v.redirectId}" 
+                          taskType="{!v.taskType}" 
+                          isModalOpen="{!v.isModalOpen}"
+                          displayPrefilledData="{!v.displayPrefilledData}"
+                          tag1="{!v.tag1}"
+                          tag2="{!v.tag2}"
+                          tag3="{!v.tag3}"
+                          tag4="{!v.tag4}"></c:viewCallPopupSDG>    
+</aura:component>

@@ -1,0 +1,24 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Key Players to Meet at HealthTech Investor Forum",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"This clip outlines the key players identified for potential partnerships at the HealthTech Investor Forum, including companies with strong alignment in gene therapy and digital health. Lauren will focus on building connections with high-potential targets and strategic bankers to drive upcoming investment initiatives.",
+      "date":"12/24/2023",
+      "tags":"Akouos, GenSight Biologics, Nightstar Therapeutics, Vivet Therapeutics, MeiraGTx, Lauren Murphy",
+	  "rowID":1
+   },
+   
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Regulatory Insights for HealthTech Investments",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"As the regulatory landscape in healthtech evolves, this clip provides a summary of recent compliance requirements relevant to cross-border biotech investments. Lauren plans to address these considerations during the forum to ensure alignment in Purespring’s upcoming acquisitions.",
+      "date":"09/02/2024",
+      "tags":"Regulatory Compliance, Cross-border Investments, Lauren Murphy",
+	  "rowID":2
+   }
+   
+]

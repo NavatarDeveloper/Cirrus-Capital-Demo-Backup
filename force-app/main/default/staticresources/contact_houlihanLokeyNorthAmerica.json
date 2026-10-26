@@ -1,0 +1,26 @@
+[
+   {
+      "dynamicIcon":"utility:people",
+      "ContactsReferencesUrl":"https://cirruscapital.lightning.force.com/lightning/r/Contact/0038c00002noffhAAA/view",
+      "ContactsReferences":"Chris Powers",
+      "role":"Director",
+      "dealUrl":"www.google.com",
+      "deal":"5",
+      "MeetingsCallsUrl":"www.google.com",
+      "MeetingsCalls":"4",
+      "eamilUrl":"d.gross@tlkgroup.com",
+      "eamil":"6"
+   },
+   {
+      "dynamicIcon":"utility:people",
+      "ContactsReferencesUrl":"www.google.com",
+      "ContactsReferences":"Todd Carter",
+      "role":"Managing Director, Chairman of Global Technology",
+      "dealUrl":"www.google.com",
+      "deal":"0",
+      "MeetingsCallsUrl":"www.google.com",
+      "MeetingsCalls":"1",
+      "eamilUrl":"e.petersen@tlkgroup.com",
+      "eamil":"2"
+   }
+]

@@ -1,0 +1,38 @@
+[
+   {
+      "entityType":"Stadion Money Management",
+      "entityTypeUrl":"www.google.com",
+      "tier":"5",
+      "tierUrl":"www.google.com"
+   },
+   {
+      "entityType":"Hallcon",
+      "entityTypeUrl":"www.google.com",
+      "tier":"3",
+      "tierUrl":"www.google.com"
+   },
+   {
+      "entityType":"Century Gaming Technologies",
+      "entityTypeUrl":"www.google.com",
+      "tier":"4",
+      "tierUrl":"www.google.com"
+   },
+   {
+      "entityType":"Mother Lode Holding",
+      "entityTypeUrl":"www.google.com",
+      "tier":"3",
+      "tierUrl":"www.google.com"
+   },
+   {
+      "entityType":"Convene",
+      "entityTypeUrl":"www.google.com",
+      "tier":"2",
+      "tierUrl":"www.google.com"
+   },
+   {
+      "entityType":"Senture",
+      "entityTypeUrl":"https://cirruscapital.lightning.force.com/lightning/r/Account/0018c00002TNXjcAAH/view",
+      "tier":"2",
+      "tierUrl":"www.google.com"
+   }
+]

@@ -1,0 +1,50 @@
+@charset "utf-8";
+/* CSS Document */
+body {font: 12px "Helvetica","Arial",sans-serif; text-align: left; color:#666 !important;}
+#temp_new { min-width:1024px; height:auto; margin:0; padding:0; border:1px solid #000 }
+#home_main_new  { width:auto; min-height:200px; margin:15px 10px; padding:5px; }
+#main_grid { width:auto !important; min-height:200px; margin:0; padding:0;  border-top-left-radius:5px;
+border-top-right-radius:5px; border:1px solid #dcdcdc; border-top:none !important; }
+.gridheader {width:auto; height:43px; background:url(../images/headerbg.png) repeat-x; border-top-left-radius:5px;
+border-top-right-radius:5px; position:relative;  }
+.cl {clear:both !important;}
+.border_none {border:none !important;}
+.NumberClass {width:auto; height:auto; margin:50px auto; padding:5px; text-align:center; font:bold 50px Arial, Helvetica, sans-serif; color:#ff0000;}
+.float_l {float:left !important;}
+.Headinggridh1 {
+    color: #4d4d4d;
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 13px;
+    text-shadow: 0 1px 0 #fff;
+	font-family:Arial, Helvetica, sans-serif;
+	position:absolute; left:0;
+}
+
+.buttons_box {width:auto; height:auto; float:right; position:absolute; top:5px; right:15px;}
+.gridcontent {width:auto; min-height:200px !important; height:auto!important; padding:5px; position:relative;}
+.buttons_boxA {width:auto; height:auto; float:right; position:absolute; bottom:10px;}
+
+/*popups*/
+.head_popup {
+    background: #004a70 !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    height: 30px;
+    line-height: 30px;
+    margin: 0;
+    padding: 0 10px !important;
+}
+.border_popup {border:2px solid #004a70 !important;}
+.scroll_inner_popup {overflow:scroll !important; overflow-x:hidden !important; height:110px !important; border:1px solid #f2f2f2; padding:5px; }
+.scroll_inner_popup span {color:#666666 !important; font-size:13px !important;}
+.CatgoriesDiv {width:auto; height:auto; background:#f6f6f6 !important;}
+.catgoriesHead {width:auto; height:auto; padding:5px; background:#a2a2a2; text-align:center;}
+.catgoriesHead span {color:#fff; font-weight:bold; font-size:100%;}
+.CatgoriesDiv .CatogriesDivInner {width:auto; height:auto; float:left; border-right:1px solid #ccc; width:19.9%; padding:20px 0; text-align:center; }
+.CatgoriesDiv .CatogriesDivInner h2 {font-weight:bold;}
+.CatgoriesDiv .CatogriesDivInner span {font-style:italic !important;}
+.txtmsg {width:auto; height:auto; padding:10px 0; font:bold 11px Arial, Helvetica, sans-serif; color:#666}
+.textwithbutton { line-height:27px !important; margin-right:10px; font:bold 11px Arial, Helvetica, sans-serif; color:#666}
+.textA1 {width:auto; height:auto; text-align:center; padding:8px 0 0 0 !important;}

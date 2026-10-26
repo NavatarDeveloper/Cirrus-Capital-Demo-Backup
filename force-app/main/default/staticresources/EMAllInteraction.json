@@ -1,0 +1,75 @@
+[
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Met with Margot and Alice from OEP to discuss their upcoming OEP Growth VII Fund. The primary focus for the fund is to focus on investing in south-east asia and latam. This is part of their strategy to diversify into emerging markets. They have been expanding their team and recently opened offices in Singapore and Caracas",
+      "date":"09/11/2023",
+      "nameName":"Meeting with OEP Global",
+      "Participants":"Alice Williams, Margot Wirth",
+      "Tags":"One Equity Partners, OEP Growth VII"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"MVision shared insights on the fundraising landscape for renewables, and potential collaborations. There is increased interest within GPs for investments in latam and other emerging markets. The recent decade has seen a lot of new startups focused on green technology",
+      "date":"06/30/2023",
+      "nameName":"Discussion on Renewables Funds",
+      "Participants":"James Thompson",
+      "Tags":"MVision"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Explored the latest tech-driven opportunities and funds targeting the sector. Silver Lake and Vista Equity are both expanding their investments in technology. They are creating core platforms as well as add-on investments to their portfolio. The scope if global but there are lost of attractive deals in the emerging markets regions",
+      "date":"04/22/2023",
+      "nameName":"Tech Investments Update",
+      "Participants":"Rachel Gray",
+      "Tags":"Silver Lake, Vista Equity Partners"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Met with Mercer to discuss growth sectors in Latin America and potential funds focusing on the region. According to Mercer, there are lots of managers planning to launch new funds in 2024 focused on the Latam region. A big reason for this push is the emergence of many startups in the past decade that have now reached stability. Bain, Vista, Silver Lake, OEP are some of the managers who are looking to expand",
+      "date":"01/05/2023",
+      "nameName":"Growth Potential in LATAM",
+      "Participants":"Michael Stevens",
+      "Tags":"MVision, Bain Capital, Silver Lake, Vista Equity Partners, One Equity Partners"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"An update on the major players and trends in the infrastructure fund sector",
+      "date":"01/04/2023",
+      "nameName":"Infrastructure Fund Landscape",
+      "Participants":"Sophia Martin",
+      "Tags":"Brookfield Asset Management"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Shedding light on emerging real estate investment areas and new fund launches",
+      "date":"07/22/2022",
+      "nameName":"Upcoming Real Estate Opportunities",
+      "Participants":"Samuel King",
+      "Tags":"Tishman Speyer"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Understanding the major shifts and funds targeting the Asian market post-pandemic",
+      "date":"06/03/2022",
+      "nameName":"Asian Market Dynamics",
+      "Participants":"Olivia Lee",
+      "Tags":"GreenRock Investments"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Insights on the secondaries market and potential collaboration areas",
+      "date":"01/25/2022",
+      "nameName":"Deep Dive into Secondaries",
+      "Participants":"Jake Foster",
+      "Tags":"Horizon Equity Group"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"A comprehensive discussion on trends, challenges, and opportunities in the North American market",
+      "date":"12/12/2021",
+      "nameName":"North American Market Overview",
+      "Participants":"Natalie Parker",
+      "Tags":"Apax Partners"
+   } 
+   
+]

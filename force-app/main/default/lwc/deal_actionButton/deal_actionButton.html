@@ -1,0 +1,28 @@
+<template>
+    <div class="listdiv">
+        <lightning-quick-action-panel header="Import">
+            <div class="dd createdealtheme_main">
+                <div class="slds-form-element__control slds-m-horizontal_medium slds-grow ">
+                    <lightning-layout multiple-rows="true">
+                        <lightning-layout-item size="12">
+                            <div class="slds-text-heading_small">Select Information From Company To Copy To The Deal</div>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="12" class="mainDiv slds-m-top_medium">
+                            <lightning-datatable key-field="id" data={datadeal} resize-column-disabled="true"
+                            columns={columnsdeal} selected-rows={selectedRows}
+                            onrowselection={getSelectedRec} class="seletedtag-datatable">
+                        </lightning-datatable>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </div>
+            <div slot="footer">
+                <lightning-button variant="neutral" label="Import" title="Import" onclick={closeModal}>
+                </lightning-button>
+                <lightning-button variant="brand" class="slds-m-left_small" label="Save" title="Save"
+                    onclick={closeModal}>
+                </lightning-button>
+            </div>
+        </lightning-quick-action-panel>
+    </div>
+</template>

@@ -1,0 +1,208 @@
+<template>
+    <!-- lightning button for open modal window -->
+    
+        <div class="wrenchIconClass cur_pointer">
+            <lightning-icon data-id="wrenchIcon" onclick={openModal} icon-name="utility:settings"
+                alternative-text="Columns to Display" title="Columns to Display" size="x-small">
+            </lightning-icon>
+        </div>
+   
+    <!--Use template if:true to display/hide popup based on isModalOpen value-->
+    <template if:true={isModalOpen}>
+        <!-- Modal/Popup Box LWC starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box LWC header here -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Select Fields
+                    </h2>
+                </header>
+                <!-- Modal/Popup Box LWC body starts here -->
+                <div class="slds-modal__content slds-p-around_medium slds-is-relative" style="overflow:inherit;"
+                    id="modal-content-id-1">
+                    <template if:false={loaded}>
+                        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                    </template>
+                    <div if:true={options}>
+                        <!-- select Objects optionss Start-->
+                        <template if:true={showOption}>
+                        <div class="row" style="padding-left:2.75rem;">
+                            <div class="col-xs-5">
+                                <div class="slds-size_5-of-12 slds-grid slds-gutters">
+                                    <!-- <span class="slds-m-right_small slds-m-left_xx-small"
+                                        style="line-height: 2rem;">View </span> -->
+                                    <lightning-combobox name="progress" variant="label-hidden" class="customCombo"
+                                        label="View" value={selectObjectsValue} placeholder="Select Object."
+                                        options={selectObjectsoptions} onchange={onSelectObject}>
+                                    </lightning-combobox>
+                                </div>
+                                <!--                                <div class="slds-form-element">
+                                    <div class="slds-form-element__control ">
+
+                                    </div>
+                                </div>-->
+                            </div>
+                        </div>
+                    </template>
+                    <template if:false={showOption} class="slds-p-left_xx-large">
+                        <div class="row">
+                            <div class="col-xs-5">
+                                <div class="slds-size_5-of-12">
+                                    <span class="slds-m-right_small slds-m-left_xx-small">Select the fields below : </span>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                        <!-- select Objects optionss End-->
+                        <!-- <template if:true={seachInput}> -->
+                            <div class="row searchshowhide" style="padding-left:2rem;">
+                                <div class="col-xs-5">
+                                    <div class="slds-size_5-of-12">
+                                        <lightning-input name="enter-search" onchange={handleSearchKeyword} label=""
+                                            placeholder="Search Fields" value={searchTextValue} type="search">
+                                        </lightning-input>
+    
+                                    </div>
+                                </div>
+                            </div>
+                        <!-- </template> -->
+                        <!-- Available Options List-->
+                        <div class="color-background-alt slds-form-element slds-m-top_small" role="group"
+                            aria-labelledby="picklist-group-label" style="padding-left:2rem;">
+                            <div class="slds-form-element__control">
+                                <div class="slds-dueling-list">
+                                    <div class="slds-dueling-list__column">
+                                        <div style="display:flex;">
+                                            <span class="slds-form-element__label  slds-m-bottom_xx-small"
+                                            id="label-113">Available Fields</span>
+                                        <lightning-icon icon-name="utility:search" size="x-small" alternative-text="Approved" title="Approved" onclick={showSearchInput} class="cur_pointer"></lightning-icon>
+                                        </div>
+                                        <div class="slds-dueling-list__options">
+                                            <ul class="slds-listbox slds-listbox_vertical">
+                                                <template for:each={options} for:item="lang">
+                                                    <li class="slds-listbox__item" data-value={lang.value}
+                                                        key={lang.value} onclick={clickOnAvilable}>
+                                                        <div data-val={lang.value} aria-selected={lang.isSelected}
+                                                            class="slds-listbox__option slds-listbox__option_plain slds-media slds-media_small slds-media_inline slds-truncate">
+                                                            <span class="slds-media__body">
+                                                                <lightning-icon class="slds-m-right_x-small"
+                                                                    icon-name={lang.icon} size="small"
+                                                                    alternative-text={lang.label} title={lang.label}>
+                                                                </lightning-icon>
+                                                                <!--00029533 Fixed by Visheh 20210409-->
+                                                                <span title={lang.label}
+                                                                    class="slds-truncate">{lang.label}</span><!--Anshika Ahuja 8-3-21 CAse No- 00029503-->
+                                                            </span>
+                                                        </div>
+                                                    </li>
+                                                </template>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="slds-dueling-list__column centerButtons slds-m-left_xx-small slds-m-right_xx-small">
+                                        <lightning-button-icon onclick={moveToSelect} disabled={selectOpt.disableRight}
+                                            icon-name="utility:right"
+                                            alternative-text="Move Selection to Second Category"
+                                            title="Move Selection to Second Categor" variant="bare">
+                                        </lightning-button-icon>
+                                        <lightning-button-icon onclick={moveToDeSelect} disabled={selectOpt.disableLeft}
+                                            icon-name="utility:left" alternative-text="Move Selection to First Category"
+                                            title="Move Selection to First Category" variant="bare">
+                                        </lightning-button-icon>
+                                    </div>
+                                    <!-- SELECTED OPTIONS LIST-->
+                                    <div class="slds-dueling-list__column">
+                                        <span class="slds-form-element__label  slds-m-bottom_xx-small"
+                                            id="label-114">Selected Fields
+                                            ({selected.length}/20)</span>
+                                        <div class="slds-dueling-list__options scrollingContainer">
+                                            <ul class="slds-listbox slds-listbox_vertical">
+                                                <template for:each={selected} for:item="sel">
+                                                    <li class="slds-listbox__item" data-value={sel.value}
+                                                        key={sel.value} onclick={clickOnSelection}>
+                                                        <div data-val={sel.value} aria-selected={sel.isSelected}
+                                                            class="slds-listbox__option slds-listbox__option_plain slds-media slds-media_small slds-media_inline slds-turncate">
+                                                            <span class="slds-media__body">
+                                                                <lightning-icon class="slds-m-right_x-small"
+                                                                    icon-name={sel.icon} size="small"
+                                                                    alternative-text={sel.label} title={sel.label}>
+                                                                </lightning-icon>
+                                                                <!--00029533 Fixed by Visheh 20210409-->
+                                                                <!--<div class="slds-grid" style="width:80px">
+                                                                    <div class="slds-grid slds-has-flexi-truncate">-->
+                                                                    <span title={sel.label} 
+                                                                        class="slds-truncate" style="width: 150px;">{sel.label}</span><!--Anshika Ahuja 8-3-21 CAse No- 00029503     style="word-wrap: break-word; width: 150px"-->
+                                                                   <!-- </div>
+                                                                </div>-->
+                                                            </span>
+                                                            
+                                                        </div>
+                                                    </li>
+                                                </template>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class=" sideButtons slds-dueling-list__column">
+                                        <lightning-button-icon onclick={MoveSelectionTop} icon-name="utility:arrow_top"
+                                            disabled={selectOpt.disableTop} alternative-text="Move Selection Top"
+                                            title="Move Selection Top" class="my-icon" variant="bare">
+                                        </lightning-button-icon>
+                                        <lightning-button-icon onclick={MoveSelectionUp} icon-name="utility:up"
+                                            disabled={selectOpt.disableUp} alternative-text="Move Selection Up"
+                                            title="Move Selection Up" variant="bare">
+                                        </lightning-button-icon>
+                                        <lightning-button-icon onclick={MoveSelectionDown}
+                                            disabled={selectOpt.disableDown} icon-name="utility:down"
+                                            alternative-text="Move Selection Down" title="Move Selection Down"
+                                            variant="bare">
+                                        </lightning-button-icon>
+                                        <lightning-button-icon onclick={MoveSelectionBottom}
+                                            disabled={selectOpt.disableBottom} icon-name="utility:arrow_bottom"
+                                            alternative-text="Move Selection Bottom" title="Move Selection Bottom"
+                                            variant="bare">
+                                        </lightning-button-icon>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Modal/Popup Box LWC footer starts here -->
+                <template if:false={errorMessage}>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={closeModal}
+                            title="Cancel">Cancel</button>
+                        <!-- <button class="slds-button slds-button_neutral" disabled={disableReset}
+                            onclick={submitResetDefault} title="Revert to Default">Revert to Default</button> -->
+                        <button class="slds-button slds-button_brand" disabled={isApplyDisabled} onclick={submitDetails}
+                            title="Apply">Apply</button>
+                    </footer>
+                </template>
+            </div>
+            <template if:true={showInfoModal}>
+                <c-info-modal modal-title="Insufficient Permission" modalmessage={errorMessage}
+                    onmodalclose={closeModal}>
+                </c-info-modal>
+            </template>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <c-notification-dialog title={dialogTitle}
+                message={displayMessage}
+                confirm-label='Yes'
+                cancel-label='No'
+                visible={isDialogVisible}
+                original-message={originalMessage}
+                name="confirmModal"
+                onmodalaction={handleClick1}
+                check-cancel={cancelCheck}>
+    </c-notification-dialog>
+</template>

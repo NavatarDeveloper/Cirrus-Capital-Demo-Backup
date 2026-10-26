@@ -1,0 +1,128 @@
+<template>
+    <template if:true={isModalOpen}>
+        <!-- Modal/Popup Box starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open" style="z-index:16001">
+            <div class="slds-modal__container" style="max-width:20rem">
+                <!-- Modal/Popup Box header here -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small" title="Close">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">People List</h2>
+                </header>
+                <!-- Modal/Popup Box body starts here -->
+                <div class="slds-modal__content slds-p-around_medium " id="modal-content-id-1">
+                    
+                    <lightning-layout class="slds-m-bottom_small gap_10">
+                        <lightning-layout-item>
+                            <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                           <a href="" class="no_underline">Davis Bergson</a>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <!-- <lightning-layout class="slds-m-bottom_small gap_10">
+                        <lightning-layout-item>
+                            <lightning-icon icon-name="standard:user" size="small"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                           <a href="" class="no_underline">Alfonos Vaccaro</a>
+                        </lightning-layout-item>
+                    </lightning-layout> -->
+                    <lightning-layout class="slds-m-bottom_small gap_10">
+                        <lightning-layout-item>
+                            <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                           <a href="" class="no_underline">Davis Bergson</a>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <!-- <lightning-layout class="slds-m-bottom_small gap_10">
+                        <lightning-layout-item>
+                            <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                           <a href="" class="no_underline">Davis Bergson</a>
+                        </lightning-layout-item>
+                    </lightning-layout> -->
+                    <lightning-layout class="slds-m-bottom_small gap_10">
+                        <lightning-layout-item>
+                            <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                           <a href="" class="no_underline">Davis Bergson</a>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <!-- <lightning-layout class="slds-m-bottom_small gap_10">
+                        <lightning-layout-item>
+                            <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                           <a href="" class="no_underline">Davis Bergson</a>
+                        </lightning-layout-item>
+                    </lightning-layout> -->
+                    <lightning-layout class="slds-m-bottom_small gap_10">
+                        <lightning-layout-item>
+                            <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                           <a href="" class="no_underline">Davis Bergson</a>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <lightning-layout class="slds-m-bottom_small gap_10">
+                        <lightning-layout-item>
+                            <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                           <a href="" class="no_underline">Davis Bergson</a>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <lightning-layout class="slds-m-bottom_small gap_10">
+                        <lightning-layout-item>
+                            <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                           <a href="" class="no_underline">Davis Bergson</a>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <lightning-layout class="slds-m-bottom_small gap_10">
+                        <lightning-layout-item>
+                            <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                           <a href="" class="no_underline">Davis Bergson</a>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <!-- <lightning-layout class="slds-m-bottom_small gap_10">
+                        <lightning-layout-item>
+                            <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                           <a href="" class="no_underline">Davis Bergson</a>
+                        </lightning-layout-item>
+                    </lightning-layout> -->
+                    
+                    
+                </div>
+                    
+
+                </div>
+
+                <!-- Modal/Popup Box LWC footer starts here -->
+                <footer class="slds-modal__footer cutomFooter">
+                    <lightning-button label="Close" title="Close" onclick={closeModal} class="slds-m-left_x-small">
+                    </lightning-button>
+                    <lightning-button variant="brand" label="Save" title="Save" onclick={handleSave}
+                        class="slds-m-left_x-small customBrandButton"></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" style="z-index:16000"></div>
+    </template>
+   
+</template>

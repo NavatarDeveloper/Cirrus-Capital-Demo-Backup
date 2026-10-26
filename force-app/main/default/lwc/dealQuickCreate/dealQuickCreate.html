@@ -1,0 +1,410 @@
+<template>
+    <template if:true={isModalOpen}>
+        <!-- Modal/Popup Box starts here -->
+        <!-- <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open"> -->
+        <!-- <div class="slds-modal__container" style="width:30rem"> -->
+        <!-- Modal/Popup Box header here -->
+        <!-- <header class="slds-modal__header"> 
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small" title="Close">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                   <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">New Dealn</h2> 
+                </header> -->
+        <!-- Modal/Popup Box body starts here -->
+        <div class="slds-modal__content slds-p-vertical_medium clrChange">
+            <lightning-layout class="slds-p-horizontal_large slds-p-top_small">
+                <lightning-layout-item size="12" flexibility="auto" class="slds-m-right_small">
+                    <lightning-input name="deal-name" label="Deal Name" type="text" class="icon-right-css" required>
+                    </lightning-input>
+                </lightning-layout-item>
+            </lightning-layout>
+            <!-- <lightning-layout class="slds-p-horizontal_large slds-m-top_x-small">
+                <lightning-layout-item size="12" flexibility="auto" class="slds-m-right_small">
+                    <lightning-combobox label="Record Type" value={statusValue} options={options}>
+                    </lightning-combobox>
+                </lightning-layout-item>
+            </lightning-layout> -->
+          
+        </div>
+        <footer class="slds-modal__footer cutomFooter">
+            <lightning-button label="Cancel" title="Cancel" onclick={closeModal} class="slds-m-left_x-small">
+            </lightning-button>
+            <lightning-button variant="brand" label="Next" title="Next" onclick={handleNext}
+                class="slds-m-left_x-small customBrandButton"></lightning-button>
+        </footer>
+        <!-- Modal/Popup Box LWC footer starts here -->
+
+        <!-- </div>
+        </section> -->
+        <!-- <div class="slds-backdrop slds-backdrop_open"></div> -->
+    </template>
+    <template if:true={doYesNo}>
+        <!-- Modal/Popup Box starts here -->
+        <!-- <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+         aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+         <div class="slds-modal__container" style="width:30rem;"> -->
+        <!-- Modal/Popup Box header here -->
+        <!-- <header class="slds-modal__header">
+                 <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                     title="Close" onclick={closeModal}>
+                     <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                         size="small" title="Close">
+                     </lightning-icon>
+                     <span class="slds-assistive-text">Close</span>
+                 </button>
+                 <h2 class="slds-text-heading_medium slds-hyphenate">New Deal Test2</h2>
+             </header> -->
+        <!-- Modal/Popup Box body starts here -->
+        <div class="slds-modal__content slds-p-vertical_large" style="height:206px;display: flex;
+             align-items: center;justify-content: center;">
+            <lightning-layout class="slds-p-horizontal_large slds-p-bottom_x-small">
+                <lightning-layout-item size="12" flexibility="auto" class="yourText">
+                    <p class="slds-text-heading_small slds-text-align_center font_18">Do you want to associate a Company
+                        with this Deal?</p>
+                </lightning-layout-item>
+            </lightning-layout>
+            <!-- <lightning-layout class="slds-text-align_center">    
+                    <lightning-layout-item flexibility="auto">      
+                        <lightning-button label="Yes" title="Yes" onclick={yesModal} class="slds-m-left_x-small">
+                        </lightning-button>
+                          
+                        <lightning-button label="No" title="No" onclick={closeModal} class="slds-m-left_x-small">
+                        </lightning-button>
+                     </lightning-layout-item>
+                 </lightning-layout> -->
+        </div>
+        <!-- Modal/Popup Box LWC footer starts here -->
+        <footer class="slds-modal__footer cutomFooter">
+            <!-- <lightning-button label="Cancel" title="Cancel" onclick={closeModal} class="slds-m-left_x-small">
+                </lightning-button>
+                <lightning-button variant="brand" label="Next" title="Next" onclick={handleNext}
+                    class="slds-m-left_x-small customBrandButton"></lightning-button> -->
+            <lightning-button label="No" title="No" onclick={closeModal} class="slds-m-left_x-small">
+            </lightning-button>
+            <lightning-button label="Yes" variant="brand" title="Yes" onclick={yesModal} class="slds-m-left_x-small">
+            </lightning-button>
+
+
+        </footer>
+        <!-- </div>
+     </section>
+     <div class="slds-backdrop slds-backdrop_open"></div> -->
+    </template>
+    <template if:true={associateModal}>
+        <!-- Modal/Popup Box starts here -->
+        <!-- <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+        aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container" style="width:30rem"> -->
+        <!-- Modal/Popup Box header here -->
+
+        <!-- <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                    title="Close" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                        size="small" title="Close">
+                    </lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2  class="slds-text-heading_medium slds-hyphenate">Associate Firm</h2>
+            </header> -->
+        <!-- Modal/Popup Box body starts here -->
+        <div class="slds-modal__content mainContainer">
+            <div class="slds-text-heading_small slds-p-horizontal_large font_500 slds-p-top_large">Search Company</div>
+            <lightning-layout class="slds-p-horizontal_large slds-p-bottom_x-small ">
+                <lightning-layout-item size="12" flexibility="auto"
+                    class="yourText slds-p-top_medium slds-p-bottom_x-large">
+                    <div class={boxClass} aria-expanded="true" aria-haspopup="listbox" role="combobox">
+                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                            role="none">
+
+                            <!-- <label class="slds-form-element__label"><abbr class="slds-required" title="required">*
+                                </abbr>Company Name</label> -->
+                            <!-- <c-custom-look-up-new obj-name="Account" search-placeholder="Search Accounts"
+                                icon-name="standard:account"></c-custom-look-up-new> -->
+
+                                <div class="slds-form-element__control">
+                                    <div class="slds-combobox_container">
+                                        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click fieldOption">
+                                            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                                                <div class="slds-form-element">
+                                                    <label class="slds-form-element__label" for="text-input-id-47">
+                                                        <abbr class="slds-required" title="required">* </abbr>Company Name</label>
+                                                    <div class="slds-form-element__control">
+                                                        <input type="text" value={value1} class="slds-input slds-combobox__input" aria-autocomplete="list" aria-controls="listbox-id-1" aria-expanded="false" aria-haspopup="listbox" onkeyup={handleChangeField} onclick={showFieldOption} onblur={hideFieldOption}  role="combobox" placeholder="Enter company name"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div data-id="listbox-id-1" class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox" > 
+                                                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                                    <template for:each={fieldOptions} for:item="record">
+                                                        <li class="slds-listbox__item cls_slds_combobox"  key={record.value} onclick={selectField} data-id={record.label} role="presentation" data-name={record.value}>
+                                                            <div class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" role="option">
+                                                                <span class="slds-media__body">
+                                                                <span class="slds-listbox__option-text slds-listbox__option-text_entity" data-id={record.label} onclick={selectField}>{record.label}</span>
+                                                                </span>
+                                                            </div>
+                                                            </li>
+                                                    </template>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--<lightning-input
+                                    label="Company Name"
+                                    type="search"
+                                    required="true"
+                                    placeholder="Enter company name" ></lightning-input> -->
+                        </div>
+                        <div id="listbox-id-1"
+                            class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox">
+                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <!-- <template for:each={records} for:item="record"> -->
+                                <li onclick={onSelect} role="presentation">
+                                    <span class="slds-lookup__item-action slds-lookup__item-action--label"
+                                        role="option">
+                                        <lightning-icon icon-name={iconName} alternative-text={objName} size="small">
+                                        </lightning-icon>
+                                        <span class="slds-truncate slds-m-left_small">Nikita</span>
+                                    </span>
+                                </li>
+                                <li>
+                                    <span class="slds-lookup__item-action slds-lookup__item-action--label"
+                                        role="option">
+                                        <lightning-icon icon-name="utility:add" alternative-text="Create New"
+                                            size="x-small">
+                                        </lightning-icon>
+                                        <span class="slds-truncate slds-m-left_small">Create New</span>
+                                    </span>
+                                </li>
+                                <!-- </template> -->
+                            </ul>
+                        </div>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+          
+        </div>
+        <footer class="slds-modal__footer cutomFooter">
+            <lightning-button label="Back" title="Back" onclick={closeModalback} class="slds-m-left_x-small">
+            </lightning-button>
+            <lightning-button variant="brand" label="Save" title="Save" onclick={handleSave}
+                class="slds-m-left_x-small customBrandButton"></lightning-button>
+        </footer>
+
+        <!-- Modal/Popup Box LWC footer starts here -->
+        <!-- </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div> -->
+    </template>
+    <template if:true={isDiscoverOpen}>
+        <!-- Modal/Popup Box starts here -->
+        <!-- <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="width:30rem"> -->
+        <!-- Modal/Popup Box header here -->
+        <!-- <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small" title="Close">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Copy from Firm</h2>
+                </header> -->
+        <!-- Modal/Popup Box body starts here -->
+        <div class="slds-modal__content slds-p-vertical_x-small">
+            <!-- <div class="slds-form-element__control slds-m-horizontal_medium slds-grow ">
+                        <lightning-layout>
+                            <lightning-layout-item size="12">
+                                <div class="slds-border_left slds-border_right slds-border_top slds-m-top_small">
+                                    <lightning-datatable key-field="id" data={data}
+                                        resize-column-disabled="true" columns={columns} selected-rows={selectedRows}
+                                        onrowselection={getSelectedRec}>
+                                    </lightning-datatable>
+                                </div>
+                                
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div> -->
+            <div class="slds-form-element__control slds-grow ">
+                <div class="slds-text-heading_small slds-p-horizontal_large font_500">Select Information From Company To
+                    Copy To The Deal</div>
+                <lightning-layout>
+                    <lightning-layout-item size="12" class="mainDiv slds-p-horizontal_large slds-m-top_medium">
+                        <div class="slds-border_around slds-theme_shade">
+                            <lightning-layout class="align_center">
+                                <lightning-layout-item size="1">
+                                    <lightning-input type="checkbox" value="allname" name="input1" class="allCheck"
+                                        checked style="margin-left: -1px;"></lightning-input>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="5">
+                                    <p class="font_bold">Select All</p>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                        <div class="slds-p-around_x-small clrChangeShade">
+                            <lightning-layout class="align_center">
+                                <lightning-layout-item size="1">
+                                    <lightning-input type="checkbox" name="input1" onchange={clrChange} checked>
+                                    </lightning-input>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="5">
+                                    <p title="All Interactions">All Interactions</p>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                        <div class="slds-p-around_x-small clrChangeShade">
+                            <lightning-layout class="align_center ">
+                                <lightning-layout-item size="1">
+                                    <lightning-input type="checkbox" name="input1" onchange={clrChange} checked>
+                                    </lightning-input>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="5">
+                                    <p title="All Themes">All Themes</p>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                        <div class="slds-p-around_x-small clrChangeShade">
+                            <lightning-layout class="align_center ">
+                                <lightning-layout-item size="1">
+                                    <lightning-input type="checkbox" name="input1" onchange={clrChange} checked>
+                                    </lightning-input>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="5">
+                                    <p title="All Clips">All Clips</p>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                        <!-- <div class="slds-p-around_x-small clrChangeShade">
+                                    <lightning-layout class="align_center ">
+                                        <lightning-layout-item size="1">
+                                            <lightning-input type="checkbox" name="input1" onchange={clrChange} checked></lightning-input>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="5">
+                                            <p>All Tagged Deals</p>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div> -->
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+        </div>
+
+        <!-- Modal/Popup Box LWC footer starts here -->
+        <footer class="slds-modal__footer cutomFooter">
+            <lightning-button label="Cancel" title="Cancel" onclick={closeModal} class="slds-m-left_x-small">
+            </lightning-button>
+            <lightning-button variant="brand" label="Save" title="Save" onclick={handleSave2}
+                class="slds-m-left_x-small customBrandButton"></lightning-button>
+        </footer>
+        <!-- </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div> -->
+    </template>
+    <template if:true={isDiscoverOpen3}>
+        <!-- Modal/Popup Box starts here -->
+        <!-- <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="width:30rem"> -->
+        <!-- Modal/Popup Box header here -->
+        <!-- <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small" title="Close">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">Add Deal Team Member</h2>
+                </header> -->
+        <!-- Modal/Popup Box body starts here -->
+        <div class="slds-modal__content slds-p-vertical_x-small mainContainer">
+            <div class="slds-form-element__control slds-grow ">
+                <div class="slds-text-heading_small slds-p-horizontal_large font_500">Select Contacts To Add To The Deal
+                    Team</div>
+                <lightning-layout>
+                    <lightning-layout-item size="12" class="mainDiv slds-p-horizontal_large slds-m-top_medium">
+                        <div class="slds-border_around slds-theme_shade">
+                            <lightning-layout>
+                                <lightning-layout-item size="1">
+                                    <lightning-input type="checkbox" name="input1"></lightning-input>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="5">
+                                    <p class="font_bold">Name</p>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="6">
+                                    <p class="font_bold">Role</p>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                        <div class="slds-border_around clrChangeShade2 min_heiggt_44">
+                            <lightning-layout class="align_center ">
+                                <lightning-layout-item size="1">
+                                    <lightning-input type="checkbox" name="input1" onchange={clrChange2}>
+                                    </lightning-input>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="5">
+                                    <p>John Grossi</p>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="6">
+                                    <lightning-combobox name="progress" value={rolevalue} placeholder="Select Progress"
+                                        options={options} onchange={handleChange}></lightning-combobox>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                        <div class="slds-border_around clrChangeShade2 min_heiggt_44">
+                            <lightning-layout class="align_center">
+                                <lightning-layout-item size="1">
+                                    <lightning-input type="checkbox" name="input1" onchange={clrChange2}>
+                                    </lightning-input>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="5">
+                                    <p>Robert Proffitt</p>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="6">
+                                    <lightning-combobox name="progress" value={rolevalue} placeholder="Select Progress"
+                                        options={options} onchange={handleChange}></lightning-combobox>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                        <div class="slds-border_around clrChangeShade2 min_heiggt_44">
+                            <lightning-layout class="align_center">
+                                <lightning-layout-item size="1">
+                                    <lightning-input type="checkbox" name="input1" onchange={clrChange2}>
+                                    </lightning-input>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="5">
+                                    <p>Larry Bastida</p>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="6">
+                                    <lightning-combobox name="progress" value={rolevalue} placeholder="Select Progress"
+                                        options={options} onchange={handleChange}></lightning-combobox>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+        </div>
+
+        <!-- Modal/Popup Box LWC footer starts here -->
+        <footer class="slds-modal__footer cutomFooter">
+            <lightning-button label="Cancel" title="Cancel" onclick={closeModal} class="slds-m-left_x-small">
+            </lightning-button>
+            <lightning-button variant="brand" label="Save" title="Save" onclick={closeModal2}
+                class="slds-m-left_x-small customBrandButton"></lightning-button>
+        </footer>
+        <!-- </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div> -->
+    </template>
+</template>

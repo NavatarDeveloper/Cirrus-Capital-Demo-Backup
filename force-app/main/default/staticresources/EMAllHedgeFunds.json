@@ -1,0 +1,67 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Bridgewater Associates",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Laruen Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Had a productive chat with Alex about Bridgewater's increased focus on renewable energy. They've been reallocating assets to include more green bonds and clean energy stocks. Alex expressed interest in the emerging solar market in India and plans to explore this further in the coming months",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Citadel",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Christine Wilkinson",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Caught up with Stephanie on Citadel's recent investments in European green tech startups. They've been researching wind turbine efficiency and are bullish about the advances in this space. She hinted at a significant stake in a Danish firm specializing in wind tech",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Point72 Asset Management",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Robert Lozano ",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Mark shared insights into Point72's strategies in the renewable sector. They're enthusiastic about battery technology and storage solutions, with a couple of recent investments in American and Korean startups. Mark is optimistic about the future of electric vehicles and associated tech.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Renaissance Technologies",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Mark Stanley ",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Jennifer emphasized Renaissance's commitment to sustainability. Their quant models have been increasingly bullish on renewables, especially solar and wind. A potential joint venture with a Chinese solar panel manufacturer was mentioned.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Two Sigma Investments",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Michele Chandler ",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Met with Richard to discuss Two Sigma's focus on data analytics for green investments. They're using AI to predict growth areas in the renewable sector, with a spotlight on African solar projects and European grid technology. Richard indicated a series of strategic plays in these areas over the next quarter",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   }
+]

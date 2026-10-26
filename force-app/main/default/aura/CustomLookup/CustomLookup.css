@@ -1,0 +1,321 @@
+.THIS .leftPaddingClass {
+    padding-left: 2.3rem !important;
+}
+
+.THIS .rightPaddingClass {
+    padding-right: 1.8rem !important;
+}
+
+.THIS .inputLookupIcon svg {
+    fill: rgb(176, 173, 171) !important;
+}
+
+.THIS .slds-pill__remove svg {
+    fill: rgb(176, 173, 171) !important;
+}
+
+.THIS .slds-pill__remove {
+        position: absolute;
+    right: 4px;
+}
+
+.THIS .pillSize {
+    width: 100%;
+}
+
+.THIS.demoCls {
+    display: none;
+}
+
+.THIS .errMsg {
+    color: rgb(194, 57, 52) !important;
+}
+
+.THIS .errorBdr {
+    border: 2px solid rgb(194, 57, 52) !important;
+    border-radius: 0.25rem;
+}
+
+.THIS .searchPop .cursorPointer {
+    cursor: pointer !important;
+}
+
+.THIS .slds-text-heading_medium,
+.THIS .slds-text-heading--medium {
+    font-weight: 300;
+    font-size: 1.25rem;
+    line-height: 1.25;
+}
+
+.THIS .slds-pill__action {
+    padding: .300rem !important;
+    padding-left: calc(1.50rem + 0.25rem + 2px) !important;
+    padding-right: calc(1.50rem + 0.25rem + 2px) !important;
+}
+
+.THIS .slds-pill__icon_container {
+    left: .400rem !important;
+}
+
+.THIS .mainDiv .searchPopupClass .slds-modal__content .slds-button {
+    border-radius: .25rem !important;
+}
+
+.THIS .mainDiv .searchPopupClass .slds-modal__content th .slds-button {
+    text-align: left;
+}
+
+.THIS .mainDiv .searchPopupClass .slds-modal__content .slds-dropdown-trigger .slds-button:hover {
+    color: rgb(112, 110, 107) !important;
+}
+
+.THIS .slds-table .slds-cell-wrap {
+    word-break: break-all !important;
+}
+
+.THIS .slds-table td {
+    padding-left: 7px !important;
+}
+
+.THIS .searchPopupClass .slds-button:hover {
+    text-decoration: underline !important;
+}
+
+.THIS .searchPopupClass .customClass .slds-button {
+    display: inline-block !important;
+}
+
+.THIS .searchPopupClass .customClass .slds-button:hover {
+    text-decoration: none !important;
+}
+
+.THIS .mainDiv .searchPopupClass .slds-modal__content .slds-dropdown-trigger .slds-button {
+    display: inline-block !important;
+}
+
+.THIS .slds-modal__container {
+    max-width: 75rem !important;
+}
+
+.THIS .popupText {
+    margin-left: .75rem !important;
+    cursor: pointer;
+}
+
+.THIS .slds-pill-container {
+    padding: 3px !important;
+}
+
+@media screen and (max-width: 1600px) {
+    .THIS .searchPopupClass .slds-modal__container {
+        width: 120% !important;
+        max-width: none;
+        min-width: 640px;
+        left: -18%;
+        top: -6%;
+    }
+    
+    .THIS .Popup-Height {
+        height: 380px;
+    }
+}
+
+@media screen and (max-width: 1366px) {
+    .THIS .searchPopupClass .slds-modal__container {
+        width: 125% !important;
+        max-width: none;
+        min-width: 640px;
+        left: -12%;
+        top: 0%;
+    }
+    
+    .THIS .Popup-Height {
+        height: 330px;
+    }
+}
+
+@media screen and (max-width: 1366px) {
+    .THIS .editPopupClass .slds-modal__container {
+        width: 100% !important;
+        max-width: none;
+        min-width: 640px;
+        left: 0%;
+        top: -3%;
+    }
+}
+
+@media screen and (min-width: 1900px) {
+    .THIS .editPopupClass .slds-modal__container {
+        width: 100% !important;
+        max-width: none;
+        min-width: 640px;
+        left: 0%;
+        top: 0%;
+    }
+}
+
+@media screen and (max-width: 1366px) {
+    .THIS .deletePopupClass .slds-modal__container {
+        width: 50% !important;
+        max-width: none;
+        min-width: 640px;
+        left: 0%;
+    }
+}
+
+@media screen and (min-width: 1900px) {
+    .THIS .deletePopupClass .slds-modal__container {
+        width: 75% !important;
+        max-width: none;
+        min-width: 640px;
+        left: 0%;
+    }
+}
+
+.THIS .slds-modal__close {
+    display: block !important;
+    
+}
+
+.THIS .slds-table_edit.slds-table tbody tr:hover>.slds-cell-edit:hover {
+    background-color: #f3f2f2;
+    box-shadow: rgb(221, 219, 218) 0 -1px 0 inset, rgb(221, 219, 218) 0 1px 0 inset;
+}
+
+@media screen and (min-width: 1900px) {
+    .THIS .searchPopupClass .slds-modal__container {
+        width: 180% !important;
+        max-width: none !important;
+        min-width: 640px;
+        left: -40%;
+        top: -4%;
+    }
+    
+    .THIS .Popup-Height {
+        height: 500px;
+    }
+}
+
+@media screen and (max-width: 1366px) {
+    .THIS .deleteErrorPopup .slds-modal__container {
+        width: 75% !important;
+    }
+}
+
+@media screen and (min-width: 1900px) {
+    .THIS .deleteErrorPopup .slds-modal__container {
+        width: 75% !important;
+    }
+}
+
+@media screen and (max-width: 1366px) {
+    .THIS .editErrorPopup .slds-modal__container {
+        width: 100% !important;
+    }
+}
+
+@media screen and (min-width: 1900px) {
+    .THIS .editErrorPopup .slds-modal__container {
+        width: 75% !important;
+    }
+}
+
+.THIS .slds-combobox__input-entity-icon .slds-icon {
+    width: 1.5rem !important;
+    height: 1.65rem !important;
+}
+
+.THIS .slds-combobox__input-entity-icon {
+    height: 1.65rem !important;
+    left: 4px !important;
+}
+
+.THIS .slds-scrollable_y {
+    height: 170px !important;
+}
+
+@media screen and (min-width: 1900px) {
+    .THIS .slds-scrollable_y {
+        height: 370px !important;
+    }
+}
+
+.THIS .edit_modal_box {
+    height: 345px !important;
+}
+
+@media screen and (min-width: 1900px) {
+    .THIS .edit_modal_box {
+        height: 515px !important;
+    }
+}
+
+.THIS .cursorPointer .slds-button:hover,
+.THIS .cursorPointer .slds-button:focus {
+    color: rgb(62, 62, 60) !important;
+}
+
+.THIS .cursorPointer .slds-button {
+    color: rgb(62, 62, 60) !important;
+}
+
+.THIS .inputLookupIcon {
+    z-index: 0 !important;
+}
+
+.THIS .slds-table tr>td:last-child {
+    padding-right: 1.5rem !important;
+}
+
+.THIS .slds-icon_container,
+.THIS .slds-icon__container {
+    border-radius: .1rem !important;
+}
+
+.THIS .customTextField {
+    font-size: .875rem;
+    font-weight: 400;
+    color: rgb(43, 40, 38) !important;
+}
+
+.THIS .customPill {
+    max-width: 215px;
+    cursor: default;
+}
+
+.THIS .customSinglePillSize .slds-pill__action {
+    max-width: 343px !important;
+}
+
+.THIS .searchPop .cursorPointer:hover {
+    background-color: #f3f2f2 !important;
+}
+
+.THIS .searchPop .newWindowCss:hover {
+    background-image: url(/resource/AALex/img/newWindow.png);
+    background-repeat: no-repeat;
+    background-position: 98% 45%;
+    background-size: 14px 14px;
+    background-position-y: 9px;
+    background-color: #f3f2f2 !important;
+}
+
+.THIS .slds-pill__label {
+    cursor: default;
+}
+.THIS .slds-pill{
+    min-height:2rem;
+    padding-left: 0.25rem;
+    justify-content: left !important;
+}
+
+.THIS .forcePageError {
+    border-bottom: 1px solid rgb(221, 219, 218);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+}
+@media all and (-webkit-min-device-pixel-ratio:0) and (min-resolution: .001dpcm) {
+    .THIS .slds-pill-container {
+        padding: 3px 3px 0 3px !important; /*Raju - Add this css for Assigned field lookup in AA 3.0 Dated 09-02-2021*/
+    }
+}

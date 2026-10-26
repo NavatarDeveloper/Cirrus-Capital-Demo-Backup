@@ -1,0 +1,55 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"OEP Growth Fund VII",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"One Equity Partners",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Initial Review",
+      "description":"The fund focuses predominantly on solar and wind energy startups across North America, with particular attention to the integration of AI in optimizing energy storage solutions.",
+      "lognote":"Log Notes",
+      "interactiondateType":"03/30/2023",
+	  "addToThemeDateType": ""
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Atlantic Buyout Fund VII",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Atlantic Capital Partners",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Second Meeting",
+      "description":"The seventh buyout fund by Atlantic focusing on consumer and financial sectors in Asia and Europe.",
+      "lognote":"Log Notes",
+      "interactiondateType":"11/15/2022 ",
+	  "addToThemeDateType": ""
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"EchoStone Buyout Fund VI",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"EchoStone Investments",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Portfolio Review Meeting",
+      "description":"EchoStone's sixth buyout fund focusing on industrials and natural resources in LATAM and Oceania.",
+      "lognote":"Log Notes",
+      "interactiondateType":"04/10/2022",
+	  "addToThemeDateType": ""
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Vista Equity Buyout III",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Vista Equity Partners",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Formal Due Diligence",
+      "description":"Vista's third equity buyout fund focuses on the tech sector in North America, leveraging market dynamics and the firm's vast experience in the sector.",
+      "lognote":"Log Notes",
+      "interactiondateType":"01/04/2022",
+	  "addToThemeDateType": ""
+   }
+
+]

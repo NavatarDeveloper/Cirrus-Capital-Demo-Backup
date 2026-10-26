@@ -1,0 +1,22 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global"> 
+    <aura:attribute name="options" type="List" default="[
+        {'label': 'Early Deals', 'value': '1'},
+        {'label': 'Advanced Deals', 'value': '2'},
+        {'label': 'Lost Deals', 'value': '3'}
+    ]"/>
+    <aura:attribute name="selectedOption" type="String" default="1"/>
+    <div class="slds-form-element">
+        <div class="slds-form-element__control">
+            <lightning:radioGroup name="radioGroup"
+                                  options="{! v.options }"
+                                  value="{! v.selectedOption }"
+                                  onchange="{! c.handleChange }"
+                                  type="button"/>
+        </div>
+    </div>
+    <div aura:id="option1">Early Deals</div>
+    <div aura:id="option2" class="slds-hide">
+        <c:pipelineDatatable></c:pipelineDatatable>
+    </div>
+    <div aura:id="option3" class="slds-hide">Lost Deals</div>
+</aura:component>

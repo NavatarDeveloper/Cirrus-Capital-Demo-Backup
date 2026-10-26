@@ -1,0 +1,21 @@
+.THIS .lstStyle {
+    font-size: .875rem ;        
+}
+.THIS .lstStyle div{
+    display: inline ;
+    float: left;	
+}
+.THIS .slds-form-element__static{
+    color: rgb(0, 112, 210) ;
+}
+.THIS .customClass{
+    padding-left:0 !important;
+}
+.THIS .test-id__field-label{
+    color: #3E3E3C;
+    font:12px "Salesforce Sans", Arial,sans-serif;
+}
+.THIS .mobileFont{
+    color: #3E3E3C;
+    font:14px "Salesforce Sans", Arial,sans-serif !important;
+}

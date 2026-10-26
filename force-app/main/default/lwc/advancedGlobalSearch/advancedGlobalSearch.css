@@ -1,0 +1,18 @@
+:host {
+    --sds-c-card-body-spacing-inline-start: 0px;
+}
+.bg_wh{
+    background-color: #fff;
+}
+
+.fn-wt300{
+    font-weight: 300;
+}
+.italic-font{
+font-style:italic;
+}
+.headerSearch{
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}

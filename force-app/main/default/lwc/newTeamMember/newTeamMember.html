@@ -1,0 +1,76 @@
+<template>
+    <template if:true={isModalPopup}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_small">
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small" title="Close">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                </button>
+              <div class="slds-modal__header">
+                <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">New Team Member</h1>
+              </div>
+              <div class="slds-modal__content slds-p-vertical_medium slds-p-horizontal_x-large" id="modal-content-id-1">
+                    <lightning-layout>
+                        <lightning-layout-item size="12">
+                            <div class="slds-form-element slds-form-element_readonly slds-grow slds-hint-parent override--slds-form-element slds-m-bottom_small" style="border: 0;">
+                                <div class="test-id__field-label-container slds-form-element__label">
+                                    <span class="test-id__field-label">Theme</span>
+                                </div>
+                                <div class="slds-form-element__control slds-grid itemBody">
+                                    <span class="test-id__field-value slds-form-element__static slds-grow  is-read-only">
+                                        <span data-aura-rendered-by="1060:0" class="uiOutputText forceOutputLookup">
+                                            <template if:true={repTheme}>Renewables Energy</template>
+                                            <template if:true={engergyTheme}>ESG – Energy</template>
+                                        </span>
+                                    </span></div></div>
+                        </lightning-layout-item>                        
+                    </lightning-layout>
+                    
+                    <lightning-layout>
+                        <lightning-layout-item size="12">
+                            <!-- <lightning-input
+                                    name="enter-search"
+                                    label="Theme Team Member"
+                                    required="true"
+                                    placeholder="search people..."
+                                    type="search"
+                                ></lightning-input> -->
+                                <c-new-team-member-drop-down obj-name="User"
+                                search-placeholder="search people..."
+                                icon-name="standard:user"
+                                placeholder="dropdown ui code from phase1">
+
+                                </c-new-team-member-drop-down>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+                    <lightning-layout class="slds-m-vertical_large">
+                        <lightning-layout-item size="12">
+                            <lightning-combobox
+                                name="progress"
+                                label="Role"
+                                value={value}
+                                options={options}>
+                            </lightning-combobox>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
+              </div>
+              <div class="slds-modal__footer">
+                <button class="slds-button slds-button_brand" aria-label="Cancel and close" onclick={closeModal}>Cancel</button>
+                <template if:true={engergyTheme}>
+                    <button class="slds-button slds-button_brand" onclick={onRedirectPage}>Save</button>
+                </template>
+                <template if:true={repTheme}>
+                    <button class="slds-button slds-button_brand" onclick={onRedirectPage1}>Save</button>
+                </template>
+                
+              </div>
+            </div>
+          </section>
+          <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

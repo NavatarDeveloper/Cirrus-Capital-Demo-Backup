@@ -1,0 +1,10 @@
+<aura:event type="APPLICATION">
+    <aura:attribute name="label" type="String"/>
+    <aura:attribute name="recordTypeId" type="String"/>
+    <aura:attribute name="actName" type="String"/>
+    <aura:attribute name="parentRecordId" type="String"/>
+    <aura:attribute name="parentObjectName" type="String"/>
+    <aura:attribute name="activityType" type="String" />
+    <aura:attribute name="saveType" type="String" />
+    
+</aura:event>

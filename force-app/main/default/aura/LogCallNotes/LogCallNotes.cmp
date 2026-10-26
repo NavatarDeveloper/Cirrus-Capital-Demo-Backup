@@ -1,0 +1,11 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName,force:lightningQuickActionWithoutHeader" access="global" >
+    <lightning:quickActionAPI aura:id="quickActionAPI" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="sobjectName" type="String" />
+    <aura:attribute name="actionName" type="String"/>
+    <!-- Added for Save Type when new Tasks/Events are created !-->
+    <aura:attribute name="saveType" type="String" default="upsert"/>
+    <aura:attribute name="activityType" type="String" default="Task"/>
+    <aura:registerEvent name="MultipleAssociationEvent" type="c:MultipleAssociationEvent"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+</aura:component>

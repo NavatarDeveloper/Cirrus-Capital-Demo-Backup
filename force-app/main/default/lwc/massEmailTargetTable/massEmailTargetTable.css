@@ -1,0 +1,13 @@
+.emptyTableClass {
+    top:2.5rem;
+    color: red;
+    z-index: 1;
+    user-select: none;
+    pointer-events: none;
+    border-bottom: 1px solid lightgrey;
+    padding-bottom: 0.5rem;
+  }
+
+  /*Inline css raju - 11-06-2021*/
+  .cls_dataTableContainer {height: 20.5rem; position:relative;}
+  .cls_DsplyContacs {display: contents}

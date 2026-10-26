@@ -1,0 +1,122 @@
+[
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Freeline Therapeutics",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Robert Lozano",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Engaging with Freeline Therapeutics, Purespring sees potential in aligning our efforts toward genetic disease treatments.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Rocket Pharmaceuticals",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Christine Wilkinson",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "2",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "We’re excited to explore opportunities with Rocket Pharmaceuticals and evaluate how their work might fit with our strategic goals in targeted therapies.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Orchard Therapeutics",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Orchard Therapeutics offers innovative treatments that could mesh well with Purespring's therapeutic ambitions; exploring these possibilities is a priority.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Akouos",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Richard Fisher",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "2",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Engaging with Akouos, Purespring sees potential in aligning our efforts toward genetic disease treatments.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Vivet Therapeutics",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Mark Stanley",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Vivet Therapeutics offers innovative treatments that could mesh well with Purespring's therapeutic ambitions; exploring these possibilities is a priority.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "GenSight Biologics",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Michelle Chandler",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "2",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Engaging with GenSight Biologics, Purespring sees potential in aligning our efforts toward genetic disease treatments.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Stoke Therapeutics",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Robert Lozano",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Purespring is reaching out to Stoke Therapeutics with an eye on how their gene therapy work could complement our platform.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Nightstar Therapeutics",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Christine Wilkinson",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "2",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "We’re excited to explore opportunities with Nightstar Therapeutics and evaluate how their work might fit with our strategic goals in targeted therapies.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "MeiraGTx",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Engaging with MeiraGTx, Purespring sees potential in aligning our efforts toward genetic disease treatments.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "4D Molecular Therapeutics",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Richard Fisher",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "2",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "We’re excited to explore opportunities with 4D Molecular Therapeutics and evaluate how their work might fit with our strategic goals in targeted therapies.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ }
+]

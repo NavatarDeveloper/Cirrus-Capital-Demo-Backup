@@ -1,0 +1,57 @@
+[
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Goldman Sachs",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Robert Lozano",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Goldman Sachs is providing tailored guidance on structuring the financial framework needed for Purespring’s expansion.",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "JP Morgan",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Christine Wilkinson",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "2",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "JP Morgan is advising Purespring on financing solutions that would best support our M&A initiatives in biotech.",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Deutsche Bank",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Deutsche Bank is providing tailored guidance on structuring the financial framework needed for Purespring’s expansion.",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Barclays",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Richard Fisher",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "2",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Barclays is advising Purespring on financing solutions that would best support our M&A initiatives in biotech.",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "BNP Paribas",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Mark Stanley",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Our team is looking into flexible financing models with BNP Paribas that align well with our growth plans.",
+  "lognote": "Log Notes"
+ }
+]

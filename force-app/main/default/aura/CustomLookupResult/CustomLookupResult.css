@@ -1,0 +1,7 @@
+.THIS .alignCenter{
+    padding-top: 5px !important;
+}
+
+.THIS .slds-listbox__option .slds-truncate {
+    display: block !important;
+}

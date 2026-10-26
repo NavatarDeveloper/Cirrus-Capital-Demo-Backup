@@ -1,0 +1,67 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Hess",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Lauren Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Exploration and production activities: You might have discussed Hess Corporation's exploration and production operations, including their global asset portfolio, focus on offshore and unconventional resources, and strategies for reserve replacement and growth.\n\nOffshore developments: Conversations may have revolved around Hess Corporation's offshore projects and developments, such as deepwater drilling, production platforms, and partnerships in specific regions or basins.\n\nSustainability and emissions reduction: Discussions might have touched upon Hess Corporation's efforts to mitigate environmental impacts, reduce emissions, and align with sustainability goals. Topics could include their investments in renewable energy, carbon capture technologies, and initiatives for energy efficiency and waste reduction.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Valero Energy",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Robert Lozano",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Refining operations: Conversations might have focused on Valero Energy's refining capacity, utilization rates, and optimization strategies. Topics could include their refining assets, product portfolio, and initiatives for improving operational efficiencies and maximizing margins.\n\nProduct distribution and marketing: Discussions may have revolved around Valero Energy's marketing and distribution networks, including their retail outlets, supply chain management, and customer segmentation strategies.\n\nRenewable fuels and clean energy initiatives: Valero Energy's efforts in the renewable fuels sector and clean energy transition might have been a point of discussion. Topics could include their biofuel investments, renewable diesel production, and compliance with environmental regulations.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Phillips 66",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Lauren Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Refining and marketing operations: You might have explored Phillips 66's refining assets, product slate, and marketing strategies. Topics may include their refining margins, market presence, and initiatives for optimizing operations and meeting customer demands.\n\nMidstream and downstream activities: Conversations might have revolved around Phillips 66's midstream and downstream operations, such as pipelines, storage terminals, and fuel distribution. This could involve discussing their logistics capabilities, market reach, and plans for expansion or diversification.\n\nRenewable energy investments: Discussions may have touched upon Phillips 66's investments in renewable energy and clean technologies. Topics could include their biofuels production, renewable diesel projects, and partnerships in the renewable energy sector.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"American Electric Power",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Lauren Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Power generation and transmission: You might have explored American Electric Power's generation portfolio, including their mix of energy sources (renewable and non-renewable), capacity expansion plans, and transmission infrastructure.\n\nRenewable energy integration: Conversations might have focused on American Electric Power's efforts to integrate renewable energy into their power generation mix. Topics could include their renewable energy projects, partnerships with renewable developers, and strategies for decarbonization.\n\nGrid modernization and smart technologies: Discussions may have revolved around American Electric Power's initiatives for grid modernization, digitalization, and the adoption of smart technologies. This could involve exploring their investments in advanced metering, distribution automation, and grid resilience measures.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Sempra",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Robert Lozano",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Energy infrastructure and utilities: You might have discussed Sempra Energy's operations as an energy infrastructure company and utilities provider. Topics could include their natural gas pipelines, LNG terminals, electric utilities, and their role in the energy value chain.\n\nRenewable energy projects: Conversations may have revolved around Sempra Energy's investments in renewable energy projects. Topics could include their solar and wind energy developments, storage solutions, and commitment to clean energy generation.\n\nMarket dynamics and regulatory environment: Discussions might have touched upon the market dynamics and regulatory landscape affecting Sempra Energy's operations. This could involve exploring regulatory changes, market trends, and potential risks and opportunities in the energy sector.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   }   
+]

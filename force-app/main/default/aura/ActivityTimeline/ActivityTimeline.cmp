@@ -1,0 +1,1075 @@
+<!--
+    ** Project: 		ActivityAssociation Version 2.0
+    ** Created Date:	13-April-2018
+    ** Module: 			Activity Timeline
+    ** Controller: 		ActivityTimelineCtrl
+    ** Description:		To view custom timeline on record view page of navatar setup objects
+    ** Developer: 		Akash Punera
+    ** Last Modified: 	Akash Punera (16-May-2018)
+-->
+<aura:component
+    implements="force:appHostable,flexipage:availableForAllPageTypes,force:hasRecordId,lightning:isUrlAddressable"
+    access="global" controller="ActivityTimelineCtrl">
+    <ltng:require scripts="{!$Resource.AALex + '/jquery/jquery-3.3.1.js'}" afterScriptsLoaded="{!c.doInit}" />
+    <!--<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>  -->
+
+    <!--handle event called from new task with multiple association -->
+    <aura:method name="addNewActivityMethod" action="{!c.addNewRecordToTimeline}"
+        description="Event to add a activity on timeline when new task is created with 'New task with multiple association' button">
+        <aura:attribute name="newActivityId" type="String" />
+        <aura:attribute name="relatedAssociationsId" type="String" />
+    </aura:method>
+    <!--handle event called when task is editted from timeline -->
+    <aura:method name="addEditActivityMethod" action="{!c.addEditRecordToTimeline}"
+        description="Event to update the activity on timeline when task is edited">
+        <aura:attribute name="editedActivityId" type="String" />
+    </aura:method>
+
+
+    <aura:attribute name="openActivityList" type="ActivityWrapper[]" />
+    <aura:attribute name="activityHistoryList" type="ActivityWrapper[]" />
+    <aura:attribute name="activityListToDisplay" type="ActivityWrapper[]" />
+    <aura:attribute name="activityHistoryListToDisplay" type="ActivityWrapper[]" />
+    <aura:attribute name="recordId" type="string" />
+    <aura:attribute name="mapObjectToLayout" type="Map" />
+    <aura:attribute name="expandCollapse" type="Boolean" default="false" />
+    <aura:attribute name="openActivityDisplaySize" type="Integer" default="2" />
+    <aura:attribute name="activityHistoryDisplaySize" type="Integer" default="8" />
+    <aura:attribute name="showEditTask" type="Boolean" default="false" />
+    <aura:attribute name="showDeleteTask" type="Boolean" default="false" />
+    <aura:attribute name="showDeleteError" type="Boolean" default="false" />
+    <aura:attribute name="showEditError" type="Boolean" default="false" />
+    <!--variable to toggle status selection menu on click of checkbox-->
+    <aura:attribute name="showStatusPopup" type="Boolean" default="false" />
+    <aura:attribute name="typesToFilter" type="string[]" default="all" />
+    <aura:attribute name="dateRangeFilter" type="string" default="all" />
+    <aura:attribute name="ownerFilter" type="string" default="all" />
+    <aura:attribute name="totalOpenActivitySize" type="Integer" />
+    <aura:attribute name="totalActivityHistorySize" type="Integer" />
+    <aura:attribute name="userId" type="String" />
+    <aura:attribute name="taskStatusList" type="String[]" />
+    <aura:attribute name="selectedStatus" type="String" />
+    <aura:attribute name="isClosedTask" type="Boolean" />
+    <aura:attribute name="recordIdForAction" type="String" />
+    <aura:attribute name="objectType" type="String" />
+    <aura:attribute name="compareToDate" type="String" />
+    <aura:attribute name="showErrorMessage" type="Boolean" default="false" />
+    <aura:attribute name="errorMessage" type="String" />
+    <aura:attribute name="selectedShowMoreCount" type="Integer" />
+    <!-- to prevent blur from closing filter -->
+    <aura:attribute name="preventBlur" type="Boolean" default="false" />
+    <aura:attribute name="centerAlignClass" type="string" />
+    <aura:attribute name="isRefresh" type="Boolean" default="false" />
+    <!-- attributes for setting label -->
+    <aura:attribute name="activityLabel" type="String" />
+    <aura:attribute name="activityLabelSingular" type="String" />
+    <aura:attribute name="taskLabel" type="String" />
+    <aura:attribute name="eventLabel" type="String" />
+    <aura:attribute name="taskLabelPlural" type="String" />
+    <aura:attribute name="eventLabelPlural" type="String" />
+    <aura:attribute name="descriptionDetail" type="String" />
+    <aura:attribute name="isFirefox" type="Boolean" default="false" />
+    <aura:attribute name="mapIdDescription" type="object" />
+    <aura:attribute name="disableShowMoreOpen" type="Boolean" default="false" />
+    <aura:attribute name="disableLoadMorePast" type="Boolean" default="false" />
+    <aura:attribute name="setOfLoadedActivities" type="String[]" />
+    <aura:attribute name="isLoadEvent" type="Boolean" default="true" />
+    <aura:attribute name="filterCondition" type="String" />
+    <aura:attribute name="filterConditionTask" type="String" />
+    <aura:attribute name="filterConditionEvent" type="String" />
+    <aura:attribute name="showViewError" type="Boolean" default="false" />
+    <aura:attribute name="isPhoneDevice" type="Boolean" default="false" />
+    <aura:attribute name="height" type="String" />
+    <aura:attribute name="currentOption" type="String" />
+	<!-- Attributes added in AA3.1 -->
+    <aura:attribute name="lastGroupingKey" type="String" />
+    <aura:attribute name="collapsedGroups" type="String" default="" />
+    <aura:attribute name="isLoadingInProgress" type="Boolean" default="false" />
+    <aura:attribute name="showUpcoming" type="Boolean" default="true" />
+    <aura:attribute name="ownerFilterText" type="String" default="All activities" />
+    <aura:attribute name="dateRangeFilterText" type="String" default="All time" />
+    <aura:attribute name="activityTypeFilterText" type="String" default="All types" />
+    <aura:attribute name="disablefilterRestore" type="Boolean" default="false" />
+    <aura:attribute name="isFilterApplied" type="Boolean" default="false" />
+    <aura:attribute name="isFilterClicked" type="Boolean" default="false" />
+    <aura:attribute name="lastHeaderCollapsed" type="Boolean" default="false" />
+    <aura:attribute name="loadMoreSpinner" type="Boolean" default="false" />
+    <aura:attribute name="maxScrollatOnce" type="Integer" default="0" />
+    <aura:attribute name="typeFilterError" type="Boolean" default="false" />
+    <aura:attribute name="showAllClicked" type="Boolean" default="false" />
+    <!--added by shashank for bug # 00029459-->
+    <aura:attribute name="partialChecked" type="Boolean" default="false" />
+    <lightning:flexipageRegionInfo width="{!v.width}" />
+    <aura:attribute name="width" type="String" />
+    <aura:attribute name="mainSpinnerLoading" type="Boolean" default="true" />
+    <aura:attribute name="dateFilterList" type="List" default="[
+                                                               {'label': 'All time', 'value': 'all'},
+                                                               {'label': 'Last 7 Days', 'value': '-7'},
+                                                               {'label': 'Next 7 Days', 'value': '+7'},
+                                                               {'label': 'Last 30 Days', 'value': '-30'}
+                                                               ]" />
+    <aura:attribute name="typeFilterList" type="List" default="[
+                                                               {'label': 'All types', 'value': 'all','checked':true},
+                                                               {'label': 'List Email', 'value': 'list_email','checked':true},
+                                                               {'label': 'Email', 'value': 'email','checked':true},
+                                                               {'label': 'Logged Calls', 'value': 'call','checked':true},
+                                                               {'label': 'Events', 'value': 'event','checked':true},
+                                                               {'label': 'Tasks', 'value': 'task','checked':true}
+                                                               ]" />
+    <aura:handler event="c:AT_Communicator" action="{!c.handleApplicationEvent}" />
+    <lightning:navigation aura:id="navService" />
+    <aura:attribute name="pageReference" type="Object" />
+
+
+    <ltng:require scripts="{!$Resource.AALex + '/jquery/jquery-3.3.1.js'}" />
+    <!-- Start Activity Timeline header items-->
+    <div id="completeDiv">
+
+        <div class="{!'parentDiv '+if(v.isFirefox,'fireFoxDiv','')}" ontouchmove="{!c.handleTouchMove}">
+		    <!-- Spinner Condition added in AA3.1 -->
+            <aura:if isTrue="{!v.mainSpinnerLoading}">
+                <lightning:spinner variant="brand" size="medium" aura:id="loadSpinner" class="fixedSpinner" />
+            </aura:if>
+            <lightning:spinner variant="brand" size="medium" aura:id="buttonClickSpinner"
+                class="transparentSpinner slds-hide" />
+            <aura:if isTrue="{!v.showErrorMessage}">
+                <!-- error shown on UI-->
+                <div class="slds-notify_container slds-notify_container--inline slds-notify_container_inline"
+                    style="position: static !important;">
+                    <div class="slds-notify slds-notify--alert slds-notify_alert slds-theme--error slds-theme_error slds-theme--alert-texture slds-theme_alert-texture slds-banner"
+                        role="alert">
+                        <span class="slds-assistive-text">Error</span>
+                        <h2>
+                            {!v.errorMessage}
+                        </h2>
+                    </div>
+                </div>
+                <!-- end error on Timeline -->
+            </aura:if>
+            <aura:if isTrue="{!not(v.showErrorMessage)}">
+                <aura:if isTrue="{!!v.isPhoneDevice}">
+                    <div class="filterSectionClass" id="filterSectionClass">
+                        <div class="slds-list__item slds-grid slds-wrap slds-m-top_small">
+                            <div class="slds-col slds-size_10-of-12">
+                                <div class="slds-truncate"
+                                    style="{!'position:relative; top:4px;'+if(v.width == 'SMALL','right: -10%;','right: -15%;')}">
+                                    <span class="selectedFiltersText slds-show_inline-block slds-truncate uiOutputText"
+                                        style="line-height: 24px;float: right;padding-right: 15px;">
+                                        Filters: {!v.dateRangeFilterText} •
+                                        {!v.ownerFilterText}
+                                        •
+                                        {!v.activityTypeFilterText}</span>
+                                </div>
+                            </div>
+                            <div id="{!'button_refresh' + v.recordId}" class="slds-col slds-size_2-of-12"
+                                style="text-align:right;">
+                                <lightning:buttonIcon iconName="utility:filterList" onclick="{! c.toggleFilterList }"
+                                    aura:id="filterButton" size="{!if(v.isPhoneDevice,'small','medium')}"
+                                    class="{!'filterMenuLink slds-m-right_x-small' + if(and(!v.showAllClicked,or(or(!v.disablefilterRestore,v.isFilterApplied),v.isFilterClicked)),' slds-is-selected ','')}"
+                                    alternativeText="Filter Timeline" />
+                            </div>
+                        </div>
+                        <div class="slds-grid slds-grid_pull-padded-medium Section_Padding"
+                            style="padding-top:4px !important;">
+                            <div class="slds-col slds-p-horizontal_medium " style="padding-right:0px !important">
+                                <div class="slds-col slds-size_6-of-6" style="padding-right:5px;">
+                                </div>
+                                <div style="clear:both"></div>
+
+                            </div>
+                            <div style="clear:both"></div>
+                            <div style="text-align:right; position:relative;">
+                                <div class="slds-col slds-size_6-of-6">
+                                    <div role="group" style="min-width: 192px;">
+                                        <!--    <div id="{!'button_refresh' + v.recordId}" class="slds-m-right_xx-small"
+                                        style="display: initial;">-->
+                                        <div style="clear:both"></div>
+                                    </div>
+                                    <!--Start activity filter list-->
+									<!--Update filter value Dynamic in AA3.1 -->
+                                    <div class="{! 'slds-nubbin--top slds-nubbin_top uiPanel--default uiPanel_default uiPanel positioned south open active filterList filter_container'+if(v.isPhoneDevice,' mobileCss ','')}"
+                                        id="{!'filterIcon' +v.recordId}" aura:id="activityFilters">
+                                        <div class="container">
+                                            <div class="panel-content scrollable" data-scoped-scroll="true"
+                                                aura:id="activityFiltersContent">
+                                                <lightning:buttonIcon iconName="utility:close" size="medium"
+                                                    variant="bare"
+                                                    class="slds-float_right slds-popover__close runtime_sales_activitiesActivityTimeline2FilterMenu slds-button_icon-small slds-button_icon-bare"
+                                                    onclick="{!c.closeFilter}" alternativeText="Close this window" />
+                                                <div
+                                                    class=" slds-m-vertical--medium slds-m-vertical_medium filterMenu runtime_sales_activitiesActivityTimeline2FilterMenu">
+                                                    <div class="dateFilter slds-col_padded-large ">
+                                                        <fieldset class="leftAllignedCheckboxes">
+                                                            <legend
+                                                                class="slds-form-element__legend slds-form-element__label slds-text-title--caps">
+                                                                DATE RANGE
+                                                            </legend>
+                                                            <div style="padding-right: 2.5em;padding-left: 0em;">
+                                                                <aura:iteration items="{!v.dateFilterList}" var="item"
+                                                                    indexVar="index">
+                                                                    <div class="slds-m-vertical_xx-small date_range content noSpacing filterOption"
+                                                                        style="{!index%2==0?'':' float:right;padding-left: 8px !important;'}">
+                                                                        <label
+                                                                            class="slds-radio uiLabel filterLabel filterLabelTruncate"
+                                                                            title="{!item.label}">
+                                                                            <input value="{!item.value}"
+                                                                                name="dateFilters"
+                                                                                checked="{!(v.dateRangeFilter == item.value)}"
+                                                                                class="uiInput uiInputRadio uiInput--default uiInput--radio uiInput_default uiInput_radio"
+                                                                                type="radio"
+                                                                                onclick="{!c.changeDateRange}" />
+                                                                            <span
+                                                                                class="slds-radio--faux slds-radio_faux slds-m-right_x-small"></span>
+                                                                            <span
+                                                                                class="slds-form-element__label slds-m-right--none slds-m-right_none">{!item.label}</span>
+                                                                        </label>
+                                                                    </div>
+                                                                </aura:iteration>
+                                                            </div>
+                                                        </fieldset>
+                                                    </div>
+                                                    <br />
+                                                    <div class="dateFilter slds-col_padded-large">
+                                                        <fieldset class="leftAllignedCheckboxes">
+                                                            <legend
+                                                                class="slds-form-element__legend slds-form-element__label slds-text-title--caps">
+                                                                {!v.activityLabel} TO SHOW</legend>
+                                                            <div style="padding-right: 2.5em;padding-left: 0em;">
+                                                                <div
+                                                                    class="slds-m-vertical_xx-small date_range content noSpacing filterOption">
+                                                                    <label
+                                                                        class="slds-radio uiLabel filterLabel filterLabelTruncate"
+                                                                        title="All activities">
+                                                                        <input value="all" name="ownerFilter"
+                                                                            checked="{!(v.ownerFilter == 'all')}"
+                                                                            class="uiInput uiInputRadio uiInput--default uiInput--radio uiInput_default uiInput_radio"
+                                                                            type="radio"
+                                                                            onclick="{!c.changeOwnerFilter}" />
+                                                                        <span
+                                                                            class="slds-radio--faux slds-radio_faux slds-m-right_x-small"></span>
+                                                                        <span
+                                                                            class="slds-form-element__label slds-m-right--none slds-m-right_none">All
+                                                                            activities</span>
+                                                                    </label>
+                                                                </div>
+                                                                <div class="slds-m-vertical_xx-small date_range content noSpacing filterOption"
+                                                                    style="float:right">
+                                                                    <label
+                                                                        class="slds-radio uiLabel filterLabel filterLabelTruncate"
+                                                                        title="My activities">
+                                                                        <input value="myActivities" name="ownerFilter"
+                                                                            checked="{!v.ownerFilter == 'myActivities'}"
+                                                                            class="uiInput uiInputRadio uiInput--default uiInput--radio uiInput_default uiInput_radio"
+                                                                            type="radio"
+                                                                            onclick="{!c.changeOwnerFilter}" />
+                                                                        <span
+                                                                            class="slds-radio--faux slds-radio_faux slds-m-right_x-small"></span>
+                                                                        <span
+                                                                            class="slds-form-element__label slds-m-right--none slds-m-right_none">My
+                                                                            activities</span>
+                                                                    </label>
+                                                                </div>
+                                                            </div>
+                                                        </fieldset>
+                                                    </div>
+                                                    <div class="entityFilter slds-col_padded-large">
+                                                        <fieldset class="leftAllignedCheckboxes">
+                                                            <legend
+                                                                class="slds-form-element__legend slds-form-element__label slds-text-title--caps">
+                                                                {!v.activityLabelSingular} TYPE</legend>
+                                                            <aura:if isTrue="{!v.typeFilterError}">
+                                                                <lightning:formattedText class="slds-text-color_error"
+                                                                    value="Select at least one activity type">
+                                                                </lightning:formattedText>
+                                                                <br />
+                                                            </aura:if>
+                                                            <div style="padding-right: 2.5em;padding-left: 0em;">
+                                                                <aura:iteration items="{!v.typeFilterList}" var="item"
+                                                                    indexVar="index">
+                                                                    <!--added id by shashank for bug # 00029459-->
+                                                                    <div class="{!'slds-m-vertical_xx-small noSpacing filterOption '+ if(and(v.partialChecked,item.value == 'all'),' partialCheckbox ','')}"
+                                                                        style="{!index%2 == 0? ' ':'width:100px;float:right;'}">
+                                                                        <label
+                                                                            class="slds-checkbox filterLabel filterLabelTruncate"
+                                                                            title="{!item.label}">
+                                                                            <input name="{!item.value}"
+                                                                                checked="{!item.checked}"
+                                                                                class="{!'uiInput uiInputCheckbox uiInput--default uiInput_default uiInput_checkbox uiInput--checkbox masterCheckBoxFilter'+v.recordId}"
+                                                                                type="checkbox"
+                                                                                onclick="{!c.updateFilterCriteria}" />
+                                                                            <span
+                                                                                class="slds-checkbox_faux slds-m-right_x-small slds-checkbox111"></span>
+                                                                            <span
+                                                                                class="slds-form-element__label slds-m-right--none slds-m-right_none">{!item.label}</span>
+                                                                        </label>
+                                                                    </div>
+                                                                </aura:iteration>
+                                                            </div>
+                                                        </fieldset>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="slds-modal__footer">
+                                                <lightning:button variant="base" disabled="{!v.disablefilterRestore}"
+                                                    label="Restore Defaults" title="Restore Defaults"
+                                                    onclick="{! c.handleFilterRestore }" />
+                                                <button
+                                                    class="slds-button slds-button--neutral slds-button_neutral uiButton"
+                                                    type="button" data-value="cancel" onclick="{! c.handleFilterSave }">
+                                                    <span class=" label bBody truncate">Apply &amp; Save</span>
+                                                </button>
+                                                <button onclick="{! c.applyfilters }"
+                                                    class="slds-button slds-button--neutral slds-button_neutral slds-button_brand slds-button--brand uiButton"
+                                                    type="button" data-aura-class="uiButton">
+                                                    <span class=" label bBody truncate" dir="ltr">Apply</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--end activity filter list-->
+                            </div>
+                        </div>
+                    </div>
+                </aura:if>
+                <div class="slds-is-open slds-var-p-right_small slds-var-p-bottom_x-small">
+				 <!-- Mobile ActivityTimeline in AA3.1 -->
+                    <aura:if isTrue="{!!v.isPhoneDevice}">
+                        <div
+                            class="slds-button-section__buttons slds-text-align_center slds-var-m-bottom_x-small slds-is-relative slds-float_right">
+                            <a class="testonly-refreshTimeline slds-button" role="button" href="javascript:void(0);"
+                                onclick="{!c.refreshTimeline}">Refresh</a>
+                            <span> • </span><a class="testonly-expandAll slds-button" role="button"
+                                href="javascript:void(0);" onclick="{!c.expandCollapseAll}">
+                                <aura:if isTrue="{!v.expandCollapse}">
+                                    Collapse All
+                                    <aura:set attribute="else">
+                                        Expand All
+                                    </aura:set>
+                                </aura:if>
+                            </a><span> • </span>
+
+                            <a class="slds-button" href="javascript:void(0);" target="_blank" role="button"
+                                title="Show all past activities in a new tab" onclick="{! c.pastActivities }">View
+                                All</a>
+                        </div>
+                        <aura:set attribute="else">
+                            <div class="slds-grid slds-m-top_medium">
+                                <div class="slds-col slds-size_3-of-4 slds-p-left_medium">
+                                    <div class="slds-truncate" style="position:relative;">
+                                        <span
+                                            class="selectedFiltersText slds-show_inline-block slds-truncate uiOutputText"
+                                            style="line-height: 28px;">
+                                            Filters: {!v.dateRangeFilterText} •
+                                            {!v.ownerFilterText}
+                                            •
+                                            {!v.activityTypeFilterText}</span>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4" style="text-align:right;">
+                                    <lightning:buttonIconStateful iconName="utility:filterList"
+                                        class="filterMenuLink slds-m-right_xx-small" onclick="{! c.toggleFilterList }"
+                                        aura:id="filterButton" size="{!if(v.isPhoneDevice,'small','medium')}"
+                                        selected="{!and(!v.showAllClicked,or(or(!v.disablefilterRestore,v.isFilterApplied),v.isFilterClicked))}"
+                                        alternativeText="Filter Timeline">
+                                    </lightning:buttonIconStateful>
+                                    <lightning:buttonMenu iconSize="small" onselect="{! c.handleActivityActions }"
+                                        menuAlignment="auto">
+                                        <lightning:menuItem label="Refresh" value="Refresh" title="Refresh"
+                                            checked="{!v.currentOption == 'Refresh'}" />
+                                        <lightning:menuItem label="{!if(v.expandCollapse,'Collapse All','Expand All')}"
+                                            value="{!if(v.expandCollapse,'Collapse All','Expand All')}"
+                                            title="{!if(v.expandCollapse,'Collapse All','Expand All')}"
+                                            checked="{!v.currentOption == 'ExpandCollapse'}" />
+                                    </lightning:buttonMenu>
+                                </div>
+                            </div>
+
+                        </aura:set>
+                    </aura:if>
+
+                </div>
+                <div style="clear:both"></div>
+                <!-- End Activity Timeline header items-->
+                <!--Next steps start-->
+                <div style="background:white; padding:0px 10px 0 10px;" class="activity-timeline" aura:id="Next_steps">
+                    <ul class="slds-timeline">
+                        <li>
+                            <h3 class="slds-section__title">
+                                <button class="slds-button slds-section__title-action slds-grid "
+                                    title="Upcoming &amp; Overdue" onclick="{!c.onUpcomingHeaderClick}">
+                                    <span class="groupLabel slds-col_bump-right headerTextClass">
+                                        <aura:if isTrue="{!v.showUpcoming}">
+                                            <lightning:icon iconName="utility:chevrondown" size="xx-small" />
+                                            <aura:set attribute="else">
+                                                <lightning:icon iconName="utility:chevronright" size="xx-small" />
+                                            </aura:set>
+                                        </aura:if>
+                                        Upcoming &amp; Overdue
+                                    </span>
+                                </button>
+                            </h3>
+                        </li>
+                    </ul>
+                </div>
+                <aura:if isTrue="{!v.showUpcoming}">
+                    <div style="padding:15px 10px 3px 10px;" class="activity-timeline">
+                        <ul class="slds-timeline">
+                            <aura:if isTrue="{!v.activityListToDisplay.length > 0}">
+
+                                <aura:iteration items="{!v.activityListToDisplay}" var="itr" indexVar="index">
+                                    <li>
+                                        <div
+                                            class="{!'slds-timeline__item_expandable slds-timeline__item_'+itr.activityType+' slds-is-open'}">
+                                            <div class="slds-media">
+                                                <div class="slds-media__figure">
+                                                    <button style="border: none;" class="slds-button slds-button_icon"
+                                                        id="{!index}" onclick="{!c.expandSingle}">
+                                                        <div id="{!'expandIcon__'+index+v.recordId}">
+                                                            <lightning:icon iconName="utility:chevronright"
+                                                                size="xx-small" />
+                                                        </div>
+                                                        <div id="{!'collapseIcon__'+index+v.recordId}"
+                                                            class="slds-hide">
+                                                            <lightning:icon iconName="utility:chevrondown"
+                                                                size="xx-small" />
+                                                        </div>
+                                                    </button>
+                                                    <div style="margin-left: 2px;"
+                                                        class="{!'slds-icon_container slds-icon-standard-'+itr.activityType+' slds-timeline__icon'}"
+                                                        title="{!if(itr.activityType=='task',v.taskLabel,if(itr.activityType=='event',v.eventLabel,if(itr.activityType=='list_email','List Email',if(itr.activityType=='email','Email',if(itr.activityType=='call','Logged Call','')))))}">
+                                                        <lightning:icon iconName="{!itr.iconName}" size="small" />
+                                                    </div>
+                                                </div>
+                                                <div class="slds-media__body" style="margin-bottom: 10px;">
+                                                    <div
+                                                        class="slds-grid slds-grid_align-spread slds-timeline__trigger subjectCenter">
+                                                        <div
+                                                            class="slds-grid slds-grid_vertical-align-center slds-truncate_container_75 slds-no-space">
+                                                            <aura:if isTrue="{!itr.activityType == 'task'}">
+                                                                <span class="slds-checkbox taskStatusCheckbox"
+                                                                    style="margin-right: -6px">
+                                                                    <div id="{!itr.recordId+'#checkBoxDiv'}">
+                                                                        <lightning:input type="checkbox" label=""
+                                                                            title=""
+                                                                            aura:id="{!itr.recordId+'#checkBox'}"
+                                                                            checked="{!itr.Status == 'Completed'}"
+                                                                            onchange="{!c.checkAndUpdateStatus}"
+                                                                            name="{!(itr.recordId+'#checkBox#'+itr.recordTypeId)}" />
+                                                                    </div>
+                                                                    <div id="{!itr.recordId+'#errorIcon'}"
+                                                                        style="display:none;">
+                                                                        <lightning:icon iconName="utility:error"
+                                                                            size="xx-small" class="iconFill" />
+                                                                    </div>
+                                                                </span>
+
+                                                            </aura:if>
+                                                            <h3 class="slds-truncate"
+                                                                title="{!if(or(itr.subject == '',itr.subject == null),'[No subject]',itr.subject)}"
+                                                                id="{!itr.recordId+'#subject'}">
+                                                                <a class="subjectLink slds-truncate"  data-url="{!'/'+itr.recordId}"  href="javascript:void(0)"  onclick="{!c.handleNaviagteTo}">
+
+                                                                    <aura:if
+                                                                        isTrue="{!and(itr.subject != '',itr.subject != null)}">
+                                                                        {!itr.subject}
+                                                                        <aura:set attribute="else">
+                                                                            [No subject]
+                                                                        </aura:set>
+                                                                    </aura:if>
+                                                                </a>
+                                                            </h3>
+
+                                                            <!-- show icons for activity -->
+                                                            <aura:iteration items="{!itr.statusIconList}"
+                                                                var="statusIcon">
+                                                                <div class="statusIcon">
+                                                                    <lightning:icon iconName="{!statusIcon}" size="xx-small"
+                                                                        class="{!if(statusIcon=='utility:priority','iconFill','')}"
+                                                                        title="{!if(statusIcon=='utility:priority','High-Priority '+v.taskLabel,if(statusIcon=='utility:reminder',if(itr.activityType == 'event',v.eventLabel,v.taskLabel)+' Reminder',if(statusIcon=='utility:rotate','Recurring '+v.taskLabel,if(statusIcon=='utility:attach','attachment',''))))}" />
+                                                                </div>
+                                                            </aura:iteration>
+
+                                                        </div>
+                                                        <div
+                                                            class="{!'slds-timeline__actions slds-timeline__actions_inline ' +if(v.isPhoneDevice,' mobileButtonCss',' ')}">
+                                                            <p
+                                                                class="{!'slds-timeline__date '+if(itr.isOverdue,'overDueTask','')}">
+                                                                {!itr.strDate}
+                                                            </p>
+                                                            <lightning:buttonMenu
+                                                                title="{!if(itr.actionButtonList[0] != 'No actions available' ,('Show '+ if(itr.actionButtonList.length >1,itr.actionButtonList.length,'one') +' more '+	if(itr.actionButtonList.length > 1,'actions','action')),'')}"
+                                                                iconSize="{!v.isPhoneDevice?'small':'medium'}"  menuAlignment="right" onselect="{! c.handleMenuSelect }" > <!-- menuAlignment attribute is added to fix the position of menuitem in mobile app by Anirudh Raturi and Create Follow up Event button is introduced in AA v3.0-->
+                                                                <aura:iteration items="{!itr.actionButtonList}"
+                                                                    var="button">
+                                                                    <lightning:menuItem
+                                                                        label="{!if(button == 'Follow_Up_Task','Create Follow-Up '+v.taskLabel,if(button == 'Follow_Up_Event','Create Follow-Up '+v.eventLabel,button))}"
+                                                                        value="{!button+'¤'+itr.recordId+'¤'+itr.activityType+'¤'+itr.recordTypeId+'¤'+itr.subject}"
+                                                                        title="{!if(button == 'Follow_Up_Task','Create Follow-Up '+v.taskLabel,if(button == 'Follow_Up_Event','Create Follow-Up '+v.eventLabel,button))}"
+                                                                        iconName=""
+                                                                        disabled="{!button == 'No actions available'}"
+                                                                        class="{!if(button == 'No actions available', 'disabledMenu','menuItem')}" />
+                                                                </aura:iteration>
+                                                            </lightning:buttonMenu>
+
+                                                        </div>
+                                                    </div>
+                                                    <p class="{! 'slds-m-horizontal_xx-small headerLink '}">
+                                                        <aura:if isTrue="{!itr.headerSubjectName == 'You'}">
+                                                            {!itr.headerSubjectName}
+                                                            <aura:set attribute="else">
+                                                                <c:HoverDetailPopup recId="{!itr.headerSubjectId}"  recordName="{!itr.headerSubjectName}"  activityId="{!itr.recordId}"  fromTimeline="true" />
+                                                            </aura:set>
+                                                        </aura:if>
+                                                        {!itr.headerVerb}
+                                                        <aura:if isTrue="{!itr.mapHeaderWhoIdToName.length > 0}">
+                                                            <aura:if isTrue="{!itr.activityType != 'email'}">
+                                                                with
+                                                                <aura:set attribute="else">
+                                                                    to
+                                                                </aura:set>
+                                                            </aura:if>
+                                                            <c:HoverDetailPopup
+                                                                recId="{!itr.mapHeaderWhoIdToName[0].key}" recordName="{!itr.mapHeaderWhoIdToName[0].value}"  activityId="{!itr.recordId}" fromTimeline="true" />
+                                                        </aura:if>
+
+                                                        <aura:if isTrue="{!itr.mapHeaderWhoIdToName.length > 1}">
+                                                            and {!itr.mapHeaderWhoIdToName.length - 1}
+                                                            <aura:if isTrue="{!itr.mapHeaderWhoIdToName.length > 2}">
+                                                                others
+                                                                <aura:set attribute="else">
+                                                                    other
+                                                                </aura:set>
+                                                            </aura:if>
+                                                        </aura:if>
+
+                                                        <aura:if isTrue="{!itr.mapHeaderWhatIdToName.length > 0}">
+                                                            about
+                                                            <c:HoverDetailPopup
+                                                                recId="{!itr.mapHeaderWhatIdToName[0].key}"
+                                                                recordName="{!itr.mapHeaderWhatIdToName[0].value}"
+                                                                activityId="{!itr.recordId}" fromTimeline="true" />
+                                                        </aura:if>
+
+                                                        <aura:iteration items="{!itr.mapHeaderWhatIdToName}" var="what"
+                                                            indexVar="counter">
+                                                            <aura:if
+                                                                isTrue="{!counter != (itr.mapHeaderWhatIdToName.length-1)}">
+                                                                <aura:if isTrue="{!counter != 0}">,
+                                                                    <c:HoverDetailPopup recId="{!what.key}"
+                                                                        recordName="{!what.value}"
+                                                                        activityId="{!itr.recordId}"
+                                                                        fromTimeline="true" />
+                                                                </aura:if>
+
+                                                                <aura:set attribute="else">
+                                                                    <aura:if isTrue="{!counter != 0}">
+                                                                        and
+                                                                        <c:HoverDetailPopup recId="{!what.key}"
+                                                                            recordName="{!what.value}"
+                                                                            activityId="{!itr.recordId}"
+                                                                            fromTimeline="true" />
+                                                                    </aura:if>
+                                                                </aura:set>
+                                                            </aura:if>
+                                                        </aura:iteration>
+
+                                                    </p>
+                                                    <div id="{!itr.recordId+'#errorMessage'}">
+
+                                                    </div>
+                                                    <div id="{!'compactDiv__'+index+v.recordId}"
+                                                        class="{!if(v.expandCollapse,'slds-show','slds-hide')}"
+                                                        style="height: 100%;width: 101% !important; margin-top: 8px;margin-left: -3px;">
+                                                        <c:CompactLayoutComponent
+                                                            objecttolayoutmap="{#v.mapObjectToLayout}"
+                                                            detailRecord="{#itr}" recordId="{#v.recordId}"
+                                                            descriptionDetail="{#v.descriptionDetail}" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </aura:iteration>
+								<!-- Some More Button Added in AA3.1 -->
+                                <aura:if isTrue="{!!v.disableShowMoreOpen}">
+                                    <div
+                                        class="{!'slds-text-align_center' +if(v.isPhoneDevice,' mobileButtonCss ',' ')}">
+                                        <lightning:button label="View More" title="View More"
+                                            onclick="{! c.showMoreOpenActivities }">
+                                        </lightning:button>
+                                    </div>
+                                </aura:if>
+                                <aura:set attribute="else">
+                                    <div class="emptyPastActivities slds-text-align_center">
+                                        No next steps.<br />
+                                        To get things moving, add a <span
+                                            style="text-transform: lowercase;">{!v.taskLabel}</span> or set up a
+                                        meeting.
+                                    </div>
+                                </aura:set>
+                            </aura:if>
+                        </ul>
+                    </div>
+                </aura:if>
+                <div style="background:white; padding:10px;" class="activity-timeline" aura:id="pastActSection">
+                    <ul class="slds-timeline">
+                        <aura:if isTrue="{!v.activityHistoryListToDisplay.length > 0}">
+                            <aura:iteration items="{!v.activityHistoryListToDisplay}" var="itr" indexVar="index">
+                                <li>
+								   <!-- Group header Month in AA3.1 -->
+                                    <aura:if isTrue="{!itr.headerMonth}">
+                                        <h3 class="{!'slds-section__title'+ if(index!=0,' slds-m-top_x-small ' ,'' )}">
+                                            <button class="slds-button slds-section__title-action slds-grid "
+                                                title="{!itr.headerMonth+'  •  '+itr.headerYear}"
+                                                id="{!itr.groupingUniqueKey}" onclick="{!c.onGroupingHeaderClick}">
+                                                <span class="groupLabel slds-col_bump-right headerTextClass">
+                                                    <aura:if isTrue="{!itr.hideActivity}">
+                                                        <lightning:icon iconName="utility:chevronright"
+                                                            size="xx-small" />
+                                                        <aura:set attribute="else">
+                                                            <lightning:icon iconName="utility:chevrondown"
+                                                                size="xx-small" />
+                                                        </aura:set>
+                                                    </aura:if>
+                                                    &nbsp;{!itr.headerMonth} •
+                                                    {!itr.headerYear}
+                                                </span>
+                                                <span
+                                                    class="groupRelativeLabel headerTextClass">{!itr.headerMonthText}</span>
+                                            </button>
+                                        </h3>
+                                    </aura:if>
+                                    <div
+                                        class="{!'slds-m-top_small slds-timeline__item_expandable slds-timeline__item_'+itr.activityType+' slds-is-open' +if(itr.hideActivity,' slds-hide ','')}">
+                                        <div class="slds-media">
+                                            <div class="slds-media__figure">
+                                                <button style="border: none;" class="slds-button slds-button_icon"
+                                                    id="{!index+'#His'}" onclick="{!c.expandSingle}">
+                                                    <div id="{!'expandIcon__His'+index+v.recordId}">
+                                                        <lightning:icon iconName="utility:chevronright"
+                                                            size="xx-small" />
+                                                    </div>
+                                                    <div id="{!'collapseIcon__His'+index+v.recordId}" class="slds-hide">
+                                                        <lightning:icon iconName="utility:chevrondown"
+                                                            size="xx-small" />
+                                                    </div>
+                                                </button>
+                                                <div class="{!'slds-icon_container slds-icon-standard-'+if(itr.activityType == 'list_email','task',itr.activityType)+' slds-timeline__icon'}"
+                                                    title="{!if(itr.activityType=='task',v.taskLabel,if(itr.activityType=='event',v.eventLabel,if(itr.activityType=='list_email','List Email',if(itr.activityType=='email','Email',if(itr.activityType=='call','Logged Call','')))))}"
+                                                    style="margin-left: 2px;">
+                                                    <lightning:icon iconName="{!itr.iconName}" size="small" />
+                                                </div>
+                                            </div>
+                                            <div class="slds-media__body" style="margin-bottom: 10px;">
+                                                <div
+                                                    class="slds-grid slds-grid_align-spread slds-timeline__trigger subjectCenter">
+                                                    <div
+                                                        class="slds-grid slds-grid_vertical-align-center slds-truncate_container_75 slds-no-space">
+                                                        <h3 class="slds-truncate"
+                                                            title="{!if(or(itr.subject == '',itr.subject == null),'[No subject]',itr.subject)}"
+                                                            id="{!itr.recordId+'#subject'}">
+                                                            <a class="subjectLink slds-truncate"
+                                                                href="javascript:void(0)" data-url="{!'/'+itr.recordId}"
+                                                                onclick="{!c.checkArchived}"
+                                                                data-value="{!itr.isArchived}">
+                                                                <aura:if
+                                                                    isTrue="{!and(itr.subject != '',itr.subject != null)}">
+                                                                    {!itr.subject}
+                                                                    <aura:set attribute="else">
+                                                                        [No subject]
+                                                                    </aura:set>
+                                                                </aura:if>
+                                                            </a>
+                                                        </h3>
+
+                                                        <!-- show icons for activity -->
+                                                        <aura:iteration items="{!itr.statusIconList}" var="statusIcon">
+                                                            <div class="statusIcon">
+                                                                <lightning:icon iconName="{!statusIcon}" size="xx-small"
+                                                                    class="{!if(statusIcon=='utility:priority','iconFill','')}"
+                                                                    title="{!if(statusIcon=='utility:priority','High-Priority '+v.taskLabel,if(statusIcon=='utility:reminder',if(itr.activityType == 'event',v.eventLabel,v.taskLabel)+' Reminder',if(statusIcon=='utility:rotate','Recurring '+v.taskLabel,if(statusIcon=='utility:attach','attachment',''))))}" />
+                                                            </div>
+
+                                                        </aura:iteration>
+                                                    </div>
+                                                    <div
+                                                        class="{! 'slds-timeline__actions slds-timeline__actions_inline'+if(v.isPhoneDevice,' mobileButtonCss',' ')}">
+                                                        <p class="slds-timeline__date"> {!itr.strDate}</p>
+                                                        <lightning:buttonMenu
+                                                            title="{!if(itr.actionButtonList[0] != 'No actions available',('Show '+ if(itr.actionButtonList.length >1,itr.actionButtonList.length,'one') +' more '+	if(itr.actionButtonList.length > 1,'actions','action')),'')}"
+                                                           iconSize="{!v.isPhoneDevice?'small':'medium'}" menuAlignment="right" onselect="{! c.handleMenuSelect }"><!-- menuAlignment attribute is added to fix the position of menuitem in mobile app by Anirudh Raturi and Create Follow up Event button is introduced in AA v3.0-->
+                                                            <aura:iteration items="{!itr.actionButtonList}"
+                                                                var="button">
+                                                                <lightning:menuItem
+                                                                    label="{!if(button == 'Follow_Up_Task','Create Follow-Up '+v.taskLabel,if(button == 'Follow_Up_Event','Create Follow-Up '+v.eventLabel ,button))}"
+                                                                    value="{!button+'¤'+itr.recordId+'¤'+itr.activityType+'¤'+itr.recordTypeId+'¤'+itr.subject}"
+                                                                    title="{!if(button == 'Follow_Up_Task','Create Follow-Up '+v.taskLabel,if(button == 'Follow_Up_Event','Create Follow-Up '+v.eventLabel ,button))}"
+                                                                    iconName=""
+                                                                    disabled="{!button == 'No actions available'}"
+                                                                    class="{!if(button == 'No actions available', 'disabledMenu','menuItem')}" />
+                                                            </aura:iteration>
+                                                        </lightning:buttonMenu>
+
+                                                    </div>
+                                                </div>
+                                                <p class="{! 'slds-m-horizontal_xx-small headerLink '}">
+                                                    <aura:if isTrue="{!itr.headerSubjectName == 'You'}">
+                                                        {!itr.headerSubjectName}
+                                                        <aura:set attribute="else">
+                                                            <c:HoverDetailPopup recId="{!itr.headerSubjectId}"
+                                                                recordName="{!itr.headerSubjectName}"
+                                                                activityId="{!itr.recordId}" fromTimeline="true" />
+                                                        </aura:set>
+                                                    </aura:if>
+                                                    {!itr.headerVerb}
+                                                    <aura:if isTrue="{!itr.mapHeaderWhoIdToName.length > 0}">
+                                                        <aura:if isTrue="{!itr.activityType != 'email'}">
+                                                            with
+                                                            <aura:set attribute="else">
+                                                                to
+                                                            </aura:set>
+                                                        </aura:if>
+                                                        <c:HoverDetailPopup recId="{!itr.mapHeaderWhoIdToName[0].key}"
+                                                            recordName="{!itr.mapHeaderWhoIdToName[0].value}"
+                                                            activityId="{!itr.recordId}" fromTimeline="true" />
+                                                        <aura:if isTrue="{!itr.mapHeaderWhoIdToName.length > 1}">
+                                                            and {!itr.mapHeaderWhoIdToName.length - 1}
+                                                            <aura:if isTrue="{!itr.mapHeaderWhoIdToName.length > 2}">
+                                                                others
+                                                                <aura:set attribute="else">
+                                                                    other
+                                                                </aura:set>
+                                                            </aura:if>
+                                                        </aura:if>
+                                                    </aura:if>
+
+                                                    <aura:if
+                                                        isTrue="{!itr.mapHeaderEmailReceipientIdToName.length > 0}">
+                                                        to
+                                                        <c:HoverDetailPopup
+                                                            recId="{!itr.mapHeaderEmailReceipientIdToName[0].key}"
+                                                            recordName="{!itr.mapHeaderEmailReceipientIdToName[0].value}"
+                                                            activityId="{!itr.recordId}" fromTimeline="true" />
+                                                        <aura:if
+                                                            isTrue="{!(itr.mapHeaderEmailReceipientIdToName.length + itr.toAddressList.length) > 1}">
+                                                            and {!(itr.mapHeaderEmailReceipientIdToName.length +
+                                                            itr.toAddressList.length) - 1}
+                                                            <aura:if
+                                                                isTrue="{!(itr.mapHeaderEmailReceipientIdToName.length + itr.toAddressList.length) > 2}">
+                                                                others
+                                                                <aura:set attribute="else">
+                                                                    other
+                                                                </aura:set>
+                                                            </aura:if>
+                                                        </aura:if>
+                                                    </aura:if>
+
+                                                    <aura:if
+                                                        isTrue="{!and(itr.mapHeaderEmailReceipientIdToName.length == 0,itr.toAddressList.length > 0)}">
+                                                        to
+                                                        <ui:outputEmail value="{!itr.toAddressList[0]}" />
+                                                        <aura:if isTrue="{!itr.toAddressList.length  > 1}">
+                                                            and {!itr.toAddressList.length - 1}
+                                                            <aura:if isTrue="{!itr.toAddressList.length > 2}">
+                                                                others
+                                                                <aura:set attribute="else">
+                                                                    other
+                                                                </aura:set>
+                                                            </aura:if>
+                                                        </aura:if>
+                                                    </aura:if>
+
+                                                    <aura:if isTrue="{!itr.mapHeaderWhatIdToName.length > 0}">
+                                                        about
+
+                                                        <c:HoverDetailPopup recId="{!itr.mapHeaderWhatIdToName[0].key}"
+                                                            recordName="{!itr.mapHeaderWhatIdToName[0].value}"
+                                                            activityId="{!itr.recordId}" fromTimeline="true" />
+                                                    </aura:if>
+
+                                                    <aura:iteration items="{!itr.mapHeaderWhatIdToName}" var="what"
+                                                        indexVar="counter">
+                                                        <aura:if
+                                                            isTrue="{!counter != (itr.mapHeaderWhatIdToName.length-1)}">
+                                                            <aura:if isTrue="{!counter != 0}">,
+                                                                <c:HoverDetailPopup recId="{!what.key}"
+                                                                    recordName="{!what.value}"
+                                                                    activityId="{!itr.recordId}" fromTimeline="true" />
+                                                            </aura:if>
+
+
+                                                            <aura:set attribute="else">
+                                                                <aura:if isTrue="{!counter != 0}">
+                                                                    and
+                                                                    <c:HoverDetailPopup recId="{!what.key}"
+                                                                        recordName="{!what.value}"
+                                                                        activityId="{!itr.recordId}"
+                                                                        fromTimeline="true" />
+                                                                </aura:if>
+                                                            </aura:set>
+                                                        </aura:if>
+                                                    </aura:iteration>
+                                                </p>
+
+                                                <div id="{!'compactDiv__His'+index+v.recordId}"
+                                                    class="{!if(v.expandCollapse,'slds-show','slds-hide')}"
+                                                    style="height: 100%;width: 101% !important; margin-left: -3px; margin-top: 8px;">
+                                                    <c:CompactLayoutComponent objecttolayoutmap="{#v.mapObjectToLayout}"
+                                                        detailRecord="{#itr}" recordId="{#v.recordId}"
+                                                        descriptionDetail="{#v.descriptionDetail}" />
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </aura:iteration>
+                            <aura:set attribute="else">
+                                <aura:if isTrue="{! and(!v.isFilterApplied,!v.mainSpinnerLoading)}">
+                                    <div
+                                        class="emptyPastActivities slds-border_top slds-p-top--small slds-text-align_center">
+                                        No past <span
+                                            style="text-transform: lowercase;">{!v.activityLabelSingular}</span>.
+                                        Past meetings and <span
+                                            style="text-transform: lowercase;">{!v.taskLabelPlural}</span>
+                                        marked as done
+                                        show up here.
+                                    </div>
+                                </aura:if>
+                            </aura:set>
+                            <div aura:id="lazyLoad" />
+                        </aura:if>
+                    </ul>
+					<!-- Remove 8,15,25 and view All link and View More button add for more Activities in AA3.1 -->
+                    <aura:if isTrue="{!!v.mainSpinnerLoading}">
+                        <aura:if isTrue="{!v.loadMoreSpinner}">
+                            <div class="inputSpinner slds-is-relative">
+                                <span class="slds-assistive-text">Loading...</span>
+                                <div class="slds-spinner--brand slds-spinner slds-spinner--small" aria-hidden="false"
+                                    role="alert">
+                                    <div class="slds-spinner__dot-a">
+                                    </div>
+                                    <div class="slds-spinner__dot-b">
+                                    </div>
+                                </div>
+                            </div>
+                            <aura:set attribute="else">
+                                <p class="{!'slds-button-group align-center '+if(v.isPhoneDevice,' mobileButtonCss ',' STPPDiv ')}"
+                                    id="{!'showMoreBtn'+v.recordId}" role="group" style="margin-top:8px;">
+                                    <aura:if isTrue="{!!v.disableLoadMorePast}">
+                                        <aura:if isTrue="{!and(v.lastHeaderCollapsed,!v.isFilterApplied)}">
+                                            <div class="slds-scoped-notification slds-media slds-media_center slds-scoped-notification_light"
+                                                role="status">
+                                                <div class="slds-media__figure">
+                                                    <lightning:icon iconName="utility:info"
+                                                        alternativeText="Information" size="x-small"
+                                                        title="Information" />
+                                                </div>
+                                                <div class="slds-media__body" style="float:left">
+                                                    <!--Added by shashank for bug # 00029455-->
+                                                    <p>There’s more! To see more activities, expand the last
+                                                        section.</p>
+                                                </div>
+                                            </div>
+                                        </aura:if>
+                                        <lightning:button label="View More" onclick="{!c.showMoreOnClick}"
+                                            value="{!if((v.selectedShowMoreCount eq null),'8',v.selectedShowMoreCount)}"
+                                            aura:id="showMoreButtonPast" />
+                                        <aura:set attribute="else">
+                                            <aura:if isTrue="{!v.isFilterApplied}">
+                                                <div class="slds-scoped-notification slds-media slds-media_center slds-scoped-notification_light"
+                                                    role="status">
+                                                    <div class="slds-media__figure">
+                                                        <lightning:icon iconName="utility:info"
+                                                            alternativeText="Information" size="x-small"
+                                                            title="Information" />
+                                                    </div>
+                                                    <div class="slds-media__body" style="float:left;text-align:left;">
+                                                        <!--Added by shashank for bug # 00029456-->
+                                                        <p>This list is filtered.</p>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-text-align--center slds-p-around_medium">
+                                                    <button
+                                                        class="slds-button slds-button--neutral slds-button slds-button--brand uiButton"
+                                                        onclick="{!c.handleShowAllActivities}" aria-live="off"
+                                                        type="button" aria-label="">
+                                                        <span class=" label bBody" dir="ltr">Show All
+                                                            Activities</span></button>
+                                                </div>
+                                                <aura:set attribute="else">
+                                                    <aura:if isTrue="{!v.activityHistoryListToDisplay.length > 0}">
+                                                        No more past activities to load.
+                                                    </aura:if>
+                                                </aura:set>
+                                            </aura:if>
+                                        </aura:set>
+                                    </aura:if>
+                                </p>
+                            </aura:set>
+                        </aura:if>
+                    </aura:if>
+                    <br></br>
+                    <br></br>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!v.showDeleteTask}">
+                <div class="slds-m-around_xx-large deletePopup">
+                    <div role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                        <div class="slds-modal__container slds-is-relative">
+                            <!-- ###### MODAL BOX HEADER Part Start From Here ######-->
+                            <div class="slds-modal__header">
+                                <button
+                                    class="slds-button slds-modal__close slds-button--icon-inverse slds-button_icon-inverse"
+                                    onclick="{!c.closeModel}" title="Close this window">
+                                    <lightning:buttonIcon iconName="utility:close" variant="bare-inverse" size="large"
+                                        onclick="{! c.closeModel }" alternativeText="Close this window" />
+                                </button>
+                                <h2 id="header99" class="slds-text-heading--medium slds-text-heading_medium">Delete
+                                    {!v.objectType}
+                                </h2>
+                            </div>
+                            <!--###### MODAL BOX BODY Part Start From Here ######-->
+                            <div class="modal-body slds-modal__content slds-p-around--medium slds-p-around_medium">
+                                <div class="detail slds-text-align--center slds-text-align_center">
+                                    Are you sure you want to delete this {!v.objectType}?
+                                </div>
+                            </div>
+                            <!--###### MODAL BOX FOOTER Part Start From Here ######-->
+                            <div class="slds-modal__footer">
+                                <button class="slds-button slds-button--neutral slds-button_neutral"
+                                    onclick="{!c.closeModel}" title="Cancel">Cancel</button>
+                                <button class="slds-button slds-button--brand slds-button_brand"
+                                    onclick="{!c.deleteRecord}" title="Delete">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+                <!--###### MODAL BOX Part END Here ######-->
+            </aura:if>
+            <aura:if isTrue="{!v.showDeleteError}">
+                <!-- <div class="slds-m-around_xx-large slds-m-around_xx-large"> !-->
+                <div role="dialog" class="slds-modal slds-fade-in-open ">
+                    <div class="slds-modal__container">
+                        <!-- ###### MODAL BOX HEADER Part Start From Here ###### !-->
+                        <div
+                            class="modal-header slds-modal__header empty slds-modal__header--empty slds-modal__header_empty">
+                            <button
+                                class="slds-button slds-modal__close slds-button--icon-inverse slds-button_icon-inverse"
+                                onclick="{!c.closeModel}" title="Close this window">
+                                <lightning:buttonIcon iconName="utility:close" variant="bare-inverse" size="large"
+                                    onclick="{! c.closeModel }" alternativeText="Close this window" />
+                            </button>
+                        </div>
+                        <!--###### MODAL BOX BODY Part Start From Here ######-->
+                        <div class="slds-modal__content slds-p-around--medium slds-p-around_medium">
+                            <div class="detail slds-text-align--center slds-text-align_center">
+                                <div class="detail slds-text-align--center slds-text-align_center">
+                                    There's a problem saving this record. You might not have permission to edit it, or
+                                    it might have been deleted or archived. Contact your administrator for help.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-backdrop slds-backdrop--open slds-backdrop_open"></div>
+                <!--###### MODAL BOX Part END Here ######
+        </div> !-->
+            </aura:if>
+            <aura:if isTrue="{!v.showEditError}">
+                <div class="slds-m-around--xx-large slds-m-around_xx-large">
+                    <div role="dialog" class="panel slds-modal slds-fade-in-open">
+                        <div class="modal-container slds-modal__container">
+                            <!-- ###### MODAL BOX HEADER Part Start From Here ######-->
+                            <div class="modal-header slds-modal__header">
+                                <button
+                                    class="slds-button slds-modal__close slds-button--icon-inverse slds-button_icon-inverse"
+                                    onclick="{!c.closeModel}" title="Close this window">
+                                    <lightning:buttonIcon iconName="utility:close" variant="bare-inverse" size="large"
+                                        onclick="{! c.closeModel }" alternativeText="Close this window" />
+                                </button>
+                                <h2 class="slds-text-heading--medium slds-text-heading_medium">Edit {!v.taskLabel}</h2>
+                            </div>
+                            <!--MODAL BOX BODY Part Start From Here-->
+                            <div
+                                class="modal-body scrollable slds-modal__content slds-p-around--medium slds-p-around_medium">
+                                <div class="slds-clearfix slds-card forceDetailPanelDesktop">
+                                    <div class="errorMessage">
+                                        <div class="error strength_3 pOne uiMessage forceMessage" role="alert">
+                                            <div class="uiBlock">
+                                                <div class="bBody">
+                                                    <p class="summary">
+                                                        Looks like there's a problem.</p>
+                                                    <p class="detail">
+                                                        <span class="uiOutputText">
+                                                            You do not have the level of access necessary to perform the
+                                                            operation you requested. Please contact the owner of the
+                                                            record or your administrator if access is necessary.
+                                                            <br />
+                                                        </span>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--###### MODAL BOX Part END Here ######-->
+                    <div class="slds-backdrop slds-backdrop--open slds-backdrop_open"></div>
+                </div>
+            </aura:if>
+
+            <aura:if isTrue="{!v.showStatusPopup}">
+                <c:TaskStatusPicker taskStatusList="{!v.taskStatusList}" selectedStatus="{!v.selectedStatus}"
+                    navigated="true"></c:TaskStatusPicker>
+            </aura:if>
+        </div>
+    </div>
+    <aura:if isTrue="{!v.showViewError}">
+        <div class="slds-m-around--x-large slds-m-around_x-large">
+            <div role="dialog" class="panel slds-modal slds-fade-in-open">
+                <div class="modal-container slds-modal__container">
+                    <div class="slds-modal__header">
+                        <h2 class="slds-text-heading--medium slds-text-heading_medium">Archived Activity</h2>
+
+                        <button class="slds-button slds-modal__close slds-button--icon-inverse slds-button_icon-inverse"
+                            onclick="{! c.closeModel }" title="Close this window">
+                            <lightning:buttonIcon iconName="utility:close" variant="bare-inverse" size="large"
+                                alternativeText="Close this window" />
+                        </button>
+                    </div>
+                    <div class="modal-body scrollable slds-modal__content slds-p-around--medium slds-p-around_medium"
+                        style="padding-top: 0px;">
+                        <div class="slds-clearfix slds-card forceDetailPanelDesktop">
+                            <div class="errorMessage">
+                                <div class="error strength_3 pOne uiMessage forceMessage slds-text-align--center slds-text-align_center"
+                                    role="alert">
+                                    <div class="uiBlock">
+                                        <div class="bBody">
+                                            <p class="detail">
+                                                <span class="uiOutputText">
+                                                    This activity has been archived and the details cannot be
+                                                    viewed/edited.
+                                                    <br />
+                                                </span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--###### MODAL BOX Part END Here ######-->
+            <div class="slds-backdrop slds-backdrop--open slds-backdrop_open"></div>
+        </div>
+    </aura:if>
+    <div aura:id="showEditTaskPopup">
+        <!--Edit task popup body will be dynamically created from menuSelectHelper method-->
+    </div>
+</aura:component>

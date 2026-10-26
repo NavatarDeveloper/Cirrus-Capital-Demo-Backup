@@ -1,0 +1,175 @@
+[
+   {
+      "pdfIcon":"doctype:pdf",
+      "infoIcon":"utility:info",
+	  "CompanyReferencesUrl": "www.google.com",
+	  "CompanyReferences":"UFCW - Northern California Employers Joint Pension",
+	  "LastInteractionNote": "We recently celebrated a milestone as we successfully completed the legal close process, solidifying our partnership. Our teams are now preparing for the exciting journey ahead together.",
+	  "stage":"Senture",
+	  "source": "Legal Close",
+	  "editIcon":"utility:new_direct_message",
+	  "MeetingsCallsIcon":"utility:event",
+	  "task":"2",
+	  "attachmentIcon":"utility:attach",
+	  "sourceUrl":"www.google.com",
+	  "taskIconDisabled":""	  
+   },
+   
+   {
+	  "pdfIcon":"doctype:pdf",
+      "infoIcon":"utility:info",
+      "CompanyReferencesUrl": "www.google.com",
+	  "CompanyReferences":"Greater New York Pension Fund",	  
+	  "stage":"Accusite Surgical",
+	  "source": "Negotiating",
+	  "LastInteractionNote": "Negotiations with the 1199SEIU Greater New York Pension Fund are in full swing, with both parties engaged in productive discussions to align our goals and expectations for a prosperous collaboration.",
+	  "editIcon":"utility:new_direct_message",
+	  "MeetingsCallsIcon":"utility:event",
+	  "task":"0",
+	  "attachmentIcon":"utility:attach",
+	  "sourceUrl":"www.google.com",
+	  "docIconDisabled":"",
+	  "id":"blueIcon",
+	  "taskIconDisabled":""
+   },
+   {
+	  "pdfIcon":"doctype:pdf",
+      "infoIcon":"utility:info",
+      "CompanyReferencesUrl": "www.google.com",
+	  "CompanyReferences":"Southern Methodist University Endowment",	  
+	  "stage":"Senture",
+	  "source": "Negotiating",
+	  "LastInteractionNote": "We have been immersed in negotiations with Southern Methodist University Endowment, exploring innovative ways to align our strategies and create a mutually beneficial partnership for the future.",
+	  "editIcon":"utility:new_direct_message",
+	  "MeetingsCallsIcon":"utility:event",
+	  "task":"2",
+	  "attachmentIcon":"utility:attach",
+	  "sourceUrl":"https://cirruscapital.lightning.force.com/lightning/r/Account/0018c00002KHLpBAAX/view",
+	  "id":"blueIcon",
+	  "taskIconDisabled":""
+	},
+	
+	{ 
+		"pdfIcon":"doctype:pdf",
+		"infoIcon":"utility:info",
+		"CompanyReferencesUrl": "https://navatar48.lightning.force.com/lightning/r/Account/0013t00002dRdeQAAS/view",
+		"CompanyReferences":"Allianz",
+		"stage":"Senture",
+		"source": "Due Diligence",
+		"LastInteractionNote": "Our due diligence process with Allianz is now underway, where we are diligently examining the intricacies of our potential partnership to ensure a strong and mutually beneficial collaboration in the making.",
+		"editIcon":"utility:new_direct_message",
+		"MeetingsCallsIcon":"utility:event",
+		"task":"2",
+		"attachmentIcon":"utility:attach",
+		"sourceUrl":"www.google.com",
+		"utility":"info",
+		"id":"blueIcon"
+	},
+	
+	{ 
+		"pdfIcon":"doctype:pdf",
+		"infoIcon":"utility:info",
+		"CompanyReferencesUrl": "www.google.com",
+		"CompanyReferences":"U.F.C.W. Consolidated Pension Fund",
+		"stage":"Senture",
+		"source": "Due Diligence",
+		"LastInteractionNote": "",
+		"editIcon":"utility:new_direct_message",
+		"MeetingsCallsIcon":"utility:event",
+		"task":"2",
+		"attachmentIcon":"utility:attach",
+		"sourceUrl":"www.google.com",
+		"docIconDisabled":"",
+		"id":"redIcon"
+	},
+	
+	{ 
+		"pdfIcon":"doctype:pdf",
+		"infoIcon":"utility:info",
+		"CompanyReferencesUrl": "www.google.com",
+		"CompanyReferences":"Liuna Staff and Affiliates Pension Fund",
+		"stage":"Accusite Surgical",
+		"source": "Initial Q&A",
+		"LastInteractionNote": "An illuminating initial Q&A session with the Liuna Staff and Affiliates Pension Fund sparked insightful conversations, setting the stage for a promising relationship based on trust and collaboration.",
+		"editIcon": "utility:new_direct_message",
+		"MeetingsCallsIcon":"utility:event",
+		"task":"4",
+		"attachmentIcon":"utility:attach",
+		"sourceUrl":"www.google.com",
+		"id":"blueIcon"
+	},
+	
+	{
+		"pdfIcon":"doctype:pdf",
+		"infoIcon":"utility:info",
+		"CompanyReferencesUrl": "www.google.com",
+		"CompanyReferences":"Laborers District Council & Contractors Pension Fund of Ohio",
+		"stage":"Accusite Surgical",
+		"source": "Initial Q&A",
+		"LastInteractionNote": "Our initial Q&A session with the Laborers District Council & Contractors Pension Fund was marked by engaging discussions, laying the foundation for a partnership rooted in shared goals and values.",
+		"editIcon":"utility:new_direct_message",
+		"MeetingsCallsIcon":"utility:event",
+		"task":"1",
+		"attachmentIcon":"utility:attach",
+		"sourceUrl":"www.google.com",
+		"docIconDisabled":"",
+		"id":"blueIcon",
+		"taskIconDisabled":""
+	},
+	
+	{
+		"pdfIcon":"doctype:pdf",
+		"infoIcon":"utility:info",
+		"CompanyReferencesUrl": "www.google.com",
+		"CompanyReferences":"New England Teamsters & Trucking Industry Pension",
+		"stage":"Accusite Surgical",
+		"source": "Initial Q&A",
+		"LastInteractionNote": "Our initial Q&A session with the New England Teamsters & Trucking Industry Pension Fund was rich with enthusiasm, as we explored synergies and opportunities for a prosperous future together.",
+		"editIcon":"utility:new_direct_message",
+		"MeetingsCallsIcon":"utility:event",
+		"task":"1",
+		"attachmentIcon":"utility:attach",
+		"sourceUrl":"www.google.com",
+		"docIconDisabled":"",
+		"id":"blueIcon",
+		"taskIconDisabled":""
+	},
+	
+	{
+		"pdfIcon":"doctype:pdf",
+		"infoIcon":"utility:info",
+		"CompanyReferencesUrl": "www.google.com",
+		"CompanyReferences":"Wyoming State Loan and Investment Board",
+		"stage":"Senture",
+		"source": "Initial Q&A",
+		"LastInteractionNote": "In our recent meeting, we embarked on an initial Q&A session with the Wyoming State Loan and Investment Board, delving into potential areas of collaboration and mutual growth.",
+		"editIcon":"utility:new_direct_message",
+		"MeetingsCallsIcon":"utility:event",
+		"task":"1",
+		"attachmentIcon":"utility:attach",
+		"sourceUrl":"www.google.com",
+		"docIconDisabled":"",
+		"id":"blueIcon"
+	},
+	
+	{ 
+		"pdfIcon":"doctype:pdf",
+		"infoIcon":"utility:info",
+		"CompanyReferencesUrl": "www.google.com",
+		"CompanyReferences":"Utah School and Institutional Trust Funds",
+		"stage":"Senture",
+		"source": "Data Room Access",
+		"LastInteractionNote": "We are delighted to grant the Utah School and Institutional Trust Funds access to our data room, allowing them to explore the wealth of information and insights that will shape our future endeavors.",
+		"editIcon":"utility:new_direct_message",
+		"MeetingsCallsIcon":"utility:event",
+		"task":"1",
+		"attachmentIcon":"utility:attach",
+		"sourceUrl":"www.google.com",
+		"docIconDisabled":"",
+		"id":"blueIcon"
+	}	
+	
+   
+   
+   
+]

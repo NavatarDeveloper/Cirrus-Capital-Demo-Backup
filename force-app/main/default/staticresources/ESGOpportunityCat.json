@@ -1,0 +1,26 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Global - UK",
+      "entityTypeUrl":"www.google.com",
+      "firmNameUrl":"www.google.com",
+      "firmNameType":"Cloudity",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "TypeofService":"Sell Side",
+      "ExpectedClosedate":"09/22/2023",
+      "lognote":"Log Notes",
+      "ExpectedFee":"2,250,000"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Autobahn - Germany",
+      "entityTypeUrl":"www.google.com",
+      "firmNameUrl":"www.google.com",
+      "firmNameType":"Waterford Services",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "TypeofService":"Sell Side",
+      "ExpectedClosedate":"10/10/2023",
+      "lognote":"Log Notes",
+      "ExpectedFee":"3,250,000"
+   }
+]

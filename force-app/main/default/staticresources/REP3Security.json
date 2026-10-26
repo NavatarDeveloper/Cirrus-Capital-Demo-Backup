@@ -1,0 +1,56 @@
+[
+    {
+        "entityType": "BRCRED AAA CLO",
+        "entityTypeUrl": "www.google.com",
+        "interactionNotesType": "Met with Margot and Harry to discuss the portfolio of opportunities. Allianz is looking to diversify their risk portfolio. We mentioned that the credit market may be a good option. And since they don’t want to take excessive risk, some of the AAA products like BCRED might be worth looking into.\n\nMargot also mentioned that Cambridge is advising them on their fund investment decisions. They will get back to us about Cirrus Fund IV shortly",
+        "interactionNotesUrl": "www.google.com",
+        "dateType": "09/03/2024",
+        "dateUrl": "www.google.com",
+        "lognoteIcon": "utility:new_direct_message",
+        "lognote": "Log Notes"
+    },
+	
+	{
+        "entityType": "ASPN BBB CLO",
+        "entityTypeUrl": "www.google.com",
+        "interactionNotesType": "Had a broad discussion with Margot and the risk team about portfolio diversification strategies and how we could assist their team. We presented the option to increase their investments in credit products to balance their traditional fund investments.\n\nThey had several questions about the higher risk CLO options especially the BBB rated ones. We presented a few CLOs like ASPN, BRCRED and went over the structure and the risk profiles",
+        "interactionNotesUrl": "www.google.com",
+        "dateType": "07/01/2024",
+        "dateUrl": "www.google.com",
+        "lognoteIcon": "utility:new_direct_message",
+        "lognote": "Log Notes"
+    },
+	
+	{
+        "entityType": "VSTQ AA CLO",
+        "entityTypeUrl": "www.google.com",
+        "interactionNotesType": "Spoke with Suzie as part of our quarterly catchup. She mentioned that there has been an uptick in the energy sector, especially renewables. There is a surge of good AAA products expected in the market later this year. She said she will be sending me information about VSTQ AA and that I should seriously consider it",
+        "interactionNotesUrl": "www.google.com",
+        "dateType": "08/04/2024",
+        "dateUrl": "www.google.com",
+        "lognoteIcon": "utility:new_direct_message",
+        "lognote": "Log Notes"
+    },
+	
+	{
+        "entityType": "JPCRED AAA CLO",
+        "entityTypeUrl": "www.google.com",
+        "interactionNotesType": "From: Suzie Patterson To: Eric Davidson Subject: Opportunity in Renewables Body: Hi Eric, Attached are 3 products that you will find interesting. I’ll talk about JPCRED with you tomorrow but in the meantime you should also look at VSTQ and ASPN – I feel both are very good options for their pricing and also offers investors an option to diversify into higher risk credit options",
+        "interactionNotesUrl": "www.google.com",
+        "dateType": "04/22/2024",
+        "dateUrl": "www.google.com",
+        "lognoteIcon": "utility:new_direct_message",
+        "lognote": "Log Notes"
+    },
+	
+	{
+        "entityType": "VSTQ AAA CLO",
+        "entityTypeUrl": "www.google.com",
+        "interactionNotesType": "Met with Tim, Scott and Amy to go over their questions regarding investing in VSTQ AAA. Calstrs was considering this along with their investment in Cirrus Fund IV. They have a new compliance requirement for which they need additional information. That is the only hold up since the investment has been approved by the IC",
+        "interactionNotesUrl": "www.google.com",
+        "dateType": "06/05/2024",
+        "dateUrl": "www.google.com",
+        "lognoteIcon": "utility:new_direct_message",
+        "lognote": "Log Notes"
+    }
+]

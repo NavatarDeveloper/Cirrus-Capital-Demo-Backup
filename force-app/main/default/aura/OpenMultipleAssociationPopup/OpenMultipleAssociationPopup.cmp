@@ -1,0 +1,17 @@
+<!--
+New Implimentation:
+Developer       :   Raghvendra Jha
+Project         :   Activity Association
+Date            :   25-Nov-2019
+Description     :   Lightning component to call Multiple Association from Object Quick Action
+-->
+
+<aura:component
+	implements="flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName,force:lightningQuickAction"
+	controller="OpenMultipleAssociationPopup">
+	<aura:handler event="c:MultipleAssociationEvent" action="{!c.handleApplicationEvent}" />
+	<aura:attribute name="isPhoneDevice" type="Boolean" default="false" />
+	<div aura:id="MultipleAssociationModal" />
+      
+
+</aura:component>

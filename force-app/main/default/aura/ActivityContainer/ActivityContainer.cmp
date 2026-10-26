@@ -1,0 +1,11 @@
+<aura:component
+    implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName"
+    access="global">
+    <aura:handler event="c:AddActivityToTimeline" action="{!c.addNewRecordToTimeline}" />
+    <!-- Added By Rohit for Task edit refresh Issue-->
+    <aura:handler event="c:RefreshTimeline" action="{!c.addEditRecordToTimeline}" />
+    <div data-aura-rendered-by="1131:0" class="flexipageComponent" data-aura-class="flexipageComponent">
+        <c:ActivityTab recordId="{!v.recordId}" sObjectName="{!v.sObjectName}" />
+        <c:ActivityTimeline aura:id="timelineComponent" recordId="{!v.recordId}" />
+    </div>
+</aura:component>

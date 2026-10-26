@@ -1,0 +1,27 @@
+<!--
+    ** Project: 		ActivityAssociation Version 2.0
+    ** Created Date:	20-March-2018
+    ** Module: 			Task Edit Mobile
+    ** Description:		This Component Is used to edit task on mobile.
+    ** Developer: 		Rohit Bisht
+    ** Last Modified: 	Rohit Bisht (18-May-2018)
+-->
+<aura:component implements="lightning:actionOverride,force:hasRecordId" >
+    <aura:attribute name="recordId" type="String" />
+    <div >
+    <div class="modal-glass slds-backdrop fadein slds-backdrop--open" tabindex="-1" style="opacity: 0.7; z-index:0"></div>
+    <div class="modal-container slds-modal__container" >
+            <div class="slds-modal__header">
+                 <h2 class="slds-text-heading_medium slds-hyphenate">Edit</h2>
+            </div>
+            <div class="modal-body scrollable slds-modal__content slds-p-around--medium ">
+                <force:recordEdit aura:id="edit" recordId="{!v.recordId}"/>   
+            </div>
+            <div class="slds-modal__footer">    
+                <lightning:button variant="neutral" label="Save &amp; New" onclick="{!c.handleSaveNewRecord}"/>
+                <lightning:button variant="neutral" label="Cancel" onclick="{!c.cancelDialog}"/>
+                <lightning:button variant="brand" label="Save" onclick="{!c.handleSaveRecord}" />
+            </div>
+        </div>
+    </div>
+</aura:component>

@@ -1,0 +1,271 @@
+.THIS.Theme4t .slds-modal__container {
+    height: initial !important;
+    min-width: 300px !important;
+}
+
+.THIS.modal {
+    position: inherit
+}
+
+.THIS .testClass {
+    margin-bottom: .75rem;
+    margin-top: .75rem;
+}
+
+.THIS .demoCls {
+    display: none !important;
+}
+
+.THIS .emptyClass {
+    visibility: hidden;
+}
+
+.THIS .twoColClass {
+    padding-right: 1rem;
+    padding-left: 1rem;
+    display: inline-table;
+    width: 50%;
+    padding-top: 0.5rem;
+}
+
+.THIS .oneColClass {
+    padding-right: 1rem;
+    padding-left: 1rem;
+    width: 100%;
+    min-height: calc(1.25rem + 2px);
+    padding-top: 0.5rem;
+}
+.THIS .mobileContent .slds-card__body{
+    overflow: auto;
+    height: 91vh;
+}
+.THIS .mobileContent .slds-card__body .mainDiv{
+    height: 100% !important;
+    overflow: auto;
+}
+.THIS .mobileContent .slds-button{
+    font-size: 17px;
+}
+.THIS .mobileContent .saveButtonClass{
+    font-weight:600;
+}
+.THIS .mobileContent .testClass{
+    font-weight:700;
+    padding-top: 14px;
+        font-size: 18px;
+    background-color:white !important;
+    border-top:10px solid rgb(243,242,242);
+    margin-bottom:0 !important;
+}
+.THIS .mobileContent #modal-heading-01{
+    font-size:1rem;
+    top: 1px;
+    position: relative;
+}
+.THIS .mobileContent .noBorderClass{
+    border-top: none !important;
+    padding-top:0 !important;
+    margin-top:0 !important;
+}
+.THIS .mainDiv .slds-select_container:after {
+    display: none !important;
+}
+
+.THIS .mainDiv .slds-select_container:before {
+    display: none !important;
+}
+
+.THIS .mainDiv .uiInput--datetime .datePicker-openIcon {
+    bottom: 10px !important;
+}
+
+.THIS .mainDiv .uiInput--datetime .timePicker-openIcon {
+    bottom: 10px !important;
+}
+
+.THIS .spinnerCls {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.THIS .removehighlighted .slds-input:focus,
+.THIS .removehighlighted .slds-input:active {
+    box-shadow: 0 0 0px white !important;
+    pointer-events: none;
+}
+
+.THIS .slds-input[readonly] {
+    pointer-events: none;
+}
+
+.THIS .has-error .input {
+    background-color: rgb(255, 255, 255);
+    border-color: rgb(194, 57, 52);
+    box-shadow: rgb(194, 57, 52) 0 0 0 1px inset;
+    background-clip: padding-box;
+}
+
+.THIS .mainDiv .dateTime-inputDate .form-element__label:before {
+    content: "Date";
+}
+
+.THIS .mainDiv .dateTime-inputTime .form-element__label:before {
+    content: "Time";
+}
+
+.THIS .reminderClass {
+    padding-top: .5rem;
+}
+
+.THIS .removehighlighted .slds-textarea {
+    border: 0px solid rgb(221, 219, 218) !important;
+    pointer-events: none;
+    overflow-y: hidden;
+    resize: none !important;
+}
+
+.THIS .modal_container_box {
+    height: 330px;
+    padding-top: 1.5rem;
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+@media screen and (min-width: 1920px) {
+    .THIS .modal_container_box {
+        height: 512px !important;
+    }
+}
+
+
+.THIS .mainDiv .slds-has-error .slds-input {
+    border-color: rgb(221, 219, 218) !important;
+    box-shadow: rgb(194, 57, 52) 0 0 0 0px inset !important;
+}
+
+.THIS .mainDiv .slds-has-error .slds-textarea {
+    border-color: rgb(221, 219, 218) !important;
+    box-shadow: rgb(194, 57, 52) 0 0 0 0px inset !important;
+}
+
+.THIS .mainDiv .slds-has-error .slds-form-element__help {
+    display: none !important;
+}
+
+.THIS .mainDiv .errorBorder .slds-input {
+    background-color: rgb(255, 255, 255) !important;
+    border-color: rgb(194, 57, 52) !important;
+    box-shadow: rgb(194, 57, 52) 0 0 0 1px inset !important;
+    background-clip: padding-box !important;
+}
+
+.THIS .mainDiv .errorBorder .slds-textarea {
+    background-color: rgb(255, 255, 255) !important;
+    border-color: rgb(194, 57, 52) !important;
+    box-shadow: rgb(194, 57, 52) 0 0 0 1px inset !important;
+    background-clip: padding-box !important;
+}
+
+.THIS .mainDiv .removehighlighted .slds-input__icon-group_right {
+    display: none !important;
+}
+
+.THIS .mainDiv .removehighlighted .slds-input[disabled] {
+    background-color: white !important;
+    border-color: white !important;
+    cursor: context-menu !important;
+}
+
+.THIS .mainDiv .removehighlighted .uiInput--input .input[disabled] {
+    background-color: white !important;
+    border-color: white !important;
+    cursor: context-menu !important;
+    padding-left: 0rem !important;
+}
+
+.THIS .mainDiv .customError {
+    margin-top: 0.5rem !important;
+    padding-left: 1px !important;
+    color: rgb(194, 57, 52) !important;
+    font-size: .75rem !important;
+}
+
+.THIS .mainDiv .errorBorder .input {
+    background-color: rgb(255, 255, 255) !important;
+    border-color: rgb(194, 57, 52) !important;
+    box-shadow: rgb(194, 57, 52) 0 0 0 1px inset !important;
+    background-clip: padding-box !important;
+}
+
+.THIS input[type=number]::-webkit-inner-spin-button,
+.THIS input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    margin: 0 !important;
+}
+
+.THIS .errorDiv .editErrorPopup {
+    margin-left: 263px;
+    margin-right: 263px;
+    max-width: 80rem !important;
+    width: auto !important;
+}
+
+.THIS .uiInput--datetime .timePicker-openIcon {
+    bottom: 10px !important;
+}
+
+.THIS .uiInput--datetime .datePicker-openIcon {
+    bottom: 10px !important;
+}
+
+.THIS input::-moz-placeholder {
+    color: black !important;
+}
+
+.THIS .mainDiv .slds-form-element__label,
+.THIS .mainDiv .form-element__label {
+    word-break: break-all;
+}
+
+.THIS .test {
+    display: none !important;
+}
+
+
+.THIS .slds-input-has-icon_right .slds-input__icon {
+    position: absolute;
+    right: 13px !important;
+    left: inherit !important;
+}
+
+
+.THIS .backdropCss {
+    width: 2080px;
+    height: 2080px;
+    margin-left: -100px;
+    margin-top: -1024px;
+}
+
+.THIS .popupCss {
+    width: 850px;
+    height: 310px;
+    
+}
+
+/* bug no : 00028041 AA 2.5 fixed by Jonson */
+.THIS .slds-spinner {
+    transform: inherit !important;
+}
+
+.THIS .IsPrivateCheckbox {
+    font-style: italic;
+    color: rgb(150, 148, 146);
+    font-size: 0.75rem;
+    width: 100%;
+    padding-left: 0;
+}

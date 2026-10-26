@@ -1,0 +1,38 @@
+[
+	{
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Eros - India",
+      "entityTypeUrl":"https://navatargroup-ff.lightning.force.com/lightning/r/navmnaI__Deal__c/a0C8a00000wTdj6EAC/view",
+      "firmNameUrl":"www.google.com",
+      "firmNameType":"Brillio Technologies",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Engaged",
+      "description":"Provider of technology advisor intended for banking & finance, utilities, CPG, retail, technology, media and entertainment industries. The company offers technology consulting, product engineering and data analytics in the areas of emerging technologies for digital transformation, innovation and application modernization, helping businesses define internal and external transformation objectives and turn them into actionable market strategies.",
+      "lognote":"Log Notes",
+      "interactiondateType":"01/10/2023"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Photon - Brazil",
+      "entityTypeUrl":"https://navatargroup-ff.lightning.force.com/lightning/r/navmnaI__Deal__c/a0C8a00000wTe50EAC/view",
+      "firmNameUrl":"www.google.com",
+      "firmNameType":"TLK Group",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Closed",
+      "description":"Sale of TLK Group (CX focused company) to Financial Sponsor.",
+      "lognote":"Log Notes",
+      "interactiondateType":"11/10/2022"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Screens",
+      "entityTypeUrl":"https://navatargroup-ff.lightning.force.com/lightning/r/navmnaI__Deal__c/a0C8a00000vSu8fEAC/view",
+      "firmNameUrl":"www.google.com",
+      "firmNameType":"TalkDesk",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"In Process",
+      "description":"TalkDesk wants to explore a sale since the owners want to cash out. The CX space is quite hot right now and the owners are looking to close a deal by mid-year",
+      "lognote":"Log Notes",
+      "interactiondateType":"11/10/2022"
+   }
+]

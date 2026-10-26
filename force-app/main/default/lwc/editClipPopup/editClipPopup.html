@@ -1,0 +1,118 @@
+<template>
+    <div class="main-Container">
+        <lightning-layout>
+            <lightning-layout-item size="12">
+                <lightning-input-rich-text value={commentStr} onkeydown={handleChangeRich}
+                    class="slds-m-horizontal_medium removeGrayPattern " label="Notes" label-visible="true"
+                    disabled-categories="FORMAT_FONT, FORMAT_TEXT, FORMAT_BODY, ALIGN_TEXT, INSERT_CONTENT, REMOVE_FORMATTING">
+                </lightning-input-rich-text>
+                <!-- <lightning-textarea name="input1" class="slds-m-horizontal_medium heightonpop removeGrayPattern"></lightning-textarea> -->
+            </lightning-layout-item>
+        </lightning-layout>
+
+        <lightning-layout-item class="slds-m-top_xx-small " size="12">
+            <lightning-layout style="min-height:50px;align-items: center;">
+                <lightning-layout-item size="1">
+                    <lightning-icon icon-name="standard:quotes"
+                        class="slds-m-top_medium topic2 cur_point pillClass slds-m-top_medium slds-m-left_medium"
+                        variant="brand" size="small" onclick={handleTag} alternative-text="Tag" title="Tag">
+                    </lightning-icon>
+                </lightning-layout-item>
+                <lightning-layout-item size="11">
+                    <div style="position:relative" class="slds-p-horizontal_medium">
+                        <div if:true={isTag}>
+                            <div onkeyup={handleKeyUp} class="slds-p-left_x-small slds-m-top_medium">
+                                <lightning-input name="enter-search" type="search" variant="label-hidden"
+                                    class="icon-right-css" placeholder="Search"
+                                    onblur={handleChange} value={value}>
+                                </lightning-input>
+                            </div>
+                        </div>
+                        <template if:true={islistvisible}>
+                            <ul class="drop_ul slds-m-horizontal_medium">
+                                <template for:each={finalOption} for:item='item'>
+                                    <template if:true={item.isSelected}>
+                                        <div key={item.value} class="slds-p-around_x-small dropLists"
+                                            onclick={itemSelect}>
+                                            <lightning-icon icon-name={item.iconName} size="small"
+                                                onclick={itemSelect}>
+                                            </lightning-icon>
+                                            <li class="slds-nav-vertical__item" role="listitem" onclick={itemSelect}>
+                                                {item.value}</li>
+                                        </div>
+                                    </template>
+                                    <template if:false={item.isSelected}>
+                                        <div key={item.value} class="slds-p-around_x-small dropLists"
+                                            onclick={itemSelect}>
+                                            <lightning-icon icon-name={item.iconName} size="small"
+                                                onclick={itemSelect}>
+                                            </lightning-icon>
+                                            <li class="slds-nav-vertical__item " role="listitem" onclick={itemSelect}>
+                                                {item.value}</li>
+                                        </div>
+                                    </template>
+                                </template>
+                            </ul>
+                        </template>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+        </lightning-layout-item>
+
+        <div class="slds-grid slds-m-top_xx-small slds-m-horizontal_medium">
+            <div>
+                <template if:true={isPills}>
+                    <!-- <ul class="slds-list_horizontal" style="gap: 3px;"> -->
+                        <template for:each={tempOptions} for:item='e'>
+                            <!-- <li key={e.value}> -->
+                                <template if:true={e.isSelected}>
+
+                                    <!-- <div key={e.value}> -->
+                                    <lightning-pill key={e.value} label={e.label} onremove={handleRemoveOnly} data-value={e.value}
+                                        onclick={handleClick} class="slds-p-right_xxx-small">
+                                        <lightning-icon icon-name={e.iconName} alternative-text={e.label}>
+                                        </lightning-icon>
+                                    </lightning-pill>
+                                    <!-- </div> -->
+
+                                </template>
+                            <!-- </li> -->
+                        </template>
+                    <!-- </ul> -->
+                
+                </template>
+                <lightning-pill label="Robert Lozano" >
+                    <lightning-icon icon-name="standard:user" alternative-text="Account"></lightning-icon>
+                </lightning-pill>
+                <!-- Added By Hema -->
+                <template if:true={showUsers}>
+                <lightning-pill label="ESG Energy" >
+                    <lightning-icon icon-name="standard:account" alternative-text="Account"></lightning-icon>
+                </lightning-pill>
+                <lightning-pill label="Christine Wilkinson" >
+                    <lightning-icon icon-name="standard:user" alternative-text="Account"></lightning-icon>
+                </lightning-pill>
+                <lightning-pill label="Michele Chandler" >
+                    <lightning-icon icon-name="standard:user" alternative-text="Account"></lightning-icon>
+                </lightning-pill>
+                </template>
+                <!--  Added By Hema -->
+            </div>
+        </div>
+    </div>
+
+
+    <lightning-layout-item size="12">
+        <div class="slds-m-top_medium" style="text-align: right;">
+            <lightning-button 
+            variant="Neutral" 
+            label="Clear" title="Clear" class="slds-m-bottom_large"
+            onclick={handleCancel}>
+        </lightning-button>
+            <lightning-button variant="brand" label="Save" onclick={openClipPop} title="Save"
+                class="slds-p-horizontal_medium"></lightning-button>
+        </div>
+    </lightning-layout-item>
+
+
+</template>

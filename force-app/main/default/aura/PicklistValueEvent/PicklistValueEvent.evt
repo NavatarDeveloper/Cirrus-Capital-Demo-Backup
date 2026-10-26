@@ -1,0 +1,11 @@
+<!--
+    ** Project: 		ActivityAssociation Version 2.0
+    ** Created Date:	15-March-2018
+    ** Module: 			PicklistValueEvent
+    ** Description:		This Event is use to send selected controlling field value from child component to parent component
+    ** Developer: 		Rohit Bisht
+    ** Last Modified: 	Rohit Bisht (18-May-2018)
+-->
+<aura:event type="COMPONENT">
+    <aura:attribute name="selectedValue" type="String" default=""/>
+</aura:event>

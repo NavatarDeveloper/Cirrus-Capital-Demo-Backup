@@ -1,0 +1,61 @@
+<!--
+    ** Project: 		ActivityAssociation Version 2.0
+    ** Created Date:	27-April-2018
+    ** Module: 			Dynamic Picklist
+    ** Description:		To create picklist component based on field name
+    ** Developer: 		Rohit Bisht
+    ** Last Modified: 	Rohit Bisht (18-May-2018)
+-->
+<aura:component >
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="fieldMap" type="map" default="{test : ['test1','test2','test3']}"/>
+    <aura:attribute name="controllerVSdependent" type="map"/>
+    <aura:attribute name="label" type="String"/>
+    <aura:attribute name="value" type="String"/>
+    <aura:attribute name="multipleSelect" type="Boolean" default="false"/>
+    <aura:attribute name="required" type="boolean"/>
+    <aura:attribute name="readonly" type="boolean"/>
+    <aura:attribute name="fieldName" type="String"/>
+    <aura:attribute name="isdependent" type="Boolean"/>
+    <aura:attribute name="isDependentDisable" type="boolean" default="true" description="use for, make disbale depandent field." />
+    <aura:attribute name="controllingField" type="String"/>
+    <aura:attribute name="class" type="string"/>
+    <aura:attribute name="errorMessage" type="String" default=""/>
+    <aura:attribute name="Options" type="List" default="[]"/>
+    <aura:method name="dependentPicklistMethod" action="{!c.doAction}" 
+                 description="Method get Call when controlling field value changes"> 
+        <aura:attribute name="controllingFieldValue" type="String"/> 
+    </aura:method>
+    <aura:registerEvent name="picklistEvent" type="c:PicklistValueEvent"/>
+    
+    <div class="{!v.class}">
+        <div class="slds-form-element">
+            <aura:if isTrue="{!!v.readonly}">
+                <aura:if isTrue="{!!v.multipleSelect}">
+                    <lightning:combobox aura:id="DynamicPicklist" name="status" label="{!v.label}"
+                                        value="{!v.value}"
+                                        required="{!v.required}"
+                                        disabled="{!v.isDependentDisable}"
+                                        onchange="{!c.onPicklistChange}"
+                                        options="{!v.Options}"
+                                        readonly="{!v.readonly}"/>
+                    <aura:set attribute="else">
+                        <div aura:id="errorBorder" class="slds-select_container">
+                            <aura:if isTrue="{!v.required}">
+                                <span class="required ">*</span>
+                            </aura:if>
+                            <label class="slds-form-element__label" for="select-01">{!v.label} </label>
+                            <ui:inputSelect multiple="true" value="{!v.value}" disabled="{!v.isDependentDisable}" aura:id="DynamicPicklist" class="slds-select"  change="{!c.onPicklistChange}"/>
+                        </div>
+                    </aura:set>
+                </aura:if>
+                <aura:set attribute="else">
+                    <div class="slds-show">
+                        <label class="slds-form-element__label" for="select-01">{!v.label} </label>
+                        <lightning:formattedText class="customTextField" value="{!v.value}"/>
+                    </div>   
+                </aura:set>
+            </aura:if>
+        </div>
+    </div>
+</aura:component>

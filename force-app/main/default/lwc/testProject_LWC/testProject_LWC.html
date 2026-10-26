@@ -1,0 +1,46 @@
+<template>   
+   
+    <template if:true={isModelTrue}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+            <lightning-icon icon-name="utility:close" variant="inverse" size="small" alternative-text="close!" title="close" class="slds-text-align_right slds-text-link_reset slds-m-bottom_small" onclick={onButtonClick_ModelClose}></lightning-icon>
+            <div class="slds-modal__header">
+                <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Modal header</h1>
+            </div>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1" style="border: 1px solid #ff0000;">
+                
+                <!--<span onclick={toggleAccordion}>
+                    <lightning-icon icon-name="utility:chevronright" size="xx-small" alternative-text="close!" title="close" class="slds-text-link_reset" onclick={onButtonClick_ModelClose}></lightning-icon>
+                    <span class="slds-text-link_reset slds-m-left_xx-small">Advance</span>
+                </span>
+                
+                <lightning-layout class="slds-m-top_x-small" if:true={isFormToggle}>
+                    <lightning-layout-item>
+                        <lightning-layout>
+                            <lightning-layout-item>
+                                <lightning-input type="text" label="Enter some text"></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item>
+                                <lightning-input type="text" label="Enter some text"></lightning-input>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </lightning-layout-item>
+                </lightning-layout>-->
+
+            </div>
+            <div class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={onButtonClick_ModelClose}>Cancel</button>
+                <button class="slds-button slds-button_brand">Save</button>
+            </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+      </template>
+
+    <lightning-layout class="slds-box slds-theme_default slds-grid slds-wrap">
+        <lightning-layout-item>
+            <lightning-button label="Neutral" title="Non-primary action" onclick={onButtonClick_ModelOpen}></lightning-button>
+        </lightning-layout-item>
+    </lightning-layout>
+
+</template>

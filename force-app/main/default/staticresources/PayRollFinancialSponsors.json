@@ -1,0 +1,68 @@
+[
+  {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Ares Management",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Michele Chandler",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Due Diligence Meeting - We discussed the possibility of conducting due diligence on a potential acquisition target. Our firms could collaborate to conduct thorough due diligence and potentially make a joint bid for the company.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"KKR",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Richard Fisher",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Portfolio Review Meeting - We discussed our current portfolio companies and potential synergies between our portfolios. It was suggested that we schedule a portfolio review meeting to explore potential collaboration opportunities and ways to create value across our portfolios.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Ardian",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Richard Fisher",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Industry Trends Meeting - We discussed the current trends in our industry and how they may impact our investment strategies. It was suggested that we schedule a meeting to discuss industry trends and potential investment opportunities in emerging markets.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"JMI Equity",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Robert Lozano",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"3",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Management Team Meeting - We discussed the importance of having a strong management team in place at our portfolio companies. It was suggested that we schedule a meeting to discuss strategies for attracting and retaining top talent.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"LLR Partners",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Michele Chandler",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Exit Strategy Meeting - We discussed the importance of having a clear exit strategy in place for our portfolio companies. It was suggested that we schedule a meeting to discuss potential exit strategies and ways to maximize value for our investors.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   }
+   
+]

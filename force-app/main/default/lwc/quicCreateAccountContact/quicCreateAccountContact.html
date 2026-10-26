@@ -1,0 +1,231 @@
+<template>
+
+    <!--End Modal-->
+    <template if:true={isQuickAccountContact}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <lightning-icon variant="inverse" size="small" icon-name="utility:close" alternative-text="Close!" title="Close" class="slds-text-align_right slds-text-link_reset slds-m-bottom_medium" onclick={closeQuickAccountContact}></lightning-icon>
+
+                <!--Start Header-->
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Create Records</h1>
+                </div>
+                <!--End Header-->
+
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+
+                    <!--Start Header-->
+                    <lightning-layout class="slds-grid slds-wrap slds-theme_shade slds-border_around">
+                        <lightning-layout-item class="slds-col slds-size_1-of-12"></lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_2-of-12"></lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_2-of-12"><strong>Firm</strong></lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_2-of-12"><strong>Contact</strong></lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_5-of-12"></lightning-layout-item>
+                    </lightning-layout>
+                    <!--End Header-->
+
+                    <!--Start Row-->
+                    <lightning-layout class="slds-m-top_medium">
+                        <lightning-layout-item class="slds-col slds-size_1-of-12">
+                            <lightning-input type="checkbox" checked={Item} name="input1"></lightning-input>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_2-of-12">Adam Smith</lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_2-of-12 min_32">
+                           
+                            <fieldset class="slds-form-element slds-p-left_x-small">
+                                <div class="slds-form-element__control">
+                                    <span class="slds-radio">
+                                        <input type="radio" id="radio-1" value="radio-1" name="default1" onchange={handleRadioButton1} />
+                                        <label class="slds-radio__label" for="radio-1">
+                                            <span class="slds-radio_faux"></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </fieldset>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_2-of-12 min_32">
+                            <fieldset class="slds-form-element slds-p-left_x-small">
+                                <div class="slds-form-element__control">
+                                    <span class="slds-radio">
+                                        <input type="radio" id="radio-2" value="radio-2" name="default1"  onchange={handleRadioButton1}/>
+                                        <label class="slds-radio__label" for="radio-2">
+                                            <span class="slds-radio_faux"></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </fieldset>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_5-of-12">
+
+                            <template if:true={isAccountPiclist}>
+                                <lightning-combobox
+                                    variant="label-hidden"
+                                    name="progress"
+                                    label="Status"
+                                    value={value}
+                                    placeholder="Select Progress"
+                                    options={options}
+                                    onchange={handleChecked}>
+                                </lightning-combobox>
+                            </template>
+
+                            <template if:true={isContactLookup}>
+                                <div class="slds-form-element">
+                                    <div class="slds-form-element__control">
+                                      <div class="slds-combobox_container">
+                                        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                                          <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right cls_Icon_lookupSearch" role="none">
+                                            <input type="text" class="slds-input slds-combobox__input slds-has-focus" id="combobox-id-2" aria-autocomplete="list" aria-controls="listbox-id-2" aria-expanded="true" aria-haspopup="listbox" role="combobox" placeholder="Search..." />
+                                            <lightning-icon size="x-small" icon-name="utility:search" alternative-text="search!" title="search" class="cls_SearchIconPosition"></lightning-icon>
+                                          </div>                                         
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                            </template>
+                            
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <!--End Row-->
+
+                    <!--Start Row-->
+                    <lightning-layout class="slds-m-top_medium">
+                        <lightning-layout-item class="slds-col slds-size_1-of-12">
+                            <lightning-input type="checkbox" checked={Item2} name="input1"></lightning-input>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_2-of-12">Insightly</lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_2-of-12 min_32">
+                            
+                            <fieldset class="slds-form-element slds-p-left_x-small">
+                                <div class="slds-form-element__control">
+                                    <span class="slds-radio">
+                                        <input type="radio" id="radio-3" value="radio-3" name="default2" onchange={handleRadioButton2} />
+                                        <label class="slds-radio__label" for="radio-3">
+                                            <span class="slds-radio_faux"></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </fieldset>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_2-of-12 min_32">
+                            <fieldset class="slds-form-element slds-p-left_x-small">
+                                <div class="slds-form-element__control">
+                                    <span class="slds-radio">
+                                        <input type="radio" id="radio-4" value="radio-4" name="default2"  onchange={handleRadioButton2}/>
+                                        <label class="slds-radio__label" for="radio-4">
+                                            <span class="slds-radio_faux"></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </fieldset>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_5-of-12">
+                            
+                            <template if:true={isAccountPiclist2}>
+                                <lightning-combobox
+                                    variant="label-hidden"
+                                    name="progress"
+                                    label="Status"
+                                    value={value}
+                                    placeholder="Select Progress"
+                                    options={options} >
+                                </lightning-combobox>
+                            </template>
+
+                            <template if:true={isContactLookup2}>
+                                <div class="slds-form-element">
+                                    <div class="slds-form-element__control">
+                                      <div class="slds-combobox_container">
+                                        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                                          <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right cls_Icon_lookupSearch" role="none">
+                                            <input type="text" class="slds-input slds-combobox__input slds-has-focus" aria-autocomplete="list" aria-controls="listbox-id-2" aria-expanded="true" aria-haspopup="listbox" role="combobox" placeholder="Search..." />
+                                            <lightning-icon size="x-small" icon-name="utility:search" alternative-text="search!" title="search" class="cls_SearchIconPosition"></lightning-icon>
+                                          </div>                                         
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                            </template>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <!--End Row-->
+
+                    <!--Start Row-->
+                    <lightning-layout class="slds-m-top_medium">
+                        <lightning-layout-item class="slds-col slds-size_1-of-12">
+                            <lightning-input type="checkbox" checked={Item3} name="input1"></lightning-input>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_2-of-12">Shutterfly</lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_2-of-12 min_32">
+                         
+                            <fieldset class="slds-form-element slds-p-left_x-small">
+                                <div class="slds-form-element__control">
+                                    <span class="slds-radio">
+                                        <input type="radio" id="radio-5" value="radio-5" name="default3"  onchange={handleRadioButton3}/>
+                                        <label class="slds-radio__label" for="radio-5">
+                                            <span class="slds-radio_faux"></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </fieldset>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_2-of-12 min_32">
+                            <fieldset class="slds-form-element slds-p-left_x-small">
+                                <div class="slds-form-element__control">
+                                    <span class="slds-radio">
+                                        <input type="radio" id="radio-6" value="radio-6" name="default3" onchange={handleRadioButton3} />
+                                        <label class="slds-radio__label" for="radio-6">
+                                            <span class="slds-radio_faux"></span>
+                                        </label>
+                                    </span>
+                                </div>
+                            </fieldset>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="slds-col slds-size_5-of-12">
+                            <template if:true={isAccountPiclist3}>
+                                <lightning-combobox
+                                    variant="label-hidden"
+                                    name="progress"
+                                    label="Status"
+                                    value={value}
+                                    placeholder="Select Progress"
+                                    options={options}
+                                    onchange={handleChecked}>
+                                </lightning-combobox>
+                            </template>
+
+                            <template if:true={isContactLookup3}>
+                                <div class="slds-form-element">
+                                    <div class="slds-form-element__control">
+                                      <div class="slds-combobox_container">
+                                        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                                          <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right cls_Icon_lookupSearch" role="none">
+                                            <input type="text" class="slds-input slds-combobox__input slds-has-focus" aria-autocomplete="list" aria-controls="listbox-id-2" aria-expanded="true" aria-haspopup="listbox" role="combobox" placeholder="Search..." />
+                                            <lightning-icon size="x-small" icon-name="utility:search" alternative-text="search!" title="search" class="cls_SearchIconPosition"></lightning-icon>
+                                          </div>                                         
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                            </template>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <!--End Row-->
+
+                </div>
+                <div class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" aria-label="Ignore" title="Ignore" onclick={handleaAddContactToDealTeam}>Ignore</button>
+                <button class="slds-button slds-button_brand" title="Create" onclick={handleaAddContactToDealTeam}>Create</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        <!--End Modal-->
+    </template>
+
+    <!--Component-->
+    <c-add-Contact-To-Deal-Team></c-add-Contact-To-Deal-Team>
+    <!--Component-->
+    
+
+</template>

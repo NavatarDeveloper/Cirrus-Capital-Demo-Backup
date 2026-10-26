@@ -1,0 +1,56 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Energy Transition – Key Hedge Fund Moves",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"The shift from fossil fuels to renewable energy is accelerating, with hedge funds adjusting their portfolios accordingly. Citadel has increased its stake in green hydrogen projects and battery technology startups, while other funds are exploring decarbonization investment themes. JPM Wealth Management Team has noted a surge in inquiries from LPs regarding funds that are well-positioned in the energy transition space.",
+      "date":"01/15/2024",
+      "tags":"",
+	  "rowID":1
+   },
+   
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Policy & Regulation Impact on Renewables",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"Regulatory updates from the latest climate legislation in the US and EU were analyzed to assess their impact on hedge fund allocations. Policies incentivizing clean energy tax credits and carbon reduction mandates are driving hedge funds to increase allocations in sustainable infrastructure and ESG-friendly portfolios. Funds that proactively align with these policies may gain a competitive advantage in attracting institutional capital.",
+      "date":"01/30/2024",
+      "tags":"",
+	  "rowID":2
+   },
+   
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Co-Investment Strategy in Renewable Energy",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"Discussions with key LPs and hedge fund managers highlighted opportunities for co-investment in large-scale renewable projects. Citadel and other firms expressed interest in collaborative investments in offshore wind farms and hydrogen production. LPs like CalPERS are actively looking for co-investment deals that offer stable long-term returns. JPM will be structuring proposals to bring together LPs and hedge funds for joint investment opportunities in the green energy transition.",
+      "date":"02/10/2024",
+      "tags":"",
+	  "rowID":3
+   },
+   
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"ESG Hedge Fund Benchmarking – Clean Energy",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"In JPM’s latest ESG hedge fund benchmarking survey, Citadel and other leading hedge funds were evaluated based on their clean energy exposure, carbon footprint reductions, and alignment with Sustainable Development Goals (SDGs). Citadel reported a 35% increase in renewable investments, while some competitors lagged in ESG compliance. This data helps JPM refine its list of approved hedge funds that align with LPs seeking ESG-aligned opportunities.",
+      "date":"02/28/2024",
+      "tags":"",
+	  "rowID":4
+   },
+   
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Renewable Energy Investment Trends",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"The JPM Wealth Management Team analyzed the latest investment trends in the renewable energy space, noting increased interest in solar, wind, and battery storage solutions. A particular focus has been placed on the role of private capital in funding emerging clean technologies. Large funds such as Nexa Renewables and GreenTech Ventures have reported significant inflows, signaling strong investor sentiment towards ESG-compliant energy investments.",
+      "date":"03/20/2024",
+      "tags":"",
+	  "rowID":5
+   }
+]

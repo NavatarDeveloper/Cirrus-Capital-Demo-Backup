@@ -1,0 +1,60 @@
+<aura:component implements="flexipage:availableForAllPageTypes,force:hasRecordId" access="global">
+    <aura:attribute name="configuration" type="String" />
+    <aura:attribute name="listOffset" type="Integer" default="9" />
+    <aura:attribute name="record" type="object" />
+    <aura:attribute name="showSdg" type="Boolean" default="false" />
+    <aura:attribute name="showBoardEdge" type="Boolean" default="false" />
+    <aura:attribute name="linkList" type="List" />
+    <aura:attribute name="componentName" type="String" default="" />
+    <aura:attribute name="payloadobj" type="Object" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="touchpoints" type="List" />
+    <aura:attribute name="configs" type="String" />
+    <aura:attribute name="modalTitle" type="String" />
+    <aura:attribute type="String" name="mainQuery" />
+    <aura:attribute type="String" name="subQueries" />
+    <aura:attribute type="String" name="hyperLinks" />
+    <aura:attribute type="String" name="imageField" />
+    <aura:attribute type="String" name="filter" />
+    <aura:attribute type="String" name="highlightField" />
+    <aura:attribute type="String" name="highlightColorCriteria" />
+    <aura:attribute type="String" name="sortBy" />
+    <aura:attribute type="String" name="linkAndUrlDetails" />
+    <aura:attribute type="String" name="onClick" />
+    <aura:attribute type="String" name="popupTitle" />
+    <aura:attribute type="String" name="connectionQueries" />
+    <aura:attribute type="String" name="connectionLabel" />
+    <aura:attribute type="String" name="isProcessingDone" default="false" />
+    <aura:attribute type="String" name="uniqueId"/>
+    <aura:attribute name="showTouchpoint" type="Boolean" default="false" />
+    <aura:attribute name="title" type="String" /><!--Modified by Anshika Ahuja for the Connection Title 17-6-21-->
+    <aura:attribute name="selectedRecord" type="object" />
+    <aura:attribute name="width" type="String" />
+    <aura:attribute name="col2Display" type="String" default="2" />
+    <lightning:flexipageRegionInfo width="{!v.width}" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+    <lightning:messageChannel type="connectionChannel__c" aura:id="connectionChannel"
+                              onMessage="{!c.handleReceiveMessage}" />
+        <aura:if isTrue="{!v.isProcessingDone}">
+        <c:connectionsComponentLwc recordId="{!v.recordId}" configuration="{!v.configuration}"
+                                   listOffset="{!v.listOffset}" uniqueId="{!v.uniqueId}"
+                                   showTouchpoint="{!v.showTouchpoint}"
+                                   flexipageRegionWidth="{!v.width}"
+                                   columnToShow="{!v.col2Display}"
+                                   title="{!v.title}"> <!--Modified by Anshika Ahuja for the Connection Title 17-6-21-->
+        </c:connectionsComponentLwc>
+    </aura:if>
+    <aura:if isTrue="{!v.showSdg}">
+        <c:SDGPopup SDGConfiguration="{!v.configs}" ModalTitle="{!v.modalTitle}" recordId="{!v.recordId}"
+                    SVGName="standard:account" HideOnError="true" setIdsToFilter="{!v.touchpoints}"
+                    PreventResponsiveness="true"
+                    UseCache="true" showModal="{!v.showSdg}" enableTabs="true" 
+                    selectedRecordId="{!v.selectedRecord.id}"
+                    selectedRecord="{!v.selectedRecord}" maxRow="{!v.maxRow}"/>
+    </aura:if>
+    <aura:if isTrue="{!v.showBoardEdge}">
+        <c:DynamicPopup showModal="{!v.showBoardEdge}" componentName="{!v.componentName}"
+                        payloadobj="{!v.payloadobj}" />
+    </aura:if>
+</aura:component>

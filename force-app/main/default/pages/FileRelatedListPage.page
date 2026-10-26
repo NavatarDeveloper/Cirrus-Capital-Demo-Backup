@@ -1,0 +1,4 @@
+<apex:page standardController="navpeII__Pipeline__c" lightningStylesheets="true">
+    <apex:slds />
+    <apex:relatedList subject="{!$CurrentPage.parameters.recId}" list="AttachedContentDocuments" />
+</apex:page>

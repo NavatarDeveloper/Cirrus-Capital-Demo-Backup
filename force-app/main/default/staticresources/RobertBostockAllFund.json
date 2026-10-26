@@ -1,0 +1,56 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Cirrus IR Fund IV",
+      "entityTypeUrl":"https://navatar48.lightning.force.com/lightning/r/navpeII__Fund__c/a0B3t00000eeYQwEAM/view",
+      "vintage":"2022",
+      "closingDate":"10/04/2023",
+      "interactiondateType":"02/05/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Cirrus IR US Private Credit Fund",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2022",
+      "closingDate":"09/02/2022",
+      "interactiondateType":"02/05/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Cirrus IR Blockchain Fund",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2022",
+      "closingDate":"05/11/2022",
+      "interactiondateType":"02/05/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Cirrus IR AI Fund",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2022",
+      "closingDate":"12/07/2022",
+      "interactiondateType":"02/05/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Cirrus IR North American Middle Market Fund",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2022",
+      "closingDate":"05/11/2022",
+      "interactiondateType":"02/05/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Brillio Technologies Co-Invest",
+      "entityTypeUrl":"www.google.com",
+      "vintage":"2022",
+      "closingDate":"11/16/2022",
+      "interactiondateType":"02/05/2022",
+      "lognote":"Log Notes"
+   }
+]

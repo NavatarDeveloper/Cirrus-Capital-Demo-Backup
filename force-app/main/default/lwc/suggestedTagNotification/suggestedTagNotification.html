@@ -1,0 +1,128 @@
+<!-- new lwc component created on 7 nov UI-J-->
+<template>
+    <template if:true={isDiscoverOpen}>
+        <!-- Modal/Popup Box starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open main-Container-sugested">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box header here -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small" title="Close">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate"
+                        style="line-height: 38px;">Suggested Tags</h2>
+                </header>
+                <!-- Modal/Popup Box body starts here -->
+                <div class="slds-modal__content slds-p-around_x-small " id="modal-content-id-2">
+                    <div class="slds-form-element__control slds-m-horizontal_medium slds-grow ">
+                        <lightning-layout multiple-rows="allow">
+                            <lightning-layout-item size="12">
+                                <div class="slds-border_left slds-border_right slds-border_top slds-m-top_small">
+                                    <lightning-datatable key-field="id" data={data} resize-column-disabled="true"
+                                        columns={columns} selected-rows={selectedRows}
+                                        onrowselection={getSelectedRec} class="sugested-table">
+                                    </lightning-datatable>
+                                </div>
+                                <p class="slds-m-top_small"> {itemCount} items selected</p>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12">
+                                <lightning-accordion class="example-accordion" allow-multiple-sections-open
+                                active-section-name="">
+                                <lightning-accordion-section name="A" label="Details" class="advance-font detailsAccor">
+                                    <div class="slds-form-element slds-m-horizontal_small">
+                                        <label class="slds-form-element__label" style="font-weight:700" for="combobox-id-1"
+                                        >Subject</label>
+                                        <p class="slds-truncate">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolo</p>    
+                                    </div>
+                                    <div class="slds-form-element slds-m-horizontal_small">
+                                        <label class="slds-form-element__label" style="font-weight:700" for="combobox-id-1"
+                                        >Notes</label>
+                                        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante,</p>    
+                                    </div>
+                                    <div class="slds-grid">
+                                        <div class="slds-size_1-of-1">
+                                            <lightning-layout class="slds-p-horizontal_small">
+                                                <lightning-layout-item size="6" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Assigned To</label>
+                                                    <p>Tim Lemont</p>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="6" flexibility="auto">
+                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Date</label>
+                                                    <p>10/2/22</p>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            
+                                            <lightning-layout class="slds-m-top_x-small slds-p-horizontal_small">
+                                                <lightning-layout-item size="12" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Tags</label>
+                                                    <lightning-layout>
+                                                        <lightning-layout-item size="12">
+                                                            <lightning-pill label="Pill Label" disable>
+                                                                <lightning-icon icon-name="standard:account" alternative-text="Account"></lightning-icon>
+                                                            </lightning-pill>
+                                                            <lightning-pill label="Pill Label" class="slds-m-left_xx-small">
+                                                                <lightning-icon icon-name="standard:account" alternative-text="Account"></lightning-icon>
+                                                            </lightning-pill>
+                                                        </lightning-layout-item>
+                                                    </lightning-layout>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            <template if:true={filesDisplay}>
+                                                <lightning-layout class="slds-m-top_x-small slds-p-horizontal_small">
+                                                    <lightning-layout-item size="6" flexibility="auto" class="slds-m-right_small">
+                                                        <!-- <lightning-layout style="align-items:center;gap:10px;">
+                                                            <lightning-layout-item> -->
+                                                                <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Files</label>
+                                                            <!-- </lightning-layout-item>
+                                                        </lightning-layout> -->
+                                                        <div style="width:15rem" class="slds-m-top_x-small">
+                                                            <div class="slds-file slds-file_card slds-file_loading slds-has-title">
+                                                            <figure>
+                                                                <figcaption class="slds-file__title" style="background:#f3f3f3;padding: 0px 5px;">
+                                                                    <div class="slds-media slds-media_small slds-media_center">
+                                                                        <div class="slds-media__figure slds-line-height_reset">
+                                                                            <span class="slds-icon_container" title="image">
+                                                                                <lightning-icon icon-name="doctype:ppt" alternative-text="ppt" title="Close" size="small">
+                                                                                </lightning-icon>
+                                                                            </span>
+                                                                        </div>
+                                                                         <div class="slds-media__body">
+                                                                            <span class="slds-file__text slds-truncate" title="Image Title">Image Title</span>
+                                                                            <span class="slds-file__text slds-truncate" title="Image Title">2 MB</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </figcaption>
+                                                            </figure>
+                                                            </div>
+                                                        </div>
+                                                    </lightning-layout-item>
+                                                </lightning-layout>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </lightning-accordion-section>
+                            </lightning-accordion>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </div>
+
+                <!-- Modal/Popup Box LWC footer starts here -->
+                <footer class="slds-modal__footer cutomFooter">
+                    <lightning-button label="Cancel" title="Cancel" onclick={closeModal}
+                        class="slds-m-left_x-small">
+                    </lightning-button>
+                    <lightning-button variant="brand" label="Tag" title="Tag"
+                    onclick={closeModal} class="slds-m-left_x-small customBrandButton">
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

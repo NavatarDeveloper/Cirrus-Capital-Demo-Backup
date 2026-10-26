@@ -1,0 +1,400 @@
+<template>
+    <div class="lgc-bg slds-box border_bottom-none">
+        <lightning-layout style="justify-content:space-between">
+            <lightning-layout-item>
+                <span class="slds-page-header__title"
+                title="Fundraising">Fundraising
+            </span>
+            </lightning-layout-item>
+            <lightning-layout-item>
+                <lightning-icon icon-name="utility:new" alternative-text="Create Fundraising" title="Create Fundraising" onclick={handleClick} size="x-small" class="cur_point addMinus"></lightning-icon>
+
+                <lightning-icon icon-name="utility:email" alternative-text="Send Email" title="Send Email" onclick={onHandleClickEmail} size="x-small" class="slds-p-left_medium cur_point addMinus"></lightning-icon>
+
+                <!-- <lightning-button variant="brand" label="Create Fundraising" title="Create Fundraising" onclick={handleClick}></lightning-button> -->
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+    <lightning-layout class="main-Container slds-box slds-p-around_none">
+        <lightning-layout-item siz="12" style="width:100%;">
+            <!-- <template for:each={fundraising} for:item="fdr" for:index="tabI"> -->
+                <table class="custom_table">
+                    <tbody>
+                        <tr>
+                            <th class="wid_sm_icon">
+                                <lightning-button label={toggleButtonLabel} title="Edit" icon-name={toggleIconNameHeader}
+                                    onclick={handleToggleHeaderClick} class="addMinusIcon mainBtn">
+                                </lightning-button>
+                            </th>
+                            <th title="Institution">Institution</th>
+                            <th title="Fundraising">Fundraising</th>
+                            <th title="Product">Product</th>
+                            <!--<th>Relationship Manager</th>-->
+                            <th title="Person">Person</th>
+                            <th title="Primary Contact">Primary Contact</th>
+                            <th title="Consultant">Consultant</th>
+                            <th title="Stage">Stage</th>
+                            <th title="Reason For Decline">Reason For Decline</th>
+                            <th title="Target Amount Max($M)" style="width:100px">Target Amount Max($M)</th>
+                            <th title="Info Request Received" class="wid_sm_icon">Info Request Received</th>
+                            <th title="Onsite DD" class="wid_sm_icon">Onsite DD</th>
+                            <th title="IC / Board Approval" class="wid_sm_icon">IC / Board Approval</th>
+                            <th title="Legal Requirements" class="wid_sm_icon">Legal Requirements</th>
+                            <th title="Follow-up Date">Follow-up Date</th>
+                            <th style="width:80px"></th>
+                        </tr>
+                        <template for:each={fundraising} for:item="fdr" for:index="tabI"> 
+                            <tr key={fdr.id}>
+                                <td rowspan={fdr.rowSpan}>
+                                    <lightning-button label={toggleButtonLabel} title="Edit" icon-name={fdr.toggleIconName}
+                                        onclick={handleToggleClick} class="addMinusIcon clsCustom" data-id={fdr.id}>
+                                    </lightning-button>
+                                </td>
+                                <td class="slds-is-relative iconTd">
+                                    <template if:true={fdr.readOnly}>
+                                        <span class="edit_icon_par">
+                                            <a href="#"   title={fdr.institution} data-id={fdr.id}>{fdr.institution}</a> 
+                                            <div class="d_block_icon">
+                                                <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit" onclick={enableEditMode} title="Edit"></lightning-icon>
+                                            </div>
+                                        </span>                                               
+                                    </template>
+                                    
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="text" value={fdr.institution}></lightning-input>
+                                    </template>                                    
+                                </td>
+                                <td class="slds-is-relative iconTd">
+                                    <template if:true={fdr.readOnly}>
+                                        <span class="edit_icon_par">
+                                            <a href="https://navatar48.lightning.force.com/lightning/r/navpeII__Fundraising__c/a0D3t000016j1R4EAI/view"   title={fdr.fundraising} data-id={fdr.id}>{fdr.fundraising}</a>
+                                            <div class="d_block_icon">
+                                                <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit" onclick={enableEditMode} title="Edit"></lightning-icon>
+                                            </div> 
+                                        </span>      
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="text" value={fdr.fundraising}></lightning-input>
+                                    </template>                                    
+                                </td>
+                                <td class="slds-is-relative iconTd">
+                                    <template if:true={fdr.readOnly}>
+                                        <span class="edit_icon_par">
+                                            <a href="https://navatar48.lightning.force.com/lightning/r/navpeII__Fund__c/a0B3t00000eeYQwEAM/view" title={fdr.product}>{fdr.product}</a>
+                                            <div class="d_block_icon">
+                                                <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit"  title="Edit"></lightning-icon>
+                                            </div>
+                                        </span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="text" value={fdr.product}></lightning-input>
+                                    </template>                                    
+                                </td>
+
+                                <td class="slds-is-relative iconTd">
+                                    <template if:true={fdr.readOnly}>
+                                        <span class="edit_icon_par">
+                                            <span>{fdr.person}</span>
+                                            <div class="d_block_icon">
+                                                <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit" title="Edit"></lightning-icon>
+                                            </div>
+                                        </span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                            role="none">
+                                            <input type="text" onclick={showDropDown} value={fdr.person}
+                                                class="slds-input slds-combobox__input" data-id="combobox-id-1"
+                                                aria-autocomplete="list" aria-controls="listbox-id-1"
+                                                aria-expanded="false" aria-haspopup="listbox" role="combobox" />
+                                            <div class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                                                <lightning-icon icon-name="utility:search" size="x-small"
+                                                    title="Warning">
+                                                </lightning-icon>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </td>
+                                <!-- lookup -->
+                                <td class="slds-is-relative iconTd">
+                                    <template if:true={fdr.readOnly}>
+                                        <span class="edit_icon_par">
+                                            <a href="#" title={fdr.primaryContact}>{fdr.primaryContact}</a>
+                                            <div class="d_block_icon">
+                                                <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit" title="Edit"></lightning-icon>
+                                            </div>
+                                        </span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                            role="none">
+                                            <input type="text" onclick={showDropDown} value={fdr.primaryContact}
+                                                class="slds-input slds-combobox__input" data-id="combobox-id-1"
+                                                aria-autocomplete="list" aria-controls="listbox-id-1"
+                                                aria-expanded="false" aria-haspopup="listbox" role="combobox" />
+                                            <div
+                                                class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                                                <lightning-icon icon-name="utility:search" size="x-small"
+                                                    title="Warning">
+                                                </lightning-icon>
+                                            </div>
+                                        </div>
+                                    </template>    
+                                </td>
+                                <!-- lookup -->
+                                <td class="slds-is-relative iconTd">
+                                    <template if:true={fdr.readOnly}>
+                                        <span class="edit_icon_par">
+                                            <a href="https://navatar48.lightning.force.com/lightning/r/Account/0013t00002clcS4AAI/view" title={fdr.consultant}>{fdr.consultant}</a>
+                                            <div class="d_block_icon">
+                                                <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit" title="Edit"></lightning-icon>
+                                            </div>
+                                        </span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                            role="none">
+                                            <input type="text" onclick={showDropDown} value={fdr.consultant}
+                                                class="slds-input slds-combobox__input" data-id="combobox-id-1"
+                                                aria-autocomplete="list" aria-controls="listbox-id-1"
+                                                aria-expanded="false" aria-haspopup="listbox" role="combobox" />
+                                            <div
+                                                class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                                                <lightning-icon icon-name="utility:search" size="x-small"
+                                                    title="Warning">
+                                                </lightning-icon>
+                                            </div>
+                                        </div>
+                                    </template>    
+                                </td>
+                                <td class="slds-is-relative iconTd">
+                                    <template if:true={fdr.readOnly}>
+                                        <span class="edit_icon_par">
+                                            <span>{fdr.stage}</span>
+                                            <div class="d_block_icon">
+                                                <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit" title="Edit"></lightning-icon>
+                                            </div>
+                                        </span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-combobox
+                                        name="progresstage"
+                                        value={valueStage}
+                                        options={optionstage}
+                                        onchange={handleChangeStage}></lightning-combobox>
+                                    </template>    
+                                </td>
+                                <td class="slds-is-relative iconTd">
+                                    
+                                    <template if:true={fdr.readOnly}>
+                                        <!-- <span>Legal Close</span> -->
+                                        <div class="d_block_icon">
+                                            <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit" title="Edit"></lightning-icon>
+                                        </div>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-combobox
+                                        name="progresstages"
+                                        value={valueStage}
+                                        options={optionstage}
+                                        onchange={handleChangeStage}></lightning-combobox>
+                                    </template>    
+                                </td>
+                                <td class="slds-is-relative iconTd">
+                                    <template if:true={fdr.readOnly}>
+                                        <span class="edit_icon_par">
+                                            <span>{fdr.targetAmt}</span>
+                                            <div class="d_block_icon">
+                                                <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit" title="Edit"></lightning-icon>
+                                            </div>
+                                        </span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="number" value={fdr.targetAmt}></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                                <td class="slds-is-relative iconTd">
+                                    <template if:true={fdr.readOnly}>
+                                        <span class="edit_icon_par">
+                                            <lightning-icon icon-name={fdr.reasonForDecline} alternative-text={iconTitle} size="x-small" title={fdr.iconTitle}></lightning-icon>
+                                            <div class="d_block_icon">
+                                                <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit" title="Edit"></lightning-icon>
+                                            </div>
+                                        </span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="checkbox" variant="label-hidden" label="Basic option" name="input1" checked></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                                <td class="slds-is-relative iconTd">
+                                    <template if:true={fdr.readOnly}>
+                                        <span class="edit_icon_par">
+                                            <lightning-icon icon-name={fdr.onsiteDD} alternative-text={iconTitle} size="x-small" title={fdr.iconTitle}></lightning-icon>
+                                            <div class="d_block_icon">
+                                                <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit" title="Edit"></lightning-icon>
+                                            </div>
+                                        </span>
+                                        
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="checkbox" variant="label-hidden" label="Basic option" name="input1"></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                                <td class="slds-is-relative iconTd">
+                                    <template if:true={fdr.readOnly}>
+                                        <span class="edit_icon_par">
+                                            <lightning-icon icon-name={fdr.icBoardApproval} alternative-text={iconTitle} size="x-small" title={fdr.iconTitle}></lightning-icon>
+                                            <div class="d_block_icon">
+                                                <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit" title="Edit"></lightning-icon>
+                                            </div>
+                                        </span>    
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="checkbox" variant="label-hidden" label="Basic option" name="input1"></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                                <td class="slds-is-relative iconTd">
+                                    <template if:true={fdr.readOnly}>
+                                        <span class="edit_icon_par">
+                                            <lightning-icon icon-name={fdr.legalRequirements} alternative-text={iconTitle} size="x-small" title={fdr.iconTitle}></lightning-icon>
+                                            <div class="d_block_icon">
+                                                <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit" title="Edit"></lightning-icon>
+                                            </div>
+                                        </span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="checkbox" variant="label-hidden" label="Basic option" name="input1"></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                                <td class="slds-is-relative iconTd">
+                                    <template if:true={fdr.readOnly}>
+                                        <span class="edit_icon_par">
+                                            <span>{fdr.date}</span>
+                                            <div class="d_block_icon">
+                                                <lightning-icon size="xx-small" data-id={fdr.id}  class="cls_position_editIcon" icon-name="utility:edit" alternative-text="Edit" title="Edit"></lightning-icon>
+                                            </div>
+                                        </span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="date" name="input2" value={fdr.dateEdit}></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                                <td>
+                                    <lightning-icon icon-name="utility:copy_to_clipboard" alternative-text="Clips" title="Clips" onclick={handleClipsPopup} size="x-small" class="cur_point addMinus"></lightning-icon>
+
+                                    <lightning-icon icon-name="utility:event" alternative-text="Meetings" title="Meetings" onclick={handleMeetingPopup} size="x-small" class="cur_point addMinus slds-m-left_x-small"></lightning-icon>
+
+                                    <lightning-icon icon-name="utility:new_direct_message" alternative-text="Log a Call" title="Log a Call" onclick={onClickLogACall} size="x-small" class="cur_point addMinus slds-m-left_x-small"></lightning-icon>
+                                </td>
+                            </tr>
+
+                            <template if:true={fdr.istoggleVisible} >
+                            </template>
+                        </template>
+                    </tbody>
+                </table>
+           <!-- </template> -->
+        </lightning-layout-item>
+    </lightning-layout>
+    <div class="slds-box border_top-none lgc-bg" style="padding:0.65rem">
+        <lightning-layout style="justify-content:end">
+            <lightning-layout-item>
+                <lightning-button variant="neutral" label="Cancel" title="Cancel" onclick={handleClick}></lightning-button>
+                <lightning-button variant="brand" label="Save" title="Save" class="slds-m-left_x-small" onclick={handleClick}></lightning-button>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+
+    <template if:true={isModalOpen}>
+        <div class="main-Container-OFClipspopup">
+                <!-- Modal/Popup Box starts here -->
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                    aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open customize">
+                    <div class="slds-modal__container">
+                        <!-- Modal/Popup Box header here -->
+                        <header class="slds-modal__header">
+                            <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                title="Close" onclick={closeModal}>
+                                <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                                    size="small" title="Close" onclick={closeModal}>
+                                </lightning-icon>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                            <h2 class="header_text slds-text-heading_medium slds-hyphenate header_text">
+                                <lightning-icon icon-name="utility:copy_to_clipboard" size="small" alternative-text="clips"
+                                    title="Clips"></lightning-icon> Clips
+                            </h2>
+                        </header>
+     
+                        <div class="slds-modal__content slds-p-around_small">
+                            <!--Start Clips-->
+                                <div class="iconC heightC">
+                                    <lightning-datatable key-field="id" hide-checkbox-column
+                                        data={data_clip} onrowaction={handleRowActions}
+                                        columns={column_clip} class="dealTable1 shadowremovedatatable">
+                                    </lightning-datatable>
+                                </div>
+                            <!--End Clips-->
+                        </div>
+                        <!-- Modal/Popup Box LWC footer starts here -->
+                        <footer class="slds-modal__footer cutomFooter">    
+                            <lightning-button label="Cancel" title="Cancel" onclick={closeModal}
+                                class="slds-m-left_x-small">
+                            </lightning-button>
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </template>
+    
+    <!-- <template if:true={isModalMeetingOpen}>
+        <div class="main-Container-OFClipspopup">
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                    aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open customize">
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                title="Close" onclick={closeModalMeeting}>
+                                <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                                    size="small" title="Close" onclick={closeModalMeeting}>
+                                </lightning-icon>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                            <h2 class="header_text slds-text-heading_medium slds-hyphenate header_text">
+                                <lightning-icon icon-name="utility:event" size="small" alternative-text="meeting"
+                                    title="event"></lightning-icon> Meetings
+                            </h2>
+                        </header>
+     
+                        <div class="slds-modal__content slds-p-around_small">
+                            <lightning-layout>
+                                <lightning-layout-item size="12" padding="vertical-small">
+                                    <div class="slds-border_left slds-border_right slds-border_top">
+                                        <lightning-datatable key-field="id" data={data} columns={columns} onrowaction={handleRowActions}
+                                            hide-checkbox-column class="viewallScreen-datatable">
+                                        </lightning-datatable>
+                                    </div>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                        <footer class="slds-modal__footer cutomFooter">    
+                            <lightning-button label="Cancel" title="Cancel" onclick={closeModalMeeting}
+                                class="slds-m-left_x-small">
+                            </lightning-button>
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </template> -->
+
+    <c-view-call-popup></c-view-call-popup>
+    <c-email-lwc></c-email-lwc>
+</template>

@@ -1,0 +1,790 @@
+<template>
+    <!--Start Upper Section-->
+    <div
+        class="slds-p-bottom_none slds-m-bottom_small slds-theme_shade slds-box slds-p-horizontal_none main-Container main-cont">
+        <div class="slds-grid slds-p-bottom_medium slds-wrap slds-p-horizontal_small slds-theme_shade"
+            style="align-items:center;">
+            <div class="slds-col slds-size_8-of-12">
+                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                    <li>
+                        <span class="slds-page-header__title slds-text-align_left slds-m-left_xx-small"
+                            title="Interactions">Interactions</span>
+                    </li>
+                    <li>
+                        <lightning-helptext content="Lorem ipsum dolor sit amet, consectetur ullamcorper aliquam"
+                            class="help_txt"></lightning-helptext>
+                    </li>
+                </ul>
+            </div>
+            <div class="slds-col slds-size_4-of-12 slds-text-align_right">
+                <lightning-icon icon-name="utility:new_direct_message" onclick={callViewpopup}
+                    alternative-text="new_direct_message" size="x-small" title="Log a Call"
+                    class="cur_point logcallbtn bg-color-blue"></lightning-icon>
+            </div>
+        </div>
+        <!--End Header-->
+        <div class="slds-grid allcardheight">
+            <template if:true={isHulian}>
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="11/20/22" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="calls" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss" title="Meeting"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup}>Lunch Meeting</a>
+
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="'Breakfast meeting Matt and Greg \nMatt and Greg indicated they\'re not seeing good value in the relationship, as the past few deals we sent were not good companies. They want to start seeing better companies.'">
+                                "Breakfast meeting Matt and Greg \nMatt and Greg indicated they\'re not seeing good
+                                value in the relationship, as the past few deals we sent were not good companies. They
+                                want to start seeing better companies."
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="02/11/22 "
+                                                    class="dat_time_badge"></lightning-badge>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="events" title="Emails">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="Touch Base"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup}>Touch Base</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title=" From: kenan.basha@ares.com To: mchandler@cirrusadvisors-ng.com Hi Michele, I hope you and your family are well and healthy.Definitely interesting times in the world right now.I realized it has been a little while since we last connected and wanted to reach out to find time to catch up next week.Would be interested to discuss what you are hearing and seeing in market and compare notes.We have seen a couple opportunities in your world, as we continue to be active and interested buyers, even during this downturn.">
+                                From: kenan.basha@ares.com
+                                To: mchandler@cirrusadvisors-ng.com
+                                Hi Michele, I hope you and your family are well and healthy.
+
+                                Definitely interesting times in the world right now.I realized it has been a little
+                                while since we last connected and wanted to reach out to find time to catch up next
+                                week.
+                                Would be interested to discuss what you are hearing and seeing in market and compare
+                                notes.
+                                We have seen a couple opportunities in your world, as we continue to be active and
+                                interested buyers, even during this downturn.</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="11/07/22" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="event" title="Events">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="RE: Follow up">
+                                <a href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup}>
+                                    RE: Follow up</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="From: Saul Kopelowitz  skopelowitx@kkr.comTo: mchandler@cirrusadvisors-ng.comcc: Timothy Franks tfranks@kkr.comI am going to bring Timothy Franks by next week as well. How is Wednesday? Who is person on BPO, could they join us?Sent with BlackBerry Work(www.blackberry.com)From: Chandler, Michelle mchandler@cirrusadvisors-ng.comDate: 11/5/22To: Saul Kopelowitz  skopelowitx@kkr.com Subject: [EXT] Follow upSaul,Look forward to our call tomorrow around construction equipment space.">
+                                From: Saul Kopelowitz skopelowitx@kkr.com
+                                To: mchandler@cirrusadvisors-ng.com
+                                cc: Timothy Franks tfranks@kkr.com
+
+                                I am going to bring Timothy Franks by next week as well. How is Wednesday? Who is person
+                                on BPO, could they join us?
+
+
+                                Sent with BlackBerry Work
+                                (www.blackberry.com)
+
+
+                                From: Chandler, Michelle mchandler@cirrusadvisors-ng.com
+                                Date: 11/5/22
+                                To: Saul Kopelowitz skopelowitx@kkr.com
+                                Subject: [EXT] Follow up
+
+
+                                Saul,
+
+                                Look forward to our call tomorrow around construction equipment space.
+
+                                You and I should also plan to get together again soon for another catch up.
+
+                                Best,
+                                Michele
+
+
+
+                                Senior Vice President</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="slds-clearfix col-grid1">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="17/17/22" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:call" size="xx-small"
+                                                    alternative-text="calls" title="Calls">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="Follow Up"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={taskViewpopup}>Follow Up</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="To: matt@coreipfund.com Subject: Re: [EXT] Follow Up Hi Matthew, Attached pls find the NDA for Benefit Wallet. Once processed, we can send you materials. Copying the working group. The information contained in this email message is intended only for use of the individual or entity named above. If the reader of this message is not the intended recipient, or the employee or agent responsible to deliver it to the intended recipient, you are hereby notified that any dissemination, distribution or copying of this communication is strictly prohibited. If you have received this communication in error, please immediately notify us by email, and destroy the original message.The information contained in this email and any attachment, including the names and email address of any and all recipients, is subject to Evercore’s GDPR Privacy Notice, the full context of which can be foundhere. Thank you">
+                                To: matt@coreipfund.com
+
+                                Subject: Re: [EXT] Follow Up
+
+                                Hi Matthew,
+
+                                Attached pls find the NDA for Benefit Wallet. Once processed, we can send you materials.
+                                Copying the working group. 
+
+                                The information contained in this email message is intended only for use of the
+                                individual or entity named above. If the reader of this message is not the intended
+                                recipient, or the employee or agent responsible to deliver it to the intended recipient,
+                                you
+                                are hereby notified that any dissemination, distribution or copying of this
+                                communication is strictly prohibited. If you have received this communication in error,
+                                please immediately notify us by email, and destroy the original message.
+
+                                The information contained in this email and any attachment, including the names and
+                                email address of any and all recipients, is subject to Evercore’s GDPR Privacy Notice,
+                                the full context of which can be foundhere. Thank you</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+            
+            
+
+            <template if:true={isBlackstone}>
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="09/10/2023" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss"
+                                title="Quarterly Meeting with Brillio"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup}>Project Screens CIM</a>
+
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Hi Jeremy,
+                                Thanks for keeping us in mind for this deal. However, after reviewing the CIM we don’t think this is a good fit for us and we would like to pull out of this process.
+                                
+                                Separately, we are actively seeking investments in the Energy sector especially Hydorpower, Solar, Wind and any companies focusing on the renewables space. Please let me know if there is something you have for us
+                                
+                                Thanks
+                                Greg Brown
+                                ">
+                                Hi Jeremy,
+Thanks for keeping us in mind for this deal. However, after reviewing the CIM we don’t think this is a good fit for us and we would like to pull out of this process.
+
+Separately, we are actively seeking investments in the Energy sector especially Hydorpower, Solar, Wind and any companies focusing on the renewables space. Please let me know if there is something you have for us
+
+Thanks
+Greg Brown
+
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/25/2023" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:call" size="xx-small"
+                                                    alternative-text="calls" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss"
+                                title="BPO Connect"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup}>BPO Connect</a>
+
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Spoke to Greg. He's recovered from a bad back which he injured while skiing. Greg mentioned he's been talking to Danny Gross (CEO) at TLK Group. Looking like there could be a deal within the next 6 months. Greg thinks there are good synergies with other BPO companies. Will connect again in a month.">
+                                Spoke to Greg. He's recovered from a bad back which he injured while skiing. Greg mentioned he's been talking to Danny Gross (CEO) at TLK Group. Looking like there could be a deal within the next 6 months. Greg thinks there are good synergies with other BPO companies. Will connect again in a month.
+
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/15/2023 "
+                                                    class="dat_time_badge"></lightning-badge>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="events" title="Emails">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Add Note" title="Add Note" icon-name="utility:add"
+                                                onclick={handleAddNoteClick1} variant="brand" class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Discuss PortCo Companies and BPO Space"><a href="javascript:void(0);"
+                                    class="Discuss PortCo Companies and BPO Space" onclick={meetingCallEmailViewpopup}>
+                                    Discuss PortCo Companies and BPO Space
+                                </a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="">
+                                            
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="12/05/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="event" title="Events">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Email: RE: Catching Up"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup}>
+                                    Email: RE: Catching Up</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="From: rfisher@cirruscapitals.com
+                                To: moleary@oep.com
+                                Great. Tomorrow at 1pm ET works well. Will send invite now.
+                                Look forward to connecting.
+                                Richard Fisher
+                                Partner
+                                Cirrus Capitals
+                                O: 310.228.9579 |M: 650.464.0793
+                                rfisher@cirruscapitals.com <mailto:rfisher@cirruscapitals.com>  | www.cirruscapitals.com
+                                From: Matthew O'Leary [mailto:moleary@oep.com] 
+                                Sent: Tuesday, October 31, 2017 12:55 PM
+                                To: Fisher, Richard <rfisher@cirruscapitals.com>
+                                Subject: RE: Catching Up
+                                Hi Richard, good to hear from you. I am free tomorrow before 130pm ET or Thursday afternoon ET.
+                                Let me know if any of these times work for you. Look forward to catching up. 
+
+                                Regards,
+                                Matt">
+                                            From: rfisher@cirruscapitals.com
+
+
+                                            To: moleary@oep.com
+                                            Great. Tomorrow at 1pm ET works well. Will send invite now.
+                                            
+                                            Look forward to connecting.
+                                            
+                                             
+                                            
+                                            Richard Fisher
+                                            Partner
+                                            
+                                            Cirrus Capitals
+                                            
+                                            
+                                            O: 310.228.9579 |M: 650.464.0793
+                                            
+                                            rfisher@cirruscapitals.com mailto:rfisher@cirruscapitals.com>  | www.cirruscapitals.com
+                                             
+                                            
+                                            From: Matthew O'Leary [mailto:moleary@oep.com] 
+                                            Sent: Tuesday, October 31, 2017 12:55 PM
+                                            To: Fisher, Richard rfisher@cirruscapitals.com>
+                                            Subject: RE: Catching Up
+                                            
+                                             
+                                            
+                                            Hi Richard, good to hear from you. I am free tomorrow before 130pm ET or Thursday afternoon ET. Let me know if any of these times work for you. Look forward to catching up. 
+                                            
+                                             
+                                            
+                                            Regards,
+                                            
+                                            Matt
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                
+            </template>
+
+            <template if:true={isBrillioTechnologies}>
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+            
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="02/29/2024" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="calls" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="Discuss Proposal – Project Metis">
+                                <a href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup}>
+                                    Discuss Proposal – Project Metis</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Met with Shiv and Chander to discuss our proposal and approach. They had several questions on the process we will follow as well as the team that will work with them. The conversation came back to who we think may be a strategic fit for them. We mentioned that we had several sponsors in mind who would be very interested in their technology. They asked specifically about One Equity Partners and Catalyst and we confirmed that both were part of our list. In general the conversation was a positive step for us. We proposed a follow up meeting to introduce them to some of the team members">
+                                Met with Shiv and Chander to discuss our proposal and approach. They had several questions on the process we will follow as well as the team that will work with them. The conversation came back to who we think may be a strategic fit for them. We mentioned that we had several sponsors in mind who would be very interested in their technology. They asked specifically about One Equity Partners and Catalyst and we confirmed that both were part of our list. In general the conversation was a positive step for us. We proposed a follow up meeting to introduce them to some of the team members
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="10/05/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="calls" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+            
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss" title="Catch Up Discussion"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup}>Catch Up Discussion</a>
+            
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Had a good meeting with Caleb in their office. He mentioned that they will potentially be looking to raise capital in the next half. They have been focused on improving their technology and operations this year and Caleb feels that it will give them a big edge in the marketplace.They could be a good match for Catalyst. We can also bring it up with Greg Brown in our meeting next quarter since One Equity Partners have been looking to expand their footprint in the medical devices space ">
+                                Had a good meeting with Caleb in their office. He mentioned that they will potentially be looking to raise capital in the next half. They have been focused on improving their technology and operations this year and Caleb feels that it will give them a big edge in the marketplace.
+            
+                                They could be a good match for Catalyst. We can also bring it up with Greg Brown in our meeting next quarter since One Equity Partners have been looking to expand their footprint in the medical devices space 
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->          
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="03/22/2022 "
+                                                    class="dat_time_badge"></lightning-badge>
+            
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="events" title="Emails">
+                                                </lightning-icon>
+            
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="Congratulations!"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup}>Congratulations!</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Hi Caleb,Saw the news flash this morning about Accusite getting recognized as one of the most innovative firms in the healthcare space. Congratulations!I will be in Tennessee later this month and would love to catch up with you in person if possible. Please let me know.Thanks Mark">
+                                Hi Caleb,
+            
+                                Saw the news flash this morning about Accusite getting recognized as one of the most innovative firms in the healthcare space. Congratulations!
+            
+                                I will be in Tennessee later this month and would love to catch up with you in person if possible. Please let me know.
+            
+                                Thanks
+                                Mark
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->           
+                
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="slds-clearfix col-grid1">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="06/29/2021" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:call" size="xx-small"
+                                                    alternative-text="calls" title="Calls">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="Touchbased - lunch"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup}>Touchbased - lunch</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Had my regular touchpoint with Emma. He mentioned that they are about to bring Accusite to the market and was wondering if we knew any buyer who could be a good fit. I told him that I will check with my network. It might be worth bringing up with SJ Partners next month">
+                                Had my regular touchpoint with Emma. He mentioned that they are about to bring Accusite to the market and was wondering if we knew any buyer who could be a good fit. I told him that I will check with my network.
+
+                                It might be worth bringing up with SJ Partners next month
+                                
+                                
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+
+                      
+            <template if:true={isSenture}>
+                <div class="slds-align_absolute-center" style="height:5rem">No Interactions</div>
+            </template>
+
+            
+
+
+        </div>
+        <div
+            class="notification-wrapper slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-around_x-small">
+            <div class="button-wrapper">
+                <a href="javascript:void(0)" onclick={handleMettingClick}
+                    class="slds-m-left_x-small notification">Notification</a>
+            </div>
+            <div class="slds-page-header__col-actions ">
+                <a href="javascript:void(0)" onclick={viewallPop} title="View All"
+                    style="width: max-content;display: inline-block;">View All</a>
+            </div>
+        </div>
+        <template if:true={isModalNotification}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <div class="slds-modal__content slds-p-vertical_large" style="height:206px;display: flex;
+                 align-items: center;justify-content: center;">
+                        <lightning-layout class="slds-p-horizontal_large slds-p-bottom_x-small">
+                            <lightning-layout-item size="12" flexibility="auto" class="yourText">
+                                <p class="slds-text-heading_small slds-text-align_center font_18">
+                                    Meeting: "Discuss PortCo Companies and BPO Space" is about to start. Would you like to take notes?
+                                </p>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                    <footer class="slds-modal__footer cutomFooter">
+                        <lightning-button label="No" title="No" onclick={handleNoClick} class="slds-m-left_x-small">
+                        </lightning-button>
+                        <lightning-button label="Yes" variant="brand" title="Yes" onclick={handleYesClick}
+                            class="slds-m-left_x-small">
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+        <!--create Modal for notification end  -->
+    </div>
+    <c-add-Notes-Popup></c-add-Notes-Popup>
+    <c-view-Tasks-Pop onchildmethod={handleNoteClickTask}></c-view-Tasks-Pop>
+    <c-add-Note-Meeting-Call-Email-Pop></c-add-Note-Meeting-Call-Email-Pop>
+    <c-view-Meeting-Call-Email-Pop onchildmethod={handleNoteClickTask}></c-view-Meeting-Call-Email-Pop>
+    <c-view-Meeting-Call-Email-Pop-Carousal onchildmethod={handleNoteClickTask}></c-view-Meeting-Call-Email-Pop-Carousal>
+    <c-view-Call-Popup></c-view-Call-Popup>
+    <c-all-Interaction-View-Pop></c-all-Interaction-View-Pop>
+</template>

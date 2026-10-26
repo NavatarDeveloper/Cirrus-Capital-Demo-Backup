@@ -1,0 +1,50 @@
+[
+   {
+      "dealName":"Project Rosario",
+      "dealUrl":"www.google.com",
+      "status":"Deal Received",
+      "date":"08/08/2022"
+   },
+   {
+      "dealName":"Project Odyssey",
+      "dealUrl":"www.google.com",
+      "status":"Deal Received",
+      "date":"07/25/2022"
+   },
+   {
+      "dealName":"Project Concentration",
+      "dealUrl":"www.google.com",
+      "status":"Deal Received",
+      "date":"07/22/2022"
+   },
+   {
+      "dealName":"Project Jade",
+      "dealUrl":"www.google.com",
+      "status":"Management Meeting",
+      "date":"07/19/2022"
+   },
+   {
+      "dealName":"Project Castellar",
+      "dealUrl":"www.google.com",
+      "status":"Closed",
+      "date":"06/25/2022"
+   },
+   {
+      "dealName":"Project Photon",
+      "dealUrl":"www.google.com",
+      "status":"LOI",
+      "date":"06/10/2022"
+   },
+   {
+      "dealName":"Project Razor",
+      "dealUrl":"www.google.com",
+      "status":"Deal Received",
+      "date":"06/04/2022"
+   },
+   {
+      "dealName":"Project Rhythm",
+      "dealUrl":"www.google.com",
+      "status":"Deal Received",
+      "date":"05/25/2022"
+   }
+]

@@ -1,0 +1,74 @@
+<template>
+    <div class="slds-grid slds-gutters main-searchlook slds-m-top_x-small">
+        <div style="width:2%;align-self: center;">
+            <p>
+                <lightning-formatted-number value={index}></lightning-formatted-number>
+            </p>
+        </div>
+        <div style="width: 31%;">
+            <c-comboboxwithsearch onoptionsearch={handleOptionSearch} onoptionselect={handleOptionSelect}
+                fieldstructure={fieldStruct}>
+            </c-comboboxwithsearch>
+            <!--template if:true={fieldStruct}>
+                <c-comboboxwithsearch onoptionsearch={handleOptionSearch} onoptionselect={handleOptionSelect}
+                    fieldstructure={fieldStruct}>
+                </c-comboboxwithsearch>
+            </template-->
+        </div>
+        <div style="width: 31%;">
+            <lightning-combobox placeholder={optionPlaceHolder} disabled={isFieldSelected}
+                style="display: grid;margin: auto;" name="" value={compData.filter}
+                options={compData.filterOptions} onchange={handleFilterChange}>
+            </lightning-combobox>
+        </div>
+        <div style="width: 30%;padding-left: 5px;display: inline-flex;">
+            <template if:true={compData.isDateType}>
+                <div class="headers datefield" style="width: 83%;">
+                    <lightning-input disabled={isFieldSelected} type={curType} variant="label-hidden" date-style="short"
+                        time-style="short" onchange={handleUpdateSearch} value={compData.filterVal}>
+                    </lightning-input>
+                </div>
+            </template>
+            <template if:false={compData.isDateType}>
+                <div style="width: 83%;">
+                    <lightning-input disabled={isFieldSelected} style="display:grid" type={curType}
+                        value={compData.filterVal} onchange={handleUpdateSearch}>
+                    </lightning-input>
+                </div>
+                <template if:true={compData.isSearchable}>
+                    <div style="width:17%;align-self: center;">
+                        <lightning-icon icon-name="utility:search" alternative-text="search" title="search"
+                            size="x-small" onclick={handlePicklistSearch}>
+                        </lightning-icon>
+                    </div>
+                </template>
+                <template if:true={showPickList}>
+                    <c-picklistpopup-lwc onclosemodal={handleCloseModal} oninsertvalues={handlePicklistPopupSave}
+                        objectname={compData.objName} pickval={compData.fieldName} fieldtype={compData.fDataType}
+                        operation="search" isopenmodal={showPickList} existingvalues={compData.filterVal}>
+                    </c-picklistpopup-lwc>
+                </template>
+
+            </template>
+            <template if:true={enableDelete}>
+                <div style="width:17%;align-self: center;padding-left: 9px;display: flex;">
+                    <lightning-icon icon-name="utility:add" alternative-text="Add Row" title="Add Row" class="back"
+                        size="xx-small">
+                    </lightning-icon>
+                    <lightning-icon icon-name="utility:close" alternative-text="Remove Row" title="Remove Row"
+                        class="back slds-p-left_small" size="xx-small" onclick={handleDelete}>
+                    </lightning-icon>
+                </div>
+            </template>
+            <template if:true={enableAnd}>
+                <div style="width:auto;align-self: center;">
+                    <p>
+                        <!-- <lightning-icon icon-name="utility:add" alternative-text="Add Row" title="Add Row" class="back" size="xx-small">
+                    </lightning-icon> -->
+                        <!-- <lightning-formatted-text value="AND" class="slds-form-element__label"></lightning-formatted-text> -->
+                    </p>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

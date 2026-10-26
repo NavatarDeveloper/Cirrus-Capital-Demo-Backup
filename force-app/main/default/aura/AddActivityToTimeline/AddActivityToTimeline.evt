@@ -1,0 +1,4 @@
+<aura:event type="APPLICATION" description="Event to add a activity on timeline when new task is created with 'New task with multiple association' button" access="global">
+    <aura:attribute name="newActivityId" type="String"/>
+    <aura:attribute name="relatedAssociations" type="String"/>
+</aura:event>

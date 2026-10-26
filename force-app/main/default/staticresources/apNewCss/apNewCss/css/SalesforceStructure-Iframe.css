@@ -1,0 +1,32 @@
+/* CSS Document */
+body { font:normal 13px/18px Arial, Helvetica, sans-serif; color:#333; background:url(../screen-shots/bg.jpg) repeat-x #1797c0;  }
+
+.cl { clear:both; }
+ul, li { margin:0; padding:0; list-style:none; }
+
+
+#home_main { margin:15px 10px; padding:5px; }
+
+.main_box_div { width:auto; min-height:200px; height:auto; margin:0; background:#FFFFFF; padding:0px; border-radius:5px; -moz-border-radius:5px; -webkit-border-radius:5px; box-shadow:#d8ecf6 1px 1px 5px; }
+
+
+/*CSS FOR NEW0 STRUCTURE (salesforce) */
+.header {width:auto !important; height:auto; text-align:center !important; padding:17px 5px 19px 5px;}
+.header .logo {background:url(../screen-shots/logo.png) no-repeat 10px top; padding:14px 79px;}
+.header .search_header { padding:14px 79px; background:url(../screen-shots/search.png) no-repeat left top;  padding:12px 130px;}
+.header .left_headr {background:url(../screen-shots/left_image_header.png) no-repeat 0px top; padding:12px 185px; float:right; position:relative; right:9px;}
+
+.nevigation, .nevigation_fund, .nevigation1, .nevigation_institution, .navigation-commitment, .navigation_InvestorPortalManager {background:url(../screen-shots/navigation-bg.png) repeat-x; height:32px; -moz-border-radius-topleft: 5px; -moz-border-radius-topright:5px; -webkit-border-top-left-radius:5px; -webkit-border-top-right-radius:5px; border-top-left-radius:5px; border-top-right-radius:5px;}
+.nevigation1{background:url(../screen-shots/navigation-bg1.png) repeat-x !important;}
+.nevigation_institution {background:url(../screen-shots/navigation-institution-bg1.png) repeat-x !important}
+.nevigation_fund {background:url(../screen-shots/screen-sh-12.png) repeat-x;}
+.navigation-commitment {background:url(../screen-shots/navigation-commitment-bg.png) repeat-x !important;}
+.navigation_InvestorPortalManager {background:url(../screen-shots/navigation-IPM-bg.png) repeat-x !important}
+
+.left_part {background:url(../screen-shots/left_section_bg.png) no-repeat left top; padding:233px 69px;}
+.left_institution {background:url(../screen-shots/left_institution.png) no-repeat left top; padding:233px; height:69px;}
+.left_commitment {background:url(../screen-shots/left_commitment.png) no-repeat left top; padding:233px; height:69px;}
+.left_contact {background:url(../screen-shots/left_contact.png) no-repeat left top; padding:300px; height:69px;}
+
+
+.collapse_expand_icon {background:url(../screen-shots/screen-sh-04.png) no-repeat left top; padding:16px 5px;}

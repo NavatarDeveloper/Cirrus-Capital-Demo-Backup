@@ -1,0 +1,1469 @@
+<template>
+
+    <!--Start Upper Section-->
+    <div
+        class="slds-p-bottom_none slds-m-bottom_small slds-theme_shade slds-box slds-p-horizontal_none main-Container main-cont">
+        <div class="slds-grid slds-p-bottom_medium slds-wrap slds-p-horizontal_small slds-theme_shade"
+            style="align-items:center;">
+            <div class="slds-col slds-size_8-of-12">
+                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                    <li>
+                        <span class="slds-page-header__title slds-text-align_left slds-m-left_xx-small"
+                            title="Interactions">Interactions</span>
+                    </li>
+                    <li>
+                        <lightning-helptext content="Lorem ipsum dolor sit amet, consectetur ullamcorper aliquam"
+                            class="help_txt"></lightning-helptext>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="slds-col slds-size_4-of-12 slds-text-align_right">
+                <lightning-icon icon-name="utility:new_direct_message" onclick={callViewpopup}
+                    alternative-text="new_direct_message" size="x-small" title="Log a Call"
+                    class="cur_point logcallbtn bg-color-blue"></lightning-icon>
+            </div>
+        </div>
+        <!--End Header-->
+        <div class="slds-grid allcardheight">
+            <template if:true={isHulian}>
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12 pl_2_150">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/05/2023" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:call" size="xx-small"
+                                                    alternative-text="calls" title="calls">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                            icon-name="utility:edit" onclick={handleNoteClick}
+                                            class="cls_butonSize1">
+                                        </lightning-button>
+                                            
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss" title="BPO Connect"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup_hl}>BPO Connect</a>
+
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Spoke to Chris. He's recovered from a bad back which he injured while skiiing. Chris mentioned he's been talking to Danny Gross (CEO) at TLK Group. Looking like there could be a deal within the next 6 months. Chris thinks there are good synergies with other BPO companies. Will connect again in a month.">
+                                Spoke to Chris. He's recovered from a bad back which he injured while skiiing. Chris mentioned he's been talking to Danny Gross (CEO) at TLK Group. Looking like there could be a deal within the next 6 months. Chris thinks there are good synergies with other BPO companies. Will connect again in a month.
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/04/2023"
+                                                    class="dat_time_badge"></lightning-badge>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meeting" title="Meeting">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Add Note" title="Add Note" icon-name="utility:add"
+                                            onclick={handleAddNoteClick_scoundTile} variant="brand" class="cls_butonSize1">
+                                        </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Discuss BPO Opportunities"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup_Discuss}>Discuss BPO Opportunities</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title=''>  
+                                                              
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="12/05/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Email: Checking in"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup}>Email: Checking in</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="From: lmurphy@cirruscapitals.com To: cpowers@hl.com Chris, Just left you a voicemail. I was hoping to get an update for Project Friday BPO deal we’d discussed back in April Let me know if you have a few minutes to catch up today. Thanks, Robert">
+                                From: lmurphy@cirruscapitals.com 
+                                To: cpowers@hl.com
+
+                                Chris, Just left you a voicemail. I was hoping to get an update for Project Friday BPO deal we’d discussed back in April Let me know if you have a few minutes to catch up today. Thanks, Robert
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="slds-clearfix col-grid1">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="10/15/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Email: New opportunity/situation"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={taskViewpopup}>Email: New opportunity/situation</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="From: cpowers@HL.com To: Christine, hope all is well. We are bringing a new deal to market in the UC / managed services sector, and I wanted to run it by you. Project Friday is one of the leading provider of call center services. The company offers basic upgrades, premium channel and digital upgrades, Internet marketing and post installation satisfaction surveys. Teaser and NDA attached. Are you free to discuss the company and process this afternoon or on Monday? Timing is tight and we are trying to move quickly with a select group of parties. Thanks, and look forward to connecting. Best, Chris Powers, Director">
+                                From: cpowers@HL.com To: Christine, hope all is well. We are bringing a new deal to market in the UC / managed services sector, and I wanted to run it by you. Project Friday is one of the leading provider of call center services. The company offers basic upgrades, premium channel and digital upgrades, Internet marketing and post installation satisfaction surveys. Teaser and NDA attached. Are you free to discuss the company and process this afternoon or on Monday? Timing is tight and we are trying to move quickly with a select group of parties. Thanks, and look forward to connecting. Best, Chris Powers, Director</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+
+            <template if:true={isSenture}>
+                <div class="slds-align_absolute-center" style="height:5rem">No Interactions</div>
+            </template>
+
+            <template if:true={isNoInraction}>
+                <div class="slds-align_absolute-center" style="height:5rem">No Interactions</div>
+            </template>
+
+
+            <template if:true={isPayrollBenefitsDeals}>
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                            <lightning-badge label="01/25/2023" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="calls" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note" icon-name="utility:edit"
+                                                onclick={handleAddNoteClick} class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss" title="William Blair / Cirrus Capital Connect"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopupCarousal}>Project Capitol - Stifel / Cirrus Capital</a>
+
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Meeting with Stifel discussing Bryant Business Solutions. Company evaluated but decided to decline due to limited growth potential and misaligned investment criteria. Agreed to stay close on any potential deals in the healthcare and financial services sectors that may be of interest.
+                                ">
+                                Meeting with Stifel discussing Bryant Business Solutions. Company evaluated but decided to decline due to limited growth potential and misaligned investment criteria. Agreed to stay close on any potential deals in the healthcare and financial services sectors that may be of interest.
+
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/20/2023"
+                                                    class="dat_time_badge"></lightning-badge>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meetings" title="Meetings">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note" icon-name="utility:edit"
+                                                onclick={handleAddNoteClick} class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Peter Walker Consultant Briefing Project Rhythm"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>Peter Walker Consultant Briefing Project Rhythm</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css" title="The meeting commenced with Peter Walter painting a comprehensive picture of the target company's market stance, underscoring its impressive CAGR of 18% over the past five years. However, attention was quickly drawn to the firm's critical bottleneck: operational inefficiencies and high labour costs compared to its competitors. This system's inefficiencies are not just operational but also have broader implications, contributing to a staggering employee turnover rate that eclipses industry standards by 30%. 
+                            Moving to industry-wide trends, the Peter Walker illustrated through data-rich presentations how contemporaries are gaining competitive edges by adopting advanced, flexible operating models. These adaptations, as observed in case studies, have led to reductions in overhead costs by up to 25% and notable upticks in employee satisfaction metrics. An opportunity was identified by the deal team: modernizing the operational systems could offer dual advantages of cost optimization and value proposition enhancement in employee retention. The consultant concluded with a strategic call to action, suggesting that revamping the payroll and benefits systems could ultimately bolster EBITDA margins, thereby elevating the company's market position post-acquisition. The team, now energized, brainstormed preliminary strategies, keenly aware of the potential for significant operational improvements and the ripple effect on the firm's market valuation.
+                            ">
+                                The meeting commenced with Peter Walter painting a comprehensive picture of the target company's market stance, underscoring its impressive CAGR of 18% over the past five years. However, attention was quickly drawn to the firm's critical bottleneck: operational inefficiencies and high labour costs compared to its competitors. This system's inefficiencies are not just operational but also have broader implications, contributing to a staggering employee turnover rate that eclipses industry standards by 30%. 
+Moving to industry-wide trends, the Peter Walker illustrated through data-rich presentations how contemporaries are gaining competitive edges by adopting advanced, flexible operating models. These adaptations, as observed in case studies, have led to reductions in overhead costs by up to 25% and notable upticks in employee satisfaction metrics. An opportunity was identified by the deal team: modernizing the operational systems could offer dual advantages of cost optimization and value proposition enhancement in employee retention. The consultant concluded with a strategic call to action, suggesting that revamping the payroll and benefits systems could ultimately bolster EBITDA margins, thereby elevating the company's market position post-acquisition. The team, now energized, brainstormed preliminary strategies, keenly aware of the potential for significant operational improvements and the ripple effect on the firm's market valuation.
+
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="12/26/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:event" size="xx-small"
+                                                    alternative-text="event" title="Events">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Deloitte / Cirrus Capital Payroll discussions"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>Deloitte / Cirrus Capital Payroll discussions</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Key Takeaways:
+                                • Deloitte has identified a trend in the Payroll space where clients are increasingly seeking providers that can offer end-to-end solutions rather than just specific services. This has led to some consolidation in the industry as larger providers acquire smaller ones to expand their capabilities.
+                                • Jane highlighted that there is significant competition in the Payroll space, particularly from providers based in India and the Philippines. These providers offer lower costs but may not have the same level of expertise as providers based in the US.
+                                • John asked about potential risks associated with investing in the Payroll space. Jane mentioned that one risk to consider is the potential for data breaches or security incidents. It's important for investors to conduct thorough due diligence on the providers' security protocols and data protection measures.
+                                • Jane also mentioned that the Payroll market is expected to continue to grow, driven by increased demand for legal services and the desire for cost savings. However, she cautioned that the market may become saturated over time, and investors should be mindful of the potential for price erosion.
+                                ">
+                                Key Takeaways:<br />
+                                • Deloitte has identified a trend in the Payroll space where clients are increasingly seeking providers that can offer end-to-end solutions rather than just specific services. This has led to some consolidation in the industry as larger providers acquire smaller ones to expand their capabilities.<br />
+                                • Jane highlighted that there is significant competition in the Payroll space, particularly from providers based in India and the Philippines. These providers offer lower costs but may not have the same level of expertise as providers based in the US. <br />
+                                • John asked about potential risks associated with investing in the Payroll space. Jane mentioned that one risk to consider is the potential for data breaches or security incidents. It's important for investors to conduct thorough due diligence on the providers' security protocols and data protection measures.<br />
+                                • Jane also mentioned that the Payroll market is expected to continue to grow, driven by increased demand for legal services and the desire for cost savings. However, she cautioned that the market may become saturated over time, and investors should be mindful of the potential for price erosion.
+
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12 pr_2_150">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="slds-clearfix col-grid1">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="08/26/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:event" size="xx-small"
+                                                    alternative-text="Event" title="Event">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note" icon-name="utility:edit"
+                                                onclick={handleAddNoteClick} class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="Payroll Connect">
+                                <a href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopupCarousal}>Payroll Connect</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Spoke to Chris. He's recovered from a bad back which he injured while skiing. Chris mentioned he's been talking to Danny Gross (CEO) at TLK Group. Looking like there could be a deal within the next 6 months. Chris thinks there are good synergies with other Payroll companies. Will connect again in a month.">
+                                Spoke to Chris. He's recovered from a bad back which he injured while skiing. Chris mentioned he's been talking to Danny Gross (CEO) at TLK Group. Looking like there could be a deal within the next 6 months. Chris thinks there are good synergies with other Payroll companies. Will connect again in a month.
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+
+            <!--Start Houlihan Lokey North America-->
+            <template if:true={isHolihanNorthAmerica}>
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12 pl_2_150">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/05/2023" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:call" size="xx-small"
+                                                    alternative-text="calls" title="calls">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                            icon-name="utility:edit" onclick={handleNoteClick}
+                                            class="cls_butonSize1">
+                                        </lightning-button>
+                                            
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss" title="BPO Connect"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopup_hl}>BPO Connect 1</a>
+
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Spoke to Chris. He's recovered from a bad back which he injured while skiiing. Chris mentioned he's been talking to Danny Gross (CEO) at TLK Group. Looking like there could be a deal within the next 6 months. Chris thinks there are good synergies with other BPO companies. Will connect again in a month.">
+                                Spoke to Chris. He's recovered from a bad back which he injured while skiiing. Chris mentioned he's been talking to Danny Gross (CEO) at TLK Group. Looking like there could be a deal within the next 6 months. Chris thinks there are good synergies with other BPO companies. Will connect again in a month.
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/04/2023"
+                                                    class="dat_time_badge"></lightning-badge>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meeting" title="Meeting">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Add Note" title="Add Note" icon-name="utility:add"
+                                            onclick={handleAddNoteClick_scoundTile} variant="brand" class="cls_butonSize1">
+                                        </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Discuss BPO Opportunities"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup_Discuss}>Discuss BPO Opportunities</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title=''>  
+                                                              
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="12/05/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Email: Checking in"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup}>Email: Checking in</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="From: lmurphy@cirruscapitals.com To: cpowers@hl.com Chris, Just left you a voicemail. I was hoping to get an update for Project Friday BPO deal we’d discussed back in April Let me know if you have a few minutes to catch up today. Thanks, Robert">
+                                From: lmurphy@cirruscapitals.com 
+                To: cpowers@hl.com
+
+                Chris, Just left you a voicemail. I was hoping to get an update for Project Friday BPO deal we’d discussed back in April Let me know if you have a few minutes to catch up today. Thanks, Robert
+                                </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="slds-clearfix col-grid1">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="10/15/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Email: New opportunity/situation"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={taskViewpopup}>Email: New opportunity/situation</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="From: cpowers@HL.com To: Christine, hope all is well. We are bringing a new deal to market in the UC / managed services sector, and I wanted to run it by you. Project Friday is one of the leading provider of call center services. The company offers basic upgrades, premium channel and digital upgrades, Internet marketing and post installation satisfaction surveys. Teaser and NDA attached. Are you free to discuss the company and process this afternoon or on Monday? Timing is tight and we are trying to move quickly with a select group of parties. Thanks, and look forward to connecting. Best, Chris Powers, Director">
+                                From: cpowers@HL.com To: Christine, hope all is well. We are bringing a new deal to market in the UC / managed services sector, and I wanted to run it by you. Project Friday is one of the leading provider of call center services. The company offers basic upgrades, premium channel and digital upgrades, Internet marketing and post installation satisfaction surveys. Teaser and NDA attached. Are you free to discuss the company and process this afternoon or on Monday? Timing is tight and we are trying to move quickly with a select group of parties. Thanks, and look forward to connecting. Best, Chris Powers, Director</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+            <!--Start Houlihan Lokey North America-->
+
+            <!--Start Houlihan Lokey Europe-->
+            <template if:true={isHolihanLokeyEurope}>
+                
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/04/2023"
+                                                    class="dat_time_badge"></lightning-badge>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meeting" title="Meeting">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Add Note" title="Add Note" icon-name="utility:add"
+                                            onclick={handleAddNoteClick_scoundTile} variant="brand" class="cls_butonSize1">
+                                        </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Discuss BPO Opportunities"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup_Discuss}>Discuss BPO Opportunities</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title=''>  
+                                                              
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="07/22/2022"
+                                                    class="dat_time_badge"></lightning-badge>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meeting" title="Meeting">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Add Note" title="Add Note" icon-name="utility:add"
+                                            onclick={handleAddNoteClick_scoundTile} variant="brand" class="cls_butonSize1">
+                                        </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Business Service & GCA Altium News"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={BusinessServiceGCAAltiumNews}>Business Service & GCA Altium News</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Spoke to Scott and Eric about their acquisition of GCA Altium. Scott said he'll share more information as they integrate GCA better with Houlihan Lokey. Scott said Houlihan Lokey will be hiring two new partners within the business services group, Matthew Hudson and Spencer Lippman. Mr Hudson will be located in Baltimore and Mr Lippman in Houston">  
+                                Spoke to Scott and Eric about their acquisition of GCA Altium. Scott said he'll share more information as they integrate GCA better with Houlihan Lokey. Scott said Houlihan Lokey will be hiring two new partners within the business services group, Matthew Hudson and Spencer Lippman. Mr Hudson will be located in Baltimore and Mr Lippman in Houston                        
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="06/03/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Email: RE: Cirrus Capital - Catching Up"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={EmailRECirrusCapital}>Email: RE: Cirrus Capital - Catching Up</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="From: cpowers@HL.com To: cwilkinson@cirruscapitalng.com Subject: Cirrus Capital - Catching Up Body: Hi Christine, Hope you are doing well and had a good ski trip to Aspen. I’m still dreaming about the dinner we had in download LA. Congrats on the announced purchase of Norit Activated Carbon and Acquire Rosboro, both look like a great outcome. We realized it has been quite some time since we last connected and wanted to reach out. It would be great to update you on our latest activity over lunch or dinner, ill be in LA Best, Chris Powers">
+                                From: cpowers@HL.com To: cwilkinson@cirruscapitalng.com Subject: Cirrus Capital - Catching Up Body: Hi Christine, Hope you are doing well and had a good ski trip to Aspen. I’m still dreaming about the dinner we had in download LA. Congrats on the announced purchase of Norit Activated Carbon and Acquire Rosboro, both look like a great outcome. We realized it has been quite some time since we last connected and wanted to reach out. It would be great to update you on our latest activity over lunch or dinner, ill be in LA Best, Chris Powers
+                                </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="slds-clearfix col-grid1">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/25/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                                    alternative-text="Email" title="Email">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Call"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={callPopup}>Call</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Called Chris but left voice mail">
+                                Called Chris but left voice mail</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+            <!--End Houlihan Lokey Europe-->
+
+            <!--Start Corp Dev Investment Opportunity-->
+            <template if:true={isCorpDevInvestmentOpportunity}>
+                
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/05/2023"
+                                                    class="dat_time_badge"></lightning-badge>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meeting" title="Meeting">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Add Note" title="Add Note" icon-name="utility:add"
+                                            onclick={handleAddNoteClick_scoundTile} variant="brand" class="cls_butonSize1">
+                                        </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Discuss BPO Opportunities"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={CorpDevInvestmentOpportunity_intraction}>Due Diligence and Legal Compliance Review for Potential Investment</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="In this meeting, you'd be discussing with your legal team the potential legal implications and considerations of investing in Cerner Corporation. This would involve a thorough review of Cerner's legal standing, ongoing lawsuits, compliance with industry regulations, intellectual property rights, and the legal aspects of the deal structure.The main goal of this meeting would be to ensure that the proposed investment doesn't expose your firm to unacceptable legal risks. Your contact for this meeting would be the head of the Legal department - typically the General Counsel or Chief Legal Officer. They would be responsible for overseeing this legal due diligence and advising you on any potential legal issues.">  
+                                In this meeting, you'd be discussing with your legal team the potential legal implications and considerations of investing in Cerner Corporation. This would involve a thorough review of Cerner's legal standing, ongoing lawsuits, compliance with industry regulations, intellectual property rights, and the legal aspects of the deal structure.
+
+                                The main goal of this meeting would be to ensure that the proposed investment doesn't expose your firm to unacceptable legal risks. Your contact for this meeting would be the head of the Legal department - typically the General Counsel or Chief Legal Officer. They would be responsible for overseeing this legal due diligence and advising you on any potential legal issues.
+                                                          
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/20/2023"
+                                                    class="dat_time_badge"></lightning-badge>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meeting" title="Meeting">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Add Note" title="Add Note" icon-name="utility:add"
+                                            onclick={handleAddNoteClick_scoundTile} variant="brand" class="cls_butonSize1">
+                                        </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Financial Analysis and Valuation"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={CorpDevInvestmentOpportunity_intraction}>Financial Analysis and Valuation</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="The main goal of this meeting would be to understand the potential financial return on this acquisition and to ensure it aligns with your firm's financial objectives. Your contact for this meeting would be the head of the Finance department - typically the Chief Financial Officer or the Director of Corporate Finance. They would be responsible for overseeing this financial analysis and advising you on the potential financial implications of the deal.">  
+                                The main goal of this meeting would be to understand the potential financial return on this acquisition and to ensure it aligns with your firm's financial objectives. Your contact for this meeting would be the head of the Finance department - typically the Chief Financial Officer or the Director of Corporate Finance. They would be responsible for overseeing this financial analysis and advising you on the potential financial implications of the deal.                        
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="12/05/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meeting" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="IT Systems Integration and Cybersecurity Assessment"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={CorpDevInvestmentOpportunity_intraction}>IT Systems Integration and Cybersecurity Assessment</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="implications of integrating Intuitive Surgical's IT systems with your own, if applicable. This includes an assessment of the technology and software used, data management systems, and how these can be harmonized with your existing IT infrastructure. Also, the team would assess the cybersecurity measures in place at Intuitive Surgical to understand any potential risks.
+
+                                Your main contact for this meeting would likely be the head of the IT department - possibly the Chief Information Officer or Director of Information Technology. They would oversee this IT due diligence process and guide you on how the integration process might look and what resources would be required.">
+                                implications of integrating Intuitive Surgical's IT systems with your own, if applicable. This includes an assessment of the technology and software used, data management systems, and how these can be harmonized with your existing IT infrastructure. Also, the team would assess the cybersecurity measures in place at Intuitive Surgical to understand any potential risks.
+
+Your main contact for this meeting would likely be the head of the IT department - possibly the Chief Information Officer or Director of Information Technology. They would oversee this IT due diligence process and guide you on how the integration process might look and what resources would be required.
+                                </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="slds-clearfix col-grid1">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="08/26/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meeting" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Talent Management and Culture Compatibility Assessment"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={CorpDevInvestmentOpportunity_intraction}>Talent Management and Culture Compatibility Assessment</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Understanding the key talent, leadership team, compensation structures, and other employee-related aspects. HR would also review the cultural compatibility between your company and Illumina to foresee any potential integration challenges.
+
+                                The key contact for this meeting would likely be the head of HR - usually the Chief Human Resources Officer or Director of Human Resources. They would be responsible for overseeing this HR due diligence process and advising on the potential HR implications of the investment.
+                                ">
+                                Understanding the key talent, leadership team, compensation structures, and other employee-related aspects. HR would also review the cultural compatibility between your company and Illumina to foresee any potential integration challenges.
+
+The key contact for this meeting would likely be the head of HR - usually the Chief Human Resources Officer or Director of Human Resources. They would be responsible for overseeing this HR due diligence process and advising on the potential HR implications of the investment.
+</div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+            <!--End Start Corp Dev Investment Opportunity-->
+
+            <template if:true={isTechEnabled}>
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="03/08/2023" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="meetings" title="Meetings">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss" title="Saudi Arabia's Public Investment update"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopupCarousal}>Saudi Arabia's Public Investment update</a>
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Lunch with Sadhak and Majet. They indicated that they're looking to expand their investment in Consumer good in North America and Europe.
+
+                                Going to share additional details of our Private Equity III flagship fund and Europen Buyout III.">
+                                Lunch with Sadhak and Majet. They indicated that they're looking to expand their investment in Consumer good in North America and Europe.
+
+                                Going to share additional details of our Private Equity III flagship fund and Europen Buyout III.
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="03/08/2023"
+                                                    class="dat_time_badge"></lightning-badge>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:call" size="xx-small"
+                                                    alternative-text="call" title="Call">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Catchup &amp;Investment discussion"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>Catchup &amp; Investment discussion</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Zoom call with Reid Spears. Been a while since we last connected. Started off with some small talk then transitioned to new investments. Reid said they have a larger allocation to private equity fund and co-invest.
+
+                                They indated they're happy for EU and US multi-strategy. Consumer Retail and Technology is of interest for Credit strategy.">
+                                Zoom call with Reid Spears. Been a while since we last connected. Started off with some small talk then transitioned to new investments. Reid said they have a larger allocation to private equity fund and co-invest.
+
+                                They indated they're happy for EU and US multi-strategy. Consumer Retail and Technology is of interest for Credit strategy.
+                            </div>
+                        </lightning-card>
+                    </div> 
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="03/08/2023" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:call" size="xx-small"
+                                                    alternative-text="call" title="Calls">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Quarterly Catchup with Calstrs"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>Quarterly Catchup with Calstrs</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Meeting with Margot &amp; Tiffany Black
+                                Christine and I met with Margot and Tiffany at their office in West Sacramento. First time meeting them after a few email exchanges and Zoom calls.
+                                
+                                Margot said their allocations to Private Equity Fund will be increased from $1250mn to $2000mn with a 12-month timeframe to commit all the funds. 
+                                
+                                Margot indicate that their appetite for Co-Investments has increased, they're main interest is in manufacturing, retail, real estate and transportation.
+                                
+                                Additional funds might become available as they’re looking to exit a few underperforming fund managers within the next 2 years, or earlier if they offload their fund investments earlier to another LP.
+                                They want to hear about our next flagship fund as they’ve heard good things from other family office, they wouldn’t share who."
+                                >
+                                Meeting with Margot &amp; Tiffany Black
+                                Christine and I met with Margot and Tiffany at their office in West Sacramento. First time meeting them after a few email exchanges and Zoom calls.
+
+                                Margot said their allocations to Private Equity Fund will be increased from $1250mn to $2000mn with a 12-month timeframe to commit all the funds. 
+
+                                Margot indicate that their appetite for Co-Investments has increased, they're main interest is in manufacturing, retail, real estate and transportation.
+
+                                Additional funds might become available as they’re looking to exit a few underperforming fund managers within the next 2 years, or earlier if they offload their fund investments earlier to another LP.
+                                They want to hear about our next flagship fund as they’ve heard good things from other family office, they wouldn’t share who.
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12 pr_2_150">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="slds-clearfix col-grid1">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="11/08/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="meetings" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="Handrymon / Cirrus IR introduction call">
+                                <a href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopupCarousal}>Handrymon / Cirrus IR introduction call</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Had a good introductory call with Jerome Flagstaff from Hardymon Family, who is the main point of contact. 
+
+                                The products of interest to him are Europe, GP secondaries, Infra, Life Sciences, and Liquid Loans. However, there is interest for Cirrus IR Fund IV. 
+                                
+                                Jermone indicated that they're starting to look for additional returns by doing Co-Investments in Tech companies.
+                                
+                                There is also no interest for Real Estate, for the same reason. 
+                                They use Cambridge as an advisor and have a joint investment program in PE together with the Compagnia di San Paolo (managed by Fondaco, Davide Tinelli).
+                                To follow up, meeting in Milan at the end of June."
+                                >Had a good introductory call with Jerome Flagstaff from Hardymon Family, who is the main point of contact. 
+
+                                The products of interest to him are Europe, GP secondaries, Infra, Life Sciences, and Liquid Loans. However, there is interest for Cirrus IR Fund IV. 
+                                
+                                Jermone indicated that they're starting to look for additional returns by doing Co-Investments in Tech companies.
+                                
+                                There is also no interest for Real Estate, for the same reason. 
+                                They use Cambridge as an advisor and have a joint investment program in PE together with the Compagnia di San Paolo (managed by Fondaco, Davide Tinelli).
+                                To follow up, meeting in Milan at the end of June.                                
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+
+            <template if:true={isProjectWhitetail}>
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/05/2023" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="meetings" title="Meetings">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss" title="Due Diligence and Legal Compliance Review for Potential Investment"><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopupCarousal}>Due Diligence and Legal Compliance Review for Potential Investment</a>
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="In this meeting, you'd be discussing with your legal team the potential legal implications and considerations of investing in Cerner Corporation. This would involve a thorough review of Cerner's legal standing, ongoing lawsuits, compliance with industry regulations, intellectual property rights, and the legal aspects of the deal structure. The main goal of this meeting would be to ensure that the proposed investment doesn't expose your firm to unacceptable legal risks. Your contact for this meeting would be the head of the Legal department - typically the General Counsel or Chief Legal Officer. They would be responsible for overseeing this legal due diligence and advising you on any potential legal issues.">
+                                In this meeting, you'd be discussing with your legal team the potential legal implications and considerations of investing in Cerner Corporation. This would involve a thorough review of Cerner's legal standing, ongoing lawsuits, compliance with industry regulations, intellectual property rights, and the legal aspects of the deal structure. The main goal of this meeting would be to ensure that the proposed investment doesn't expose your firm to unacceptable legal risks. Your contact for this meeting would be the head of the Legal department - typically the General Counsel or Chief Legal Officer. They would be responsible for overseeing this legal due diligence and advising you on any potential legal issues.
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid1 ">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="01/20/2023"
+                                                    class="dat_time_badge"></lightning-badge>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="meeting" title="meeting">
+                                                </lightning-icon>
+
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="Financial Analysis and Valuation"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>Financial Analysis and Valuation</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="The main goal of this meeting would be to understand the potential financial return on this acquisition and to ensure it aligns with your firm's financial objectives. Your contact for this meeting would be the head of the Finance department - typically the Chief Financial Officer or the Director of Corporate Finance. They would be responsible for overseeing this financial analysis and advising you on the potential financial implications of the deal.">
+                                The main goal of this meeting would be to understand the potential financial return on this acquisition and to ensure it aligns with your firm's financial objectives. Your contact for this meeting would be the head of the Finance department - typically the Chief Financial Officer or the Director of Corporate Finance. They would be responsible for overseeing this financial analysis and advising you on the potential financial implications of the deal.
+                            </div>
+                        </lightning-card>
+                    </div> 
+                </div>
+                <!--End Box-->
+
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="12/05/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="Meetings" title="Meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                                title="IT Systems Integration and Cybersecurity Assessment"><a href="javascript:void(0);"
+                                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopupCarousal}>IT Systems Integration and Cybersecurity Assessment</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Implications of integrating Intuitive Surgical's IT systems with your own, if applicable. This includes an assessment of the technology and software used, data management systems, and how these can be harmonized with your existing IT infrastructure. Also, the team would assess the cybersecurity measures in place at Intuitive Surgical to understand any potential risks. Your main contact for this meeting would likely be the head of the IT department - possibly the Chief Information Officer or Director of Information Technology. They would oversee this IT due diligence process and guide you on how the integration process might look and what resources would be required."
+                                >
+                                Implications of integrating Intuitive Surgical's IT systems with your own, if applicable. This includes an assessment of the technology and software used, data management systems, and how these can be harmonized with your existing IT infrastructure. Also, the team would assess the cybersecurity measures in place at Intuitive Surgical to understand any potential risks. Your main contact for this meeting would likely be the head of the IT department - possibly the Chief Information Officer or Director of Information Technology. They would oversee this IT due diligence process and guide you on how the integration process might look and what resources would be required.
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+                <!--Strat Box-->
+                <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12 pr_2_150">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="slds-clearfix col-grid1">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label="08/26/2022" class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                                    alternative-text="meetings" title="meeting">
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label="Edit Note" title="Edit Note"
+                                                icon-name="utility:edit" onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="Talent Management and Culture Compatibility Assessment">
+                                <a href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopupCarousal}>Talent Management and Culture Compatibility Assessment</a></div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title="Understanding the key talent, leadership team, compensation structures, and other employee-related aspects. HR would also review the cultural compatibility between your company and Illumina to foresee any potential integration challenges. The key contact for this meeting would likely be the head of HR - usually the Chief Human Resources Officer or Director of Human Resources. They would be responsible for overseeing this HR due diligence process and advising on the potential HR implications of the investment."
+                                >Understanding the key talent, leadership team, compensation structures, and other employee-related aspects. HR would also review the cultural compatibility between your company and Illumina to foresee any potential integration challenges. The key contact for this meeting would likely be the head of HR - usually the Chief Human Resources Officer or Director of Human Resources. They would be responsible for overseeing this HR due diligence process and advising on the potential HR implications of the investment.                               
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+
+        </div>
+        <!-- create button notification start -->
+        <div class="notification-wrapper slds-theme_shade slds-text-align_right slds-p-horizontal_x-small slds-p-top_x-small slds-p-bottom_xxx-small">
+            <div class="button-wrapper">
+                <a href="javascript:void(0)"  onclick={handleMettingClick} class="slds-m-left_x-small notification">Notification</a>
+            </div>
+            <div class="slds-page-header__col-actions ">
+                <a href="javascript:void(0)" onclick={viewallPop} target="_blank" title="View All"
+                    style="width: max-content;display: inline-block; margin-top: 6px; margin-left: 17px">View All</a>
+            </div>
+        </div>
+     <!-- create button notification start end-->
+      <!--create Modal for notification start  -->
+     <template if:true={isModalNotification}>
+         <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+             class="slds-modal slds-fade-in-open">
+             <div class="slds-modal__container">
+                 <div class="slds-modal__content slds-p-vertical_large" style="height:206px;display: flex;
+                  align-items: center;justify-content: center;">
+                     <lightning-layout class="slds-p-horizontal_large slds-p-bottom_x-small">
+                         <lightning-layout-item size="12" flexibility="auto" class="yourText">
+                             <!--<p class="slds-text-heading_small slds-text-align_center font_18"> Meeting
+                                 <span>{Subject}</span> has started. Do you want to take notes?</p>-->
+                                 <p class="slds-text-heading_small slds-text-align_center font_18">Meeting: "Discuss BPO opportunities" is about to start. Would you like to take notes?</p>
+                         </lightning-layout-item>
+                     </lightning-layout>
+                 </div>
+                 <footer class="slds-modal__footer cutomFooter">
+                     <lightning-button label="No" title="No" onclick={handleNoClick} class="slds-m-left_x-small">
+                     </lightning-button>
+                     <lightning-button label="Yes" variant="brand" title="Yes" onclick={handleYesClick}
+                         class="slds-m-left_x-small">
+                     </lightning-button>
+                 </footer>
+     
+     
+             </div>
+         </section>
+         <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+     </template>
+      <!--create Modal for notification end  -->
+    </div>
+    <!--End Upper Section-->
+<c-meeting-start-note-popup ></c-meeting-start-note-popup>
+    <!--End-->
+    <c-add-Notes-Popup></c-add-Notes-Popup>
+    <c-view-Tasks-Pop onchildmethod={handleNoteClickTask}></c-view-Tasks-Pop>
+    <c-add-Note-Meeting-Call-Email-Pop></c-add-Note-Meeting-Call-Email-Pop>
+    <c-add-Note-Meeting-Call-Email-Pop2></c-add-Note-Meeting-Call-Email-Pop2>
+    <c-view-Meeting-Call-Email-Pop onchildmethod={handleNoteClickTask}></c-view-Meeting-Call-Email-Pop>
+    <c-view-Call-Popup></c-view-Call-Popup>
+    <c-view-Meeting-Call-Email-Pop-Carousal record-id={recordId} onchildmethod={handleNoteClickTask}></c-view-Meeting-Call-Email-Pop-Carousal>
+
+</template>

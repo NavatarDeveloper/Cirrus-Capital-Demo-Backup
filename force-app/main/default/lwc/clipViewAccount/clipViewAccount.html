@@ -1,0 +1,297 @@
+<template>
+    <template if:true={isModalOpenview}>
+        <!-- Modal/Popup Box starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-modal_medium slds-fade-in-open main-Container">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box header here -->
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close"
+                    onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small"
+                        title="Close">
+                    </lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <div class="slds-carousel">
+                    <lightning-layout multiple-rows="true">
+                        
+
+                            <lightning-layout-item size="12" class="slds-carousel__panel hideextraslide">
+                                <header class="slds-modal__header" style="text-align:left;">
+                                    <lightning-layout horizontal-align="spread" style="align-items: center;">
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item>
+                                                    <lightning-icon icon-name="standard:event" alternative-text="event"
+                                                        title="event"></lightning-icon>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <h2 class="slds-text-heading_xx-small slds-hyphenate">
+                                                        <span>Clips</span></h2>
+                                                    <h2 class="slds-text-heading_small slds-hyphenate"
+                                                        style="font-weight:500;">Mr. Brown &lt;&gt; TalkDesk</h2>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item>
+                                                    <lightning-icon icon-name="utility:print" alternative-text="print"
+                                                        title="print" size="small" class="cur_pointer">
+                                                    </lightning-icon>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <lightning-icon icon-name="utility:email" alternative-text="email"
+                                                        title="email" size="small" class="cur_pointer">
+                                                    </lightning-icon>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <lightning-button variant="brand" label="Edit" title="Edit"
+                                                        onclick={handleNoteClickTaskview} class="slds-m-left_x-small">
+                                                    </lightning-button>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+
+
+                                </header>
+                                <div class="slds-modal__content slds-p-vertical_medium slds-p-horizontal_large">
+                                    <div class="slds-form-element slds-m-horizontal_small">
+                                        <label class="slds-form-element__label" style="font-weight:700">Brief
+                                            Summary</label>
+                                        <p>Meeting preparation for Mr. Brown from TalkDesk on 2/12/22.</p>
+                                    </div>
+                                    <div class="slds-form-element slds-m-horizontal_small slds-m-top_x-small">
+                                        <label class="slds-form-element__label" style="font-weight:700">Notes</label>
+                                        <p class="notes_para">Robert Lorenzo met with Tiago Brown on 11/13/21. Between then and now I have found some important intelligence from other conversations our firm have had that Robert Lorenzo can leverage in preparation for meeting on 2/12/22.<br>
+                                            1.	11/13/21 – Robert Lorenzo met Tiago Brown at TalkDesk HQ<br>
+                                            Mr. Brown indicates a new competitor, Fuze, is providing some challenges to their future growth. He indicates that Fuze has new technology that could disrupt the market.<br>
+                                            We mention a deal we closed with Serenova (Project Eros), where we advised a similar sector to Company A., we mentioned JMI Equity  bought the asset and were now looking for potential add-ons in this space.<br>
+                                            Mr. Brown said he was interested in keeping up to date on anything we saw as interesting in this space. He isn’t looking to sell the business for at least another 12 months.<br>
+                                            2.	2/2/22 – James Biskupek had a call with Mr. Black at Fuze <br>
+                                            Mr. Black from Fuze doesn’t see TalkDesk as a competitor, but more as a complimentary offering.<br>
+                                            Mr. Black is now on the verge of needing a capital injection but is open to a potential merger given his ambitions for the company.<br>
+                                            Mr. Black also mentions that he has spoken with a couple of growth equity players, JMI Equity and Tailwind Capital. He was particularly impressed by the credentials of Mr. Yellow from JMI Equity.<br>
+                                            3.	5/23/22 – Matthew Springer had a call with Mr. Yellow at JMI Equity <br>
+                                            JMI Equity  is still looking for add-ons to their recent purchase of Serenova. They have made one add-on, Serenova, but continue to look for CEX players, focused on the AI/Tech front who have disruptive technology that can provide them with growth synergies.<br>
+                                            JMI Equity  is declining Project Vertigo, as this asset does not fall within the EBITDA and revenue ranges of their investment criteria. They thought the asset was interesting but declined to move forward.<br>
+                                            
+                                            Additional useful information:  <br>
+                                            •	Neither Fuze or TalkDesk have released any new financial data. <br>
+                                            •	Interesting recent news article on Fuze: https://www.businessamlive.com/stanbic-ibtc-pension-unveils-fuze-talent-hunt/<br>
+                                            •	TalkDesk has recently hired a new SVP, Global Sales (Chris Duncan), related article: https://www.martechcube.com/glance-hires-brian-hays-chris-duncan-for-growth-of-guided-cx/<br>
+                                            
+                                        </p>
+                                    </div>
+                                    <div class="slds-grid">
+                                        <div class="slds-size_1-of-1">
+                                            <lightning-layout class="slds-p-horizontal_small">
+
+                                                <lightning-layout-item size="6" flexibility="auto">
+                                                    <label class="slds-form-element__label slds-m-top_x-small"
+                                                        style="font-weight:700">Date</label>
+                                                    <p>02/12/22</p>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+
+                                            <lightning-layout class="slds-m-top_x-small slds-p-horizontal_small">
+                                                <lightning-layout-item size="12" flexibility="auto"
+                                                    class="slds-m-right_small">
+                                                    <label class="slds-form-element__label slds-m-top_x-small"
+                                                        style="font-weight:700">Related To</label>
+                                                    <lightning-layout>
+                                                        <lightning-layout-item size="12">
+                                                            <lightning-pill label="Tiago Brown">
+                                                                <lightning-icon icon-name="standard:account"
+                                                                    alternative-text="Account"></lightning-icon>
+                                                            </lightning-pill>
+                                                            <lightning-pill label="TalkDesk">
+                                                                <lightning-icon icon-name="standard:account"
+                                                                    alternative-text="Account"></lightning-icon>
+                                                            </lightning-pill>
+                                                            <lightning-pill label="Fuze">
+                                                                <lightning-icon icon-name="standard:account"
+                                                                    alternative-text="Account"></lightning-icon>
+                                                            </lightning-pill>
+                                                            <lightning-pill label="Serenova">
+                                                                <lightning-icon icon-name="standard:account"
+                                                                    alternative-text="Account"></lightning-icon>
+                                                            </lightning-pill>
+                                                            <lightning-pill label="Project Eros">
+                                                                <lightning-icon icon-name="standard:account"
+                                                                    alternative-text="Account"></lightning-icon>
+                                                            </lightning-pill>
+                                                            <lightning-pill label="One Equity Partners">
+                                                                <lightning-icon icon-name="standard:account"
+                                                                    alternative-text="Account"></lightning-icon>
+                                                            </lightning-pill>
+                                                            
+
+                                                            <!-- <lightning-pill label="Davis Bergson" class="slds-m-left_xx-small">
+                                                                <lightning-icon icon-name="standard:contact" alternative-text="Account"></lightning-icon>
+                                                            </lightning-pill> -->
+                                                        </lightning-layout-item>
+                                                    </lightning-layout>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </lightning-layout-item>
+                        <!-- <lightning-layout-item size="12" class="slds-carousel__panel hideextraslide">
+                                <header class="slds-modal__header" style="text-align:left;">
+                                    <lightning-layout horizontal-align="spread" style="align-items: center;">
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item>
+                                                    <lightning-icon icon-name="standard:event" alternative-text="event" title="event"></lightning-icon>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <h2  class="slds-text-heading_xx-small slds-hyphenate"><span >Clips</span></h2>
+                                                    <h2 class="slds-text-heading_small slds-hyphenate" style="font-weight:500;">BPO Connect chcek 3</h2>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item>
+                                                    <lightning-icon icon-name="utility:print" alternative-text="print" title="print" size="small" class="cur_pointer">
+                                                    </lightning-icon>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <lightning-icon icon-name="utility:email" alternative-text="email" title="email" size="small" class="cur_pointer">
+                                                    </lightning-icon>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <lightning-button variant="brand" label="Edit" title="Edit" onclick={handleNoteClickTaskview} class="slds-m-left_x-small"></lightning-button>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                    
+                                    
+                                </header>
+                                <div class="slds-modal__content slds-p-vertical_medium slds-p-horizontal_large" >
+                                    <div class="slds-form-element slds-m-horizontal_small">
+                                        <label class="slds-form-element__label" style="font-weight:700">Brief Summary</label>
+                                        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, preti.</p>    
+                                    </div>
+                                    <div class="slds-form-element slds-m-horizontal_small slds-m-top_x-small">
+                                        <label class="slds-form-element__label" style="font-weight:700">Notes</label>
+                                        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante,</p>    
+                                    </div>
+                                    <div class="slds-grid">
+                                        <div class="slds-size_1-of-1">
+                                            <lightning-layout class="slds-p-horizontal_small">
+                                                
+                                                <lightning-layout-item size="6" flexibility="auto">
+                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Date</label>
+                                                    <p>10/2/22</p>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            
+                                            <lightning-layout class="slds-m-top_x-small slds-p-horizontal_small">
+                                                <lightning-layout-item size="12" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Related To</label>
+                                                    <lightning-layout>
+                                                        <lightning-layout-item size="12">
+                                                            <lightning-pill label="Davis Bergson">
+                                                                <lightning-icon icon-name="standard:account" alternative-text="Account"></lightning-icon>
+                                                            </lightning-pill>
+                                                        </lightning-layout-item>
+                                                    </lightning-layout>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                    
+                                        </div>
+                                    </div>        
+                                </div>
+                            </lightning-layout-item> -->
+                        <!-- <lightning-layout-item size="12" class="slds-carousel__panel hideextraslide">
+                                <header class="slds-modal__header" style="text-align:left;">
+                                    <lightning-layout horizontal-align="spread" style="align-items: center;">
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item>
+                                                    <lightning-icon icon-name="standard:event" alternative-text="event" title="event"></lightning-icon>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <h2  class="slds-text-heading_xx-small slds-hyphenate"><span >Clips</span></h2>
+                                                    <h2 class="slds-text-heading_small slds-hyphenate" style="font-weight:500;">BPO Connect chcek 4</h2>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item>
+                                                    <lightning-icon icon-name="utility:print" alternative-text="print" title="print" size="small" class="cur_pointer">
+                                                    </lightning-icon>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <lightning-icon icon-name="utility:email" alternative-text="email" title="email" size="small" class="cur_pointer">
+                                                    </lightning-icon>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <lightning-button variant="brand" label="Edit" title="Edit" onclick={handleNoteClickTaskview} class="slds-m-left_x-small"></lightning-button>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                    
+                                    
+                                </header>
+                                <div class="slds-modal__content slds-p-vertical_medium slds-p-horizontal_large" >
+                                    <div class="slds-form-element slds-m-horizontal_small">
+                                        <label class="slds-form-element__label" style="font-weight:700">Brief Summary</label>
+                                        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, preti.</p>    
+                                    </div>
+                                    <div class="slds-form-element slds-m-horizontal_small slds-m-top_x-small">
+                                        <label class="slds-form-element__label" style="font-weight:700">Notes</label>
+                                        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante,</p>    
+                                    </div>
+                                    <div class="slds-grid">
+                                        <div class="slds-size_1-of-1">
+                                            <lightning-layout class="slds-p-horizontal_small">
+                                                
+                                                <lightning-layout-item size="6" flexibility="auto">
+                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Date</label>
+                                                    <p>10/2/22</p>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            
+                                            <lightning-layout class="slds-m-top_x-small slds-p-horizontal_small">
+                                                <lightning-layout-item size="12" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Related To</label>
+                                                    <lightning-layout>
+                                                        <lightning-layout-item size="12">
+                                                            <lightning-pill label="Davis Bergson">
+                                                                <lightning-icon icon-name="standard:account" alternative-text="Account"></lightning-icon>
+                                                            </lightning-pill>
+                                                        </lightning-layout-item>
+                                                    </lightning-layout>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            
+                                        </div>
+                                    </div>        
+                                </div>
+                            </lightning-layout-item> -->
+                    </lightning-layout>
+                </div>
+                <lightning-button-icon icon-name="utility:left" variant="bare" onclick={prevslide}
+                    disabled={prevdisableButton} title="prev" alternative-text="View More" class="arrowBtn"
+                    style="position: absolute;"></lightning-button-icon>
+                <!-- <button  value="prev" class="prev slds-button slds-button_neutral">Prev</button> -->
+                <lightning-button-icon icon-name="utility:right" variant="bare" onclick={nextslide}
+                    disabled={getdisabled} title="next" alternative-text="View More" class="arrowBtn"
+                    style="position: absolute;right:0;"></lightning-button-icon>
+                <!-- <button  value="next" class="next slds-button slds-button_neutral" onclick={nextslide} disabled={getdisabled}>Next</button> -->
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+        <c-add-Notes-Popup></c-add-Notes-Popup>
+    </template>
+</template>

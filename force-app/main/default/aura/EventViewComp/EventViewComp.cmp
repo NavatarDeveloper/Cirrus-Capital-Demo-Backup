@@ -1,0 +1,66 @@
+<aura:component controller="EventAssociatinView_Ctrl" implements="force:appHostable" access="global" >
+    <aura:attribute name="isOpen" type="boolean" default="false"/>
+    <aura:attribute name="isTaskRelation" type="boolean" default="false"/>
+    <aura:attribute name="isRecurrence" type="boolean" default="false"/>
+    <aura:attribute name="lstWhatid" type="List" default=""/>
+    <aura:attribute name="lstWhoid" type="List" default=""/>
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="isRelatedAssciationBlank" type="boolean" default="false"/>
+    <aura:attribute name="pageLoad" type="boolean" default="false"/>
+    <aura:attribute name="isPhoneDevice" type="boolean" default="false"/>
+    
+    
+    <ltng:require scripts="{!$Resource.AALex + '/jquery/jquery-3.3.1.js'}" afterScriptsLoaded="{!c.doInit}"/>
+    <div class="slds-form slds-form_stacked" aura:id="column1" id="" role="list" style="{!if(!v.isPhoneDevice,'margin-top: -11px;','')}">
+        <div class="slds-grid slds-gutters_small full cols-1 forcePageBlockSectionRow">
+            <aura:if isTrue="{!!v.isPhoneDevice}">
+                <div class="customClass slds-col slds-grid slds-has-flexi-truncate  full forcePageBlockItem forcePageBlockItemView"
+                     role="listitem" >
+                    <div class="slds-form-element slds-form-element_readonly slds-grow slds-hint-parent override--slds-form-element"
+                         style="padding:0">
+                        <div class="test-id__field-label-container slds-form-element__label" >
+                            <span class="test-id__field-label">Related Associations</span></div>
+                        <div class="slds-form-element__control slds-grid itemBody">
+                            <span class="test-id__field-value slds-form-element__static slds-grow ">
+                                <aura:if isTrue="{!and(v.pageLoad,and(v.isRelatedAssciationBlank!=true,v.isRecurrence!=true))}">
+                                    <a href="javascript:void(0)" onclick="{!c.handleAssignMultiple}">Assign Multiple Associations</a>                      
+                                    <aura:set attribute="else">
+                                        <aura:iteration items="{!v.lstWhatid}" var="lst" indexVar="index">							
+                                            <a href="{!'/' +lst.key}" target="_parent">
+                                                {!lst.value}<aura:if isTrue="{!greaterthan(v.lstWhatid.length-1,index)}"><span>, </span></aura:if>
+                                            </a> 
+                                        </aura:iteration>                          
+                                        <div style="clear:both !important;"></div>
+                                    </aura:set>
+                                    
+                                </aura:if>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!v.isTaskRelation}" >
+                <div class="slds-col slds-grid slds-has-flexi-truncate  full forcePageBlockItem forcePageBlockItemView"
+                     role="listitem" style="{!if(!v.isPhoneDevice,'padding-left: 2.5rem;','')+ ' padding-right:0;'}">
+                    <div class="slds-form-element slds-form-element_readonly slds-grow slds-hint-parent override--slds-form-element"
+                        style="{!'min-height:45px;'+ if(v.isPhoneDevice,'border-bottom:0;','')}" >
+                        <div class="test-id__field-label-container slds-form-element__label">
+                            <span class="{!'test-id__field-label'+if(v.isPhoneDevice,' mobileFont ',' ')}">Related Contacts</span></div>
+                        <div class="slds-form-element__control slds-grid itemBody">
+                            <span class="test-id__field-value slds-form-element__static slds-grow">
+                                <div class="lstStyle" style="position:relative !important">
+                                    <aura:iteration items="{!v.lstWhoid}" var="lst" indexVar="index">
+                                        <a href="{!'/' +lst.key}" target="_parent">
+                                            {!lst.value}<aura:if isTrue="{!greaterthan(v.lstWhoid.length-1,index)}"><span >, </span></aura:if>
+                                        </a>
+                                    </aura:iteration>
+                                    <div style="clear:both !important;"></div>
+                                </div>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </aura:if>
+        </div>
+    </div> 
+</aura:component>

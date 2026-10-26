@@ -1,0 +1,15 @@
+<template>
+    <div class="main-container">
+        <lightning-layout>
+            <lightning-layout-item size="12" class="slds-m-bottom_medium">
+                <h2 class="slds-card__header-title"><span class="slds-text-heading_small slds-truncate"><a class="slds-card__header-link baseCard__header-title-container">Survey Information</a></span></h2>
+            </lightning-layout-item>
+        </lightning-layout>
+        <lightning-layout>       
+            <lightning-layout-item size="12">
+                <lightning-datatable key-field="id" data={sdgInformationData} columns={columns_sdgInformation} hide-checkbox-column="true" onrowaction={handleContactRow}>
+                </lightning-datatable>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+</template>

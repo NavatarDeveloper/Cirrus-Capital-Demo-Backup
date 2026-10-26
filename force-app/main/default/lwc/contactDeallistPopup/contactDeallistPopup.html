@@ -1,0 +1,27 @@
+<template>
+    <div class="slds-page-header slds-m-bottom_small">
+        <div class="slds-page-header__row">
+          <div class="slds-page-header__col-title">
+            <div class="slds-media" style="align-items: center;">
+              <div class="slds-media__figure">
+                <lightning-icon  icon-name="standard:groups"></lightning-icon>
+              </div>
+              <div class="slds-media__body">
+                <div class="slds-page-header__name">
+                  <div class="slds-page-header__name-title">
+                    <h1>
+                      <span class="slds-page-header__title slds-truncate" title="Deals With Danny Gross">{headerNameText}</span>
+                    </h1>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div id="deal" class="slds-m-bottom_x-small main-Container-contactdeallist">
+    <lightning-datatable key-field="id" data={data} class="tableHeader dealDataTable contact-deallist" columns={columns} 
+    hide-checkbox-column>
+    </lightning-datatable>
+    </div>
+</template>

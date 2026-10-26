@@ -1,0 +1,49 @@
+[
+	
+	{
+      "dynamicIcon":"utility:date_input",
+      "Details":"In this meeting, you'd be discussing with your legal team the potential legal implications and considerations of investing in Cerner Corporation. This would involve a thorough review of Cerner's legal standing, ongoing lawsuits, compliance with industry regulations, intellectual property rights, and the legal aspects of the deal structure.\n\nThe main goal of this meeting would be to ensure that the proposed investment doesn't expose your firm to unacceptable legal risks. Your contact for this meeting would be the head of the Legal department - typically the General Counsel or Chief Legal Officer. They would be responsible for overseeing this legal due diligence and advising you on any potential legal issues.",
+      "date":"01/05/2023",
+      "nameName":"Due Diligence and Legal Compliance Review for Potential Investment",
+      "Participants":"Lisa Lippe, Robert Lozano",
+      "Tags":""
+   },	
+   
+   {
+	   "dynamicIcon":"utility:date_input",
+	   "Details":"The main goal of this meeting would be to understand the potential financial return on this acquisition and to ensure it aligns with your firm's financial objectives. Your contact for this meeting would be the head of the Finance department - typically the Chief Financial Officer or the Director of Corporate Finance. They would be responsible for overseeing this financial analysis and advising you on the potential financial implications of the deal.",
+	   "date":"01/20/2023",
+	   "nameName":"Financial Analysis and Valuation",
+	   "Participants":"Robert Smith, Sarah Robertson, Tom lee, Lisa Chen ",
+	   "Tags":""
+	},
+	
+	{
+	   "dynamicIcon":"utility:date_input",
+	   "Details":"Implications of integrating Intuitive Surgical's IT systems with your own, if applicable. This includes an assessment of the technology and software used, data management systems, and how these can be harmonized with your existing IT infrastructure. Also, the team would assess the cybersecurity measures in place at Intuitive Surgical to understand any potential risks.\n\nYour main contact for this meeting would likely be the head of the IT department - possibly the Chief Information Officer or Director of Information Technology. They would oversee this IT due diligence process and guide you on how the integration process might look and what resources would be required.",
+	   "date":"12/05/2022",
+	   "nameName":"IT Systems Integration and Cybersecurity Assessment",
+	   "Participants":"Chris Powers",
+	   "Tags":""
+	},
+	
+	{
+	   "dynamicIcon":"utility:date_input",
+	   "Details":"Understanding the key talent, leadership team, compensation structures, and other employee-related aspects. HR would also review the cultural compatibility between your company and Illumina to foresee any potential integration challenges.\n\nThe key contact for this meeting would likely be the head of HR - usually the Chief Human Resources Officer or Director of Human Resources. They would be responsible for overseeing this HR due diligence process and advising on the potential HR implications of the investment.",
+	   "date":"08/26/2022",
+	   "nameName":"Talent Management and Culture Compatibility Assessment",
+	   "Participants":"Robert Smith, Laurn Murphy, Sarah Robertson ",
+	   "Tags":""
+	},
+	
+	{
+	   "dynamicIcon":"utility:date_input",
+	   "Details":"Discuss with the operations team the operational aspects of Moderna. This would involve a review of their manufacturing processes, supply chain management, quality control measures, and operational efficiency.\n\nYour key contact for this meeting would likely be the head of the Operations department - typically the Chief Operations Officer or Director of Operations. They would be responsible for overseeing the operational due diligence process and advising you on the potential operational implications of the investment.",
+	   "date":"01/05/2023",
+	   "nameName":"Operational Efficiency and Supply Chain Assessment",
+	   "Participants":"Chris Powers,Danny Gross",
+	   "Tags":""
+	}
+	
+	
+]

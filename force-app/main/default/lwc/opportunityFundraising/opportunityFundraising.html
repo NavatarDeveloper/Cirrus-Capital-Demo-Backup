@@ -1,0 +1,275 @@
+<template>
+    <div class="slds-p-around_medium lgc-bg">
+        <lightning-layout style="justify-content:space-between">
+            <lightning-layout-item>
+                <span class="slds-page-header__title"
+                title="Fundraising">Fundraising
+            </span>
+            </lightning-layout-item>
+            <lightning-layout-item>
+                <lightning-icon icon-name="utility:new" alternative-text="Create Fundraising" title="Create Fundraising" onclick={handleClick} size="x-small" class="cur_point addMinus"></lightning-icon>
+
+                <lightning-icon icon-name="utility:email" alternative-text="Send Email" title="Send Email" onclick={handleClickSendEmail} size="x-small" class="slds-p-left_medium cur_point addMinus"></lightning-icon>
+
+                <!-- <lightning-button variant="brand" label="Create Fundraising" title="Create Fundraising" onclick={handleClick}></lightning-button> -->
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+    <lightning-layout class="main-Container">
+        <lightning-layout-item siz="12" style="width:100%;">
+            <!-- <template for:each={fundraising} for:item="fdr" for:index="tabI"> -->
+                <table class="custom_table">
+                    <tbody>
+                        <tr>
+                            <th></th>
+                            <th>Fundraising</th>
+                            <th>Product</th>
+                            <th>Relationship Manager</th>
+                            <th>Person</th>
+                            <th>Primary Contact</th>
+                            <th>Consultant</th>
+                            <th>Stage</th>
+                            <th>Reason For Decline</th>
+                            <th>Target Amount Max($M)</th>
+                            <th>Info Request Received</th>
+                            <th>Onsite DD</th>
+                            <th>IC / Board Approval</th>
+                            <th>Legal Requirements</th>
+                            <th>Follow-up Date</th>
+                        </tr>
+                        <template for:each={fundraising} for:item="fdr" for:index="tabI">
+                            <tr key={fdr.id}>
+                                <td rowspan={fdr.rowSpan}>
+                                    <div class="d_flex">
+                                        <lightning-button label={toggleButtonLabel} title="Edit" icon-name={fdr.toggleIconName}
+                                        onclick={handleToggleClick} class="addMinusIcon" data-id={fdr.id}>
+                                    </lightning-button>
+                                    <lightning-button label={toggleButtonLabelView} title="Open and Collpase" icon-name={fdr.toggleIconNameView}
+                                        onclick={handleToggleClickView} class="addMinusIcon" data-id={fdr.id}>
+                                    </lightning-button>
+                                    </div>
+                                    
+                                </td>
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <span><a href="https://navatar48.lightning.force.com/lightning/r/navpeII__Fundraising__c/a0D3t000016j1R4EAI/view" title={fdr.fundraising}>{fdr.fundraising}</a></span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="text" value={fdr.fundraising}></lightning-input>
+                                    </template>                                    
+                                </td>
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <span><a href="#" title={fdr.product}>{fdr.product}</a></span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="text" value="ISCP 11"></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <span>{fdr.user}</span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-combobox
+                                            name="progress"
+                                            value={valueRel}
+                                            options={optionsRel}
+                                            onchange={handleChangeRel}></lightning-combobox>
+                                    </template>
+                                </td>
+                                <!-- lookup -->
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <span>{fdr.person}</span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                            role="none">
+                                            <input type="text" onclick={showDropDown} value="Chris Mason"
+                                                class="slds-input slds-combobox__input" data-id="combobox-id-1"
+                                                aria-autocomplete="list" aria-controls="listbox-id-1"
+                                                aria-expanded="false" aria-haspopup="listbox" role="combobox" />
+                                            <span
+                                                class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                                                <lightning-icon icon-name="utility:search" size="x-small"
+                                                    title="Warning">
+                                                </lightning-icon>
+                                            </span>
+                                        </div>
+                                    </template>
+                                </td>
+                                <!-- lookup -->
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <span><a href="#" title={fdr.primaryContact}>{fdr.primaryContact}</a></span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                            role="none">
+                                            <input type="text" onclick={showDropDown} value="Harvindar"
+                                                class="slds-input slds-combobox__input" data-id="combobox-id-1"
+                                                aria-autocomplete="list" aria-controls="listbox-id-1"
+                                                aria-expanded="false" aria-haspopup="listbox" role="combobox" />
+                                            <span
+                                                class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                                                <lightning-icon icon-name="utility:search" size="x-small"
+                                                    title="Warning">
+                                                </lightning-icon>
+                                            </span>
+                                        </div>
+                                    </template>    
+                                </td>
+                                <!-- lookup -->
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <span><a href="#" title={fdr.consultant}>{fdr.consultant}</a></span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                            role="none">
+                                            <input type="text" onclick={showDropDown} value="KPMG"
+                                                class="slds-input slds-combobox__input" data-id="combobox-id-1"
+                                                aria-autocomplete="list" aria-controls="listbox-id-1"
+                                                aria-expanded="false" aria-haspopup="listbox" role="combobox" />
+                                            <span
+                                                class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                                                <lightning-icon icon-name="utility:search" size="x-small"
+                                                    title="Warning">
+                                                </lightning-icon>
+                                            </span>
+                                        </div>
+                                    </template>    
+                                </td>
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <span>{fdr.stage}</span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-combobox
+                                        name="progresstage"
+                                        value={valueStage}
+                                        options={optionstage}
+                                        onchange={handleChangeStage}></lightning-combobox>
+                                    </template>    
+                                </td>
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <!-- <span>Legal Close</span> -->
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-combobox
+                                        name="progresstages"
+                                        value={valueStage}
+                                        options={optionstage}
+                                        onchange={handleChangeStage}></lightning-combobox>
+                                    </template>    
+                                </td>
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <span>{fdr.targetAmt}</span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="number" value="55"></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <lightning-icon icon-name={fdr.reasonForDecline} alternative-text={iconTitle} size="x-small" title={fdr.iconTitle}></lightning-icon>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="checkbox" variant="label-hidden" label="Basic option" name="input1"></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <lightning-icon icon-name={fdr.onsiteDD} alternative-text={iconTitle} size="x-small" title={fdr.iconTitle}></lightning-icon>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="checkbox" variant="label-hidden" label="Basic option" name="input1"></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <lightning-icon icon-name={fdr.icBoardApproval} alternative-text={iconTitle} size="x-small" title={fdr.iconTitle}></lightning-icon>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="checkbox" variant="label-hidden" label="Basic option" name="input1"></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <lightning-icon icon-name={fdr.legalRequirements} alternative-text={iconTitle} size="x-small" title={fdr.iconTitle}></lightning-icon>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="checkbox" variant="label-hidden" label="Basic option" name="input1"></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                                <td>
+                                    <template if:true={fdr.readOnly}>
+                                        <span>{fdr.date}</span>
+                                    </template>
+                                    <template if:true={fdr.editOnly}>
+                                        <lightning-input type="date" name="input2" value="05-01-23"></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                            </tr>
+
+                            <template if:true={fdr.istoggleVisible} >
+                                <tr class="lgc-id_content-toggle" data-id={fdr.id} key={fdr.id}>
+                                    <td colspan="13" class="bod_top_null">
+                                        <lightning-layout>
+                                            <lightning-layout-item size="4" style="padding: 0px 10px 0px 0px;">
+                                                <lightning-textarea name="input2" variant="label-hidden" label="Textarea field with a predefined value" value="Summary Notes"></lightning-textarea>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="4" style="padding:0px 0px;">
+                                                <lightning-textarea name="input2" variant="label-hidden" label="Textarea field with a predefined value" value="Detailed Notes"></lightning-textarea>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="4" style="padding: 0px 0px 0px 10px;">
+                                                <lightning-textarea name="input2" variant="label-hidden" label="Textarea field with a predefined value" value="Next Step"></lightning-textarea>
+                                            </lightning-layout-item>
+                                        </lightning-layout>
+                                    </td>
+                                </tr>
+                            </template>
+                            <template if:true={fdr.istoggleVisibleView} >
+                                <tr class="lgc-id_content-toggle" data-id={fdr.id} key={fdr.id}>
+                                    <td colspan="13" class="bod_top_null">
+                                        <lightning-layout>
+                                            <lightning-layout-item size="4" style="padding: 0px 10px 0px 0px;">
+                                                <!-- <lightning-textarea name="input2" variant="label-hidden" label="Textarea field with a predefined value" value="Summary Notes"></lightning-textarea> -->
+                                                <span>simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="4" style="padding:0px 0px;">
+                                                <span>simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic</span>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="4" style="padding: 0px 0px 0px 10px;">
+                                                <span>simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic</span>
+                                            </lightning-layout-item>
+                                        </lightning-layout>
+                                    </td>
+                                </tr>
+                            </template>
+                        </template>
+                    </tbody>
+                </table>
+           <!-- </template> -->
+        </lightning-layout-item>
+    </lightning-layout>
+    <div class="slds-p-around_medium lgc-bg">
+        <lightning-layout style="justify-content:end">
+            <lightning-layout-item>
+                <lightning-button variant="neutral" label="Cancel" title="Cancel" onclick={handleClick}></lightning-button>
+                <lightning-button variant="brand" label="Save" title="Save" class="slds-m-left_x-small" onclick={handleClick}></lightning-button>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+    <c-email-Lwc></c-email-Lwc>
+</template>

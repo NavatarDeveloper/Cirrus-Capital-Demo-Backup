@@ -1,0 +1,9 @@
+<aura:component access="global">
+    <lightning:overlayLibrary aura:id="overlayLib1"/>
+    <aura:html tag="style">        
+        .slds-p-around--medium {
+        padding: 0rem !important;
+        }
+    </aura:html>
+    <c:clipSavePopup onclosemodal = "{!c.handleModalClose}"></c:clipSavePopup>
+</aura:component>

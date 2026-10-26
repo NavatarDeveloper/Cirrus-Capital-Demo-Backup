@@ -1,0 +1,9 @@
+<aura:event type="APPLICATION" description="Event template" >
+    <aura:attribute name="category" type="String" /> 
+    <aura:attribute name="opType" type="String" /> 
+    <aura:attribute name="ownerFilter" type="String" />    
+    <aura:attribute name="dateRangeFilter" type="String" />    
+    <aura:attribute name="typeFilterList" type="List" />   
+    <aura:attribute name="typesToFilter" type="List" />
+    <aura:attribute name="selectedStatus" type="String" />
+</aura:event>

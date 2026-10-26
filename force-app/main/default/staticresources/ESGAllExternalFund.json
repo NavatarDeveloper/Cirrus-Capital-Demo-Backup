@@ -1,0 +1,110 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "FundNameType":"Warburg Global Ventures VII",
+      "FundNameUrl":"www.google.com",
+      "GeneralPartnerUrl":"www.google.com",
+      "GeneralPartnerType":"Warburg Pincus",
+      "status":"Evaluating",
+      "vintageYear":"2023",
+      "description":"Warburg's seventh venture fund focuses on technology and media startups across multiple geographies, with a primary focus on North America and Asia.",
+	  "datereceived":"03/30/2023",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "FundNameType":"Apax Global Ventures V",
+      "FundNameUrl":"www.google.com",
+      "GeneralPartnerUrl":"www.google.com",
+      "GeneralPartnerType":"Apax Partners",
+      "status":"Evaluating",
+      "vintageYear":"2023",
+      "description":"Apax's fifth global venture fund primarily targets consumer and tech startups in Europe and LATAM.",
+	  "datereceived":"03/30/2023",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "FundNameType":"Horizon Global Ventures I",
+      "FundNameUrl":"www.google.com",
+      "GeneralPartnerUrl":"www.google.com",
+      "GeneralPartnerType":"Horizon Equity Group",
+      "status":"Evaluating",
+      "vintageYear":"2023",
+      "description":"Horizon's first venture fund with a focus on media, telecom, and tech sectors in North America and Oceania.",
+	  "datereceived":"01/04/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "FundNameType":"Atlantic Global Ventures IV",
+      "FundNameUrl":"www.google.com",
+      "GeneralPartnerUrl":"www.google.com",
+      "GeneralPartnerType":"Atlantic Capital Partners",
+      "status":"Evaluating",
+      "vintageYear":"2023",
+      "description":"Atlantic's fourth venture fund targeting emerging technology and media companies primarily in Europe and North America.",
+	  "datereceived":"03/30/2023",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "FundNameType":"Regal Global Ventures II",
+      "FundNameUrl":"www.google.com",
+      "GeneralPartnerUrl":"www.google.com",
+      "GeneralPartnerType":"Regal Equity Partners",
+      "status":"Evaluating",
+      "vintageYear":"2023",
+      "description":"Second venture fund by Regal with a focus on consumer retail and technology sectors in Europe and Africa.",
+	  "datereceived":"03/30/2023",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "FundNameType":"OmniCap Buyout Fund IV",
+      "FundNameUrl":"www.google.com",
+      "GeneralPartnerUrl":"www.google.com",
+      "GeneralPartnerType":"OmniCap Group",
+      "status":"Evaluating",
+      "vintageYear":"2023",
+      "description":"Fourth buyout fund by OmniCap targeting consumer and industrial sectors in Asia excluding Japan and LATAM.",
+	  "datereceived":"01/04/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "FundNameType":"RiverEdge Real Assets III",
+      "FundNameUrl":"www.google.com",
+      "GeneralPartnerUrl":"www.google.com",
+      "GeneralPartnerType":"RiverEdge Partners",
+      "status":"Evaluating",
+      "vintageYear":"2023",
+      "description":"Third real estate fund by RiverEdge concentrating on Asian excluding Japan and Middle Eastern real estate markets.",
+	  "datereceived":"03/30/2023",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "FundNameType":"Meridian Equity Partners Fund V",
+      "FundNameUrl":"www.google.com",
+      "GeneralPartnerUrl":"www.google.com",
+      "GeneralPartnerType":"Meridian Equity Partners",
+      "status":"Evaluating",
+      "vintageYear":"2023",
+      "description":"Fifth fund from Meridian focusing on technology startups in Asia excluding Japan.",
+	  "datereceived":"01/04/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "FundNameType":"CrownBridge Equity Fund VII",
+      "FundNameUrl":"www.google.com",
+      "GeneralPartnerUrl":"www.google.com",
+      "GeneralPartnerType":"CrownBridge Capital",
+      "status":"Evaluating",
+      "vintageYear":"2023",
+      "description":"CrownBridge's seventh equity fund investing in consumer retail and financial services sectors across North America and Europe.",
+	  "datereceived":"03/30/2023",
+      "lognote":"Log Notes"
+   }
+]

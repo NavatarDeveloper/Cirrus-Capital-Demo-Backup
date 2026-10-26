@@ -1,0 +1,8 @@
+.cls_viewAllPopupScreen{
+    right: -10px;
+    top: 34px;
+    width: 170px;
+}
+.cur_point {
+    cursor: pointer;
+}

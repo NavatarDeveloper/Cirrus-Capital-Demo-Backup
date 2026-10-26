@@ -1,0 +1,34 @@
+[
+	{
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Vornado Realty Trust",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Michelle Chandler",
+	  "interactionNotesType":"Michael met with Jonathan, EVP at Vornado. The meeting was scheduled to go over the overall relationship that we have with Vornado. We are currently investing in one of their properties but need better insights into their overall footprint and plans.",
+	  "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Related Companies",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Leonardo Meza",
+	  "interactionNotesType":"Conference call with Jimena. It was part of the periodic catchup I do with all my key relationships. She mentioned that Related is looking to expand in Europe. I mentioned our history and deep connections especially in Germany and France and offered to connect her with our team there.",
+	  "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Blackstone Group",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Richard Fisher",
+	  "interactionNotesType":"Call with Stephan. He is relatively new at Blackstone so I spent the bulk of the time giving him a background about our company, our services, investment strategy etc. Stephan has been in the real estate industry for over two decades and his role is to work with partners like us to create joint ventures",
+	  "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Brookfield Property Partners",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Leonardo Meza",
+	  "interactionNotesType":"Met with Andrew and George at their offices in WTC. Brookfield has been on an aggressive buying strategy especially in the metros. Apart from the New York City investments, they are actively looking at properties in London and Tokyo. They want to specialize in urban centers and build internal expertise unique to challenges that properties in developed cities face",
+	  "lognote":"Log Notes"
+   }
+]

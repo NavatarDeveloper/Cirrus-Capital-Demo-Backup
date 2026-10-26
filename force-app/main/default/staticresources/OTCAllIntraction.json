@@ -1,0 +1,35 @@
+[
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Met with Chris from Brillio. He is a tech entrepreneur and an industry veteran. He founded Brillio in 2005 and has been its CEO for the past 5 years. A good candidate for our OTC conference and someone we need to be in periodic communication with.",
+      "date":"09/15/2023",
+      "nameName":"Introduction: Jason <> Chris",
+      "Participants":"",
+      "Tags":""
+   },
+   {
+      "dynamicIcon":"utility:call",
+      "Details":"Catch up call with Steve. Steve mentioned that they are looking for international expansion next year. I told him about the Emerging Markets Conference that we had sponsored. I also told him to contact me once their plans are firmed up so I could provided the appropriate introductions",
+      "date":"08/01/2023",
+      "nameName":"Follow Up Discussion with Steve",
+      "Participants":"",
+      "Tags":""
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Met with John and Raj at the Emerging Markets conference. They mentioned that the overall outlook is bullish. Several managers like Vista, Catalyst and One Equity are likely to launch new funds later this year focused on emerging markets.",
+      "date":"06/24/2023",
+      "nameName":"Emerging Markets Conference",
+      "Participants":"",
+      "Tags":""
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Had a call with Margaret as a follow up to our earlier conversation. Erin had introduced the two of us earlier this year. She was looking for advice and opinion on AI – they are considering whether to invest in AI technology (most likely through an acquisition)",
+      "date":"06/01/2023",
+      "nameName":"Margaret <> Jason Catch-Up",
+      "Participants":"",
+      "Tags":""
+   }
+   
+]

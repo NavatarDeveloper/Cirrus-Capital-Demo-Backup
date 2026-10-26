@@ -1,0 +1,57 @@
+[
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "JP Morgan",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "JP Morgan is a strategic partner in healthcare investment, providing insights on biotech financing options.",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Barclays",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "2",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Barclays has a strong track record in biotech M&A, offering valuable guidance on cross-border acquisitions.",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Credit Suisse",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Credit Suisse specializes in healthcare funding solutions, supporting Purespringâ€™s strategic investment goals.",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Citi",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Richard Fisher",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "2",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Citi offers deep expertise in life sciences transactions, enabling well-structured financing for acquisitions.",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Lazard",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Lazard provides unique insights into the competitive landscape, aiding in strategic positioning for growth.",
+  "lognote": "Log Notes"
+ }
+]

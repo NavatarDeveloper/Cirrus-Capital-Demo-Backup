@@ -1,0 +1,38 @@
+[
+   {
+      "entityType":"Owner Resource Group",
+      "entityTypeUrl":"www.google.com",
+      "tier":"5",
+      "tierUrl":"www.google.com"
+   },
+   {
+      "entityType":"Marrone Bio Innovations",
+      "entityTypeUrl":"www.google.com",
+      "tier":"4",
+      "tierUrl":"www.google.com"
+   },
+   {
+      "entityType":"Hallcon",
+      "entityTypeUrl":"www.google.com",
+      "tier":"1",
+      "tierUrl":"www.google.com"
+   },
+   {
+      "entityType":"Greenbacker Group",
+      "entityTypeUrl":"www.google.com",
+      "tier":"4",
+      "tierUrl":"www.google.com"
+   },
+   {
+      "entityType":"Bill Gosling Outsourcing",
+      "entityTypeUrl":"www.google.com",
+      "tier":"3",
+      "tierUrl":"www.google.com"
+   },
+   {
+      "entityType":"Motive Capital",
+      "entityTypeUrl":"www.google.com",
+      "tier":"2",
+      "tierUrl":"www.google.com"
+   }
+]

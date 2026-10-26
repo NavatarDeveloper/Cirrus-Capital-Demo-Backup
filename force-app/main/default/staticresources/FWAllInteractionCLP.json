@@ -1,0 +1,83 @@
+[
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Today we met with John Doe, Senior Partner at Blackstone, to discuss investment opportunities in the Blackstone Energy Partners fund. John presented the funds strategy focusing on renewable energy assets, which has shown consistent growth over the past 5 years. The fund's commitment to sustainability and responsible investing has attracted a substantial number of institutional investors. John also reviewed the performance metrics that outpaced traditional energy investments, demonstrating the fund's strong risk-adjusted returns.\n\nIn the second part of the presentation, John outlined future plans for expanding the fund's portfolio into emerging markets. He emphasized the importance of innovation in the energy sector and how Blackstone is positioning itself to take advantage of new technologies to drive growth. The discussion concluded with a Q&A session where John addressed investors' questions about the fund's long-term sustainability and impact strategy.",
+      "date":"01/30/2023",
+      "nameName":"Blackstone Energy Partners Meeting",
+      "Participants":"Alice Williams",
+      "Tags":"Blackstone Blackstone, Energy, Doe"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Jane Smith from Apollo Global provided an insightful presentation on the new Apollo Tech Fund. She highlighted the fund's recent investments in AI and machine learning startups, which align with the fund's vision to support disruptive technologies. Jane presented case studies of successful portfolio companies that have already achieved significant milestones. The fund's proactive management team and their ability to identify high-growth potential companies were emphasized as key drivers of their success.\n\nDuring the second half of the meeting, Jane detailed the strategic partnerships that Apollo has fostered within the tech industry. These collaborations have not only provided financial returns but also positioned the fund as a thought leader in the tech investment community. She concluded the session with future outlooks, noting the fund's commitment to diversity and inclusion within its investment strategy.",
+      "date":"01/30/2023",
+      "nameName":"Apollo Global Tech Fund Insights",
+      "Participants":"James Thompson",
+      "Tags":"Apollo, Technology, Smith"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Senior Partner Michael Johnson at KKR led today's discussion about the KKR Real Estate Equity fund. He reviewed the fundâ€™s strong performance in urban development projects and its future focus on sustainable building. Michael provided a detailed analysis of the market trends that have influenced the fund's strategy, including the shift towards mixed-use properties. The fund's adaptability in the face of economic changes was presented as a key element of its resilience and success.\n\nMichael also took the time to explain the fund's approach to risk management, particularly in the volatile real estate market. He shared success stories of properties that have seen significant value appreciation under KKR's stewardship. The meeting wrapped up with a discussion on the fund's upcoming projects and their potential to contribute to the fund's portfolio diversification and investor returns.",
+      "date":"03/30/2023",
+      "nameName":"KKR Real Estate Portfolio Update",
+      "Participants":"Benjamin Clarke",
+      "Tags":"KKR, Real Estate, Johnson"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Investor Relations lead, Emily Clark at Carlyle Group outlined the potential of the Carlyle Aviation Partners fund. She detailed the fund's approach to investing in commercial aviation and its resilience during market fluctuations. Emily provided a historical perspective on the aviation industry's growth patterns and how the fund has capitalized on these trends. She also discussed the recent challenges faced by the sector and the strategic decisions that have enabled the fund to maintain stable performance.\n\nLooking forward, Emily presented the fund's investment thesis, which focuses on the anticipated rebound in global travel and the modernization of fleets. The fund's expertise in aviation finance was highlighted as a competitive edge, allowing it to identify and secure attractive opportunities. The meeting concluded with a forward-looking statement on the aviation sector's long-term prospects and the fund's role in shaping the future of air travel.",
+      "date":"03/30/2023",
+      "nameName":"Carlyle Group Aviation Fund Outlook",
+      "Participants":"Rachel Gray",
+      "Tags":"Carlyle, Aviation, Clark"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Discussed the promising growth sectors in Latin America and potential funds focusing on the region.",
+      "date":"01/05/2023",
+      "nameName":"Growth Potential in LATAM",
+      "Participants":"Michael Stevens",
+      "Tags":"Bain Capital"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"An update on the major players and trends in the infrastructure fund sector.",
+      "date":"01/04/2023",
+      "nameName":"Infrastructure Fund Landscape",
+      "Participants":"Sophia Martin",
+      "Tags":"Brookfield Asset Management"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Shedding light on emerging real estate investment areas and new fund launches.",
+      "date":"07/22/2022",
+      "nameName":"Upcoming Real Estate Opportunities",
+      "Participants":"Sophia Martin",
+      "Tags":"Tishman Speyer"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Understanding the major shifts and funds targeting the Asian market post-pandemic.",
+      "date":"06/03/2022",
+      "nameName":"Asian Market Dynamics",
+      "Participants":"Olivia Lee",
+      "Tags":"GreenRock Investments"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Insights on the secondariness market and potential collaboration areas.",
+      "date":"01/25/2022",
+      "nameName":"Deep Dive into Secondariness",
+      "Participants":"Jake Foster",
+      "Tags":"Horizon Equity Group"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"A comprehensive discussion on trends, challenges, and opportunities in the North American market.",
+      "date":"12/12/2021",
+      "nameName":"North American Market Overview",
+      "Participants":"Natalie Parker",
+      "Tags":"Apax Partners"
+   }
+   
+]

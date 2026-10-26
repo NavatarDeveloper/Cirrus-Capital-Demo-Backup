@@ -1,0 +1,45 @@
+[
+    {
+        "dynamicIcon": "utility:date_input",
+        "Details": "Met with Margot and Harry to discuss the portfolio of opportunities. Allianz is looking to diversify their risk portfolio. We mentioned that the credit market may be a good option. And since they don’t want to take excessive risk, some of the AAA products like BCRED and VSTQ might be worth looking into",
+        "date": "07/05/2024",
+        "nameName": "Discuss investment opportunities",
+        "subject": "www.google.com",
+        "Participants": "Margot Wirth, Harry Keiley",
+        "Tags": "Allianz, BRCRED AAA CLO, VSTQ AAA CLO, Renewables Energy, Top AAA Credit Products",
+        "peopleuser": "click here to view all people"
+    },
+	
+	{
+        "dynamicIcon": "utility:call",
+        "Details": "Spoke with Suzie as part of our quarterly catchup. She mentioned that there has been an uptick in the energy sector, especially renewables. There is a surge of good AAA products expected in the market later this year. She said she will be sending me information about BRCRED and that I should seriously consider it",
+        "date": "06/25/2024",
+        "nameName": "Catch up Call",
+        "subject": "www.google.com",
+        "Participants": "Suzie Patterson",
+        "Tags": "Barclays, BCRED AAA CLO, Renewables Energy",
+        "peopleuser": "click here to view all people"
+    },
+	
+	{
+        "dynamicIcon": "utility:email",
+        "Details": "From: Suzie Patterson To: Eric Davidson Subject: Opportunity in Renewables Body: Hi Eric, Attached are 3 products that you will find interesting. I’ll talk about BRCRED with you tomorrow but in the meantime you should also look at JPCRED and ASPN – I feel both are very good options for their pricing and also offers investors an option to diversify into higher risk credit options",
+        "date": "06/04/2024",
+        "nameName": "Opportunity in Renewables",
+        "subject": "www.google.com",
+        "Participants": "Suzie Patterson",
+        "Tags": "Barclays, BCRED AAA CLO, ASPN Equity CLO, IGPX BBB CLO, Renewables Energy",
+        "peopleuser": "click here to view all people"
+    },
+	
+	{
+        "dynamicIcon": "utility:date_input",
+        "Details": "Met with Tim, Scott and Amy to go over their questions regarding investing in BRCRED. Calstrs was considering this along with their investment in Cirrus Fund IV. They have a new compliance requirement for which they need additional information. That is the only hold up since the investment has been approved by the IC",
+        "date": "05/05/2024",
+        "nameName": "Investment Decision",
+        "subject": "www.google.com",
+        "Participants": "Tim Singer, Scott Barton, Amy Dixon",
+        "Tags": "Calstrs, BRCRED AAA CLO, Cirrus IR Fund IV",
+        "peopleuser": "click here to view all people"
+    }
+]

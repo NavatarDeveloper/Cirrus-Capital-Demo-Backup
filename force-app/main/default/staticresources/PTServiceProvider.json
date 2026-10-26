@@ -1,0 +1,122 @@
+[
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Covington & Burling",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Robert Lozano",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": 1,
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Purespring is leveraging Covington & Burling's knowledge to address critical due diligence factors in potential deals.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Latham & Watkins",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Christine Wilkinson",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": 2,
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Purespring is leveraging Latham & Watkins's knowledge to address critical due diligence factors in potential deals.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Hogan Lovells",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": 1,
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Purespring consulted with Hogan Lovells to ensure regulatory compliance for our acquisitions, a key aspect as we grow.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "PwC (PricewaterhouseCoopers)",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Richard Fisher",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": 2,
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "The insights provided by PwC (PricewaterhouseCoopers) are helping us streamline the complex requirements involved in cross-border biotech transactions.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Deloitte",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Mark Stanley",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": 1,
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Purespring consulted with Deloitte to ensure regulatory compliance for our acquisitions, a key aspect as we grow.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "IQVIA",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Michelle Chandler",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": 2,
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "The insights provided by IQVIA are helping us streamline the complex requirements involved in cross-border biotech transactions.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "McKinsey & Company",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Robert Lozano",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": 1,
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Purespring consulted with McKinsey & Company to ensure regulatory compliance for our acquisitions, a key aspect as we grow.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Bain & Company",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Christine Wilkinson",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": 2,
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Purespring consulted with Bain & Company to ensure regulatory compliance for our acquisitions, a key aspect as we grow.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Navigant",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": 1,
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Purespring consulted with Navigant to ensure regulatory compliance for our acquisitions, a key aspect as we grow.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "LEK Consulting",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Richard Fisher",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": 2,
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "With expertise from LEK Consulting, Purespring is setting up tax structures that align with our strategic goals.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ }
+]

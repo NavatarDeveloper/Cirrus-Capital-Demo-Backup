@@ -1,0 +1,18 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <lightning:overlayLibrary aura:id="overlayLib"/>
+    
+    <aura:html tag="style">        
+        .slds-p-around--medium {
+        padding: 0rem !important;
+        }
+        .slds-modal__container{
+            width:30rem !important;
+        }
+    </aura:html>
+    
+    <!--c:updateLWCComponent onclosemodal = "{!c.handleModalClose}">
+    </c:updateLWCComponent-->
+    
+    <c:dealQuickCreate onclosemodal = "{!c.handleModalClose}"></c:dealQuickCreate>
+    
+</aura:component>

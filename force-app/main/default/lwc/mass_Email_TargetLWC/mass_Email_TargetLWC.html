@@ -1,0 +1,191 @@
+<template>
+    <!--Added by Lakshya on 2021-12-21 to resolve 00030364-->
+    <!--MOBILE NOTIFICATION : START-->
+    <c-notification-dialog title='Error'
+                           message='This functionality is not accessible through Mobile App, please use Desktop App to access it.'
+                           confirm-label='OK'
+                           visible={isMobile}
+                           name="confirmModal"
+                           rec-id={recordId}>
+    </c-notification-dialog>
+    <!--MOBILE NOTIFICATION : END-->
+    
+    <div class="slds-box slds-theme_shade cls_box_boxShadow">
+      <lightning-layout>
+          <lightning-layout-item>
+              <lightning-icon icon-name="standard:email"
+                              alternative-text="Email"                
+                              size="medium"
+                              class="slds-var-m-right_small"
+              >
+              </lightning-icon>
+          </lightning-layout-item>
+          <lightning-layout-item class="cls_postionFrmTop">
+              <p class="slds-text-body_small">
+                <!--<b>Email</b>-->
+                Email
+              </p>
+              <p class="cls_mainHeadingSize cls_fontWeight">
+                Email Contacts
+              </p>
+          </lightning-layout-item>
+        </lightning-layout>
+    </div>
+    <!-- removing the spinner-->
+    <!--template if:true={isLoading}>
+      <lightning-spinner alternative-text="Loading...">
+      </lightning-spinner>
+    </template-->
+  
+    <div class="slds-box slds-theme_default slds-var-m-top_small">
+      <!--<template if:true={showEmailError}>
+        <p style="font-size: 1rem;color: #c23934;">{emailError}</p>
+       </template>-->
+      <div class="slds-clearfix">
+        <p class="slds-float_left slds-var-p-top_small slds-var-p-left_medium slds-text-heading_small cls_stepLeftPositon">
+          Step {currentpagemsg}
+        </p>
+        <lightning-button variant="brand" 
+                          label={nextbuttonTitle} 
+                          title={nextbuttonTitle} 
+                          onclick={nextSetup}
+                          disabled={disableNextbutton}
+                          class="slds-float_right slds-var-p-right_medium"
+        >
+        </lightning-button>
+        <template if:true={enablePrevious}>
+          <lightning-button label="Previous" 
+                          title="Previous" 
+                          onclick={previousSetup} 
+                          class="slds-float_right slds-var-p-right_medium"
+        >
+        </lightning-button>
+        </template>
+        <lightning-button label="Cancel" 
+                          title="Cancel"
+                          onclick={handlenavigatetoCancel} 
+                          class="slds-float_right slds-var-m-right_small"
+          >
+        </lightning-button>
+      </div>
+      <div data-id="filterpg" class="slds-p-horizontal_medium slds-m-top_medium cls_containerShadow cls_borderRadius">
+      <!--<template if:true={isfilterPage}>-->
+        <div class="mainAccordion slds-theme_default slds-p-vertical_small">
+          <div onclick={handleSectionToggle}>
+            <!--Code commented by raju 22-06-2021-->
+            <!--<lightning-card class="slds-card slds-card_boundary forceRelatedListCardDesktop" title="Filter Targets" icon-name={headerIconName}>
+            </lightning-card>-->
+            <!--<lightning-card class="slds-card slds-card_boundary forceRelatedListCardDesktop">
+              <header slot="title" class="cls_fontNormal">
+                <lightning-icon icon-name={headerIconName} size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                Filter Targets
+            </header>
+          </lightning-card>-->
+          <!--Start Accordion-->
+          <div class="cls_myCart"> 
+            <lightning-icon icon-name={headerIconName} onclick={shadowShow} size="x-small" class="slds-m-right_x-small slds-float_left cls_pos"></lightning-icon>
+            <button class="slds-button test-id__section-header-button slds-section__title-action slds-float_left" data-id="cls_btn">Filter Contacts</button>            
+          </div>
+        <!--End Accordion-->
+          </div>
+            <template if:true={filterdiv}>
+              <div data-id="filterdiv" class="slds-box slds-m-top_x-large cls_bordrNone">
+                <c-filter-component-l-w-c obj-api-names-list={objApiNamesList}
+                                          enable-add-row=true
+                                          enable-add-filter-logic=true
+                                          mandate-filter=true
+                >
+                </c-filter-component-l-w-c>    
+                
+                <div class="slds-align_absolute-center">
+                  <lightning-button label="Clear" title="Clear" onclick={handleClearFilter} class="slds-var-m-right_small"></lightning-button>
+                  <lightning-button variant="brand" label="Apply" title="Apply" onclick={handleApplyFilter}></lightning-button>
+                </div>
+              </div>
+            </template>
+  
+    </div>
+  
+      <div class="mainAccordion slds-theme_default slds-box slds-m-top_medium cls_leftRight_p">
+        <!--<div>
+          <lightning-card class="slds-card slds-card_boundary forceRelatedListCardDesktop">
+            <header slot="title" class="cls_fontNormal cls_textPos">            
+              Targets
+            </header>
+            <span slot="actions">
+              <c-wrenchlwc object-list={objApiNamesList} page-name="MEF"
+          fixed-selected-fields-api-name={fixedSelectedFieldsApiName} default-field-list={defaultDataString} 
+          onprogressvaluechange={refreshtable}></c-wrenchlwc>
+            </span>
+          </lightning-card>
+        </div>-->
+        <!--Replaced above code with below code by Lakshya on 2021-12-22 to resolve 00030344-->
+        <!--CHANGES : START-->
+        <div class="slds-box slds-theme_shade slds-grid">
+          <span class="slds-size_11-of-12">
+              <p class="slds-text-heading_small slds-var-p-vertical_xxx-small">
+                Contacts
+              </p>
+          </span>
+          <!-- <span class="slds-size_1-of-12 slds-var-m-top_x-small cls_wrenchPos">
+            <c-wrenchlwc object-list={objApiNamesList}
+                         page-name="MEF"
+                         fixed-selected-fields-api-name={fixedSelectedFieldsApiName}
+                         default-field-list={defaultDataString} 
+                         onprogressvaluechange={refreshtable}>
+              </c-wrenchlwc>
+          </span> -->
+        </div>
+        <!--CHANGES : END-->
+        <!--<div class="slds-size_11-of-12"><p class="slds-text-heading_medium slds-var-p-top_x-small">Targets</p></div>
+        <div class="slds-size_1-of-12" style="text-align: right;"><c-wrenchlwc object-list={objApiNamesList} page-name="MEF"
+          fixed-selected-fields-api-name={fixedSelectedFieldsApiName} default-field-list={defaultDataString} onprogressvaluechange={refreshtable}></c-wrenchlwc></div>-->
+      <c-mass-email-target-table defaultfieldlist={defaultDataString} record-id={recordId} oncontactselect={handlecontactselect} onpopupclose={handlenavigatetoCancel}></c-mass-email-target-table>
+    </div> 
+    <!--</template>-->
+    </div>
+    <!--<div data-id="tempPage">-->
+    <template if:true={istemplatePage}>
+      <c-emailtemplateselectorlwc selectedval={tempIds} emailpreviewdata={emailPreviewRecipient} ontemplateselect={handletemplateselect}>
+      </c-emailtemplateselectorlwc>
+    </template>
+  <!--</div>-->
+  <!--<div data-id="revPage">-->
+    <template if:true={isreviewPage}>
+      <div class="mainAccordion slds-theme_default slds-box slds-m-top_medium cls_leftRight_pNew cls_containerShadow">
+      <span id="counter">You currently have {selectedrows.length} recipient(s) selected to receive this email.</span>
+                                  
+       <!--<h3 class="slds-section-title--divider" style="background:rgb(243, 242, 242); text-transform: capitalize; font-family:Salesforce Sans , Arial, sans-serif;margin: 0.5rem 0rem;">Processing Options</h3>-->
+       <h3 class="slds-section-title--divider slds-text-heading_small cls_headingStyle">Processing Options</h3>
+      <lightning-input type="checkbox" label="BCC me on one message" variant="label-inline" name="BCC" onchange={handleFormInputChange}></lightning-input>
+      <lightning-input type="checkbox" label="Use my signature" variant="label-inline" name="Signature" onchange={handleFormInputChange}></lightning-input>
+      <lightning-input type="checkbox" variant="label-inline" label="Store an activity for each message" checked={storeAsAnActivity} name="StoreAct" onchange={handleFormInputChange}></lightning-input>
+    </div>
+    </template>
+  <!--</div>-->
+      <div class="slds-clearfix slds-m-top_medium">
+        <lightning-button variant="brand" 
+                          label={nextbuttonTitle} 
+                          title={nextbuttonTitle} 
+                          onclick={nextSetup}
+                          disabled={disableNextbutton}
+                          class="slds-float_right slds-var-p-right_medium"
+        >
+        </lightning-button>
+        <template if:true={enablePrevious}>
+          <lightning-button label="Previous" 
+                          title="Previous" 
+                          onclick={previousSetup} 
+                          class="slds-float_right slds-var-p-right_medium"
+        >
+        </lightning-button>
+        </template>
+        <lightning-button label="Cancel" 
+                          title="Cancel" 
+                          onclick={handlenavigatetoCancel} 
+                          class="slds-float_right slds-var-m-right_small"
+        >
+        </lightning-button>
+      </div>
+    </div>
+  </template>

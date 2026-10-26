@@ -1,0 +1,449 @@
+<!--
+    ** Project: 		ActivityAssociation Version 2.0
+    ** Created Date:	30-April-2018
+    ** Module: 			Custom Multiple Lookup
+    ** Controller: 		CustomLookUpCtrl
+    ** Description:		To create custom multi select lookup
+    ** Developer: 		Rohit Bisht
+    ** Last Modified: 	Rohit Bisht (18-May-2018)
+-->
+<aura:component controller="CustomLookUpCtrl" access="global">
+
+    <!--attribute for seacrhing funcitonlaity -->
+    <aura:attribute name="mydata" type="Object" />
+    <aura:attribute name="mycolumns" type="List" />
+    <aura:attribute name="sortedBy" type="string" default="" />
+    <aura:attribute name="sortedDirection" type="string" default="asc" />
+    <!--end-->
+
+    <!--declare attributes-->
+    <aura:attribute name="lstSelectedRecords" type="List" default="[]"
+        description="Use,for store SELECTED sObject Records" />
+    <aura:attribute name="listOfSearchRecords" type="List" default="[]"
+        description="Use,for store the list of search records which returns from apex class" />
+    <aura:attribute name="lstSelectedRecordsIcon" type="String[]" default="[]" description="" />
+    <aura:attribute name="SearchKeyWord" type="string" />
+    <aura:attribute name="currentRecordId" type="string" />
+    <aura:attribute name="parentRecordId" type="string" />
+    <aura:attribute name="relatedCons" type="List" default="[]" />
+    <aura:attribute name="objectAPIName" type="string" default="" />
+    <aura:attribute name="objectLabel" type="string" default="" />
+    <aura:attribute name="recordName" type="string" default="" />
+    <aura:attribute name="lstObjects" type="list" />
+    <aura:attribute name="multiContact" type="boolean" default="false" />
+    <aura:attribute name="value" type="List" default="" />
+    <aura:attribute name="IconName" type="string" default="" />
+    <aura:attribute name="objectPlaceholder" type="string" default="" />
+    <aura:attribute name="label" type="string" default="" />
+    <aura:attribute name="class" type="string" />
+    <aura:attribute name="required" type="Boolean" default="false" />
+    <aura:attribute name="tabindex" type="Integer" default="0" />
+    <aura:attribute name="Message" type="String" default="" />
+    <aura:attribute name="maxLimit" type="boolean" default="false" />
+    <aura:attribute name="maxLimitRA" type="boolean" default="false" />
+    <aura:attribute name="showDeleteErrorMsg" type="String" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="showDeleteTask" type="boolean" default="false" />
+    <aura:attribute name="showDeleteError" type="boolean" default="false" />
+    <aura:attribute name="showEditError" type="boolean" default="false" />
+    <aura:attribute name="searchPopup" type="boolean" default="false" />
+    <aura:attribute name="editPopup" type="boolean" default="false" />
+    <aura:attribute name="isCreatable" type="boolean" default="true" />
+    <aura:attribute name="readonly" type="boolean" default="false" />
+    <aura:attribute name="readonlyNames" type="string" default="" />
+    <aura:attribute name="errorMessage" type="String" />
+    <!--Added By Shashank For Event Associations-->
+    <aura:attribute name="isevent" type="boolean" default="false" />
+    <!--added by shashank for bug #00029465-->
+    <aura:attribute name="uniqueId" type="String" />
+    <aura:attribute name="OwnerId" type="String" />
+    <aura:attribute name="isPhone" type="Boolean" default="false" />
+    <aura:attribute name="showNoResultsMessage" type="Boolean" default="true" />
+
+    <aura:method name="ownerChanged" action="{!c.doInit}" access="public">
+    </aura:method>
+    <!--Addition End by Shashank specifically for Attendees so that Owner change will reflect here.-->
+
+    <!--declare events hendlers-->
+    <aura:handler name="oSelectedRecordEvent" event="c:SelectedsObjectRecordEvent" action="{!c.handleComponentEvent}" />
+
+    <ltng:require scripts="{!$Resource.AALex + '/jquery/jquery-3.3.1.js'}" afterScriptsLoaded="{!c.doInit}" />
+
+    <div class="{!v.class}">
+        <!--added by shashank for bug #00029465-->
+        <div id="{!if(v.multiContact,'multiContact','relatedAssociation')+v.uniqueId}" aura:id="searchRes1"
+            class="slds-form-element slds-lookup slds-is-close paddClass searchPop">
+            <div class="{!if(v.errorMessage,'forcePageError','slds-hide')}">
+                <p class="errorsList"> {!v.errorMessage} </p>
+            </div>
+            <aura:if isTrue="{!v.required}">
+                <span class="required ">*</span>
+            </aura:if>
+            <label class="slds-form-element__label" for="combobox-unique-id-5">{!v.label}</label>
+            <div class="slds-form-element__control slds-is-relative">
+                <aura:if isTrue="{!!v.readonly}">
+                    <aura:if isTrue="{!v.multiContact}">
+                        <div aura:id="errorBorder" class="slds-input-has-icon slds-input-has-icon--right">
+                            <lightning:icon class="slds-input__icon slds-show inputLookupIcon" iconName="utility:search"
+                                size="x-small" alternativeText="search" />
+                            <!-- This markup is for when an record is selected -->
+                            <div aura:id="lookupField" class="slds-show">
+                                <span class="slds-icon_container  slds-combobox__input-entity-icon"
+                                    title="{!v.objectPlaceholder}">
+                                    <lightning:icon class="slds-icon slds-icon_medium slds-icon-text-default"
+                                        iconName="standard:contact" alternativeText="contact" />
+                                    <span class="slds-assistive-text"></span>
+                                </span>
+                                <span title="{!'Search ' +v.objectPlaceholder+'...'}">
+                                    <ui:inputText disabled="{!v.maxLimit}" click="{!c.onfocus}" updateOn="keyup"
+                                        keyup="{!c.keyPressController}"
+                                        class="slds-lookup__search-input slds-input leftPaddingClass rightPaddingClass"
+                                        value="{!v.SearchKeyWord}"
+                                        placeholder="{!'Search ' +v.objectPlaceholder+'...'}" />
+                                </span>
+                            </div>
+                        </div>
+                        <aura:set attribute="else">
+                            <!--added by shashank for bug #00029465-->
+                            <div id="{! ('objDropdown'+v.uniqueId)}" aura:id="dem"
+                                class="slds-combobox_container slds-has-object-switcher removeFocus"
+                                style="height: 38px;">
+                                <div tabIndex="{!v.tabindex}" aura:id="objectLst"
+                                    class="slds-dropdown-trigger slds-dropdown-trigger--click slds-is-close dropdownButton">
+                                    <button aura:id="dropdownBtn" tabIndex="{!v.tabindex}" onclick="{!c.showobjects}"
+                                        class=" slds-button slds-button--icon slds-shrink-none slds-m-vertical--x-small slds-grid slds-grid_align-center"
+                                        title="{!v.objectPlaceholder}">
+                                        <lightning:icon iconName="{!v.IconName}" size="small" alternativeText="icon" />
+                                        <lightning:icon
+                                            class="slds-icon_container slds-icon-utility-down entityDownIcon slds-button__icon slds-button-space-left"
+                                            iconName="utility:down" size="x-small" alternativeText="icon" />
+                                    </button>
+                                    <div
+                                        class="slds-dropdown slds-dropdown--left slds-text-heading--label slds-dropdown_length-7">
+                                        <ul class="dropdown__list" role="menu">
+                                            <aura:iteration items="{!v.lstObjects}" var="sr">
+                                                <li class="slds-dropdown__item">
+                                                    <a class="linkcls slds-truncate" data-record="{!sr.objectName}"
+                                                        aura:id="customLookup" data-label="{!sr.objectLabel}"
+                                                        data-createable="{!sr.isCreateableAccess}"
+                                                        data-icon="{!sr.IconName}" title="{!sr.pluralLabel}"
+                                                        id="{!sr.pluralLabel}" role="menuitem"
+                                                        onclick="{!c.getSelectedObject}">
+                                                        <lightning:icon class="iconcls" iconName="{!sr.IconName}"
+                                                            size="small" alternativeText="icon" />
+                                                        {!sr.pluralLabel}
+                                                    </a>
+                                                </li>
+                                            </aura:iteration>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click custom_Disable"
+                                    role="combobox">
+                                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                        role="none">
+                                        <span title="{!'Search ' +v.objectPlaceholder+'...'}">
+                                            <ui:inputText disabled="{!if(equals(v.tabindex,'-1'),'true','false')}"
+                                                click="{!c.onfocus}" updateOn="keyup" keyup="{!c.keyPressController}"
+                                                value="{!v.SearchKeyWord}"
+                                                class="slds-input slds-combobox__input borderClass"
+                                                placeholder="{!'Search ' +v.objectPlaceholder+'...'}" />
+                                        </span>
+                                        <span
+                                            class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                                            <lightning:icon class="inputLookupIcon" iconName="utility:search"
+                                                size="x-small" alternativeText="icon" />
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </aura:set>
+                    </aura:if>
+
+                    <!--This part is for Display typehead lookup result List-->
+                    <ul style="min-height:40px;margin-top:0px !important"
+                        class="slds-listbox slds-listbox_vertical slds-dropdown slds-dropdown_fluid slds-lookup__menu slds"
+                        role="listbox">
+                        <lightning:spinner class="slds-hide" variant="brand" size="small" aura:id="mySpinner" />
+                        <aura:if isTrue="{! and (greaterthan(v.SearchKeyWord.length,1),!v.isPhone)}">
+                            <div onclick="{!c.showSearchPopup}" class="slds-lookup__item-action--label cursorPointer">
+                                <lightning:buttonIcon iconName="utility:search" variant="bare" alternativeText="" />
+                                <span class="popupText"
+                                    title="{!v.SearchKeyWord+' in '+v.objectPlaceholder}">"{!v.SearchKeyWord}" in
+                                    {!v.objectPlaceholder}</span>
+                            </div>
+                        </aura:if>
+                        <aura:if isTrue="{!v.listOfSearchRecords.length>0}">
+                            <aura:iteration items="{!v.listOfSearchRecords}" var="singleRec">
+                                <!--Child Component-->
+                                <c:CustomLookupResult aura:id="{!singleRec.Id}" oRecord="{!singleRec}"
+                                    objName="{!v.objectAPIName}" IconName="{!v.IconName}" />
+                            </aura:iteration>
+                            <aura:set attribute="else">
+                                <aura:if isTrue="{!and(v.isPhone,v.showNoResultsMessage)}">
+                                    <div class="slds-lookup__item-action--label cursorPointer">
+                                        <span class="popupText" title="No Results Found">No Results Found</span>
+                                    </div>
+                                </aura:if>
+                            </aura:set>
+                        </aura:if>
+                        <aura:if isTrue="{! and (and(v.objectAPIName != 'User', v.isCreatable == true),!v.isPhone)}">
+                            <div onclick="{!c.showNewPopup}"
+                                class="slds-lookup__item-action--label cursorPointer newWindowCss">
+                                <lightning:buttonIcon iconName="utility:add" variant="bare" alternativeText="" /> <span
+                                    class="popupText" title="{! 'New '+v.objectLabel}">New {!v.objectLabel}</span>
+                            </div>
+                        </aura:if>
+                    </ul>
+                    <!--Selected Records Pills Section-->
+                    <div aura:id="lookup-pill1" class="uiPillContainer--default uiPillContainer noinput focused">
+                        <aura:if isTrue="{!v.lstSelectedRecords}">
+                            <aura:iteration items="{!v.lstSelectedRecords}" var="sr">
+                                <lightning:pill
+                                    class="{!'pillContainerListItem customPill '+if(sr.Id == v.OwnerId,' disablePillRemove' ,'')}"
+                                    title="{!sr.Name}" label="{!sr.Name}" name="{!sr.Id}" onremove="{! c.clear }">
+                                    <aura:set attribute="media">
+                                        <lightning:icon aura:id="demo" size="x-small" alternativeText="{!sr.Name}" />
+                                    </aura:set>
+                                </lightning:pill>
+                            </aura:iteration>
+                        </aura:if>
+                    </div>
+                    <aura:if isTrue="{!v.maxLimit}">
+                        <div class="slds-form-element__help" role="alert">Limit of 50 reached</div>
+                    </aura:if>
+                    <aura:if isTrue="{!v.maxLimitRA}">
+                        <div class="slds-form-element__help" role="alert">Limit of 13 reached</div>
+                    </aura:if>
+                    <aura:set attribute="else">
+                        <lightning:formattedText class="formattedTextClass" aura:id="nameOutput"
+                            value="{!v.readonlyNames}" />
+                    </aura:set>
+                </aura:if>
+            </div>
+        </div>
+
+        <!--start for searching funcitonlaity -->
+        <aura:if isTrue="{!v.searchPopup}">
+            <div class="mainDiv">
+                <div class="searchPopupClass" style="z-index:2">
+                    <div role="dialog" class="slds-modal slds-fade-in-open" style="z-index:9997" aura:id="modaldialog">
+                        <div class="slds-modal__container">
+                            <header class="slds-modal__header">
+                                <h2 class="slds-text-heading_medium slds-hyphenate">{!v.label}</h2>
+                                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                    title="Close this window" onclick="{!c.hideSearchPopup}">
+                                    <lightning:icon variant="inverse" alternativeText="" iconName="utility:close"
+                                        size="small" />
+                                    <span class="slds-assistive-text">Close</span>
+                                </button>
+                            </header>
+                            <div class="slds-modal__content slds-p-around_medium Popup-Height">
+                                <div class="slds-page-header slds-page-header_joined slds-is-relative"
+                                    style="2px solid rgb(221, 219, 218)">
+                                    <div class="searchResultsGridHeader slds-grid slds-grid--vertical-align-center">
+                                        <div
+                                            class="leftContent slds-col slds-wrap slds-text-body--small slds-text-color--weak">
+                                            <h2 class="slds-m-bottom--xx-small">
+                                                <div class="gridTitle slds-page-header__title slds-text-color--default">
+                                                    {!v.objectPlaceholder}</div>
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input id="setFocus" type="text"
+                                    style="padding: 0px 0px 0px; height: 0px; width: 0px; opacity: 0 " />
+                                <div id="removefocus" style="position: relative; top: -19px;" >  <!-- Issue gap is present between datatable and label , so added inline css(i.e style="position: relative; top: -19px;") fixed by Anirudh -->
+                                    <lightning:datatable data="{! v.mydata }" columns="{! v.mycolumns }" keyField="id"
+                                        onrowaction="{! c.getSelectedRecordName }" hideCheckboxColumn="true"
+                                        onsort="{!c.updateColumnSorting}" sortedBy="{!v.sortedBy}"
+                                        sortedDirection="{!v.sortedDirection}" />
+                                </div>
+                            </div>
+                            <footer class="slds-modal__footer customClass removeSpac" >  <!-- Issue gap is present between footer and datatable , so added css(i.e class="removeSpac") fixed by Anirudh -->
+                                <button class="slds-button slds-button_neutral "
+                                    style="float:right; border-radius:.25rem !important" onclick="{!c.hideSearchPopup}"
+                                    title="Cancel">Cancel</button>
+                            </footer>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-backdrop slds-backdrop--open"
+                    style="width: 227% !important; max-width: none; min-width: 640px; left: -64%; top: -6%; z-index: 9001 !important;"
+                    aura:id="backdrop">
+                </div>
+
+                <!--start for edit popup -->
+                <aura:if isTrue="{!v.editPopup}">
+                    <div class="editPopupClass" style="z-index:3">
+                        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open"
+                            style="z-index:9999 ; outline: -webkit-focus-ring-color auto 0px;" aura:id="modaldialog1">
+                            <input style="height: 0px;width: 0px;border: none;" tabindex="0"
+                                onfocus="{!c.tabout}"></input>
+                            <div class="modal-container slds-modal__container">
+                                <div style="position: relative;">
+                                    <header class="slds-modal__header">
+                                        <h2 class="slds-text-heading_medium slds-hyphenate">Edit {!v.recordName}</h2>
+                                        <button id="firstInput2" tabindex="0"
+                                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                            title="Close this window" onclick="{!c.closeEditPopup}">
+                                            <lightning:icon variant="inverse" alternativeText=""
+                                                iconName="utility:close" size="small" />
+                                            <span class="slds-assistive-text">Close</span>
+                                        </button>
+                                    </header>
+                                    <div class="slds-modal__content slds-p-around_medium edit_modal_box">
+                                        <force:recordEdit aura:id="editPopup" recordId="{!v.recordId}" />
+                                    </div>
+                                    <footer class="slds-modal__footer customClass">
+                                        <button class="slds-button slds-button_neutral" onclick="{!c.closeEditPopup}"
+                                            title="Cancel">Cancel</button>
+                                        <button id="lastInput2" tabindex="0" class="slds-button slds-button_brand"
+                                            onclick="{!c.saveEditPopup}" title="Save">Save</button>
+                                        <input style="height: 0px;width: 0px;border: none;" tabindex="0"
+                                            onfocus="{!c.tabin}"></input>
+                                    </footer>
+                                </div>
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop--open"
+                            style="width: 227%; z-index: 9998; left: -64%; top:-7%" aura:id="backdrop1">
+                        </div>
+                    </div>
+                </aura:if>
+                <!-- end -->
+
+                <!--start for edit error popup -->
+                <aura:if isTrue="{!v.showEditError}">
+                    <div class="DESKTOP uiModal--medium uiModal forceModal open active editErrorPopup" id="mulPopup"
+                        style="position:absolute">
+                        <div class="slds-m-around--xx-large">
+                            <div role="dialog" style="z-index:9999 " class="panel slds-modal slds-fade-in-open">
+                                <div class="modal-container slds-modal__container editErrorPopup">
+                                    <!-- ###### MODAL BOX HEADER Part Start From Here ######-->
+                                    <div class="modal-header slds-modal__header">
+                                        <button class="slds-button slds-modal__close slds-button--icon-inverse"
+                                            title="Close this window" onclick="{!c.closeModel}">
+                                            <lightning:buttonIcon iconName="utility:close" variant="bare-inverse"
+                                                size="large" onclick="{!c.closeModel}"
+                                                alternativeText="Close this window" />
+                                        </button>
+                                        <h2 class="slds-text-heading--medium">Edit {!v.objectLabel}</h2>
+                                    </div>
+                                    <!--MODAL BOX BODY Part Start From Here-->
+                                    <div class="modal-body scrollable slds-modal__content slds-p-around--medium">
+                                        <div class="slds-clearfix slds-card forceDetailPanelDesktop">
+                                            <div class="errorMessage">
+                                                <div class="error strength_3 pOne uiMessage forceMessage" role="alert">
+                                                    <div class="uiBlock">
+                                                        <div class="bBody">
+                                                            <p class="summary">
+                                                                Looks like there's a problem.</p>
+                                                            <p class="detail">
+                                                                <span class="uiOutputText">
+                                                                    You do not have the level of access necessary to
+                                                                    perform the operation you requested. Please contact
+                                                                    the owner of the record or your administrator if
+                                                                    access is necessary.
+                                                                    <br />
+                                                                </span>
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--###### MODAL BOX Part END Here ######-->
+                            <div class="slds-backdrop slds-backdrop--open"
+                                style="width: 227%; z-index: 9998; left: -64%; top:-7%"></div>
+                        </div>
+                    </div>
+                </aura:if>
+                <!-- end -->
+
+                <!--start for delete popup -->
+                <aura:if isTrue="{!v.showDeleteTask}">
+                    <div class="deletePopupClass" style="z-index:4">
+                        <div class="slds-m-around--xx-large">
+                            <div role="dialog" style="z-index:9999; outline: -webkit-focus-ring-color auto 0px;"
+                                tabindex="-1" class="slds-modal slds-fade-in-open ">
+                                <input style="height: 0px;width: 0px;border: none;" tabindex="0"
+                                    onfocus="{!c.tabout}"></input>
+                                <div class="slds-modal__container">
+                                    <!-- ###### MODAL BOX HEADER Part Start From Here ######-->
+                                    <div class="slds-modal__header">
+                                        <button id="firstInput2" tabindex="0"
+                                            class="slds-button slds-modal__close slds-button--icon-inverse"
+                                            title="Close this window" onclick="{!c.closeModel}">
+                                            <lightning:buttonIcon iconName="utility:close" variant="bare-inverse"
+                                                size="large" onclick="{! c.closeModel }"
+                                                alternativeText="Close this window" />
+                                        </button>
+                                        <h2 class="slds-text-heading--medium">Delete {!v.objectLabel}</h2>
+                                    </div>
+                                    <!--###### MODAL BOX BODY Part Start From Here ######-->
+                                    <div class="slds-modal__content slds-p-around--medium">
+                                        <div class="detail slds-text-align--center">
+                                            Are you sure you want to delete this {!v.objectLabel}?
+                                        </div>
+                                    </div>
+                                    <!--###### MODAL BOX FOOTER Part Start From Here ######-->
+                                    <div class="slds-modal__footer">
+                                        <button class="slds-button slds-button--neutral" onclick="{!c.closeModel}"
+                                            title="Cancel">Cancel</button>
+                                        <button id="lastInput2" tabindex="0" class="slds-button slds-button--brand"
+                                            onclick="{!c.deleteRecord}" title="Delete">Delete</button>
+                                        <input style="height: 0px;width: 0px;border: none;" tabindex="0"
+                                            onfocus="{!c.tabin}"></input>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-backdrop slds-backdrop--open"
+                                style="width: 227%; z-index: 9998; left: -64%; top:-7%" aura:id="backdrop1"></div>
+                            <!--###### MODAL BOX Part END Here ######-->
+                        </div>
+                    </div>
+                </aura:if>
+                <!-- end -->
+
+                <!--start for delete error popup -->
+                <aura:if isTrue="{!v.showDeleteError}">
+                    <div class="deleteErrorPopup" style="z-index:4">
+                        <div class="slds-m-around--xx-large">
+                            <div role="dialog" style="z-index:9999" class="slds-modal slds-fade-in-open ">
+                                <div class="slds-modal__container">
+                                    <!-- ###### MODAL BOX HEADER Part Start From Here ######-->
+                                    <div class="modal-header slds-modal__header empty slds-modal__header--empty">
+                                        <button class="slds-button slds-modal__close slds-button--icon-inverse"
+                                            title="Close this window" onclick="{!c.closeModel}">
+                                            <lightning:buttonIcon iconName="utility:close" variant="bare-inverse"
+                                                size="large" onclick="{! c.closeModel }"
+                                                alternativeText="Close this window" />
+                                        </button>
+                                    </div>
+                                    <!--###### MODAL BOX BODY Part Start From Here ######-->
+                                    <div class="slds-modal__content slds-p-around--medium">
+                                        <div class="detail slds-text-align--center">
+                                            <div class="detail slds-text-align--center">
+                                                {!v.showDeleteErrorMsg}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-backdrop slds-backdrop--open"
+                                style="width: 227%; z-index: 9998; left: -64%; top: -7%;"></div>
+                            <!--###### MODAL BOX Part END Here ######-->
+                        </div>
+                    </div>
+                </aura:if>
+                <!-- end -->
+            </div>
+            <!--end for searching funcitonlaity -->
+        </aura:if>
+    </div>
+</aura:component>

@@ -1,0 +1,50 @@
+[
+   {
+      "dealName":"Project Friday",
+      "dealUrl":"www.google.com",
+      "status":"Management Meeting",
+      "date":"08/01/2022"
+   },
+   {
+      "dealName":"Project Nitro",
+      "dealUrl":"www.google.com",
+      "status":"LOI",
+      "date":"07/20/2022"
+   },
+   {
+      "dealName":"Project Capitol",
+      "dealUrl":"www.google.com",
+      "status":"Deal Received",
+      "date":"07/10/2022"
+   },
+   {
+      "dealName":"Project Blackwell",
+      "dealUrl":"www.google.com",
+      "status":"Deal Received",
+      "date":"07/05/2022"
+   },
+   {
+      "dealName":"Project Buccaneer",
+      "dealUrl":"www.google.com",
+      "status":"NDA Signed",
+      "date":"06/17/2022"
+   },
+   {
+      "dealName":"Project Photon",
+      "dealUrl":"www.google.com",
+      "status":"LOI",
+      "date":"06/10/2022"
+   },
+   {
+      "dealName":"Project Laguna",
+      "dealUrl":"www.google.com",
+      "status":"Closed",
+      "date":"06/01/2022"
+   },
+   {
+      "dealName":"Project Ikarus",
+      "dealUrl":"www.google.com",
+      "status":"Deal Received",
+      "date":"05/25/2022"
+   }
+]

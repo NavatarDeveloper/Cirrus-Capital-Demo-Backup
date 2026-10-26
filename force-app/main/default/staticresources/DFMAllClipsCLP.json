@@ -1,0 +1,32 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"John Doe - Blackstone’s Debt Revolution",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"John Doe, a senior partner specializing in debt strategies at Blackstone, has been pivotal in transforming the firm's approach to debt investments over the last five years. Under his leadership, Blackstone has not only diversified its debt portfolio but also significantly outperformed its benchmarks. The firm's focus has shifted towards opportunistic debt investments, leveraging market dislocations to secure high-yield returns. Doe’s strategy involves a mix of direct lending, distressed debt, and structured credit to mitigate risk while maximizing returns. This holistic approach has resulted in remarkable gains, particularly in sectors like technology and healthcare, which have shown resilience and growth even in fluctuating markets. Doe’s vision for integrating advanced risk assessment tools has further solidified Blackstone's position as a leader in the debt market, promising continued success in the coming years.",
+      "date":"15/11/2023",
+      "createdBy":"GSO Capital Partners, Senior Partner, Debt Strategies, Performance Analysis",
+	  "rowID":1
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Jane Smith - Embracing Tech Co-Investments with Apollo",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"Jane Smith, an investor relations lead at Apollo Global, presented co-investment opportunities in the tech sector, highlighting past performances of funds like Apollo Investment Fund IX. The discussion covered Apollo's strategy for identifying high-growth tech companies and structuring co-investments to align with investor objectives. The focus was on value creation through operational improvements and strategic acquisitions, showcasing Apollo’s proactive management approach.",
+      "date":"20/10/2023",
+      "createdBy":"Apollo Investment Fund IX, Tech Co-Investments, Investor Relations",
+	  "rowID":2
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Michael Johnson - Strategic Healthcare Investments by KKR",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"Michael Johnson, a senior partner at KKR, shared insights into the firm's healthcare investment strategy, focusing on co-investment opportunities that leverage KKR’s expertise in the sector. He detailed past successes in healthcare funds, emphasizing operational enhancements and market expansion initiatives that have driven fund performance. Johnson also discussed upcoming trends in healthcare investing, including digital health and personalized medicine, as areas of focus for KKR.",
+      "date":"05/09/2023",
+      "createdBy":"KKR Health Care Strategic Growth, Co-Investments, Senior Partner",
+	  "rowID":3
+   }
+]

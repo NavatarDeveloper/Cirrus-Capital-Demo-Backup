@@ -1,0 +1,155 @@
+.THIS .titleCard img {
+    width: 65px;
+    height: 65px;
+    cursor: pointer;
+    position: relative;
+    left: -30px;
+}
+.THIS .titleCard{
+    padding-left: 20px;
+}
+.THIS .cls_RankDiv,
+.THIS .cls_RankDivA, .THIS .cls_RankDivB {
+    padding: 2px 9px;
+    background: #3b6386;
+    color: #b8ddfb;
+    margin-left: 10px;
+    font-size: 11px;
+}
+.THIS .cls_RankDivA {
+    background: #bddfe9;
+    color: #435d6a;
+}
+
+.THIS .cls_RankDivB {
+    background: #f1f1f1;
+    color: #435d6a;
+}
+
+.THIS .cls_border {
+    border: 1px solid #dddbda;
+}
+.THIS .cls_threeColMain {
+    height: 660px;
+    overflow-y: hidden;
+    width: 100%;
+}
+
+.THIS.cls_wrapper {
+    
+    border-radius: 4px;
+}
+
+.THIS.cls_background {
+    background: #fff;
+}
+
+.THIS .cls_borderRadius {
+    border-radius: 4px;
+}
+
+.THIS .cls_description {
+    color: #080707;
+    margin-top: 6px;
+    font-size: 12px;
+}
+.THIS .clsImgRound {
+    border-radius: 50%;
+}
+.THIS .cls_ColumnFooter {
+    background: #f3f2f2;
+}
+.THIS .cls_ColumnFooter a {
+    font-size: 12px;
+    margin-left: 2px;
+    position: relative;
+    top: 1px;
+}
+.THIS .cls_ColumnFooter .slds-icon_xx-small {
+    width: 11px;
+    height: 11px;
+}
+.THIS .cls_ColumnFooter .slds-icon-text-default {
+    fill: rgb(0, 109, 204);
+    position: relative;
+    top: -1px;
+}
+.THIS .cls_header .slds-button {
+    color: rgb(107, 109, 112);
+}
+.THIS.cls_main .slds-border_right {
+    border-right: 1px solid rgb(243, 242, 242);
+}
+.THIS .cls_IconPosition {
+    position: relative;
+    top: 6px;
+}
+.THIS.cls_main .slds-text-heading_small {
+    font-size: 14px !important;
+}
+.THIS .cls_FontBold {
+    font-weight: bold !important;
+}
+.THIS.cls_username a {
+    color: #080707 !important;
+}
+.THIS .cls_threeColMain img {
+    width: 55px;
+    height: 55px;
+    cursor: pointer;
+    position: relative;
+    left: 0px;
+}
+
+.THIS .dropdown {
+    position: relative;
+    display: inline-block;
+    float: right;
+}
+
+.THIS .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 140px;
+    overflow: auto;
+    box-shadow: 0px 4px 5px 0px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+}
+
+.THIS .dropdown-content a:hover {
+    background-color: rgb(244, 246, 249);
+}
+
+.THIS .dropdown-content a {
+    color: black;
+    padding: 10px 12px;
+    text-decoration: none;
+    display: block;
+}
+
+.THIS .show {
+    display: block !important;
+}
+.THIS .customPadding{
+    padding-right:70px;
+    position: relative;
+    left: -27px;
+}
+.THIS .cls_posIconFilter{
+    top: 0px !important;
+}
+.THIS .slds-button-group{
+    float:right;
+}
+.THIS .cls_topMargin {position: relative; top: -5px}
+.THIS .cls_leftMargin {position: relative; left: 0px}
+.THIS .cls_viewAll {cursor: pointer; display: block; padding: 7px 0; color: #006dcc;}
+.THIS .cls_threeColMain_New {overflow: hidden; height: auto;}
+.THIS .cls_relativePosition {position: relative;left: -30px;}
+.THIS .cls_starIcon {position: absolute !important; right: 20px !important; width: 20px !important; height: 20px !important; left: inherit !important; }
+.THIS .cls_relativePosition .slds-icon-text-default {fill: #FCAF17 !important;}
+.THIS .cls_relativePosition .slds-text-heading_small, .THIS .cls_relativePosition .cls_description {position: relative; left: 0px;}
+.THIS .cls_custmMargin {margin-left: 75px !important;}
+/*.THIS .cls_threeDotText {white-space: nowrap; width: 100%; overflow: hidden; text-overflow: ellipsis;}*/
+.THIS .cls_relativePosition .slds-icon_x-small {width: 20px !important; height: 20px !important;}

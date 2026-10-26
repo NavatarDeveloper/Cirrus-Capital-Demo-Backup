@@ -1,0 +1,245 @@
+<template>
+    <div class="slds-grid allcardheight">
+   <!--Strat Box-->
+   <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+    <div class="cur_point_div">
+        <lightning-card>
+            <div class="col-grid">
+                <div class="slds-p-right_xx-small">
+                    <lightning-layout vertical-align="stretch">
+                        <lightning-layout-item>
+                            <div class="slds-p-right_xx-small">
+                                <lightning-badge label="07/10/2021" class="dat_time_badge">
+                                </lightning-badge>
+                            </div>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                            <div class="icon_div cur_def">
+                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                    alternative-text="Meeting" title="Meeting">
+                                </lightning-icon>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+
+                <div>
+                    <lightning-layout>
+                        <lightning-layout-item>
+                            <lightning-button label="Edit Note" title="Edit Note"
+                                icon-name="utility:edit" onclick={handleNoteClick}
+                                class="cls_butonSize1">
+                            </lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </div>
+            <div class="slds-text-align_left slds-m-top_x-small interesttextcss"
+                title="Quarterly Meeting with Brillio"><a href="javascript:void(0);"
+                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup}>Quarterly Meeting with Brillio</a>
+
+            </div>
+            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                title="We presented our views about the medical devices and long-term care sectors. Mary had a lot of questions about the trends and disrupters. I mentioned that Brillio is getting ready for a capital raise, but Mary was not interested. Apparently, they had evaluated Brillio last year and felt it was too small. Will follow up with another meeting to cover other players in the market in more detail">
+                We presented our views about the medical devices and long-term care sectors. Mary had a lot of questions about the trends and disrupters. I mentioned that Brillio is getting ready for a capital raise, but Mary was not interested. Apparently, they had evaluated Brillio last year and felt it was too small. Will follow up with another meeting to cover other players in the market in more detail
+            </div>
+        </lightning-card>
+    </div>
+</div>
+<!--End Box-->
+<!--Strat Box-->
+<div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+    <div class="cur_point_div">
+        <lightning-card>
+            <div class="col-grid">
+                <div class="slds-p-right_xx-small">
+                    <lightning-layout vertical-align="stretch">
+                        <lightning-layout-item>
+                            <div class="slds-p-right_xx-small">
+                                <lightning-badge label="01/25/2023" class="dat_time_badge">
+                                </lightning-badge>
+                            </div>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                            <div class="icon_div cur_def">
+                                <lightning-icon icon-name="utility:call" size="xx-small"
+                                    alternative-text="calls" title="Meeting">
+                                </lightning-icon>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+
+                <div>
+                    <lightning-layout>
+                        <lightning-layout-item>
+                            <lightning-button label="Edit Note" title="Edit Note"
+                                icon-name="utility:edit" onclick={handleNoteClick}
+                                class="cls_butonSize1">
+                            </lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </div>
+            <div class="slds-text-align_left slds-m-top_x-small interesttextcss"
+                title="BPO Connect"><a href="javascript:void(0);"
+                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup}>BPO Connect</a>
+
+            </div>
+            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                title="Spoke to Greg. He's recovered from a bad back which he injured while skiing. Greg mentioned he's been talking to Danny Gross (CEO) at TLK Group. Looking like there could be a deal within the next 6 months. Greg thinks there are good synergies with other BPO companies. Will connect again in a month.">
+                Spoke to Greg. He's recovered from a bad back which he injured while skiing. Greg mentioned he's been talking to Danny Gross (CEO) at TLK Group. Looking like there could be a deal within the next 6 months. Greg thinks there are good synergies with other BPO companies. Will connect again in a month.
+
+            </div>
+        </lightning-card>
+    </div>
+</div>
+<!--End Box-->
+
+<!--Strat Box-->
+<div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+    <div class="cur_point_div">
+        <lightning-card>
+            <div class="col-grid1 ">
+                <div class="slds-p-right_xx-small">
+                    <lightning-layout vertical-align="stretch">
+                        <lightning-layout-item>
+                            <div class="slds-p-right_xx-small">
+                                <lightning-badge label="01/15/2023 "
+                                    class="dat_time_badge"></lightning-badge>
+
+                            </div>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                            <div class="icon_div cur_def">
+                                <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                    alternative-text="events" title="Emails">
+                                </lightning-icon>
+
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+                <div>
+                    <lightning-layout>
+                        <lightning-layout-item>
+                            <lightning-button label="Add Note" title="Add Note" icon-name="utility:add"
+                                onclick={handleAddNoteClick1} variant="brand" class="cls_butonSize1">
+                            </lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </div>
+            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                title="Discuss PortCo Companies and BPO Space"><a href="javascript:void(0);"
+                    class="Discuss PortCo Companies and BPO Space" onclick={meetingCallEmailViewpopup}>
+                    Discuss PortCo Companies and BPO Space
+                </a></div>
+            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                title="">
+                            
+            </div>
+        </lightning-card>
+    </div>
+</div>
+<!--End Box-->
+
+<!--Strat Box-->
+<div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+    <div class="cur_point_div">
+        <lightning-card>
+
+            <div class="col-grid">
+                <div class="slds-p-right_xx-small">
+                    <lightning-layout vertical-align="stretch">
+                        <lightning-layout-item>
+                            <div class="slds-p-right_xx-small">
+                                <lightning-badge label="12/05/2022" class="dat_time_badge">
+                                </lightning-badge>
+                            </div>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                            <div class="icon_div cur_def">
+                                <lightning-icon icon-name="utility:email" size="xx-small"
+                                    alternative-text="event" title="Events">
+                                </lightning-icon>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+                <div>
+                    <lightning-layout>
+                        <lightning-layout-item>
+                            <lightning-button label="Edit Note" title="Edit Note"
+                                icon-name="utility:edit" onclick={handleNoteClick}
+                                class="cls_butonSize1">
+                            </lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </div>
+            <div class="slds-text-align_left slds-m-top_x-small  interesttextcss"
+                title="Email: RE: Catching Up"><a href="javascript:void(0);"
+                    class="interaction_sub subject_text" onclick={meetingCallEmailViewpopup}>
+                    Email: RE: Catching Up</a></div>
+            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                title="From: rfisher@cirruscapitals.com
+                To: moleary@oep.com
+                Great. Tomorrow at 1pm ET works well. Will send invite now.
+                Look forward to connecting.
+                Richard Fisher
+                Partner
+                Cirrus Capitals
+                O: 310.228.9579 |M: 650.464.0793
+                rfisher@cirruscapitals.com <mailto:rfisher@cirruscapitals.com>  | www.cirruscapitals.com
+                From: Matthew O'Leary [mailto:moleary@oep.com] 
+                Sent: Tuesday, October 31, 2017 12:55 PM
+                To: Fisher, Richard <rfisher@cirruscapitals.com>
+                Subject: RE: Catching Up
+                Hi Richard, good to hear from you. I am free tomorrow before 130pm ET or Thursday afternoon ET.
+                Let me know if any of these times work for you. Look forward to catching up. 
+
+                Regards,
+                Matt">
+                            From: rfisher@cirruscapitals.com
+
+
+                            To: moleary@oep.com
+                            Great. Tomorrow at 1pm ET works well. Will send invite now.
+                            
+                            Look forward to connecting.
+                            
+                             
+                            
+                            Richard Fisher
+                            Partner
+                            
+                            Cirrus Capitals
+                            
+                            
+                            O: 310.228.9579 |M: 650.464.0793
+                            
+                            rfisher@cirruscapitals.com mailto:rfisher@cirruscapitals.com>  | www.cirruscapitals.com
+                             
+                            
+                            From: Matthew O'Leary [mailto:moleary@oep.com] 
+                            Sent: Tuesday, October 31, 2017 12:55 PM
+                            To: Fisher, Richard rfisher@cirruscapitals.com>
+                            Subject: RE: Catching Up
+                            
+                             
+                            
+                            Hi Richard, good to hear from you. I am free tomorrow before 130pm ET or Thursday afternoon ET. Let me know if any of these times work for you. Look forward to catching up. 
+                            
+                             
+                            
+                            Regards,
+                            
+                            Matt
+            </div>
+        </lightning-card>
+    </div>
+</div>
+<!--End Box-->
+</div>
+</template>

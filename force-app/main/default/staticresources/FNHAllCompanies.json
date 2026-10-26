@@ -1,0 +1,103 @@
+[
+	{
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Avante at Boca Raton",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Laruen Murphy",
+      "relationshipOwnerUrl":"www.google.com",
+	  "tierType":"1",
+      "interactionNotesType":"The shortage of qualified nurses is a significant challenge faced by the industry, leading to increased demand for nursing professionals and the need for innovative recruitment and retention strategies. ",
+      "interactionNotesUrl":"www.google.com"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"The Palace Gardens Assisted Living & Memory Care",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Christine Wilkinson",
+      "relationshipOwnerUrl":"www.google.com",
+	  "tierType":"2",
+      "interactionNotesType":"The aging population is placing a growing demand on healthcare services, including nursing care, which requires adapting to the unique needs and challenges associated with geriatric care.",
+      "interactionNotesUrl":"www.google.com"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Westminster Communities of Florida",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Robert Lozano",
+      "relationshipOwnerUrl":"www.google.com",
+	  "tierType":"3",
+      "interactionNotesType":"The integration of technology in healthcare, such as electronic health records, telehealth, and remote monitoring, is transforming nursing practices and improving patient care delivery. ",
+      "interactionNotesUrl":"www.google.com"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"MorseLife Health System",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Mark Stanley",
+      "relationshipOwnerUrl":"www.google.com",
+	  "tierType":"3",
+      "interactionNotesType":"Continuous education and training programs are essential to keep nurses up-to-date with the latest advancements in healthcare, ensuring high-quality care and professional development.",
+      "interactionNotesUrl":"www.google.com"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Gulf Coast Village",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Michele Chandler",
+      "relationshipOwnerUrl":"www.google.com",
+	  "tierType":"4",
+      "interactionNotesType":"Ensuring patient safety and implementing quality improvement initiatives are crucial to enhance healthcare outcomes and reduce adverse events.",
+      "interactionNotesUrl":"www.google.com"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Five Star Premier Residences of Pompano Beach",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Leonardo Meza",
+      "relationshipOwnerUrl":"www.google.com",
+	  "tierType":"5",
+      "interactionNotesType":"Ongoing changes in healthcare policies and legislation, such as reimbursement models, scope of practice regulations, and healthcare reforms, significantly impact nursing practice and healthcare delivery.",
+      "interactionNotesUrl":"www.google.com"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Sarasota Bay Club",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Richard Fisher",
+      "relationshipOwnerUrl":"www.google.com",
+	  "tierType":"3",
+      "interactionNotesType":"The well-being and mental health of nurses have become prominent concerns, with a focus on addressing burnout, promoting work-life balance, and improving workplace environments",
+      "interactionNotesUrl":"www.google.com"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Solaris Healthcare",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Laruen Murphy",
+      "relationshipOwnerUrl":"www.google.com",
+	  "tierType":"4",
+      "interactionNotesType":"Ethical and Legal Issues in Nursing: Nurses encounter various ethical and legal dilemmas in their practice, including informed consent, end-of-life care, privacy and confidentiality, and maintaining professional boundaries.\n\nDiversity and Inclusion in Nursing: Embracing diversity and fostering inclusive environments within the nursing profession are essential for providing culturally competent care and promoting equity in healthcare delivery.\n\nRegulatory Compliance: Discuss the evolving regulatory landscape for nursing homes, including licensing requirements, safety regulations, and compliance with federal and state laws, such as those related to patient care, staffing ratios, and quality assurance.\n\nQuality of Care: Explore strategies for maintaining and improving the quality of care provided in nursing homes, such as person-centered care approaches, staff training and development, resident satisfaction surveys, and benchmarking against industry standards.",
+      "interactionNotesUrl":"www.google.com"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"HarborChase of Venice",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Christine Wilkinson",
+      "relationshipOwnerUrl":"www.google.com",
+	  "tierType":"5",
+      "interactionNotesType":"Nurses encounter various ethical and legal dilemmas in their practice, including informed consent, end-of-life care, privacy and confidentiality, and maintaining professional boundaries.",
+      "interactionNotesUrl":"www.google.com"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Avante at St. Cloud",
+      "entityTypeUrl":"www.google.com",
+      "relationshipOwnerType":"Robert Lozano",
+      "relationshipOwnerUrl":"www.google.com",
+	  "tierType":"5",
+      "interactionNotesType":"Embracing diversity and fostering inclusive environments within the nursing profession are essential for providing culturally competent care and promoting equity in healthcare delivery.",
+      "interactionNotesUrl":"www.google.com"
+   }
+   
+]

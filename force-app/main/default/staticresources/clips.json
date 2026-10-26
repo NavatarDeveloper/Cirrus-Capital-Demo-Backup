@@ -1,0 +1,47 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Challenges in the renewables industry",
+      "entityTypeUrl":"www.google.com",
+      "summary":"The renewables industry, which includes solar, wind, hydro, geothermal, and biomass energy, is facing several challenges that are hindering its growth and development.",
+      "notes":"1. Cost: While the cost of renewable energy technologies has decreased significantly over the years, it still remains a challenge for the industry to compete with conventional energy sources like coal and natural gas. This is especially true for large-scale renewable energy projects.\n2. Intermittency: Renewable energy sources like wind and solar are intermittent, meaning they can only generate electricity when the wind is blowing or the sun is shining. This makes it difficult to rely solely on renewable energy sources for electricity.\n3. Storage: Energy storage technologies like batteries are still expensive and not yet efficient enough to store large amounts of renewable energy for long periods of time. This limits the ability of renewables to provide electricity during periods of high demand or when the wind isn't blowing or the sun isn't shining.\n4. Grid infrastructure: The existing electricity grid infrastructure was not designed to accommodate large amounts of intermittent renewable energy sources. Upgrades to the grid are needed to accommodate the integration of renewable energy sources into the grid.\n5. Policy and regulatory barriers: Policy and regulatory barriers can create obstacles for the development and deployment of renewable energy technologies. This includes policies that favor conventional energy sources over renewables, as well as regulations that make it difficult for renewable energy projects to obtain financing or permits.\n6. Public perception: Finally, there are still some misconceptions and negative perceptions about renewable energy technologies among the public. This can create resistance to the development of renewable energy projects in certain communities",
+      "date":"03/30/2023",
+      "tags":"ESG- Energy, Christine Wilkinson, Robert Lozano, Michele Chandler Note: Christine, Robert Lozano"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Meeting Prep Research for CleanChoice CEO",
+      "entityTypeUrl":"www.google.com",
+      "summary":"Collated intelligence about hydro from past meeting intel with Rick Rozman, John Harper and KPMG",
+      "notes":"From the meeting with Rick Rozman:\nLong-sizzling interest in green hydrogen ignited with the IRA’s enactment in August 2022. The law’s $3 per kilogram tax credit for eligible “clean” hydrogen could make it price-competitive with higher carbon “gray” hydrogen in much of the country. While challenges such as lack of infrastructure still make hydrogen uneconomic for some uses, new IRA-driven economics could open avenues for renewable energy developers and producers to benefit in 2023.\nFrom our Cyber expert, John Harper:\nOne sign that the renewable energy industry is maturing is that it’s increasingly the target of cyberattacks. Cyber threats are expected to rise in 2023 and beyond as the clean energy transition progresses, focusing on both utility-scale and distributed renewable energy resources. Utilities and renewable developers are also expected to continue staffing up cybersecurity departments amid a growing gap in qualified cybersecurity talent.\nFrom KPMG:\nBy mid-2022, the US offshore wind project development pipeline had grown to more than 40 gigawatts (GW) of potential generating capacity across 12 states. Currently, just 42 megawatts (MW) of capacity is operational, about 1 GW is under construction, and almost 19 GW is in the permitting phase. A further 20 GW is in the siting and planning phases and will likely take many more years to develop. So, the next few years could be critical for addressing challenges to unlock that growth.",
+      "date":"02/10/2023",
+      "tags":"ESG- Energy, Christine Wilkinson, Robert Lozano, Michele Chandler Note: Christine, Robert Lozano"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Asia Pacific Petroleum Conference 2022, Singapore",
+      "entityTypeUrl":"www.google.com",
+      "summary":"Internal Notes From Asia Pacific Petroleum Conference 2022",
+      "notes":"Saudi Aramco raised its multi-billion dollar investment in China by finalizing and upgrading a planned joint venture in northeast China and acquiring an expanded stake in a privately controlled petrochemical group. Aramco agreed to acquire a 10% stake in privately controlled Rongsheng Petrochemical Co Ltd for about $3.6 billion.\nFrom Deloitte report:\nBy practicing capital discipline and focusing on cash flow generation and payout, the global upstream industry is projected to generate its highest-ever free cash flows of $1.4 trillion by the end of 2022 (at an assumed annual Brent oil price of $106 per barrel). Now all eyes are on upstream companies to see if they will continue to prioritize shareholder payouts or increase their hydrocarbon reinvestment rate, driven by the urgency to provide affordable energy to the world.\nSupportive policies, in combination with higher O&G cash flows in 2022, have enabled O&G companies to increase investment in clean energy. While this investment is expected to continue increasing, several factors could influence the pace of investment or shift the clean energy focus over the next 12 months.",
+      "date":"11/15/2022",
+      "tags":"ESG- Energy, Christine Wilkinson, Robert Lozano, Michele Chandler Note: Christine, Robert Lozano"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Summary of Key Conversations with Investment Banks",
+      "entityTypeUrl":"www.google.com",
+      "summary":"Sector intel from various Investment banks",
+      "notes":"Houlihan Lokey – Jonathan talked to them last week, he is taking point on two opportunities they are working on.\nMizuho – No one in our team seems to have talked to them in 12 months. Who should be covering?\nRaymond James – We have a meeting coming up with them next month. Team researching items for the meetingStephens – We have a lot going on with them that we need to coordinate. Rick, Scott, and Lisa and engaged with different bankers. Will consolidate notes from all conversations.",
+      "date":"04/10/2022",
+      "tags":"ESG- Energy, Christine Wilkinson, Robert Lozano, Michele Chandler Note: Christine, Robert Lozano, Houlihan Lokey, Raymond James, Stephens, Mizuho"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Renewables Q&A",
+      "entityTypeUrl":"www.google.com",
+      "summary":"List of open questions that we need help on",
+      "notes":"1. Does anyone have knowledge about the regulation that congress passed last year about privacy in the CX industry?\n2. What are some conferences / events our team should attend?\n3. Besides Peter Walter, are there any other experts we know in this sector?\n4. Is there any application of AI technology (or something like ChatGPT) in this sector?\n",
+      "date":"01/04/2022",
+      "tags":"ESG- Energy, Christine Wilkinson, Robert Lozano, Michele Chandler Note: Christine, Robert Lozano"
+   }
+]

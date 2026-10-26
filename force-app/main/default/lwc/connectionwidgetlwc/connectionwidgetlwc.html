@@ -1,0 +1,120 @@
+<template>
+    <template if:true={renderComp}>
+        <div class="slds-grid slds-wrap">
+            <!--Added template if:true by Lakshya on 20210630 as per CR to hide/show image panel if "Image Field" design attribute value is absent/present-->
+            <template if:true={isImageFieldPresent}>
+                <div class={imageGridClass}>
+                    <template if:true={record.imageUrl}>
+                        <img src={record.imageUrl} class={imageStyleClass} />
+                    </template>
+                    <template if:false={record.imageUrl}>
+                        <template if:true={isContact}>
+                            <img src="/img/icon/t4v35/standard/user_120.png" style="background:#80808057"
+                                class={imageStyleClass} />
+                        </template>
+                        <template if:false={isContact}>
+                            <lightning-icon class={imageStyleClass} size="large" icon-name={record.iconUrl}>
+                            </lightning-icon>
+    
+                        </template>
+                    </template>
+                </div>
+            </template>
+            <div class={dataGridClass}>
+                <div class=" slds-is-relative cls_relativePos">
+                    <ul>
+                        <li class="slds-list__item slds-grid" style="max-width: 97%;">
+                            <!--Replaced "slds-truncate slds-text-heading_small" with {recordNameCss} by Lakshya on 20210630-->
+                            <!--Purpose : Hide/show image panel if "Image Field" design attribute value is absent/present as per new CR-->
+                            <span class={recordNameCss} style="max-width:80%;"
+                                title={record.name}>
+                                <template if:true={isNameLink}>
+                                    <a href="javaScript:void(0)" data-url={recordId} title={record.name}
+                                        onclick={handleNavigateTo}>
+                                        {record.name}
+                                    </a>
+                                </template>
+                                <template if:false={isNameLink}>
+                                    {record.name}
+                                </template>
+                            </span>
+                            <span class="slds-m-left_xx-small slds-truncate slds-text-heading_small"
+                                style="max-width: 70%;">
+                                <template if:true={record.rank}>
+                                    <a href="javaScript:void(0)" title={record.rank}
+                                        style="cursor:default;text-decoration:none;">
+                                        <span style={styleClass} class="cls_RankDiv">
+                                            {record.rank}
+                                        </span>
+                                    </a>
+                                </template>
+                            </span>
+                        </li>
+                    </ul>
+                    <div class={descriptionClass}>
+                        <template if:true={rowData}>
+                            <template for:each={rows} for:item="row">
+                                <div key={row.apiName} class={row.cssClass} style="min-height: 18px;">
+                                    <span
+                                        class="slds-float_left slds-large-size_1-of-1 slds-scrollable_none cls_threeDotText">
+                                        <template if:true={row.isLookup}>
+                                            <a href="javaScript:void(0)" data-url={row.id} title={row.value}
+                                                onclick={handleNavigateTo}>{row.value}</a>
+                                        </template>
+                                        <template if:false={row.isLookup}>
+                                            <template if:true={row.isEmail}>
+                                                <lightning-formatted-email value={row.value} hide-icon="true">
+                                                </lightning-formatted-email>
+                                            </template>
+                                            <template if:true={row.isCurrency}>
+                                                <lightning-formatted-number value={row.value} format-style="currency"
+                                                    currency-code="USD">
+                                                </lightning-formatted-number>
+                                            </template>
+                                            <template if:true={row.isDefault}>
+                                                <lightning-formatted-text value={row.value} linkify>
+                                                </lightning-formatted-text>
+
+                                            </template>
+                                        </template>
+                                    </span>
+                                </div>
+                            </template>
+                        </template>
+                    </div>
+                </div>
+            </div>
+            <template if:false={hidelinks}>
+                <div class="slds-col slds-size_12-of-12">
+                    <div
+                        class={connectionStyle}>
+                        <template if:true={showTouchpoint}>
+                            <div class="slds-col slds-size_7-of-12 slds-p-left_small">
+                                <lightning-icon icon-name="utility:right" alternative-text="Error!" title="right"
+                                    size="xx-small">
+                                </lightning-icon>
+                                <!--Added aria-disabled by Lakshya on 20210224 1710 for making Connections link disabled for 0 touchpoints-->
+                                <a href="" onclick={handleshowLinks} aria-disabled={disableConnectionLink}>
+                                    {touchpointsCount} {record.connectionLabel}</a>
+                            </div>
+                        </template>
+                        <template for:each={linkList} for:item="link">
+                            <div key={link.label} class={link.cssClass}>
+                                <template if:true={link.iconName}>
+                                    <lightning-icon size="xx-small" icon-name={link.iconName} alternative-text=""
+                                        title="">
+                                    </lightning-icon>
+                                </template>
+                                <template if:true={link.iconUrl}>
+                                    <img src={link.iconUrl} class="connection_Icon" />
+                                </template>
+                                <a data-variablename={link.index} href="javascript:void(0);" title={link.label}
+                                    onclick={handleshowBoardEdge}>{link.label}</a>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </template>
+</template>

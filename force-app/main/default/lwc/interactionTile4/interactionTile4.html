@@ -1,0 +1,186 @@
+<template>
+    <!--Strat Box-->
+    <div class="slds-grid allcardheight">
+    <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+        <div class="cur_point_div">
+            <lightning-card>
+                <div class="col-grid">
+                    <div class="slds-p-right_xx-small">
+                        <lightning-layout vertical-align="stretch">
+                            <lightning-layout-item>
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-badge label="08/08/2022" class="dat_time_badge">
+                                    </lightning-badge>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item>
+                                <div class="icon_div cur_def">
+                                    <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                        alternative-text="calls" title="Meeting">
+                                    </lightning-icon>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+
+                    <div>
+                        <lightning-layout>
+                            <lightning-layout-item>
+                                <lightning-button label="Edit Note" title="Edit Note"
+                                    icon-name="utility:edit" onclick={handleNoteClick}
+                                    class="cls_butonSize1">
+                                </lightning-button>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </div>
+                <div class="slds-text-align_left slds-m-top_x-small interesttextcss" title="Preliminary Sell-Side Discussion with Brillio"><a
+                        href="javascript:void(0);" class="interaction_sub subject_text"
+                        onclick={meetingCallEmailViewpopup}>Preliminary Sell-Side Discussion with Brillio</a>
+
+                </div>
+                <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                    title="Face-to-face meeting held with Arjun Nair (Brillio's CFO) at Brillio's headquarters in India. Robert Lozano and Mark Stanley presented an overview of potential sell-side strategies. Open dialogue about market positioning">
+                    "Face-to-face meeting held with Arjun Nair (Brillio's CFO) at Brillio's headquarters in India. Robert Lozano and Mark Stanley presented an overview of potential sell-side strategies. Open dialogue about market positioning"
+                </div>
+            </lightning-card>
+        </div>
+    </div>
+    <!--End Box-->
+
+    <!--Strat Box-->
+    <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+        <div class="cur_point_div">
+            <lightning-card>
+                <div class="col-grid1 ">
+                    <div class="slds-p-right_xx-small">
+                        <lightning-layout vertical-align="stretch">
+                            <lightning-layout-item>
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-badge label="01/08/2022"
+                                        class="dat_time_badge"></lightning-badge>
+
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item>
+                                <div class="icon_div cur_def">
+                                    <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                        alternative-text="meetings" title="Meeting">
+                                    </lightning-icon>
+
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                    <div>
+                        <lightning-layout>
+                            <lightning-layout-item>
+                                <lightning-button label="Edit Note" title="Edit Note"
+                                    icon-name="utility:edit" onclick={handleNoteClick}
+                                    class="cls_butonSize1">
+                                </lightning-button>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </div>
+                <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="Sell-Side Valuation Clarifications"><a
+                        href="javascript:void(0);" class="interaction_sub subject_text"
+                        onclick={meetingCallEmailViewpopup1}>Sell-Side Valuation Clarifications</a></div>
+                <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                    title="Video call between Christine Wilkinson and Arjun Nair. Clarification regarding Brillio's tech assets and valuations was discussed.">
+                    Video call between Christine Wilkinson and Arjun Nair. Clarification regarding Brillio's tech assets and valuations was discussed</div>
+            </lightning-card>
+        </div>
+    </div>
+    <!--End Box-->
+
+    <!--Strat Box-->
+    <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+        <div class="cur_point_div">
+            <lightning-card>
+
+                <div class="col-grid">
+                    <div class="slds-p-right_xx-small">
+                        <lightning-layout vertical-align="stretch">
+                            <lightning-layout-item>
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-badge label="07/27/2022" class="dat_time_badge">
+                                    </lightning-badge>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item>
+                                <div class="icon_div cur_def">
+                                    <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                        alternative-text="Meeting" title="Meeting">
+                                    </lightning-icon>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                    <div>
+                        <lightning-layout>
+                            <lightning-layout-item>
+                                <lightning-button label="Edit Note" title="Edit Note"
+                                    icon-name="utility:edit" onclick={handleNoteClick}
+                                    class="cls_butonSize1">
+                                </lightning-button>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </div>
+                <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="Negotiation Round with Brillio">
+                    <a href="javascript:void(0);" class="interaction_sub subject_text"
+                        onclick={meetingCallEmailViewpopup2}>
+                        Negotiation Round with Brillio</a></div>
+                <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                    title="Richard Fisher and Mark Stanley met with Brillio's executive team in a face-to-face meeting. Terms of potential deals and key players in the acquisition were discussed">
+                    Richard Fisher and Mark Stanley met with Brillio's executive team in a face-to-face meeting. Terms of potential deals and key players in the acquisition were discussed</div>
+            </lightning-card>
+        </div>
+    </div>
+    <!--End Box-->
+    <!--Strat Box-->
+    <div class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+        <div class="cur_point_div">
+            <lightning-card>
+                <div class="slds-clearfix col-grid1">
+                    <div class="slds-p-right_xx-small">
+                        <lightning-layout vertical-align="stretch">
+                            <lightning-layout-item>
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-badge label="07/22/2022" class="dat_time_badge">
+                                    </lightning-badge>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item>
+                                <div class="icon_div cur_def">
+                                    <lightning-icon icon-name="utility:date_input" size="xx-small"
+                                        alternative-text="Meeting" title="Meeting">
+                                    </lightning-icon>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                    <div>
+                        <lightning-layout>
+                            <lightning-layout-item>
+                                <lightning-button label="Edit Note" title="Edit Note"
+                                    icon-name="utility:edit" onclick={handleNoteClick}
+                                    class="cls_butonSize1">
+                                </lightning-button>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </div>
+                <div class="slds-text-align_left slds-m-top_x-small  interesttextcss" title="Finalizing Sell-Side Terms"><a
+                        href="javascript:void(0);" class="interaction_sub subject_text"
+                        onclick={taskViewpopup}>Finalizing Sell-Side Terms</a></div>
+                <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                    title="Email correspondence between Michele Chandler and Arjun Nair. Confirmation of finalized terms and next steps. Agreement to proceed">
+                    Email correspondence between Michele Chandler and Arjun Nair. Confirmation of finalized terms and next steps. Agreement to proceed</div>
+            </lightning-card>
+        </div>
+    </div>
+</div>
+    <!--End Box-->
+</template>

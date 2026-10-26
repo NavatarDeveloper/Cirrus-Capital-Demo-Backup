@@ -1,0 +1,73 @@
+.THIS.tabs{
+    padding: 12px;
+    right:9px; /*Chnaged in AA3.1 */
+}
+
+.THIS .menuList{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.THIS .menuList:hover{
+    background-color:none!important;
+}
+
+.THIS .forceActionLink:hover{
+    border-bottom: 0.1px solid rgb(221, 219, 218);
+}
+
+.THIS .newWindowCss:hover{
+    background-image: url(/resource/AALex/img/newWindow.png);
+    background-repeat: no-repeat;
+    background-position: 98% 45% ;
+    background-size: 14px 14px;
+    background-position-y: 6px;
+}
+
+.THIS .menuCss{
+    display:none;
+    top: 48px;			/*bug no: 00028097 AA 2.5 fixed by Jonson, old value: 52px*/
+    right: 0px;
+    position: absolute;
+    z-index: 400;
+    border: 1px solid;
+    border-color: lightgrey;
+    padding-left: 0rem !important; 
+    padding-right: 0rem !important; 
+}
+
+.THIS .actionsContainer .slds-button--neutral:hover{
+    background-color: white !important;
+}
+
+.THIS .oneActionsRibbon li.slds-button--neutral>a, .THIS .oneActionsRibbon li.slds-button--neutral>button{
+    padding-right: 1.8rem !important;
+}
+
+.THIS .actionClass{
+    padding-right: 1.8rem !important;
+}
+
+.THIS .slds-dropdown__item {
+    line-height: 1.2 !important;
+}
+
+.THIS.hidetabClass{
+    visibility:hidden;
+}
+.THIS .buttonAllign {      /* Issue-Alignment of lightning action button is not proper in mobile, so fixed bug for this issue in mobile for AA v3.0 by Anirudh Raturi, Date:02-01-2021  */
+    position: relative;
+    bottom: 5.39px;
+}
+/* Css added for mobile in AA3.1 */
+.THIS .buttonGroupClass{
+    float:right;
+}
+.THIS .buttonGroupClass .slds-dropdown-trigger_click .slds-button_icon-border {
+    height: 1.5rem !important;
+    width: 1.5rem !important;
+}
+.THIS .buttonGroupClass .slds-button {
+    height: 1.5rem !important;
+}

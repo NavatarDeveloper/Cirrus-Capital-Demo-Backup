@@ -1,0 +1,32 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Alex Turner - Pioneering Emerging Market Co-Investments",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"Alex Turner, a senior partner at Blackstone, spearheads the firm's co-investment strategy in emerging markets, focusing on sectors poised for explosive growth, such as fintech and renewable energy. The presentation detailed Blackstone's approach to identifying high-potential companies and structuring co-investment deals that align with investor goals for risk-adjusted returns. Turner highlighted the success of recent ventures, showcasing Blackstone's ability to leverage its global network and expertise to support portfolio company growth, while also offering strategic exits to maximize investor gains. The note emphasized the importance of local market understanding and partnership with local firms to mitigate risks associated with emerging markets.",
+      "date":"15/11/2023",
+      "tags":"Blackstone Energy Partners, Emerging Markets, Co-Investments",
+	  "rowID":1
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Jane Smith - Advancing Tech Startups through Co-Investments",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"Jane Smith, leading investor relations at Apollo Global, outlined the firm's targeted co-investment initiatives within the technology startup ecosystem. The discussion revolved around Apollo's strategic partnerships with innovative startups, focusing on artificial intelligence, blockchain, and cybersecurity. Smith provided insights into Apollo's value-add approach, offering not just capital but also strategic guidance and operational support to accelerate growth and scale operations effectively. The presentation included case studies of successful co-investments, illustrating the mutual benefits of these partnerships for both Apollo and its co-investors.",
+      "date":"20/10/2023",
+      "tags":"Apollo Investment Fund IX, Tech Startups, Co-Investments",
+	  "rowID":2
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Michael Johnson - Enhancing Healthcare Infrastructure",
+      "entityTypeUrl":"www.google.com",
+      "summary":"",
+      "notes":"Michael Johnson, a senior partner at KKR, detailed the firm's focus on co-investing in healthcare infrastructure, including hospitals, clinics, and digital health platforms. The session highlighted KKR’s strategy to capitalize on the growing demand for healthcare services, driven by aging populations and technological advancements. Johnson shared examples of recent investments that demonstrate how KKR works alongside investors and healthcare providers to modernize infrastructure, improve patient outcomes, and create sustainable value. The note also touched on the impact of these investments on broader healthcare accessibility and efficiency.",
+      "date":"05/09/2023",
+      "tags":"KKR Health Care Strategic Growth, Healthcare Infrastructure, Co-Investments",
+	  "rowID":3
+   }
+]

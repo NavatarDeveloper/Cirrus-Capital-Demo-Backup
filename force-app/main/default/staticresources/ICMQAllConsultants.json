@@ -1,0 +1,72 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityTypeUrl":"www.google.com",
+      "entityType":"Cambridge Associates",
+      "entityTypeType":"Advisor",
+      "relationshipOwnerUrl":"www.google.com",
+      "relationshipOwnerType":"Lauren Murphy",
+      "interactiondateType":"10/12/2022",
+      "tierType":"1",
+      "interactionNotesUrl":"www.google.com",
+      "interactionNotesType":"In a recent strategy session with Cambridge Associates, James Miller discussed potential collaborative opportunities with Allianz to diversify their investment portfolio into emerging markets.",
+      "addedToThemeOnType":"10/11/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityTypeUrl":"www.google.com",
+      "entityType":"Mercer Investments",
+      "entityTypeType":"Advisor",
+      "relationshipOwnerUrl":"www.google.com",
+      "relationshipOwnerType":"Christine Wilkinson",
+      "interactiondateType":"12/12/2022",
+      "tierType":"1",
+      "interactionNotesUrl":"www.google.com",
+      "interactionNotesType":"Lisa Wong from Mercer Investments facilitated a meeting with Calstrs, focusing on expanding their sustainable investment initiatives across European markets.",
+      "addedToThemeOnType":"10/11/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityTypeUrl":"www.google.com",
+      "entityType":"Aon Hewitt Investment Consulting",
+      "entityTypeType":"Advisor",
+      "relationshipOwnerUrl":"www.google.com",
+      "relationshipOwnerType":"Robert Lozano",
+      "interactiondateType":"08/22/2022",
+      "tierType":"1",
+      "interactionNotesUrl":"www.google.com",
+      "interactionNotesType":"Mark Roberts of Aon Hewitt had a fruitful discussion with CGSH Partner Investments about tailoring real estate investment solutions to enhance their asset allocation strategy.",
+      "addedToThemeOnType":"10/11/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityTypeUrl":"www.google.com",
+      "entityType":"Towers Watson",
+      "entityTypeType":"Advisor",
+      "relationshipOwnerUrl":"www.google.com",
+      "relationshipOwnerType":"Michele Chandler",
+      "interactiondateType":"01/20/2023",
+      "tierType":"1",
+      "interactionNotesUrl":"www.google.com",
+      "interactionNotesType":"During an interaction with AXA Group, Emily Johnson from Towers Watson presented insights on leveraging alternative investments to optimize risk-adjusted returns.",
+      "addedToThemeOnType":"10/11/2022",
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityTypeUrl":"www.google.com",
+      "entityType":"Russell Investments",
+      "entityTypeType":"Advisor",
+      "relationshipOwnerUrl":"www.google.com",
+      "relationshipOwnerType":"Michele Chandler",
+      "interactiondateType":"09/30/2022",
+      "tierType":"1",
+      "interactionNotesUrl":"www.google.com",
+      "interactionNotesType":"Kevin Tan of Russell Investments presented a comprehensive review of the current market trends to Generali, proposing data-driven investment strategies for their upcoming fund allocations.",
+      "addedToThemeOnType":"10/11/2022",
+      "lognote":"Log Notes"
+   }
+]

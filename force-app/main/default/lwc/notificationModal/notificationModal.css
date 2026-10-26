@@ -1,0 +1,7 @@
+.closeIcon{
+    --sds-c-icon-color-foreground-default: #EDEBE9;;
+    --sds-c-icon-color-background: #6a6968;;
+}
+.iconShape{
+    --lwc-borderRadiusCircle:100%;
+}

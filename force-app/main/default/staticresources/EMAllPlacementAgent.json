@@ -1,0 +1,41 @@
+[
+	{
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Mvision",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Laruen Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"In our recent interaction with Patricia from MVision, she elaborated on their heightened focus towards the renewables space. Patricia introduced their upcoming initiative, the MVision Sustainable Growth LP, which aims to pool investments for cutting-edge renewable projects spanning solar, wind, and hydro energy. She emphasized MVision's strategy of integrating ESG considerations into their placement activities, ensuring that they not only seek optimal returns but also contribute tangibly to global sustainability efforts. MVision is in the early stages of discussions with potential LPs for this fund and is optimistic about the interest it has garnered thus far.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"StoneHarbor",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Christine Wilkinson",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Had a detailed conversation with Mark regarding StoneHarbor's recent engagements in the renewables sector. Mark introduced two upcoming funds: the GreenTech Ventures LP focusing on clean tech innovations, and the Solar Frontiers Fund targeting emerging solar markets in South Asia. StoneHarbor is actively seeking LPs for these initiatives.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Horizon Capital",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Robert Lozano",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Nancy shared insights into Horizon's active role in promoting renewable investments. She emphasized their recent placement of the Horizon Wind Energy Fund II, which has a robust portfolio of wind farms across Europe. They're also about to initiate placement for a new battery tech fund, primarily focusing on storage solutions for grid-scale applications.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   }
+]

@@ -1,0 +1,137 @@
+[
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "Allianz Liquidity",
+        "entityTypeUrl": "www.google.com",
+        "notes": "At SuperReturns, Lauren Murphy met with Allianz to discuss acquiring LP positions. The conversation also touched on potential future fundraising involvement. Allianz is focused on liquidity needs for their existing portfolio.",
+        "date": "10/14/2024",
+        "createdBy": "Lauren Murphy",
+		"rowID":1
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "Edison Fundraising",
+        "entityTypeUrl": "www.google.com",
+        "notes": "Christine Wilkinson discussed potential secondary sales of mature private equity positions with Edison Pension Plan. She also explored their interest in Hollyport™s upcoming fundraising round and provided fund performance updates.",
+        "date": "12/10/2024",
+        "createdBy": "Christine Wilkinson",
+		"rowID":2
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "Oregon Deal Focus",
+        "entityTypeUrl": "www.google.com",
+        "notes": "Robert Lozano met Oregon Common School Fund to explore secondary sales in mature Vista and One Equity funds. Robert also shared IR updates on fund performance and liquidity schedules with Oregons representatives.",
+        "date": "10/10/2024",
+        "createdBy": "Robert Lozano",
+		"rowID":3
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "Texas Fundraising",
+        "entityTypeUrl": "www.google.com",
+        "notes": "Michele Chandler had dual conversations with the Employees Retirement System of Texas, focusing on secondary sales of private equity stakes and their interest in joining Hollyports next fundraising round.",
+        "date": "08/10/2024",
+        "createdBy": "Michele Chandler",
+		"rowID":4
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "Iron Workers Deal",
+        "entityTypeUrl": "www.google.com",
+        "notes": "Lauren Murphy discussed liquidity needs with Iron Workers Pension Fund, focusing on the sale of mature private equity positions. Hollyport's fundraising activities were also briefly discussed as part of future collaboration talks.",
+        "date": "06/10/2024",
+        "createdBy": "Lauren Murphy",
+		"rowID":5
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "IBRD Sale Option",
+        "entityTypeUrl": "www.google.com",
+        "notes": "Robert Lozano explored potential secondary sales with International Bank for Reconstruction and Development at SuperReturns. The discussion also included Hollyports fundraising updates and long-term relationship building.",
+        "date": "04/10/2024",
+        "createdBy": "Robert Lozano",
+		"rowID":6
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "Forbes Fundraising",
+        "entityTypeUrl": "www.google.com",
+        "notes": "At SuperReturns, Mark Stanley focused on fundraising with Forbes Park Investments. There was also light discussion on future secondary sales options, but the main focus was relationship building and highlighting Hollyports achievements.",
+        "date": "02/10/2024",
+        "createdBy": "Mark Stanley",
+		"rowID":7
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "Lehigh Performance",
+        "entityTypeUrl": "www.google.com",
+        "notes": "Michele Chandler met with Lehigh University Endowment to discuss private equity position sales. Michele also provided performance updates on Hollyports funds and explored the possibility of future fundraising collaboration.",
+        "date": "09/30/2024",
+        "createdBy": "Michele Chandler",
+		"rowID":8
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "El Paso Liquidity",
+        "entityTypeUrl": "www.google.com",
+        "notes": "Lauren Murphy discussed liquidity strategies with El Paso Firemen & Policemen's Pension Fund, focusing on secondary sales of their private equity investments. Hollyports fund performance was also highlighted in the meeting.",
+        "date": "09/28/2024",
+        "createdBy": "Lauren Murphy",
+		"rowID":9
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "Houston IR Focus",
+        "entityTypeUrl": "www.google.com",
+        "notes": "Christine Wilkinson had a conversation with Houston Police Officers' Pension System, focusing on fund performance and fundraising for Hollyports future rounds. Secondary sales were briefly mentioned, but the IR focus was key.",
+        "date": "09/26/2024",
+        "createdBy": "Christine Wilkinson",
+		"rowID":10
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "Haines Fundraising",
+        "entityTypeUrl": "www.google.com",
+        "notes": "Christine Wilkinson explored Haines Family Trust's interest in future fundraising rounds while also discussing potential secondary sales for liquidity. This conversation was mainly focused on fundraising for future collaboration.",
+        "date": "09/24/2024",
+        "createdBy": "Christine Wilkinson",
+		"rowID":11
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "Craig P. Keller IR",
+        "entityTypeUrl": "www.google.com",
+        "notes": "Mark Stanley provided performance updates and discussed potential secondary sales with Craig P. Keller Trust, with the main emphasis on maintaining a strong IR relationship for future liquidity opportunities.",
+        "date": "09/22/2024",
+        "createdBy": "Mark Stanley",
+		"rowID":12
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "Hexagon Relations",
+        "entityTypeUrl": "www.google.com",
+        "notes": "Mark Stanley had an IR-focused conversation with Hexagon Investments, providing updates on fund performance. The discussion focused on maintaining the relationship and future liquidity options.",
+        "date": "09/20/2024",
+        "createdBy": "Mark Stanley",
+		"rowID":13
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "Jerome P. Greene",
+        "entityTypeUrl": "www.google.com",
+        "notes": "Michele Chandler explored secondary sales opportunities with Jerome P. Greene & Associates, focusing on liquidity strategies and fund performance. There was a light mention of fundraising opportunities if appropriate.",
+        "date": "09/18/2024",
+        "createdBy": "Michele Chandler",
+		"rowID":14
+    },
+    {
+        "lognoteIcon": "utility:new_direct_message",
+        "entityType": "NMIC Liquidity",
+        "entityTypeUrl": "www.google.com",
+        "notes": "Lauren Murphy met with New Mexico State Investment Council to discuss liquidity strategies, focusing on secondary sales and performance updates for Hollyports funds. Future fundraising collaboration was briefly mentioned.",
+        "date": "09/16/2024",
+        "createdBy": "Lauren Murphy",
+		"rowID":15
+    }
+]

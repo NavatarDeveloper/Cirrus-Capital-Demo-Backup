@@ -1,0 +1,4 @@
+<aura:event type="APPLICATION" description="Event to update the activity on timeline when task is edited"
+    access="global">
+    <aura:attribute name="editedActivityId" type="String" />
+</aura:event>

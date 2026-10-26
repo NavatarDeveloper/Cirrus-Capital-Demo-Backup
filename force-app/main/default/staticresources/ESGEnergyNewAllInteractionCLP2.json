@@ -1,0 +1,83 @@
+[
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Had an insightful conversation with Jessica Smith and David Reynolds from Mercer. They emphasized the ongoing transition and focus towards renewables within the investment community. Many General Partners (GPs) such as One Equity Partners, Advent International, Warburg Pincus, Vista Equity Partners, Bain Capital, Silver Lake, Apax Partners, and several others are actively launching or showcasing interest in renewables funds. Mercer indicated a pronounced uptick in this arena and highlighted that they are in active collaboration with several Limited Partners (LPs) to navigate these emerging opportunities.",
+      "date":"09/02/2023",
+      "nameName":"Renewables Focus Discussion",
+      "Participants":"Jessica Smith, David Reynolds",
+      "Tags":"Mercer, Renewables, One Equity Partners, Advent International, Warburg Pincus, Vista Equity Partners, Bain Capital, Silver Lake, Apax Partners, Limited Partners, General Partners, Jessica Smith, David Reynolds"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"MVision shared insights on the fundraising landscape for renewables, and potential collaborations.",
+      "date":"01/30/2023",
+      "nameName":"MVision's Perspective on Renewables Funds",
+      "Participants":"James Thompson",
+      "Tags":"MVision"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Understanding the major shifts in the European private equity landscape post-pandemic.",
+      "date":"03/30/2023",
+      "nameName":"European Market Trends",
+      "Participants":"Benjamin Clarke",
+      "Tags":"Advent International"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Explored the latest tech-driven opportunities and funds targeting the sector.",
+      "date":"03/30/2023",
+      "nameName":"Tech Investments Update",
+      "Participants":"Rachel Gray",
+      "Tags":"Silver Lake"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Discussed the promising growth sectors in Latin America and potential funds focusing on the region.",
+      "date":"01/05/2023",
+      "nameName":"Growth Potential in LATAM",
+      "Participants":"Michael Stevens",
+      "Tags":"Bain Capital"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"An update on the major players and trends in the infrastructure fund sector.",
+      "date":"01/04/2023",
+      "nameName":"Infrastructure Fund Landscape",
+      "Participants":"Sophia Martin",
+      "Tags":"Brookfield Asset Management"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Shedding light on emerging real estate investment areas and new fund launches.",
+      "date":"07/22/2022",
+      "nameName":"Upcoming Real Estate Opportunities",
+      "Participants":"Sophia Martin",
+      "Tags":"Tishman Speyer"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Understanding the major shifts and funds targeting the Asian market post-pandemic.",
+      "date":"06/03/2022",
+      "nameName":"Asian Market Dynamics",
+      "Participants":"Olivia Lee",
+      "Tags":"GreenRock Investments"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Insights on the secondariness market and potential collaboration areas.",
+      "date":"01/25/2022",
+      "nameName":"Deep Dive into Secondariness",
+      "Participants":"Jake Foster",
+      "Tags":"Horizon Equity Group"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"A comprehensive discussion on trends, challenges, and opportunities in the North American market.",
+      "date":"12/12/2021",
+      "nameName":"North American Market Overview",
+      "Participants":"Natalie Parker",
+      "Tags":"Apax Partners"
+   }
+   
+]

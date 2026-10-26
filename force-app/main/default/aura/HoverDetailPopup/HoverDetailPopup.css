@@ -1,0 +1,214 @@
+/*CSS for Compaq Layout*/
+.THIS .slds-nubbin_left::before, .THIS .slds-nubbin--left::before, .THIS .slds-nubbin_left::after, .THIS .slds-nubbin--left::after {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+    left: -13px !important;
+    top: 50% !important;
+    margin-top: -.8rem !important;
+    box-shadow: none !important;
+    border-left: 1px solid #d8dde6!important;
+    border-bottom: 1px solid #d8dde6 !important;
+}
+.THIS .slds-nubbin_right::before, .THIS .slds-nubbin--right::before, .THIS .slds-nubbin_right::after, .THIS .slds-nubbin--right::after {
+    width: 1.5rem!important;
+    height: 1.5rem!important;
+    left: 367px!important;
+    top: 50%!important;
+    margin-top: -.8rem!important;
+    box-shadow: none!important;
+    border-right: 1px solid #d8dde6!important;
+    border-top: 1px solid #d8dde6!important;
+}
+.THIS.slds-nubbin_bottom::before, .THIS .slds-nubbin--bottom::before, .THIS .slds-nubbin_bottom::after, .THIS .slds-nubbin--bottom::after{
+    width: 1.5rem;
+    height: 1.5rem;
+    left: 35%;
+    bottom: -.8rem;
+    margin-left: -.5rem;
+    box-shadow: none !important;
+    border-bottom: 1px solid #d8dde6 !important;
+}
+
+.THIS.compaq_layout {
+    position: absolute ;
+    color: rgb(112, 110, 107) !important;
+}
+.THIS.compaq_layout2 {
+    position: relative ;
+    color: rgb(112, 110, 107) !important;
+}
+.THIS .compaq_layout table tr td a {border: 0 !important;}
+.THIS .compaq_layout table tr td a:hover {text-decoration: underline !important;} 
+.THIS .slds-truncate{
+    max-width: 99%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.THIS .slds-popover {
+    max-width: 380px !important;
+    width: 380px !important;
+    border: 1px solid #d8dde6 !important;
+    -webkit-filter: drop-shadow(0px 2px 3px rgba(0,0,0,0.16)) !important;
+    -webkit-filter: drop-shadow(0px 2px 3px rgba(0,0,0,0.16)) !important;
+    box-shadow: none !important;   
+    
+}
+.THIS .compaq_layout_inner1 {
+    position: absolute !important; 
+    top: -25px ; 
+    display: none;
+    right: 93px ;
+    min-height: 154px ;
+    z-index: 9999999999999 !important;
+}
+.THIS .compaq_layout_inner2 {
+    position: absolute !important; 
+    top: -80px ; 
+    display: none; 
+    min-height: 154px ;
+    right: -114px !important;
+    z-index: 9999999999999 !important;
+}
+.THIS .compaq_layout_inner3 {
+    position: absolute!important;
+    top: -25px;
+    display: none;
+    left:93px;
+    min-height: 154px;
+    z-index: 9999999999999!important;
+}
+.THIS .compaq_layout_inner4 {
+    position: absolute!important;
+    top: -80px;
+    display: none;
+    min-height: 154px;
+    right: -213px!important;
+    z-index: 9999999999999!important;
+}
+.THIS .compaq_layout_inner5 {
+    position: absolute!important;
+    top: -80px;
+    display: none;
+    min-height: 154px;
+    right: -44px!important;
+    z-index: 9999999999999!important;
+}
+.THIS .demo {
+    display: none !important;
+}
+.THIS .demo1 {
+    display: block !important;
+}
+
+
+.THIS .slds-popover_tooltip, .THIS .slds-popover--tooltip{
+    background: rgb(243, 242, 242) !important;
+}
+
+.THIS .slds-popover_tooltip .THIS .slds-popover__body, .THIS .slds-popover--tooltip .THIS .slds-popover__body {
+    color: rgb(112, 110, 107) !important;
+}
+
+.THIS .slds-popover__body {color: rgb(112, 110, 107) !important; font-size: 0.813rem !important;}
+
+.THIS #auraErrorMessage{padding:1rem 2rem; overflow:visible !important; overflow-y:visible !important; background:#FFF;font-size:13px;line-height:19.5px;white-space:pre-wrap}
+.THIS .slds-popover__body table tr td {
+    vertical-align:top !important;
+}
+
+.THIS .HoverPoupArrow_header ul li {margin-right:12px !important; float:left !important; }
+
+
+
+.THIS.flexipageRecordHomePinnedHeaderLeftSidebarTemplateDesktop{
+    overflow-y: visible !important;
+}
+
+
+
+.THIS .HoverPoupArrow_header ul li a {    
+    color: rgb(0, 95, 178) !important;
+    font-size: 24px !important; 
+    font-weight:300 !important; 
+    position: relative !important;
+    top: 11px !important;    
+}
+
+.THIS .crossIcon {position:absolute !important; top:3px !important; right:5px !important; cursor: pointer !important; }
+.THIS .slds-button_icon-border-filled, .THIS .slds-button--icon-border-filled {background-color: transparent !important;}
+.THIS .positionTd {position:relative; top: -11px;}
+
+.THIS .slds-tabs_card, .THIS .slds-tabs_card.slds-tabs_card {
+    padding: 1rem;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+    border: 1px solid rgb(221, 219, 218);
+    border-radius: .25rem;
+}
+
+.THIS .slds-nubbin_bottom-left::before {
+    width: calc(1.25rem + .0625rem) !important;
+    height: calc(1.25rem + .0625rem) !important;
+}
+.THIS .slds-nubbin_bottom-left:hover .compaq_layout_inner {display: block !important; }
+.THIS .lstStyle div{
+    display: inline ;
+    float: left;	
+}
+.THIS .slds-form-element__static{
+    color: rgb(0, 112, 210) ;
+}
+.THIS .underlinecss:hover{
+    text-decoration: underline !important;
+}
+.THIS .slds-form-element__label {
+    display: none !important;
+}
+.THIS .slds-form-element__static {
+    padding-bottom: 0px !important;
+    padding-top: 0px  !important;
+    min-height: calc(0.875rem + 2px);
+    border-bottom: 1px rgb(0, 112, 210) dotted;
+    line-height: normal;
+}
+.THIS .CustomTruncate{
+    top: 5.2px;
+    display: inline-block;
+    position: relative; 
+}
+
+.THIS .SMALLTruncate{
+    display : inline-block;
+    white-space: nowrap !important;
+    /*    max-width: 9.5rem !important;*/
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    padding-top: 1px;
+}
+.THIS .MEDIUMTruncate{
+    display : inline-block;
+    white-space: nowrap !important;
+    max-width: 22rem !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    padding-top: 1px;
+}
+.THIS .LARGETruncate{
+    display : inline-block;
+    white-space: nowrap !important;
+    max-width: 35rem !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    padding-top: 1px;
+}
+.THIS .XLARGETruncate{
+    display : inline-block;
+    white-space: nowrap !important;
+    max-width: 40rem !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    padding-top: 1px;
+}
+.THIS.compaq_layout_width{
+    width: 44%;
+}

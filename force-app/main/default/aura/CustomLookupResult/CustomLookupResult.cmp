@@ -1,0 +1,63 @@
+<!--
+    ** Project: 		ActivityAssociation Version 2.0
+    ** Created Date:	30-April-2018
+    ** Module: 			Custom Lookup Result
+    ** Description:		To display list of searched result based on the input.
+    ** Developer: 		Rohit Bisht
+    ** Last Modified: 	Rohit Bisht (18-May-2018)
+-->
+<aura:component access="global">
+    <aura:attribute name="oRecord" type="sObject" />
+    <aura:attribute name="IconName" type="string" />
+    <aura:attribute name="objName" type="string" />
+
+    <!--Register the component level event-->
+    <aura:registerEvent name="oSelectedRecordEvent" type="c:SelectedsObjectRecordEvent" />
+
+    <li aura:id="{!v.oRecord.Id}" role="presentation" class="slds-listbox__item" onclick="{!c.selectRecord}">
+        <span id="listbox-option-unique-id-01"
+            class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+            role="option">
+            <span class="slds-media__figure">
+                <span class="slds-icon_container" title="{!v.objName}" style="padding-right:5px;">
+                    <lightning:icon iconName="{!v.IconName}" class="slds-icon slds-icon_small" size="small"
+                        alternativeText="{!v.objName}" />
+                </span>
+            </span>
+            <span class="slds-m-left--smalllabels slds-truncate slds-media__body">
+                <aura:if isTrue="{!if(equals(v.objName,'Contact'),'true','false')}">
+                    <aura:if isTrue="{!if(v.oRecord.Account.Name == null,'false','true')}">
+                        <span class="primaryLabel slds-truncate slds-lookup__result-text"
+                            title="{!v.oRecord.Name}">{!v.oRecord.Name}</span>
+                        <span class="slds-lookup__result-meta secondaryLabel slds-truncate slds-text-body--small"
+                            title="{!v.oRecord.Account.Name}">{!v.oRecord.Account.Name}</span>
+                        <aura:set attribute="else">
+                            <span class="primaryLabel slds-truncate slds-lookup__result-text alignCenter"
+                                title="{!v.oRecord.Name}">{!v.oRecord.Name}</span>
+                        </aura:set>
+                    </aura:if>
+                    <aura:set attribute="else">
+                        <aura:if isTrue="{!if(equals(v.objName,'User'),'true','false')}">
+                            <aura:if isTrue="{!if(v.oRecord.Title == null,'false','true')}">
+                                <span class="primaryLabel slds-truncate slds-lookup__result-text"
+                                    title="{!v.oRecord.Name}">{!v.oRecord.Name}</span>
+                                <span
+                                    class="slds-lookup__result-meta secondaryLabel slds-truncate slds-text-body--small"
+                                    title="{!v.oRecord.Title}">{!v.oRecord.Title}</span>
+                                <aura:set attribute="else">
+                                    <span class="primaryLabel slds-truncate slds-lookup__result-text alignCenter"
+                                        title="{!v.oRecord.Name}">{!v.oRecord.Name}</span>
+                                </aura:set>
+                            </aura:if>
+                            <aura:set attribute="else">
+                                <span class="primaryLabel slds-truncate slds-lookup__result-text alignCenter"
+                                    title="{!v.oRecord.Name}">{!v.oRecord.Name}</span>
+                            </aura:set>
+                        </aura:if>
+                    </aura:set>
+                </aura:if>
+            </span>
+        </span>
+    </li>
+
+</aura:component>

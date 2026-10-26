@@ -1,0 +1,27 @@
+.THIS .typeCheckbox .slds-radio,.THIS .typeCheckbox .slds-checkbox,
+.THIS .typeCheckbox{
+    display:inline-block !important;
+    min-width: 120px;
+}
+.THIS .slds-form-element__legend {
+    float: none !important;
+}
+.THIS .leftAllignedCheckboxes {
+    text-align: left;
+    padding-right: 15px;
+}
+.THIS.container .slds-popover__close{
+    top:-20px;
+}
+.THIS .partialCheckbox .slds-checkbox_faux:after{
+    content: '';
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width:0.5rem;
+    height: 2px;
+    background: rgb(0, 112, 210);
+    border: 0 !important;
+    transform: translate3d(-50%, -50%, 0);
+}

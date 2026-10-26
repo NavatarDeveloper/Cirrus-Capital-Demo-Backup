@@ -1,0 +1,41 @@
+<template>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_2-of-12">
+            <div class="slds-theme_shade slds-p-bottom_small clsFullHeight tabhead">
+                <lightning-vertical-navigation selected-item="allgrids" class="removeHyperlink" shaded>
+                    <lightning-vertical-navigation-section label="Settings">
+                        <lightning-vertical-navigation-item-badge data-id="all_id" label="Notifications"
+                            name="allgrids" onclick={onAllClick} title="Notifications">
+                        </lightning-vertical-navigation-item-badge>
+    
+                        <lightning-vertical-navigation-item-badge label="Setting #2" name="recent" badge-count="0"
+                            onclick={onAccountClick} title="Advisors"></lightning-vertical-navigation-item-badge>
+    
+                        <lightning-vertical-navigation-item-badge data-id="company_id" label="Setting #3" name="company"
+                           onclick={onCompanyClcik} title="Companies">
+                        </lightning-vertical-navigation-item-badge>
+                    </lightning-vertical-navigation-section>
+                </lightning-vertical-navigation>
+            </div>
+        </div>
+            <div class="slds-col slds-size_10-of-12 slds-p-left_small main-Container">
+                <!--Start-->
+                <div class="slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium pd-3rem">
+                    <div class="d-block">
+                        <div class="slds-p-vertical_small d-flex">
+                            <lightning-layout-item class="slds-p-right_x-small">Enable Action Notifications</lightning-layout-item>
+                            <lightning-layout-item>
+                                <lightning-input type="checkbox" name="Enable Action Notifications"></lightning-input> 
+                            </lightning-layout-item>
+                          </div>
+                         <div class="slds-p-vertical_small  d-flex">
+                            <lightning-layout-item class="slds-p-right_x-small">Enable Informational Notifications</lightning-layout-item>
+                            <lightning-layout-item>
+                                <lightning-input type="checkbox" name="Enable Action Notifications"></lightning-input> 
+                            </lightning-layout-item>
+                         </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</template>

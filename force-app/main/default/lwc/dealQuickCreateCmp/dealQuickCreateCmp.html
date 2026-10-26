@@ -1,0 +1,35 @@
+<template>
+    <!-- Modal/Popup Box body starts here -->
+    <div class="slds-modal__content slds-p-vertical_medium" id="modal-content-id-1">
+        <lightning-layout class="slds-p-horizontal_large">
+            <lightning-layout-item size="6" flexibility="auto" class="slds-m-right_small">
+                <lightning-input name="deal-name" label="Deal Name" type="text"
+                    class="icon-right-css" required>
+                </lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" flexibility="auto" class="slds-p-right_small">
+                <lightning-input name="account-name" label="Account Name" type="text"
+                    class="icon-right-css" required>
+                </lightning-input>
+                <c-custom-lookups obj-name="Account" search-placeholder="Search Accounts" icon-name="standard:account" onlookupselected={handleAccountSelection} required> </c-custom-lookups>
+            </lightning-layout-item>
+        </lightning-layout>
+        <lightning-layout class="slds-p-horizontal_large slds-p-bottom_x-small">  
+            <lightning-layout-item size="6" flexibility="auto" class="slds-m-top_small slds-m-right_small">
+                <lightning-combobox label="Record Type" value={statusValue} options={options}>
+                </lightning-combobox>
+            </lightning-layout-item>
+            <lightning-layout-item size="6" flexibility="auto" class="slds-p-right_small slds-m-top_small">
+                <lightning-input type="checkbox" label="Create company with deal name" name="input1" checked></lightning-input>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+
+    <!-- Modal/Popup Box LWC footer starts here -->
+    <footer class="slds-modal__footer cutomFooter">
+        <lightning-button label="Cancel" title="Cancel" onclick={closeModal} class="slds-m-left_x-small">
+        </lightning-button>
+        <lightning-button variant="brand" label="Save" title="Save" onclick={handleSave}
+            class="slds-m-left_x-small customBrandButton"></lightning-button>
+    </footer>
+</template>

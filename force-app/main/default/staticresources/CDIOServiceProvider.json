@@ -1,0 +1,30 @@
+[
+   
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"PwC",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Laruen Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Renewable Energy Investments - You may have discussed the growing trend towards renewable energy investments, and how your firm can capitalize on this trend. This may have included topics such as the growth potential of renewable energy investments, government incentives for renewable energy projects, and potential risks associated with investing in renewable energy. ",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Deloitte",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Christine Wilkinson",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Carbon Footprint Reduction - You may have discussed strategies for reducing the carbon footprint of your portfolio companies, and how this can improve ESG metrics. This may have included topics such as carbon offset programs, supply chain optimization, and employee engagement programs.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   }
+   
+]

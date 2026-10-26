@@ -1,0 +1,153 @@
+<aura:component
+    implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,lightning:actionOverride"
+    controller="NewRecordPopupCtrl" access="global">
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:attribute name="assignedFromTaskID" type="String" default="" />
+    <aura:attribute name="isAssignedTask" type="boolean" default="false" />
+    <aura:attribute name="showEditError" type="String" default="false" />
+
+    <!--START changes to add recordtype popup-->
+    <aura:attribute name="showRecordTypePopup" type="Boolean" default="false" />
+    <aura:attribute name="objectName" type="String" />
+    <aura:attribute name="objectApi" type="String" />
+
+    <aura:attribute name="recordTypeList" type="String[]" />
+    <aura:attribute name="recordTypeId" type="String" />
+    <aura:attribute name="isTaskEvent" type="Boolean" />
+    <!--END changes to add recordtype popup-->
+    <!--START changes for Event Associations by Shashank-->
+
+    <aura:attribute name="isAssignedEvent" type="boolean" default="false" />
+    <aura:attribute name="assignedFromEventID" type="String" default="" />
+    <aura:attribute name="sobject" type="String" default="" />
+    <aura:attribute name="actionName" type="String" default="" />
+    <aura:attribute name="parentRecordId" type="String" default="" />
+    <aura:attribute name="redirectUrl" type="String" default="" />
+
+
+
+
+
+    <!--END changes for Event Associations by Shashank-->
+
+
+    <aura:if isTrue="{!v.showEditError}">
+        <div class="slds-m-around--xx-large">
+            <div role="dialog" class="panel slds-modal slds-fade-in-open">
+                <div class="modal-container slds-modal__container editErrorPopup">
+                    <!-- ###### MODAL BOX HEADER Part Start From Here ######-->
+                    <div class="modal-header slds-modal__header">
+                        <button class="slds-button slds-modal__close slds-button--icon-inverse"
+                            title="Close this window" onclick="{!c.closeEditError}">
+                            <lightning:buttonIcon iconName="utility:close" variant="bare-inverse" size="large"
+                                onclick="{! c.closeEditError }" alternativeText="Close this window" />
+                        </button>
+                        <h2 class="slds-text-heading--medium">Edit Task</h2>
+                    </div>
+                    <!--MODAL BOX BODY Part Start From Here-->
+                    <div class="modal-body scrollable slds-modal__content slds-p-around--medium">
+                        <div class="slds-clearfix slds-card forceDetailPanelDesktop">
+                            <div class="errorMessage">
+                                <div class="error strength_3 pOne uiMessage forceMessage" role="alert">
+                                    <div class="uiBlock">
+                                        <div class="bBody">
+                                            <p class="summary">
+                                                Looks like there's a problem.</p>
+                                            <p class="detail">
+                                                <span class="uiOutputText">
+                                                    You do not have the level of access necessary to perform the
+                                                    operation you requested. Please contact the owner of the record or
+                                                    your administrator if access is necessary.
+                                                    <br />
+                                                </span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--###### MODAL BOX Part END Here ######-->
+            <div class="slds-backdrop slds-backdrop--open"></div>
+        </div>
+
+
+
+        <aura:set attribute="else">
+            <aura:if isTrue="{!v.showRecordTypePopup}">
+
+                <div class="DESKTOP uiModal open active" style="display: block; z-index: 1;">
+                    <div class="modal-glass slds-backdrop fadein slds-backdrop--open slds-backdrop_open" tabindex="-1"
+                        style="opacity: 0.8;" />
+                    <div class="panel slds-modal slds-fade-in-open" tabindex="-1" role="dialog" style="opacity: 1;">
+                        <div class="modal-container slds-modal__container">
+                            <div class="modal-header slds-modal__header">
+                                <h2 class="title slds-text-heading--medium title slds-text-heading_medium">New
+                                    {!v.objectName}</h2>
+                                <button
+                                    class="slds-button slds-modal__close slds-button--icon-inverse slds-button_icon-inverse"
+                                    title="Close this window" onclick="{! c.closeModel }">
+                                    <lightning:buttonIcon iconName="utility:close" variant="bare-inverse" size="large"
+                                        alternativeText="Close this window" />
+                                </button>
+                            </div>
+                            <div class="modal-body scrollable slds-modal__content" data-scoped-scroll="true">
+                                <fieldset class="slds-form-element slds-p-around--medium slds-p-around_medium">
+                                    <div class="slds-grid">
+                                        <div
+                                            class="slds-col--padded slds-col_padded slds-size_1-of-3 slds-size--1-of-3 slds-text-align--right slds-text-align_right">
+                                            <legend class="slds-form-element__legend slds-form-element__label">Select a
+                                                record type</legend>
+                                        </div>
+                                        <div
+                                            class="slds-form-element__control slds-col slds-size--2-of-3 slds-size_2-of-3">
+                                            <aura:iteration items="{!v.recordTypeList}" var="recordType"
+                                                indexVar="counter">
+                                                <label class="slds-radio uiLabel" for="{!'recordType'+counter}">
+                                                    <input type="radio" value="{!recordType.id}" name="recordButton"
+                                                        id="{!'recordType'+counter}"
+                                                        class="uiInput uiInputRadio uiInput--default uiInput_default uiInput_radio uiInput--radio changeRecordTypeOptionLeftColumn"
+                                                        onclick="{!c.setRecordTypeId}"
+                                                        checked="{!if(counter == 0,'checked','')}" />
+                                                    <span
+                                                        class="slds-radio--faux slds-radio_faux slds-m-right_x-small slds-m-right_x-small" />
+                                                    <span
+                                                        class="slds-form-element__label changeRecordTypeOptionRightColumn">
+                                                        {!recordType.name}
+                                                    </span>
+                                                </label>
+                                                <br />
+                                            </aura:iteration>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <div class="slds-modal__footer">
+                                    <button class="slds-button slds-button--neutral slds-button_neutral uiButton"
+                                        type="button" onclick="{!c.closeModel}">
+                                        <span class=" label bBody truncate" dir="ltr">Cancel</span>
+                                    </button>
+                                    <button
+                                        class="slds-button slds-button--neutral slds-button_neutral slds-button--brand slds-button_brand uiButton"
+                                        type="button" id="selectStatusSave" onclick="{!c.openNewRecord}">
+                                        <span class=" label bBody truncate" dir="ltr">Next</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aura:if>
+        </aura:set>
+    </aura:if>
+    <aura:if isTrue="{!v.isAssignedTask}">
+        <c:MultipleAssociationPopup assignTaskId="{!v.assignedFromTaskID}" redirectUrl="{!v.redirectUrl}" />
+    </aura:if>
+    <!--START changes for Event Associations by Shashank-->
+    <aura:if isTrue="{!v.isAssignedEvent}">
+        <c:MultipleAssociationEventPopup assignTaskId="{!v.assignedFromEventID}" redirectUrl="{!v.redirectUrl}" />
+    </aura:if>
+    <!--End changes for Event Associations by Shashank-->
+
+</aura:component>

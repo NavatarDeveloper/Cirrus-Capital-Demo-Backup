@@ -1,0 +1,659 @@
+<!--
+    ** Project:      ActivityAssociation Version 2.0
+    ** Created Date: 23-April-2018
+    ** Module:      Advance filter
+    ** call from:   AdvanceFilter_AA_Comp vf Component
+    ** Class use:  DescribeSobjectAACtrl
+    ** Description:  
+    ** Developer:   Swati Sharma
+    ** Last Modified:  Swati Sharma (16-May-2018)
+-->
+<apex:page controller="DescribeSobjectAACtrl" showHeader="false" sidebar="false" id="pageid" >
+        <apex:form id="formid">
+    <apex:outputPanel layout="block" >
+
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Navatar</title>
+    <link href="{!URLFOR($Resource.apNewCss, 'apNewCss/css/main.css')}" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="{!URLFOR($Resource.apNewCss, 'apNewCss/js/jquery.js')}"></script>
+    <script type="text/javascript" src="{!URLFOR($Resource.apNewCss, 'apNewCss/js/functions.js')}"></script>
+
+    <apex:stylesheet value="{!URLFOR($Resource.ActivitySearch_SLDS100_AA, 'assets/styles/salesforce-lightning-design-system-vf.css')}" />
+    <!-- Start Navatar Yellow Theme -->
+    <link href = "{!URLFOR($Resource.ActivitySearch_AA, 'AS/css/Navatar-Yellow-Theme.css')}" rel = "stylesheet" type = "text/css"/>
+    <!-- End Navatar Yellow Theme -->
+
+    <!-- REQUIRED SLDS WRAPPER -->
+    <div class="slds">
+
+    <div class="main">
+
+    <apex:pageMessages id="msgPanel"/>
+        <apex:image styleClass="fLeft" url="{!URLFOR($Resource.apNewCss, 'apNewCss/images/trans.gif')}" alt="" height="1" width="400" styleclass="fLeft" style="height:10px;" />
+        <div class="clear"></div>
+        
+         <style>
+            .odd0
+            {
+              background-color: #f5f5f5; 
+            }
+            .odd1
+            {
+              background-color: #ffffff; 
+            }
+                       
+            body button, body .x-btn, body .btn, body .btnDisabled, body .btnCancel, body .menuButton .menuButtonButton {
+                  
+                border-left-style-value: solid;
+                border-right-width-value: 1px;
+                border-top-color: #B5B5B5;
+                border-top-left-radius: 3px;
+                border-top-right-radius: 3px;
+                border-top-style: none;
+                border-top-width: 1px;
+                color: #333333;
+                font-size: 0.9em;
+                font-weight: bold;
+                margin-bottom: 1px;
+                margin-left: 1px;
+                margin-right: 1px;
+                margin-top: 1px;
+                padding-bottom: 0;
+                padding-left: 3px;
+                padding-right: 3px;
+                padding-top: 0;
+            }
+          
+            .main h2{float:left; min-width:100%; width:auto; display:block;margin:0; color:#4D4D4D; padding:0; font-size:14px; font-weight:bold; text-shadow:0 1px 0 #FFFFFF;  background:url("{!URLFOR($Resource.apNewCss, 'apNewCss/images/gridHeaderBg.jpg')}") repeat-x left top; height:45px }
+            body {
+                overflow: auto;
+            }
+        </style>
+        
+    <script>
+
+    var savedStates=new Array();
+    var savedStateCount=0;
+
+    /////////////////////////////////////////////////////
+    // This function takes an element as a parameter and 
+    //   returns an object which contain the saved state
+    //   of the element's background color.
+    /////////////////////////////////////////////////////
+    function saveBackgroundStyle(myElement)
+    {
+      saved=new Object();
+      saved.element=myElement;
+      saved.className=myElement.className;
+      saved.backgroundColor=myElement.style["backgroundColor"];
+      return saved;   
+    }
+
+    /////////////////////////////////////////////////////
+    // This function takes an element as a parameter and 
+    //   returns an object which contain the saved state
+    //   of the element's background color.
+    /////////////////////////////////////////////////////
+    function restoreBackgroundStyle(savedState)
+    {
+      savedState.element.style["backgroundColor"]=savedState.backgroundColor;
+      if (savedState.className)
+      {
+        savedState.element.className=savedState.className;    
+      }
+    }
+
+    /////////////////////////////////////////////////////
+    // This function is used by highlightTableRow() to find table cells (TD) node
+    /////////////////////////////////////////////////////
+    function findNode(startingNode, tagName)
+    {
+      // on Firefox, the TD node might not be the firstChild node of the TR node
+      myElement=startingNode;
+      var i=0;
+      while (myElement && (!myElement.tagName || (myElement.tagName && myElement.tagName!=tagName)))
+      {
+        myElement=startingNode.childNodes[i];
+        i++;
+      }  
+      if (myElement && myElement.tagName && myElement.tagName==tagName)
+      {
+        return myElement;
+      }
+      // on IE, the TD node might be the firstChild node of the TR node  
+      else if (startingNode.firstChild)
+        return findNode(startingNode.firstChild, tagName);
+      return 0;
+    }
+
+    /////////////////////////////////////////////////////
+    // Highlight table row.
+    // newElement could be any element nested inside the table
+    // highlightColor is the color of the highlight
+    /////////////////////////////////////////////////////
+    function highlightTableRow(myElement, highlightColor)
+    {
+      var i=0;
+      // Restore color of the previously highlighted row
+      for (i; i<savedStateCount; i++)
+      {
+        restoreBackgroundStyle(savedStates[i]);          
+      }
+      savedStateCount=0;
+
+      // To get the node to the row (ie: the <TR> element), 
+      // we need to traverse the parent nodes until we get a row element (TR)
+      // Netscape has a weird node (if the mouse is over a text object, then there's no tagName
+      while (myElement && ((myElement.tagName && myElement.tagName!="TR") || !myElement.tagName))
+      {
+        myElement=myElement.parentNode;
+      }
+
+      // If you don't want a particular row to be highlighted, set it's id to "header"
+      // If you don't want a particular row to be highlighted, set it's id to "header"
+      if (!myElement || (myElement && myElement.id && myElement.id=="header") )
+        return;
+              
+      // Highlight every cell on the row
+      if (myElement)
+      {
+        var tableRow=myElement;
+        
+        // Save the backgroundColor style OR the style class of the row (if defined)
+        if (tableRow)
+        {
+          savedStates[savedStateCount]=saveBackgroundStyle(tableRow);
+          savedStateCount++;
+        }
+
+        // myElement is a <TR>, then find the first TD
+        var tableCell=findNode(myElement, "TD");    
+
+        var i=0;
+        // Loop through every sibling (a sibling of a cell should be a cell)
+        // We then highlight every siblings
+        while (tableCell)
+        {
+          // Make sure it's actually a cell (a TD)
+          if (tableCell.tagName=="TD")
+          {
+            // If no style has been assigned, assign it, otherwise Netscape will 
+            // behave weird.
+            if (!tableCell.style)
+            {
+              tableCell.style={};
+            }
+            else
+            {
+              savedStates[savedStateCount]=saveBackgroundStyle(tableCell);        
+              savedStateCount++;
+            }
+            // Assign the highlight color
+            tableCell.style["backgroundColor"]=highlightColor;
+
+            // Optional: alter cursor
+            tableCell.style.cursor='default';
+            i++;
+          }
+          // Go to the next cell in the row
+          tableCell=tableCell.nextSibling;
+        }
+      }
+    }
+
+    /////////////////////////////////////////////////////
+    // This function is to be assigned to a <table> mouse event handler.
+    // If the element that fired the event is within a table row,
+    //   this function will highlight the row.
+    /////////////////////////////////////////////////////
+    function trackTableHighlight(mEvent, highlightColor)
+    {
+      if (!mEvent)
+        mEvent=window.event;
+            
+      // Internet Explorer
+      if (mEvent.srcElement)
+      {
+        highlightTableRow( mEvent.srcElement, highlightColor);
+      }
+      // Netscape and Firefox
+      else if (mEvent.target)
+      {
+        highlightTableRow( mEvent.target, highlightColor);      
+      }
+    }
+
+    /////////////////////////////////////////////////////
+    // Highlight table row.
+    // newElement could be any element nested inside the table
+    // highlightColor is the color of the highlight
+    /////////////////////////////////////////////////////
+    function highlightTableRowVersionA(myElement, highlightColor)
+    {
+      var i=0;
+      // Restore color of the previously highlighted row
+      for (i; i<savedStateCount; i++)
+      {
+        restoreBackgroundStyle(savedStates[i]);          
+      }
+      savedStateCount=0;
+
+      // If you don't want a particular row to be highlighted, set it's id to "header"
+      if (!myElement || (myElement && myElement.id && myElement.id=="header") )
+        return;
+              
+      // Highlight every cell on the row
+      if (myElement)
+      {
+        var tableRow=myElement;
+        
+        // Save the backgroundColor style OR the style class of the row (if defined)
+        if (tableRow)
+        {
+          savedStates[savedStateCount]=saveBackgroundStyle(tableRow);
+          savedStateCount++;
+        }
+
+        // myElement is a <TR>, then find the first TD
+        var tableCell=findNode(myElement, "TD");    
+
+        var i=0;
+        // Loop through every sibling (a sibling of a cell should be a cell)
+        // We then highlight every siblings
+        while (tableCell)
+        {
+          // Make sure it's actually a cell (a TD)
+          if (tableCell.tagName=="TD")
+          {
+            // If no style has been assigned, assign it, otherwise Netscape will 
+            // behave weird.
+            if (!tableCell.style)
+            {
+              tableCell.style={};
+            }
+            else
+            {
+              savedStates[savedStateCount]=saveBackgroundStyle(tableCell);        
+              savedStateCount++;
+            }
+            // Assign the highlight color
+            tableCell.style["backgroundColor"]=highlightColor;
+
+            // Optional: alter cursor
+            tableCell.style.cursor='default';
+            i++;
+          }
+          // Go to the next cell in the row
+          tableCell=tableCell.nextSibling;
+        }
+      }
+    }
+
+          
+    </script>
+            <!--h1><img src="images/img_header_lookup.jpg" alt="" title="" />Lookup</h1-->
+          
+        <!-- <h1 style="font-Weight:bold; font-size: 1.8em; color: #333435; margin: 8px 0px 4px; display: block;" >
+              <style>
+                  .pageTitleIcon {
+                    background-image: url("https://na16.salesforce.com/img/sprites/master.png");
+                    background-position: 2px -1203px;
+                    width: 32px;
+                    height: 32px;
+                    }
+                    .pageTitleIcon {
+                    display: inline;
+                    float: left;
+                    width: 32px;
+                    margin-right: 1px;
+                }
+              </style>
+             <img src="/s.gif" alt="" class="fLeft" title="" style="position: relative; top: -2px;" />&nbsp;Lookup
+        </h1>-->
+        <h3 class="slds-section__title" style="text-shadow:none;float:none;line-height: 14px;">
+            <span style="font-weight: inherit;">Select the picklist value to add below.</span>
+        </h3>
+        <img src="{!URLFOR($Resource.ActivitySearch_AA, 'AS/images/btn_search.png')}" alt="" class="fLeft" title="" style="position: relative; top: 12px; margin-right:6px;" />
+       <h1 style="font-size:17px;font-Weight:400;margin-top: 10px;" > <!--<img id="lookupimg1" src="{!URLFOR($Resource.PE_35,'DR_CRMFinal/images/btn_search.png')}" alt="Search" style="margin-top: 0px;position: relative ;"/>-->Lookup</h1>
+         <!--<h2 style="margin-top:-22px; margin-left:8px; height:22px !important;"><span class="left"></span><span>Select the <apex:outputPanel rendered="{!isReferenceField}"> {!strQryobjName}(s)</apex:outputPanel><apex:outputPanel rendered="{!NOT(isReferenceField)}"> picklist value</apex:outputPanel> to add below.</span><span class="right"></span></h2>-->
+
+          <apex:outputPanel rendered="{!isReferenceField}">
+              <apex:inputText style="margin:0px 5px 15px 0px; min-height: calc(0px + 0px);min-width: 170px;width: 20%;height: 33px;" styleclass="slds-input" html-placeholder="Search..." value="{!inputValue}" id="theTextInput"/>       
+              <apex:commandButton action="{!SearchItem}" value="Go!" id="theButton5" styleclass="slds-button slds-button--brand" style="text-decoration:none"/><br/>
+          </apex:outputPanel>        
+          <!--<h1 style="font-size:17px;font-Weight:400" >  <apex:image styleClass="fLeft" url="{!URLFOR($Resource.apNewCss, 'apNewCss/images/img_header_lookup.jpg')}" alt="" height="18" width="18" styleclass="fLeft"/>Lookup</h1>-->
+        
+        <div class="lookup" id="lookuppanel" style="padding: 0 !important;" >  
+        
+            <div class="listRelatedObject lookupBlock">
+                <div class="bPageBlock secondaryPalette" style="border:none;">
+                    <div class="pbHeader"></div>
+                    <div class="pbBody">
+                
+                    <div  style="display:{!IF((datatype_f=='BOOLEAN'),'none','block')}"> 
+                        <div class="box" style="background:#ffffff;width:100%;height: 100%; border-top:1px solid #F0F0F0;">
+                         
+                            <div class="center_btns"><apex:commandlink value="" id="theButton4" onclick="return transfervalue1();" styleclass="slds-button slds-button--brand" style="text-decoration:none">Insert Selected</apex:commandlink></div> <!-- for not booleaen-->
+                        
+                            <p style="margin-top:-35px;float:right;"><apex:commandlink value="Deselect all" id="theButton1" onclick="return Deselect();"/></p><br />
+                            <div class="clear"></div>
+                             <!--div class="box " style="background:#ffffff;margin-left:-10px;;width:100%"-->
+                                <table width="100%" border="0" cellspacing="0" cellpadding="0" class="table">
+                                    <tr style="background:#f5f5f5;line-height: 30px;">
+                                      <th width="3%" align="left">&nbsp;</th>
+                                      <th width="97%" align="left">Value</th>
+                                    </tr>
+                                </table>
+                                    
+                                    <table width="100%"  border="0" cellspacing="0" cellpadding="0" class="table">
+                                      <tr>
+                                          <apex:variable var="call" value="{!0}" />                                      
+                                          <apex:repeat value="{!lookupvalue}" var="cc" id="pbtable"   >                                           
+                                          <apex:variable var="call" value="{!if(call==1,0,call+1)}"/>
+                                          <tr>
+                                            <td class="odd{!floor(call)}" style="border-bottom:0.2em solid #eeeeee" width="3%" onMouseOver="javascript:trackTableHighlight(event, '#daecfc')" onMouseOut="javascript:highlightTableRow(0)"><input type="checkbox" class="checkbox" name="{!cc}" onclick= "checkone(this)" id="checkedone"/></td>
+                                            <div id="{!cc}">
+                                            <td align="left" class="odd{!floor(call)}" style="border-bottom:0.2em solid #eeeeee" width="97%" onMouseOver="javascript:trackTableHighlight(event, '#daecfc')" onMouseOut="javascript:highlightTableRow(0)"><label style="color:#666666;">{!cc}</label></td>
+                                            </div>
+                                          </tr>
+                                          </apex:repeat>
+                                         
+                                      </tr>  
+                                    </table>
+                                    
+                            <!--/div-->
+                            <br/>
+                            <div class="center_btns"><apex:commandlink value="" id="theButton" onclick="return transfervalue1();" styleclass="slds-button slds-button--brand" target="_parent" style="text-decoration:none">Insert Selected</apex:commandlink></div>
+                        </div>
+                    </div>
+
+                    <div  style="display:{!IF((datatype_f=='BOOLEAN'),'block','none')}">
+                       <div class="box " style="background:#ffffff;margin-left:-10px;;width:100%">
+                          <p><apex:commandlink target="_parent" value="Deselect all" id="theButton2" onclick="return Deselect_boolean();" style="float:right;"/></p>
+                            <div class="clear"></div>
+                              <table width="100%" border="0" cellspacing="0" cellpadding="0" class="table">
+                                    <tr style="background:#f5f5f5;line-height: 30px;">
+                                      <th width="3%" align="left">&nbsp;</th>
+                                      <th width="97%" align="left">Value</th>
+                                    </tr>
+                                </table>
+                                <table width="100%" cellspacing="0" cellpadding="0" >
+                                   <tr >
+                                     <apex:variable var="call" value="{!0}" /> 
+                                     <apex:repeat value="{!lookupvalue}" var="cc" id="pbtable1" >
+                                     <apex:variable var="call" value="{!if(call==1,0,call+1)}"/>
+                                     <tr >
+                                         <td class="odd{!floor(call)}" style="border-bottom:0.2em solid #eeeeee" width="3%"  id="checkedtwo" onMouseOver="javascript:trackTableHighlight(event, '#daecfc')" onMouseOut="javascript:highlightTableRow(0)"><input type="radio" class="checkbox" value="{!cc}" onclick="javascript: selectOne(this)" name="group1"  /></td>
+                                         <div id="{!cc}">
+                                            <td align="left" class="odd{!floor(call)}" style="border-bottom:0.2em solid #eeeeee" width="97%" onMouseOver="javascript:trackTableHighlight(event, '#daecfc')" onMouseOut="javascript:highlightTableRow(0)"><label style="color:#666666;">{!cc}</label></td>
+                                         </div>
+                                     </tr>
+                                     </apex:repeat>
+                                   </tr>  
+                                </table>
+                            <br/>
+                            <div class="center_btns"><apex:commandlink target="_parent" value="" id="theButton3" onclick="return transfervalue2(checkone(this));" styleclass="slds-button slds-button--brand" style="text-decoration:none">Insert Selected</apex:commandlink></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+      
+        </div>
+                
+                
+    <!--apex:pageMessages id="msgPanel"/-->
+            <apex:outputPanel id="panel1">
+            
+                <script>
+                    // Javascript function to trim.
+                    function trim(stringToTrim) 
+                    {
+                        return stringToTrim.replace(/^\s+|\s+$/g,"");
+                    }
+                     // Javascript function to left trim.
+                    function ltrim(stringToTrim) {
+                        return stringToTrim.replace(/^\s+/,"");
+                    }
+                     // Javascript function to Right trim.
+                    function rtrim(stringToTrim) {
+                        return stringToTrim.replace(/\s+$/,"");
+                    }
+            
+                
+                    var SelectTempd1='';     
+                    function selectOne(obj)  
+                    {         
+                        if(obj.checked)
+                        {       
+                        SelectTempd1=obj.value;         
+                        }                 
+                    }                            
+                           
+                    function transfervalue1() <!--when user click on insert button for not boolean-->
+                    {
+                    if('{!JSENCODE(pagename)}'=='EmailProspectPage')
+                    {                                 
+                    var setname = '{!JSENCODE($CurrentPage.parameters.nameid)}';  
+                    var setname = '{!JSENCODE($CurrentPage.parameters.nameid)}'; 
+                        
+                         
+                         if(trim(window.parent.opener.document.getElementById('pageid:frm:{!JSENCODE($CurrentPage.parameters.nameid)}').value).length == 0)
+                         {
+                             if(SelectConId1=='')
+                               {
+                            
+                                window.parent.opener.document.getElementById('pageid:frm:{!JSENCODE($CurrentPage.parameters.nameid)}').value ='';
+                               }
+                               else
+                               {
+                              
+                                window.parent.opener.document.getElementById('pageid:frm:{!JSENCODE($CurrentPage.parameters.nameid)}').value = SelectConId1;
+                               }
+                         }
+                         else
+                         {
+                               if(SelectConId1=='')
+                               {
+                            
+                                window.parent.opener.document.getElementById('pageid:frm:{!JSENCODE($CurrentPage.parameters.nameid)}').value =window.parent.opener.document.getElementById('pageid:frm:{!JSENCODE($CurrentPage.parameters.nameid)}').value+'';
+                               }
+                               else
+                               {
+                            
+                                window.parent.opener.document.getElementById('pageid:frm:{!JSENCODE($CurrentPage.parameters.nameid)}').value = window.parent.opener.document.getElementById('pageid:frm:{!JSENCODE($CurrentPage.parameters.nameid)}').value+', '+SelectConId1;
+                               }
+                         }
+                         
+                            window.parent.close();
+                       
+                    } 
+                else  if('{!JSENCODE(pagename)}'=='massemailtarget')
+                    {                 
+                          var setname = '{!JSENCODE($CurrentPage.parameters.nameid)}';  
+                          var getfldtxtvalue=window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value;
+                          if(trim(window.parent.opener.document.getElementById('{!JSENCODE($CurrentPage.parameters.nameid)}').value).length == 0)
+                         {
+                             if(SelectConId1=='')
+                               {
+                              window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value = '';
+                               }
+                               else
+                               {
+                               window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value = SelectConId1;
+                               }
+                          }
+                          else
+                          {
+                                if(getfldtxtvalue.trim().toLowerCase()=='Enter a Value'.trim().toLowerCase())
+                                {
+                                   if(SelectConId1=='')
+                                   {
+                                        window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value ='';
+                                   }
+                                   else
+                                   {
+                                        window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value =SelectConId1;
+                                   }
+                                }
+                                else
+                                {
+                                    if(SelectConId1=='')
+                                   {
+                                        window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value = window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value+'';
+                                   }
+                                   else
+                                   {
+                                        window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value =window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value+', '+ SelectConId1;
+                                   }
+                                }
+                          }
+                          window.parent.close();
+                    }               
+                    else
+                    {     
+                         
+                          var setname = '{!JSENCODE($CurrentPage.parameters.nameid)}';  
+                          
+                       
+                         if(trim(window.parent.opener.document.getElementById('{!JSENCODE($CurrentPage.parameters.nameid)}').value).length == 0)
+                         {
+                             if(SelectConId1=='')
+                               {
+                              window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value = '';
+                               }
+                               else
+                               {
+                               window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value = SelectConId1;
+                               }
+                          }
+                          else
+                          {
+                               if(SelectConId1=='')
+                               {
+                                    window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value = window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value+'';
+                               }
+                               else
+                               {
+                                    window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value =window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value+', '+ SelectConId1;
+                               }
+                          }
+                            window.parent.close();
+                         
+                    }                   
+                        return false;
+                    }
+                   function transfervalue2(na) <!--when user click on insert button for boolean-->
+                    {           
+                       if('{!JSENCODE(pagename)}'=='EmailProspectPage')
+                       {                                 
+                            var setname = "{!JSENCODE($CurrentPage.parameters.nameid)}";  
+                               if(SelectTempd1!='')
+                               {
+                                window.parent.opener.document.getElementById('pageid:frm:{!JSENCODE($CurrentPage.parameters.nameid)}').value =SelectTempd1;
+                               }
+                               else
+                               {
+                                window.parent.opener.document.getElementById('pageid:frm:{!JSENCODE($CurrentPage.parameters.nameid)}').value = '';
+                               }
+                                window.parent.close();                   
+                        }                
+                        else
+                        {
+                              var setname = '{!JSENCODE($CurrentPage.parameters.nameid)}';  
+                              if(SelectTempd1!='')
+                               {
+                               window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value = SelectTempd1;
+                               }
+                               else
+                               {
+                                window.parent.opener.document.getElementById("{!JSENCODE($CurrentPage.parameters.nameid)}").value = '';
+                               }
+                             
+                              window.parent.close();  
+                        }
+                            return false;
+                    }
+                    var SelectConId1='';   
+                    function checkone(cb)
+                    { 
+                        var countchbox=0;
+                        if(cb.checked) //when user select the check box
+                        { 
+                            /* Change in if condition for Bug No::  00020081
+                               Last Modified by: Ashwani Dua Dated: 24 April 2017 */ 
+                   
+                            if((SelectConId1.length)<=0)
+                            {                       
+                                SelectConId1=cb.name+', ';                            
+                            }
+                            else
+                            {                            
+                                SelectConId1=SelectConId1+', '+cb.name+', ';
+                            }
+                      
+                        }                    
+                        else if((cb.checked)!=true) //when user deselect the check box
+                        {
+                            if((SelectConId1.length)<=1)
+                            {
+                                SelectConId1=cb.name+', ';
+                            }
+                            else
+                            {
+                                var allids=SelectConId1.split(', ');
+                                var idarray='';
+                                for(var i=0;i<allids.length;i++)
+                                {
+                                    if(allids[i]!=cb.name  && allids[i]!='')
+                                    {
+                                        idarray=idarray+allids[i]+', ';
+                                    }
+
+                                }
+                                SelectConId1=idarray;
+
+                            }
+                        }
+                        SelectConId1=SelectConId1.substring(0, SelectConId1.length-2);
+                        
+                                     
+                    }
+                    function Deselect() //when user click on deselect link for picklist and recordtype datetype
+                    {   
+                        var inputs = document.getElementsByTagName("input");
+                        for(var t = 0;t < inputs.length;t++)
+                        {
+                        if(inputs[t].type == "checkbox")
+                        inputs[t].checked = false;
+                        }  
+                        SelectConId1=''; 
+                        return false;                       
+                    }
+                    
+                    function Deselect_boolean() //when user click on deselect link for boolean datatype
+                    {
+                       var inputs = document.getElementsByTagName("input");
+                        for(var t = 0;t < inputs.length;t++)
+                        {
+                        if(inputs[t].type == "radio")
+                        inputs[t].checked = false;
+                        }  
+                        SelectTempd1=''; 
+                        return false;                   
+                    }
+                </script>
+              <div id="norecord" style="display:none;">
+                 No Record Found
+                </div>
+            
+            </apex:outputPanel>
+                
+                </div>
+                <!-- REQUIRED SLDS WRAPPER -->
+             
+      </apex:outputPanel>  
+        </apex:form> 
+</apex:page>

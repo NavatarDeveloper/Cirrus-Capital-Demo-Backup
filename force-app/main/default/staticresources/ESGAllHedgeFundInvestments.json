@@ -1,0 +1,62 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Bridgewater GreenTech I",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Bridgewater Associates",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Screening",
+      "description":"Bridgewater's new GreenTech I fund aims to capitalize on the growing demand for renewable energy technologies.",
+      "lognote":"Log Notes",
+      "interactiondateType":"03/30/2023 "
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Renaissance RenewTech II",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Renaissance Technologies",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"First Meeting",
+      "description":"Renaissance's RenewTech II focuses on the intersection of tech innovations and renewables for optimized returns.",
+      "lognote":"Log Notes",
+      "interactiondateType":"02/10/2023"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Millennium Green Energy III",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Millennium Management",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Second Meeting",
+      "description":"Millennium's Green Energy III seeks to exploit market inefficiencies in the renewables sector globally",
+      "lognote":"Log Notes",
+      "interactiondateType":"11/15/2022"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Two Sigma CleanTech Alpha",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Two Sigma",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Portfolio Review Meeting",
+      "description":"Two Sigma's CleanTech Alpha fund is leveraging AI to identify high-potential opportunities in renewable energy.",
+      "lognote":"Log Notes",
+      "interactiondateType":"04/10/2022"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Citadel GreenWave Ventures",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Citadel",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Formal Due Diligence",
+      "description":"Citadel's GreenWave Ventures prioritizes sustainable energy sources and technologies with potential for scale.",
+      "lognote":"Log Notes",
+      "interactiondateType":"01/04/2022"
+   }
+]

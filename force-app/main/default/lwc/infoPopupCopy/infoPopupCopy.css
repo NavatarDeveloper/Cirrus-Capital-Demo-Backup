@@ -1,0 +1,13 @@
+.slds-page-header__title-cust{
+    font-size: 17px;
+    color: #403939;
+    font-weight: 500;
+}
+.slds-flex_info
+{
+    display: flex;
+}
+
+.slds-modal_popup_fields span{
+    font-weight: 600;
+}

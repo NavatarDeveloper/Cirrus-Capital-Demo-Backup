@@ -1,0 +1,14 @@
+<aura:documentation>
+    <aura:description>
+        <p>The <code>c:ActivityTimeline</code> component is used to show all the open and closed activities for the record opened in lightning experience, this component displays all the related activities based on related association field in addition to activities shown in standard activity timeline.</p>
+        <!--More markup here, such as <pre> for code samples-->
+    </aura:description>
+    <aura:example name="myComponentExample" ref="c:ActivityTimeline" label="Using the c:ActivityTimeline Component">
+        <p>This example shows how to use <code>ActivityTimeline</code> component in other application or component.</p>
+        
+        <pre>
+            &lt;c:ActivityTimeline aura:id="timelineComponent" recordId="{recordId}"/&gt;
+        </pre>
+        <p>Here recordId is the id of object for which Activities are enabled, the component will show related activities for this selected record.</p>
+    </aura:example>
+</aura:documentation>

@@ -1,0 +1,143 @@
+<template>
+
+    <!--Start Upper Section-->
+    <div
+        class="slds-p-bottom_none slds-m-bottom_small slds-theme_shade slds-box slds-p-horizontal_none main-Container main-cont">
+        <div class="slds-grid slds-p-bottom_medium slds-wrap slds-p-horizontal_small slds-theme_shade"
+            style="align-items:center;">
+            <div class="slds-col slds-size_8-of-12">
+                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                    <li>
+                        <span class="slds-page-header__title slds-text-align_left slds-m-left_xx-small"
+                            title="Interactions">Interactions</span>
+                    </li>
+                    <li>
+                        <lightning-helptext content="Lorem ipsum dolor sit amet, consectetur ullamcorper aliquam"
+                            class="help_txt"></lightning-helptext>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="slds-col slds-size_4-of-12 slds-text-align_right">
+                <lightning-icon icon-name="utility:new_direct_message" onclick={callViewpopup}
+                    alternative-text="new_direct_message" size="x-small" title="Log a Call"
+                    class="cur_point logcallbtn bg-color-blue"></lightning-icon>
+            </div>
+        </div>
+        <!--End Header-->
+        <div class="slds-grid allcardheight">
+            <template for:each={interactions} for:item="interaction">
+                <!--Strat Box-->
+                <div key={interaction.id} class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label={interaction.badge} class="dat_time_badge">
+                                                </lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name={interaction.icon} size="xx-small"
+                                                    alternative-text="calls" title={interaction.iconName}>
+                                                </lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+
+                                <div>
+                                    <lightning-layout>
+                                        <lightning-layout-item>
+                                            <lightning-button label={interaction.buttonLabel} title={interaction.buttonLabel}
+                                                icon-name={interaction.utility} variant={interaction.variant} onclick={handleNoteClick}
+                                                class="cls_butonSize1">
+                                            </lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss" title={interaction.title}><a
+                                    href="javascript:void(0);" class="interaction_sub subject_text"
+                                    onclick={meetingCallEmailViewpopupCarousal}>{interaction.title}</a>
+
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small text_detailCard des-css"
+                                title={interaction.description}>
+                                <p>
+                                    <lightning-formatted-text value={interaction.description}></lightning-formatted-text>
+                                </p>
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+
+            <template if:true={isNoInraction}>
+                <div class="slds-align_absolute-center" style="height:5rem">No Interactions</div>
+              </template>
+        </div>
+
+         <!-- create button notification start -->
+         <div class="notification-wrapper slds-theme_shade slds-text-align_right slds-p-horizontal_x-small slds-p-top_x-small slds-p-bottom_xxx-small">
+            <div class="button-wrapper">
+                <a href="javascript:void(0)"  onclick={handleMettingClick} class="slds-m-left_x-small notification">Notification</a>
+            </div>
+            <div class="slds-page-header__col-actions ">
+                <a href="javascript:void(0)" onclick={viewallPop} target="_blank" title="View All"
+                    style="width: max-content;display: inline-block; margin-top: 6px; margin-left: 17px">View All</a>
+            </div>
+        </div>
+     <!-- create button notification start end-->
+      <!--create Modal for notification start  -->
+     <template if:true={isModalNotification}>
+         <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+             class="slds-modal slds-fade-in-open">
+             <div class="slds-modal__container">
+                 <div class="slds-modal__content slds-p-vertical_large" style="height:206px;display: flex;
+                  align-items: center;justify-content: center;">
+                     <lightning-layout class="slds-p-horizontal_large slds-p-bottom_x-small">
+                         <lightning-layout-item size="12" flexibility="auto" class="yourText">
+                                 <p class="slds-text-heading_small slds-text-align_center font_18">Meeting: "Discuss BPO opportunities" is about to start. Would you like to take notes?</p>
+                         </lightning-layout-item>
+                     </lightning-layout>
+                 </div>
+                 <footer class="slds-modal__footer cutomFooter">
+                     <lightning-button label="No" title="No" onclick={handleNoClick} class="slds-m-left_x-small">
+                     </lightning-button>
+                     <lightning-button label="Yes" variant="brand" title="Yes" onclick={handleYesClick}
+                         class="slds-m-left_x-small">
+                     </lightning-button>
+                 </footer>
+             </div>
+         </section>
+         <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+     </template>
+      <!--create Modal for notification end  -->
+
+      
+
+        <!--<div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-around_x-small">
+            <div class="slds-page-header__col-actions ">
+                <a href="javascript:void(0)" onclick={viewallPop} target="_blank" title="View All"
+                    style="width: max-content;display: inline-block;">View All</a>
+            </div>
+        </div>-->
+
+    </div>
+    <!--End Upper Section-->
+
+    <!--End-->
+    <c-add-Notes-Popup></c-add-Notes-Popup>
+    <c-view-Tasks-Pop onchildmethod={handleNoteClickTask}></c-view-Tasks-Pop>
+    <c-add-Note-Meeting-Call-Email-Pop></c-add-Note-Meeting-Call-Email-Pop>
+    <c-view-Meeting-Call-Email-Pop record-id={recordId} onchildmethod={handleNoteClickTask}></c-view-Meeting-Call-Email-Pop>
+    <c-view-Meeting-Call-Email-Pop-Carousal-W-M record-id={recordId} onchildmethod={handleNoteClickTask}></c-view-Meeting-Call-Email-Pop-Carousal-W-M>
+    <c-view-Call-Popup object-name={objectNameTask} task-type={taskTypeNotes}></c-view-Call-Popup>
+
+</template>

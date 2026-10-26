@@ -1,0 +1,44 @@
+[
+   {
+	  "lognoteIcon":"utility:new_direct_message",	  
+	  "investorType":"Allianz",
+	  "investorUrl": "www.google.com",
+	  "fund": "Cirrus Grown Fund II",
+	  "stage":"Prospect",
+	  "detailedNotes": "In our recent meeting, Annette Kröger from Allianz Real Estate demonstrated a keen interest in the urbanization-focused strategy of Cirrus IR Fund IV. We delved into the fund's past performance and discussed Allianz's objectives for sustainable and innovative real estate investments. Annette appreciated our data-driven approach to identifying high-potential urban projects and requested detailed analytics on projected yields. We agreed to schedule a follow-up session to provide Allianz with an exclusive preview of our upcoming investment opportunities in Central Europe's most dynamic urban markets",
+	  "lognote":"Log Notes"
+	   
+   },
+   {
+	  "lognoteIcon":"utility:new_direct_message",	  
+	  "investorType":"AXA Group",
+	  "investorUrl": "www.google.com",
+	  "fund": "Grove Park Properties",
+	  "stage":"Prospect",
+	  "detailedNotes": "Presented the concept behind the Grove Park Properties investment to Julia & team. We spent almost 30 minutes discussing the property, our plans, and how it fits into the broader portfolio. There were signs of some initial interest and Julia asked us to send over a PPM",
+	  "lognote":"Log Notes"
+	   
+   },
+   {
+	  "lognoteIcon":"utility:new_direct_message",	  
+	  "investorType":"Calstrs",
+	  "investorUrl": "www.google.com",
+	  "fund": "Cirrus Asia Fund ",
+	  "stage":"Prospect",
+	  "detailedNotes": "We had a brief conversation with Samantha about our new fund focused on the Asian market. We knew Calstrs has been keen on expending their portfolio to emerging economies. And while this fund doesn’t focus on Africa or LatAm, it will cover some of the geographies of interest in asia.",
+	  "lognote":"Log Notes"	   
+   },
+   {
+	  "lognoteIcon":"utility:new_direct_message",	  
+	  "investorType":"Allianz",
+	  "investorUrl": "www.google.com",
+	  "fund": "Grove Park Properties",
+	  "stage":"Prospect",
+	  "detailedNotes": "Had an insightful discussion with Annette Kröger from Allianz Real Estate about the investment opportunities at Grove Park Properties. We explored the compatibility of the properties with Allianz’s strategic growth areas, particularly focusing on Grove Park’s potential for high-value development projects. Annette showed particular interest in the sustainable features and community-centric aspects of Grove Park, aligning with Allianz’s commitment to responsible investing. We agreed to provide Allianz with a bespoke investment proposal that includes a sustainability impact report and a financial forecast for the development. ",
+	  "lognote":"Log Notes"	   
+   }
+	
+   
+   
+   
+]

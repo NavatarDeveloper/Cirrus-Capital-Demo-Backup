@@ -1,0 +1,25 @@
+.plus_files{
+    height: 32px;
+    margin-top: 20px;
+    border-radius: 0px;
+    display: flex;
+    align-items: center;
+}
+.topic2{
+    --sds-c-icon-color-foreground-default: #FFFFFF;
+    --sds-c-icon-color-background: #006DCC;
+}
+.pillClass{
+    --lwc-brandTextLink:#006DCC;
+    --slds-c-pill-line-height:20px;
+}
+.cur_pointer{
+    cursor:pointer;
+}
+.slds-modal{
+    z-index:101;
+}
+.slds-backdrop{
+    z-index: 100;
+    height: 95vh !important;
+}

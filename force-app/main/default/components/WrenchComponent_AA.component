@@ -1,0 +1,1728 @@
+<!--
+    ** Project:      ActivityAssociation Version 2.0
+    ** Created Date: 20-April-2018
+    ** Module:    Activity Search wrench Setting
+    ** call from:   SearchActivities_Attachments_AA vf page
+    ** Description:  To Add Activity fields dynamically into search grid
+    ** Developer:   Swati Sharma
+    ** Last Modified:  Swati Sharma (16-May-2018)
+	** Revision History:-
+	**  Date        Author        WO#   Description of Action
+    25-11-2019 		Raghavendra	  Add Meeting Type and Activity Column in the default columns.
+
+-->
+<apex:component id="wrenchComponent"  allowDML="true"> 
+    <apex:attribute required="true" name="Objects" type="String" description="Name of the object."/>
+     <apex:attribute required="true" name="FixedSelectedFieldsApiName" type="String" description="Api Names of fixed selected Fields."/>
+    <apex:attribute required="true" name="UsingPageName" type="String" description="Name of the page using wrench icon"/>
+    <apex:attribute required="true" type="String" name="componentID" description="ID of Component from page"/>
+    <apex:attribute required="true" type="boolean" name="PEorg" description="condition to check PE org package"/>
+    
+
+    <script type="text/javascript">
+        var __sfdcSessionId = '{!GETSESSIONID()}';
+    </script>
+    
+    <script>
+        $(function() {
+        $( ".FancyboxContainer" ).draggable({ cancel: ".PopupContentStart" });
+
+        });
+    </script>
+
+    <style>
+        .FancyboxContainer {cursor:move; }
+        .PopupContentStart{cursor:text; }
+        .aw-item-text {line-height: 1.5em !important;}
+        .aw-strict .aw-item-template {
+            height: 19px;
+            padding: 6px 4px 4px 3px;  
+        }
+      
+      .aw-items-selected{
+            background: #ACCEF7 !important;
+        }
+        .aw-items-current{
+            background: #ACCEF7 !important;
+        }
+        
+        .aw-item-image{
+                height: 23px !important;   //Added by swati on 11 may18 for icon image
+                width: 23px !important;
+        }
+        
+        .ColumnstoDisplay_Fancybox .aw-item-template{height:23px}
+        .ColumnstoDisplay_Fancybox .aw-item-text {
+            text-transform: uppercase;
+            color: #3e3e3c !important;
+            letter-spacing: .0625em;
+            font-size: .75rem;
+            }
+            .aw-items-normal:hover{
+            background:#f3f2f2 !important;
+            cursor:pointer;
+            }
+            
+            .ColumnstoDisplay_Fancybox .aw-items-selected {
+                background: #f3f2f2 !important;
+                }
+          
+          .slds .slds-button--icon-container, .slds .slds-button--icon-border, .slds .slds-button--icon-border-filled {
+                background: none !important;
+                border: none !important;
+                outline: none !important;
+                }
+                
+              /*Add css by raju date 08-02-2021 bug id:  00028095 AA 3.O*/
+             .slds-scope ul {
+                max-width: 260px !important;
+             }   
+          
+    </style> 
+    
+<!-- Start ColumnstoDisplay_Fancybox -->    
+ <div >  
+    <div class="ColumnstoDisplay_Fancybox FancyboxContainer" id="wrenchpopup1{!componentID}" style="border-radius:6px !important;">
+        <div class="slds-modal__header">
+           <div class="close_white_60">
+                <a id="closebtn" onclick="closewrenchpopupwindow(this.id);return false;" title="Close">
+                    <img src="{!URLFOR($Resource.ActivitySearch_AA, 'AS/images/close_white_60.png')}"/>
+                </a>
+            </div>
+            <h2 class="slds-text-heading--medium">Columns to Display</h2>
+        </div>
+        
+        <div class="PopupContentStart" style="min-width: 600px;max-width: 600px; max-height:450px; overflow:hidden; overflow-y:auto; padding:16px 25px 25px;">
+                <!-- Start Search Section -->
+                <script>
+                function closewrenchpopupwindow(btnid){
+                      
+                   if(btnid == 'closebtn' || btnid == 'cancelbtn'){
+                      closepopupwrench{!componentID}('fancybox_background','FancyboxContainer');
+                   }
+                   
+                
+                }
+                function getEnterEvent2{!componentID}(e,th)
+                    {
+                      
+                        if(e.keyCode == 13){
+                            search_flds{!componentID}();
+                            document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                            document.getElementById('clearsearchenb1{!componentID}').style.display = 'block';
+                        }
+                        else if(e.keyCode ==8 || e.keyCode ==46)
+                        {
+                            if(th.value != '')
+                             {
+                                document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                                document.getElementById('clearsearchenb1{!componentID}').style.display = 'block';
+                             }
+                        
+                             if(th.value == '')
+                             {
+                                document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                                document.getElementById('clearsearchenb1{!componentID}').style.display = 'none';
+                                deselectName{!componentID}('Current_Selected_Fields{!componentID}');
+                                deselectName{!componentID}('All_Available_Fields{!componentID}');
+                                resetAvailablelist{!componentID}();
+                                var searchtxt=document.getElementById('searchcon_grid1{!componentID}').value; 
+                                searchtxt=searchtxt.trim();
+                                var len=localAvlArray{!componentID}.length; 
+                                
+                                for (var count=len-1; count>=0; count--) 
+                                {    
+                                    if (localAvlArray{!componentID}[count][2].toLowerCase().indexOf(searchtxt.toLowerCase())==-1) 
+                                    {
+                                        localAvlArray{!componentID}.splice(count,1);
+                                    }
+                                }
+                                if(localAvlArray{!componentID}.length == 0)
+                                {
+                                    localAvlArray{!componentID}.push(['','','No Matches Found.']);
+                                }
+                                createAvlSelList{!componentID}(localAvlArray{!componentID}); 
+                                                   
+                                document.getElementById('searchcon_grid1{!componentID}').value=searchtxt;
+                                
+                             }
+                        }
+                        else if(document.getElementById('searchcon_grid1{!componentID}').value!='')
+                        {
+                            if(e.keyCode!=8)
+                            {
+                            document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                            document.getElementById('clearsearchenb1{!componentID}').style.display = 'block';
+                            }
+                        } 
+                    }
+                
+                
+                    function clear_grid2{!componentID}(obj)
+                    {
+                                                document.getElementById('searchcon_grid1{!componentID}').value='';
+                        document.getElementById('searchcon_grid1{!componentID}').placeholder = 'Search'; 
+                        
+                        document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                        document.getElementById('clearsearchenb1{!componentID}').style.display = 'none';
+                        resetAvailablelist{!componentID}();
+                    }
+                </script>
+                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon--right" style="width:240px;">
+                      <a  href="" class="slds-input__icon slds-icon-text-default" style="left: 12px; top: 18px;">
+                        <img src="{!URLFOR($Resource.ActivitySearch_SLDS100_AA, 'assets/icons/utility/search_60.png')}" style="cursor:pointer;" title="Search" onClick="search_flds{!componentID}();" />
+                      </a>
+                      <input onkeyup="getEnterEvent2{!componentID}(event,this)" class="slds-input" type="text" aria-autocomplete="list" placeholder="Search" role="combobox" aria-expanded="true" aria-activedescendant="" style="padding-left: 32px; padding-right: 32px;" id="searchcon_grid1{!componentID}" onblur="Add_placeholder_onblur{!componentID}(this);" maxlength="255" onclick="document.getElementById('searchcon_grid1{!componentID}').placeholder = '';"/>
+                      
+                      <span class="slds-icon_container" id="clearsearchenb1{!componentID}" style="display: none;" onclick="clear_grid2{!componentID}('btnReset');">
+                          <div class="slds-icon icon-utility-clear slds-icon-text-default" style="width:13px; height:13px;position: absolute;top: 11px;right: 10px;cursor:pointer" title="Clear">
+                              <img src="{!URLFOR($Resource.ActivitySearch_SLDS100_AA, 'assets/icons/utility/clear_60.png')}" style="margin-bottom: 5px" />
+                          </div>
+                      </span>
+                      
+                      <span class="slds-icon_container" id="clearsearchdsb1{!componentID}"  > <!-- style display none for fixing bug 00021982 -->
+                      
+                          <div class="slds-icon icon-utility-clear slds-icon-text-default" style="width:13px; height:13px;position: absolute;top: 11px;right: 10px;cursor:pointer=none; opacity:0.3" title="Clear">
+                              <img src="{!URLFOR($Resource.ActivitySearch_SLDS100_AA, 'assets/icons/utility/clear_60.png')}" style="margin-bottom: 5px" />
+                          </div>
+                      </span>
+                    </div>
+                    <div id="msgBlankId" style="color:red;"></div>
+                    <!-- End Search Section -->
+                
+                <div class="cl" style="margin-bottom:5px;"></div>
+                
+                <div class="slds-picklist--draggable slds-grid">
+                    <div class="slds-form-element">
+                    <style>
+                        .slds-form-element .aw-list-control {border:none !important;}
+                        .slds-form-element .aw-list-box {border: 1px solid #d8dde6 !important; border-radius: 4px;}
+                        .slds-form-element .aw-item-text { text-transform: capitalize !important; font-size: .85rem !important;}
+                    </style>
+                      <span class="slds-form-element__label" aria-label="select-1">Available Fields</span>
+                      <div class="slds-picklist slds-picklist--multi">
+                          <span id="All_Available_Fields{!componentID}"></span>
+                      </div>
+                    </div>
+                    <div class="slds-grid slds-grid--vertical"  style="position:relative; top:54px; height: 140px; width: 48px;">
+                      <a class="slds-button slds-button--icon-container">
+                        <div class="slds-button__icon" style="position: relative; top: 9px; left:-2px;">
+                          <img src="{!URLFOR($Resource.ActivitySearch_SLDS100_AA, 'assets/icons/utility/left_60.png')}" style="margin-left:10px; opacity:0.3" id="righttoleftdisable{!componentID}" />
+                           <img src="{!URLFOR($Resource.ActivitySearch_SLDS100_AA, 'assets/icons/utility/left_60.png')}" style="margin-left:10px;" onclick="removefld{!componentID}();return false;" id="righttoleftenable{!componentID}" />
+                        </div>
+                        <span class="slds-assistive-text">Arrow left</span>
+                      </a>
+                      <a class="slds-button slds-button--icon-container">
+                        <div class="slds-button__icon" style="position: relative; top: 9px;">
+                          <img src="{!URLFOR($Resource.ActivitySearch_SLDS100_AA, 'assets/icons/utility/right_60.png')}" style="margin-left:10px; opacity:0.3" id="lefttorightdisable{!componentID}" />
+                          <img src="{!URLFOR($Resource.ActivitySearch_SLDS100_AA, 'assets/icons/utility/right_60.png')}" style="margin-left:10px;"  id="lefttorightenable{!componentID}" onclick="addfld{!componentID}(); return false;"/>
+                        </div>
+                        <span class="slds-assistive-text">Arrow right</span>
+                      </a>
+                    </div>
+                    <div class="slds-form-element">
+                      <span class="slds-form-element__label" aria-label="select-2">Selected Fields (<span id="fieldCount{!componentID}"/>/20)</span>
+                      <div class="slds-picklist slds-picklist--multi">
+                            <span id="Current_Selected_Fields{!componentID}"></span>
+                      </div>
+                    </div>
+                    <div class="slds-grid slds-grid--vertical iPadBtnTopCtD" style="position:relative; top:40px !important; height: 140px;">
+                        <a class="slds-button slds-button--icon-container" style="margin-left: 9px;" >
+                           <img src="{!URLFOR($Resource.ActivitySearch_AA, 'AS/images/superTopArrow.png')}" style="margin-left:11px; margin-top: 4px; opacity:0.3" alt ="" id="topdisable{!componentID}" />
+                           <img src="{!URLFOR($Resource.ActivitySearch_AA, 'AS/images/superTopArrow.png')}" style="margin-left:11px; margin-top: 4px;"  alt="" onclick ="moveTop_Bottom{!componentID}('Top');enablebuttonsotherdetailselectlist{!componentID}(1,0,1);return false;" id="topenable{!componentID}" />
+                       </a>
+                      <a href="" class="slds-button slds-button--icon-container" style="margin-left: 9px;" >
+                        <div class="slds-button__icon">
+                          <img src="{!URLFOR($Resource.ActivitySearch_SLDS100_AA, 'assets/icons/utility/up_60.png')}" style="margin-left:10px; margin-top: 2px; opacity:0.3" id="moveupdisable{!componentID}" />
+                          <img src="{!URLFOR($Resource.ActivitySearch_SLDS100_AA, 'assets/icons/utility/up_60.png')}" style="margin-left:10px; margin-top: 2px;" onclick="moveUp_Down{!componentID}('Top');enablebuttonsotherdetailselectlist{!componentID}(1,1,0);return false;" id="moveupenable{!componentID}" />
+                        </div>
+                        <span class="slds-assistive-text">Arrow up</span>
+                      </a>
+                      
+                      <a href="" class="slds-button slds-button--icon-container" style="margin-left: 9px;">
+                        <div class="slds-button__icon">
+                          <img src="{!URLFOR($Resource.ActivitySearch_SLDS100_AA, 'assets/icons/utility/down_60.png')}" style="margin-left:10px; margin-top: 3px; opacity:0.3"  id="movedowndisable{!componentID}" />
+                          <img src="{!URLFOR($Resource.ActivitySearch_SLDS100_AA, 'assets/icons/utility/down_60.png')}" style="margin-left:10px; margin-top: 3px;" onclick="moveUp_Down{!componentID}('Bottom');enablebuttonsotherdetailselectlist{!componentID}(1,2,0);return false;" id="movedownenable{!componentID}" />
+                        </div>
+                        <span class="slds-assistive-text">Arrow down</span>
+                      </a>
+                      <a class="slds-button slds-button--icon-container" style="margin-left: 9px;">
+                           <img src="{!URLFOR($Resource.ActivitySearch_AA, 'AS/images/superBottomArrow.png')}" style="margin-left:11px; margin-top: 5px; opacity:0.3" alt="" id="bottomdisable{!componentID}" />
+                           <img src="{!URLFOR($Resource.ActivitySearch_AA, 'AS/images/superBottomArrow.png')}" style="margin-left:11px; margin-top: 5px;" alt="" onclick="moveTop_Bottom{!componentID}('Bottom');enablebuttonsotherdetailselectlist{!componentID}(1,0,2);return false;" id="bottomenable{!componentID}" />
+                      
+                      </a>
+                    </div> 
+                </div>
+                
+                  <div class="slds-modal__footer" style="margin: 24px -24px -24px;">
+                    <button class="slds-button slds-button--neutral"  id = "cancelbtn" onclick="closewrenchpopupwindow(this.id);return false;" title="Cancel">Cancel</button>
+                    
+                    <a href="#" class ="slds-button slds-button--neutral" title="Revert to Default" style="display:none;" onclick="defaultfields{!componentID}();" id="_rtde{!componentID}">Revert to Default</a>
+                    <a href="#" class ="slds-button slds-button--neutral" title="Revert to Default" style="opacity:0.3;cursor: default;color:#5c7d87 !important;" disabled="disabled" id="_rtdeactive{!componentID}">Revert to Default</a>
+                    
+                    <a id="_apply{!componentID}" class="slds-button slds-button--neutral slds-button--brand" style="display:none;" href="" onclick="applyWrenchSettings{!componentID}();" title="Apply">Apply</a> 
+                    <a id="_applydeactve{!componentID}" class="slds-button slds-button--neutral slds-button--brand" style="opacity:0.3;display: inline-block;cursor: context-menu;color:#fff !important" href="" title="Apply">Apply</a> <!-- onclick="closepopup('fancybox_background','FancyboxContainer');return false;" -->
+                  </div>
+                
+        </div>
+    </div>
+</div>
+    <script>
+       
+        var popupStatus = 0;
+        var fixedFields{!componentID} = '{!FixedSelectedFieldsApiName}'.split('_@_');
+        var objects{!componentID} = '{!Objects}';
+        var Accdes{!componentID};
+        var Fundraisingdes{!componentID};
+        var isPEOrg = '{!PEorg}';
+         var Activitydes{!componentID};
+        
+        var localAvlArray{!componentID} = [];
+        var localSltArray{!componentID} = [];
+        var comboSltobj{!componentID};
+        var comboAvlobj{!componentID};
+        var MainGridFildsTemp{!componentID};
+        var isRestore{!componentID} = 0;
+        var flag{!componentID} = false;
+        var wrenchiconId ='';
+        function ColumnstoDisplay_Fancybox{!componentID}() 
+        {
+            loadPopupnew('fancybox_background','ColumnstoDisplay_Fancybox');
+            centerPopupnew('ColumnstoDisplay_Fancybox');
+        }
+        
+        var myVar2;
+        function showImz(){
+        
+            $("#blurred").show();
+            if(navigator.userAgent.toLowerCase().indexOf('chrome') > -1){
+                myVar2 = setTimeout(hidePopup1{!componentID}, 3000);
+            }
+            else if(navigator.userAgent.toLowerCase().indexOf('firefox') > -1){
+                myVar2 = setTimeout(hidePopup1{!componentID}, 3000);
+            }
+            else
+                myVar2 = setTimeout(hidePopup1{!componentID}, 3000);
+        }
+        
+        function disablePopupnewWrench{!componentID}(cid){
+           if(popupStatus==1){
+                $('.'+cid).fadeOut("slow");
+                popupStatus = 0;
+            }
+        };
+        
+        function hidePopup1{!componentID}(){
+            $("#blurred").hide();
+        }
+        function blnkSearch(obj){
+            document.getElementById('searchcon_grid1{!componentID}').value='';
+            document.getElementById('searchcon_grid1{!componentID}').placeholder = 'Search'; 
+            document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+            document.getElementById('clearsearchenb1{!componentID}').style.display = 'none';
+        }
+        
+        function show_wrenchpopup_page{!componentID}()
+        {
+            try
+            {    
+               
+                wrenchiconId ='{!componentID}';               
+                var objList ='{!Objects}';
+                var results;
+                if(isPEOrg == "true" || isPEOrg == 'true'){
+                    results = sforce.connection.describeSObject("navpeII__Navatar_Setup__c");
+                }
+                else{
+                    results = sforce.connection.describeSObject(Namespaceprefix1+"Navatar_Setup__c");
+                }
+                 
+               
+                if((results.createable != "false") &&  (results.updateable != "false"))
+                {
+                    for (var i=0; i<results.fields.length; i++) 
+                    {
+                        var field = results.fields[i];
+                        // Added a Logic to check all the security properties of object and related fields
+                        if((field.name == Namespaceprefix1+"AS_Setting_History__c") && ("{!UsingPageName}" == "ActivitySearchpage")){
+                            if(field.createable =='false'){                               
+                                return null;
+                            }
+                            break; 
+                        }
+                    }
+                
+                   $("#blurred").show();
+                   var myVar = setTimeout(hidePopup1{!componentID}, 2000);
+                   
+                    MainGridFildsTemp{!componentID} = MainGridFilds;
+                    if("{!UsingPageName}" == "ActivitySearchpage" )
+                    {
+                        Activitydes{!componentID} = describeobj_method_main{!componentID}('OpenActivity'); 
+                        setTabImageURLWrenchIconMain{!componentID}();
+                       
+                        setAvilabelFields{!componentID}('OpenActivity',true);
+                    }
+                     
+                    ColumnstoDisplay_Fancybox{!componentID}();
+                    document.getElementById('_applydeactve{!componentID}').style.display ='inline-block'; 
+                    document.getElementById('_apply{!componentID}').style.display ='none';                    
+                   
+                    document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                    document.getElementById('clearsearchenb1{!componentID}').style.display = 'none';
+                }
+                else{
+                        
+                        return null;
+                }
+            }
+            catch(err){             
+                if(err.faultcode == 'sf:INVALID_SESSION_ID')
+                    sessionError('61');
+                else
+                    alert('show_wrenchpopup_page  '+err);
+            }
+                
+        }
+        function describeobj_method_main{!componentID}(getobjectname)
+        {
+            try
+            {   
+                var tempobj = {};
+                var result = sforce.connection.describeSObject(getobjectname);
+               
+                for (var i=0; i<result.fields.length; i++) 
+                {
+                    var field = result.fields[i];
+                    var fieldarray = new Array();
+                    if(field.length == '' || field.length <= 255 || field.type == 'multipicklist' || field.type == 'picklist' || (field.length == 1300 && field.type == 'string')){    //field.length <= 255 ||
+                        fieldarray.push(getobjectname);
+                        fieldarray.push(field.name);
+                        //Phase 3 CR: Update the Activitytype label to Activity.
+                        if(field.name =='ActivitySubtype')
+                            field.label ='Activity';
+                        var label1 =field.label;
+                        var fldtype = field.type;
+                        fieldarray.push(label1);
+                        fieldarray.push(field.type); 
+                        var element1 =field.name;
+                        tempobj[element1] =fieldarray;   
+                    }   
+                }  
+               
+                return tempobj;
+            }
+            catch(ex){
+                if(ex.faultcode == 'sf:INVALID_SESSION_ID'  ){
+                    alert('Your session has expired. Please refresh your page.');
+                }
+                else
+                    alert('describeobj_method_main  '+ex);
+            }
+        }
+        
+        function setAvilabelFields{!componentID}(objects,flag)  // flag = true then create current list.
+        {
+           try{ 
+                
+                var obj = objects;
+                var selectlist = document.getElementById("All_Available_Fields{!componentID}");        
+                selectlist.innerHTML = "";
+                localAvlArray{!componentID} = []; 
+                if(flag){
+                    var currentSelectedlist = document.getElementById("Current_Selected_Fields{!componentID}");
+                    currentSelectedlist.innerHTML = "";
+                    localSltArray{!componentID} = [];
+                    for(var currentFids = 0; currentFids<MainGridFilds.length; currentFids++)
+                    {   
+                        var objectName = MainGridFilds[currentFids].split(':')[0];
+                        var MainfieldName = MainGridFilds[currentFids].split(':')[1];
+                        var fieldlabel =  MainGridFilds[currentFids].split(':')[2];
+                        var mainfieldAPI = MainGridFilds[currentFids].split(':')[3];
+                        if(objectName == 'OpenActivity' && "{!UsingPageName}" == "ActivitySearchpage")   
+                        {
+                           
+                           /*if(MainfieldName == "WhatId"){
+                             if(fieldlabel == "Related To ID"){
+                                 Activitydes{!componentID}[MainfieldName][2] = "Related To" ;
+                             }
+                             if(Activitydes{!componentID}["WhatId"][2] == "Related To ID"){
+                                 Activitydes{!componentID}[MainfieldName][2] = "Related To" ;
+                             }
+                              
+                           } */
+                           if(MainfieldName == "ActivityDate"){
+                              Activitydes{!componentID}[MainfieldName][2] = "Date" ;
+                           }
+                           if(MainfieldName == "OwnerId"){
+                             
+                                  Activitydes{!componentID}[MainfieldName][2] = "Owner" ;
+                              
+                           }
+                           
+                          
+                           if(MainfieldName == "IsTask"){
+                              Activitydes{!componentID}[MainfieldName][2] = "Type" ;
+                           }
+                           if(MainfieldName == "Subject" ){
+                              Activitydes{!componentID}[MainfieldName][2] = "Name" ;
+                              if(mainfieldAPI == "combobox"){
+                               // Activitydes{!componentID}[MainfieldName][3] = "string" ;
+                              }
+                           }
+                           //Phase 3 CR: Update the Activitytype label to Activity.
+                           if(MainfieldName == "ActivitySubtype" ){
+                              Activitydes{!componentID}[MainfieldName][2] = "Activity" ;
+                           }
+                          
+                           localSltArray{!componentID}.push([Activitydes{!componentID}[MainfieldName][0],'OpenActivity:'+ Activitydes{!componentID}[MainfieldName][1]+ ':' + Activitydes{!componentID}[MainfieldName][2] + ':'+Activitydes{!componentID}[MainfieldName][3],Activitydes{!componentID}[MainfieldName][2]]);
+                            
+                        }
+                       
+                    }
+                    var newPos = localSltArray{!componentID}.length;
+                    for(var i=0;i<newPos;i++)
+                    {
+                            $('#sellist{!componentID}-item-'+i).removeClass('aw-items-selected');
+                            $('#sellist{!componentID}-item-'+i).removeClass('aw-items-current');
+                            $('#sellist{!componentID}-item-'+i).addClass('aw-items-normal');
+                       
+                    }
+                    createSeltList{!componentID}(localSltArray{!componentID});
+                    document.getElementById('fieldCount{!componentID}').innerHTML =localSltArray{!componentID}.length;
+                
+                }
+                if(localSltArray{!componentID} == null || localSltArray{!componentID}.length == 0)  // first time value
+                {   
+                    tempGridFields = MainGridFilds.toString();
+                }
+                else{
+                    tempGridFields = localSltArray{!componentID}.toString();
+                }
+                
+                if(objects == 'OpenActivity')
+                {   
+                    
+                    for(flds in Activitydes{!componentID})
+                    {  
+                        var str1 = flds ;
+                         
+                        if( (Activitydes{!componentID}[flds][3].toLowerCase()!='ENCRYPTEDSTRING'.toLowerCase())
+                        && (Activitydes{!componentID}[flds][1].toLowerCase() != 'id') && (Activitydes{!componentID}[flds][1].toLowerCase() != 'alternatedetailid') && ( Activitydes{!componentID}[flds][1].toLowerCase() != 'systemmodstamp') && (Activitydes{!componentID}[flds][1].toLowerCase().indexOf('related_associations__c') == -1) && (Activitydes{!componentID}[flds][1].toLowerCase() != 'istask') && (Activitydes{!componentID}[flds][1].toLowerCase() != 'recurrenceactivityid') && ( Activitydes{!componentID}[flds][1].toLowerCase() !='recurrenceinstance') && (Activitydes{!componentID}[flds][3].toLowerCase() != 'id') && (Activitydes{!componentID}[flds][1].toLowerCase() != 'primarywhoid') && (Activitydes{!componentID}[flds][1].toLowerCase() != 'primaryaccountid') && ( Activitydes{!componentID}[flds][1].toLowerCase() !='recurrencetype')
+                        && (tempGridFields.indexOf('OpenActivity:'+Activitydes{!componentID}[flds][1]) == -1))
+                        {
+                            if("{!UsingPageName}" == "ActivitySearchpage"){
+                                localAvlArray{!componentID}.push([Activitydes{!componentID}[flds][0],'OpenActivity:'+ Activitydes{!componentID}[flds][1]+ ':' + Activitydes{!componentID}[flds][2]+ ':'+Activitydes{!componentID}[flds][3],Activitydes{!componentID}[flds][2]]);
+                                
+                            } <!-- && (Activitydes{!componentID}[flds][1].toLowerCase().indexOf('related_associations__c') == -1) -->
+                        }
+                    }
+
+                }
+                
+                var newPos = localSltArray{!componentID}.length;
+                for(var i=0;i<newPos;i++)
+                {
+                    $('#sellist{!componentID}-item-'+i).removeClass('aw-items-selected');
+                    $('#sellist{!componentID}-item-'+i).removeClass('aw-items-current');
+                    $('#sellist{!componentID}-item-'+i).addClass('aw-items-normal');
+                }
+                
+                createAvlSelList{!componentID}(localAvlArray{!componentID});   
+                document.getElementById('righttoleftdisable{!componentID}').style.display='block';
+                document.getElementById('lefttorightdisable{!componentID}').style.display='block';
+                document.getElementById('lefttorightenable{!componentID}').style.display='none';
+                document.getElementById('righttoleftenable{!componentID}').style.display='none';
+                document.getElementById('topenable{!componentID}').style.display='none';
+                document.getElementById('moveupenable{!componentID}').style.display='none';
+                document.getElementById('movedownenable{!componentID}').style.display='none';
+                document.getElementById('bottomenable{!componentID}').style.display='none';
+                document.getElementById('topdisable{!componentID}').style.display='block'; 
+                document.getElementById('moveupdisable{!componentID}').style.display='block';
+                document.getElementById('movedowndisable{!componentID}').style.display='block';
+                document.getElementById('bottomdisable{!componentID}').style.display='block';
+                
+            }
+            catch(ex){
+                alert('Error123 :'+ex);
+            }
+        }   
+        
+        function createSeltList{!componentID}(SelectedFields)
+        {
+            try
+            {
+               
+                comboSltobj{!componentID} = new AW.UI.List;
+                for(i=0 ;i<SelectedFields.length;i++)
+                {      
+                    comboSltobj{!componentID}.setItemImage('Task',i);
+                    comboSltobj{!componentID}.setItemValue(SelectedFields[i][1],i);
+                    comboSltobj{!componentID}.setItemText(SelectedFields[i][2],i);
+                }
+                comboSltobj{!componentID}.setItemCount(SelectedFields.length);
+                comboSltobj{!componentID}.setId("sellist{!componentID}");  
+                comboSltobj{!componentID}.setSize(240,220);
+                
+                
+                comboSltobj{!componentID}.onKeyUp  = function(event){
+                    return 'disabled';
+                }
+                
+                comboSltobj{!componentID}.onKeyDown  = function(event){
+                    return 'disabled';
+                }
+                
+                comboSltobj{!componentID}.onKeyLeft  = function(event){
+                    return 'disabled';
+                }
+                
+                comboSltobj{!componentID}.onKeyRight = function(event){
+                    return 'disabled';
+                }
+                
+                
+                comboSltobj{!componentID}.onItemClicked = function(event, index){
+                  
+                    var newPos = localSltArray{!componentID}.length;
+    
+                    
+                    for(var i=0;i<newPos;i++){
+                        if(i != index){
+                            $('#sellist{!componentID}-item-'+i).removeClass('aw-items-selected');
+                            $('#sellist{!componentID}-item-'+i).removeClass('aw-items-current');
+                            $('#sellist{!componentID}-item-'+i).addClass('aw-items-normal');
+                        }
+                        else{
+                            $('#sellist{!componentID}-item-'+i).addClass('aw-items-selected');
+                            $('#sellist{!componentID}-item-'+i).addClass('aw-items-current');
+                            $('#sellist{!componentID}-item-'+i).removeClass('aw-items-normal');
+                        }
+                    }
+                    enablebuttonsotherdetailselectlist{!componentID}(0,0,0);
+                    var newPos1 = localAvlArray{!componentID}.length;
+                    for(var i=0;i<newPos1;i++){
+                        $('#avllist{!componentID}-item-'+i).removeClass('aw-items-selected');
+                        $('#avllist{!componentID}-item-'+i).removeClass('aw-items-current');
+                        $('#avllist{!componentID}-item-'+i).addClass('aw-items-normal');
+                    }
+                }
+               
+                document.getElementById("Current_Selected_Fields{!componentID}").innerHTML =comboSltobj{!componentID};  
+                checkForRestoreButton{!componentID}();    
+                $("#searchcon_grid1{!componentID}").focus();
+                $("#searchcon_grid1{!componentID}").blur();
+                $("#searchcon_grid1{!componentID}").blur();
+                $("#blurred").hide();
+            }
+            catch(ex)
+            {
+                alert('Error234 :'+ex);
+            }
+        }
+        
+        var moveto=10;
+        
+        function enablebuttonsotherdetailselectlist{!componentID}(doscroll,upDown,topBottom)
+        {
+            try
+            {
+                              
+                var selectedIndex = comboSltobj{!componentID}.getSelectedItems();
+           
+                var newPos = localSltArray{!componentID}.length;
+                var checkmovingfield = ''; // add variable for fixing bug 00021922 by swati
+                for(var i=0;i<newPos;i++){
+                    if($('#sellist{!componentID}-item-'+i).hasClass("aw-items-selected")){
+                        selectedIndex = i;
+                        break;
+                    }
+                }
+                    
+                var len = comboSltobj{!componentID}.getItemCount() - 1;                        
+                
+                if(comboAvlobj{!componentID}.getSelectedItems() >= 0)// if other list is selected then deselect other list
+                {
+                    deselectName{!componentID}('All_Available_Fields{!componentID}');
+                    comboSltobj{!componentID}.setSelectedItems(selectedIndex);
+                }
+                
+                if((selectedIndex == '' || selectedIndex == -1) && (selectedIndex != 0)){
+                    return false;    
+                }
+                
+                document.getElementById('righttoleftenable{!componentID}').style.display='block';
+                document.getElementById('righttoleftdisable{!componentID}').style.display='none';
+                
+
+                if(selectedIndex == 0 )
+                {   
+                    if("{!UsingPageName}" == "ActivitySearchpage"){
+                        document.getElementById('topenable{!componentID}').style.display='none';
+                        document.getElementById('moveupenable{!componentID}').style.display='none';
+                        document.getElementById('topdisable{!componentID}').style.display='block'; 
+                        document.getElementById('moveupdisable{!componentID}').style.display='block';              
+                        document.getElementById('movedownenable{!componentID}').style.display='block';
+                        document.getElementById('bottomenable{!componentID}').style.display='block';               
+                        document.getElementById('movedowndisable{!componentID}').style.display='none';
+                        document.getElementById('bottomdisable{!componentID}').style.display='none';
+                    }
+                    
+                    // check for fixed fields
+                    
+                    if(fixedFields{!componentID} != null && fixedFields{!componentID} != '')
+                    {   
+                        
+                       for(var i=0; i<fixedFields{!componentID}.length; i++)
+                       {   
+                            checkmovingfield = '';
+                            checkmovingfield = comboSltobj{!componentID}.getItemValue(selectedIndex).split(':');
+                            // add conditions for whoId and status id by swati for fixing bug 00021922
+                            if(checkmovingfield[1] == "WhoId" ){
+                                 
+                            }
+                            else if (checkmovingfield[1] == "Status"){
+                                
+                            
+                            }
+                            else if(checkmovingfield[1] == "ActivityDate" || checkmovingfield[1] == "Subject" || checkmovingfield[1] == "OwnerId" || checkmovingfield[1] == "WhatId"){
+                               if(fixedFields{!componentID}[i] !== undefined){
+                                    if(comboSltobj{!componentID}.getItemValue(selectedIndex).indexOf(fixedFields{!componentID}[i][1]) > -1)   //do changes in fixedFields{!componentID}[i] to fixedFields{!componentID}[i][1] to get fixed field value by index
+                                    {
+                                       document.getElementById('righttoleftenable{!componentID}').style.display='none';
+                                       document.getElementById('righttoleftdisable{!componentID}').style.display='block';
+                                    }
+                               
+                                }
+                                else{
+                                    document.getElementById('righttoleftenable{!componentID}').style.display='none';
+                                    document.getElementById('righttoleftdisable{!componentID}').style.display='block';
+                                }
+                                
+                            }
+                            else{
+                                if(comboSltobj{!componentID}.getItemValue(selectedIndex).indexOf(fixedFields{!componentID}[i]) > -1)
+                                {
+                                   document.getElementById('righttoleftenable{!componentID}').style.display='none';
+                                   document.getElementById('righttoleftdisable{!componentID}').style.display='block';
+                                }
+                            }                           
+                          
+                        }
+                    }
+                    // check list size.
+                    if(len == 0)
+                    {
+                        deselectName{!componentID}('All_Available_Fields{!componentID}');
+                        deselectName{!componentID}('Current_Selected_Fields{!componentID}');
+                    }
+                    return false;
+                }
+                if(selectedIndex == 1 )
+                {   
+                    if("{!UsingPageName}" == "ActivitySearchpage")
+                    {
+                        document.getElementById('topenable{!componentID}').style.display='block';
+                        document.getElementById('moveupenable{!componentID}').style.display='block';
+                        document.getElementById('topdisable{!componentID}').style.display='none'; 
+                        document.getElementById('moveupdisable{!componentID}').style.display='none';              
+                        document.getElementById('movedownenable{!componentID}').style.display='block';
+                        document.getElementById('bottomenable{!componentID}').style.display='block';               
+                        document.getElementById('movedowndisable{!componentID}').style.display='none';
+                        document.getElementById('bottomdisable{!componentID}').style.display='none';
+                        if(fixedFields{!componentID} != null && fixedFields{!componentID} != '')
+                        {   
+                             checkmovingfield = '';
+                           for(var i=0; i<fixedFields{!componentID}.length; i++)
+                            {
+                                checkmovingfield = comboSltobj{!componentID}.getItemValue(selectedIndex).split(':');
+                                if(checkmovingfield[1] == "WhoId" ){
+                                     
+                                }
+                                else if (checkmovingfield[1] == "Status"){
+                                    
+                                
+                                }
+                                else if(checkmovingfield[1] == "ActivityDate" || checkmovingfield[1] == "Subject" || checkmovingfield[1] == "OwnerId" || checkmovingfield[1] == "WhatId"){
+                                    if(fixedFields{!componentID}[i] !== undefined){
+                                        if(comboSltobj{!componentID}.getItemValue(selectedIndex).indexOf(fixedFields{!componentID}[i][1]) > -1)   //do changes in fixedFields{!componentID}[i] to fixedFields{!componentID}[i][1] to get fixed field value by index
+                                        {
+                                           document.getElementById('righttoleftenable{!componentID}').style.display='none';
+                                           document.getElementById('righttoleftdisable{!componentID}').style.display='block';
+                                        }
+                                    }
+                                    else{
+                                        document.getElementById('righttoleftenable{!componentID}').style.display='none';
+                                        document.getElementById('righttoleftdisable{!componentID}').style.display='block';
+                                    }
+                                }
+                                else{
+                                    if(comboSltobj{!componentID}.getItemValue(selectedIndex).indexOf(fixedFields{!componentID}[i]) > -1)
+                                    {
+                                       document.getElementById('righttoleftenable{!componentID}').style.display='none';
+                                       document.getElementById('righttoleftdisable{!componentID}').style.display='block';
+                                    }
+                                }                               
+                            }
+                        }
+                        
+                        return false;
+                    }
+                }                  
+                
+                
+                document.getElementById('topenable{!componentID}').style.display='block';
+                document.getElementById('moveupenable{!componentID}').style.display='block';
+                document.getElementById('movedownenable{!componentID}').style.display='block';
+                document.getElementById('bottomenable{!componentID}').style.display='block';
+                document.getElementById('topdisable{!componentID}').style.display='none'; 
+                document.getElementById('moveupdisable{!componentID}').style.display='none';
+                document.getElementById('movedowndisable{!componentID}').style.display='none';
+                document.getElementById('bottomdisable{!componentID}').style.display='none'; 
+                             
+                if(selectedIndex == len)
+                {
+                    
+                    document.getElementById('bottomenable{!componentID}').style.display='none';
+                    document.getElementById('bottomdisable{!componentID}').style.display='block';
+                    document.getElementById('movedownenable{!componentID}').style.display='none';
+                    document.getElementById('movedowndisable{!componentID}').style.display='block';
+                    
+                } 
+                
+                // check for fixed fields
+                if(fixedFields{!componentID} != null && fixedFields{!componentID} != '')
+                {
+                     checkmovingfield = '';
+                     checkmovingfield = comboSltobj{!componentID}.getItemValue(selectedIndex).split(':');
+                    if(checkmovingfield[1] == "WhoId" ){
+                                 
+                    }
+                    else if (checkmovingfield[1] == "Status"){
+                        
+                    
+                    }
+                    else if(checkmovingfield[1] == "ActivityDate" || checkmovingfield[1] == "Subject" || checkmovingfield[1] == "OwnerId" || checkmovingfield[1] == "WhatId"){
+                        if(fixedFields{!componentID}[i] !== undefined){
+                            if(comboSltobj{!componentID}.getItemValue(selectedIndex).indexOf(fixedFields{!componentID}[i][1]) > -1)   //do changes in fixedFields{!componentID}[i] to fixedFields{!componentID}[i][1] to get fixed field value by index
+                            {
+                               document.getElementById('righttoleftenable{!componentID}').style.display='none';
+                               document.getElementById('righttoleftdisable{!componentID}').style.display='block';
+                            }
+                        }
+                        else{
+                            document.getElementById('righttoleftenable{!componentID}').style.display='none';
+                            document.getElementById('righttoleftdisable{!componentID}').style.display='block';
+                        }
+                    }
+                    else{
+                        if(comboSltobj{!componentID}.getItemValue(selectedIndex).indexOf(fixedFields{!componentID}[i]) > -1)
+                        {
+                           document.getElementById('righttoleftenable{!componentID}').style.display='none';
+                           document.getElementById('righttoleftdisable{!componentID}').style.display='block';
+                        }
+                    }                   
+                }
+                
+                if(doscroll==1){
+                   var pos =  document.getElementById("sellist{!componentID}-item-"+selectedIndex).offsetTop;
+                   if(upDown==2){
+                       if(pos>=174 && pos<=(29*len)){
+                           
+                           moveto=moveto+29;
+                           $("#sellist{!componentID}-box").scrollTop(moveto);
+                       }
+                       else
+                        moveto=10;
+                   }
+                   if(upDown==1){
+                       if(pos>=174 && pos<=(29*len)){
+                           
+                           moveto=moveto-29;
+                           $("#sellist{!componentID}-box").scrollTop(moveto);
+                       }
+                       
+                   }
+                   if(topBottom==1){
+                            moveto=10;
+                           $("#sellist{!componentID}-box").scrollTop(29);
+                   }
+                   if(topBottom==2){
+                          moveto=29*len;
+                           $("#sellist{!componentID}-box").scrollTop(29*len);
+                   }
+                   
+                }
+                selectedIndex == ''
+                return false;
+            }
+            catch(ex){
+                alert('Error345 :'+ex);
+            }
+        
+        }
+        
+        function checkForRestoreButton{!componentID}()    
+        {  
+          
+            var MainGridFildsDefalut_new ='';
+            var MainGridFildsTemp_new ='';
+            var presentGrid = [];
+            for(var i=0; i<localSltArray{!componentID}.length; i++)
+            {        
+                presentGrid.push(localSltArray{!componentID}[i][1]);
+            }
+            
+            var tt = presentGrid.toString().split(",");
+            
+            for(var i=0;i<tt.length;i++){
+                var ff=tt[i].split(":");
+                var ff1 = ff[0]+':'+ff[1];
+                MainGridFildsTemp_new +=ff1;
+            }
+            
+            var tt1=MainGridFildsDefalut.toString().split(",");
+            
+            for(var i=0;i<tt1.length;i++){
+              var ff=tt1[i].split(":");
+              var ff1 = ff[0]+':'+ff[1];
+              MainGridFildsDefalut_new +=ff1;
+            }
+            
+            if(MainGridFildsTemp_new.toString().toLowerCase() == MainGridFildsDefalut_new.toString().toLowerCase())
+            {
+                
+                document.getElementById('_rtdeactive{!componentID}').style.display = 'inline-block'; 
+               
+                document.getElementById('_rtde{!componentID}').style.display = 'none';
+            }
+            else
+            {
+                document.getElementById('_rtde{!componentID}').style.display = 'inline-block';
+
+                document.getElementById('_rtdeactive{!componentID}').style.display = 'none';
+            }
+            
+        }
+        
+         function createAvlSelList{!componentID}(AvailableFields)
+        {     
+            
+            
+            comboAvlobj{!componentID} = new AW.UI.List;
+            
+            AvailableFields =wrenchsortarraydata{!componentID}(AvailableFields,2,'ASC');
+            
+            for(i=0;i<AvailableFields.length;i++)
+            {
+                if(AvailableFields[i].indexOf("No Matches Found.") > -1){   // added condtion to remove icon from no matches found for bug 00022243
+                    comboAvlobj{!componentID}.setItemValue(AvailableFields[i][1],i);
+                    comboAvlobj{!componentID}.setItemText(AvailableFields[i][2],i); 
+                
+                }else{
+                    comboAvlobj{!componentID}.setItemImage('Task',i);
+                    comboAvlobj{!componentID}.setItemValue(AvailableFields[i][1],i);
+                    comboAvlobj{!componentID}.setItemText(AvailableFields[i][2],i); 
+                
+                }
+                
+            }
+            comboAvlobj{!componentID}.setItemCount(AvailableFields.length);
+            comboAvlobj{!componentID}.setId("avllist{!componentID}");  
+            comboAvlobj{!componentID}.setSize(240,220);
+            
+            comboAvlobj{!componentID}.onKeyUp  = function(event){
+                return 'disabled';
+            }
+            
+            comboAvlobj{!componentID}.onKeyDown  = function(event){
+                return 'disabled';
+            }
+            
+            comboAvlobj{!componentID}.onKeyLeft = function(event){
+                return 'disabled';
+            }
+            
+            comboAvlobj{!componentID}.onKeyRight  = function(event){
+                return 'disabled';
+            }
+                    
+            comboAvlobj{!componentID}.onItemClicked = function(event, index){
+                var newPos = localAvlArray{!componentID}.length;
+                for(var i=0;i<newPos;i++){
+                    if(i != index){
+                        $('#avllist{!componentID}-item-'+i).removeClass('aw-items-selected');
+                        $('#avllist{!componentID}-item-'+i).removeClass('aw-items-current');
+                        $('#avllist{!componentID}-item-'+i).addClass('aw-items-normal');
+                    }
+                    else{
+                        $('#avllist{!componentID}-item-'+i).addClass('aw-items-selected');
+                        $('#avllist{!componentID}-item-'+i).addClass('aw-items-current');
+                        $('#avllist{!componentID}-item-'+i).removeClass('aw-items-normal');
+                    }
+                }
+                
+                deselectName{!componentID}('Current_Selected_Fields{!componentID}');
+                var newPos1 = localSltArray{!componentID}.length;
+                for(var i=0;i<newPos1;i++){
+                    $('#sellist{!componentID}-item-'+i).removeClass('aw-items-selected');
+                    $('#sellist{!componentID}-item-'+i).removeClass('aw-items-current');
+                    $('#sellist{!componentID}-item-'+i).addClass('aw-items-normal');
+                }  
+                
+                enablebuttonsAvilable{!componentID}();
+            };
+            
+            
+            document.getElementById("All_Available_Fields{!componentID}").innerHTML=comboAvlobj{!componentID};  
+            $("#searchcon_grid1{!componentID}").focus();
+            $("#searchcon_grid1{!componentID}").blur();
+        }
+        function wrenchsortarraydata{!componentID}(getarray,sortingcloumn,sortingdirection){
+                  
+            if(sortingdirection=='ASC')
+            {
+              
+                getarray.sort(function (a,b){
+                    var x = a[sortingcloumn].toLowerCase(), y = b[sortingcloumn].toLowerCase();
+                 
+                    if (x > y) return  1;
+                    if (x< y) return -1;
+                    return 0;
+                }); 
+            }
+            else{
+              
+                    getarray.sort(function (a,b) {
+                    var x = a[sortingcloumn].toLowerCase(), y = b[sortingcloumn].toLowerCase();
+                 
+                    if (x< y) return  1;
+                    if (x > y) return -1;
+                    return 0;
+                    }); 
+                }  
+                return getarray;
+        }
+        function deselectName{!componentID}(deselect_Name)
+        {   
+            try
+            {    
+                 if(deselect_Name == 'Current_Selected_Fields{!componentID}')
+                {
+                    comboSltobj{!componentID}.setSelectedItems(-1);  // make all avilable list other list unselected
+                    document.getElementById('righttoleftenable{!componentID}').style.display='none';          
+                    document.getElementById('righttoleftdisable{!componentID}').style.display='block';
+                    document.getElementById('topenable{!componentID}').style.display='none';
+                    document.getElementById('moveupenable{!componentID}').style.display='none';
+                    document.getElementById('movedownenable{!componentID}').style.display='none';
+                    document.getElementById('bottomenable{!componentID}').style.display='none';
+                    document.getElementById('topdisable{!componentID}').style.display='block'; 
+                    document.getElementById('moveupdisable{!componentID}').style.display='block';
+                    document.getElementById('movedowndisable{!componentID}').style.display='block';
+                    document.getElementById('bottomdisable{!componentID}').style.display='block';  
+                    var newPos = localSltArray{!componentID}.length;
+                   
+                    for(var i=1;i<=newPos;i++){
+                        try{
+                            $('#sellist{!componentID}-item-'+i).removeClass('aw-items-selected');
+                            $('#sellist{!componentID}-item-'+i).addClass('aw-items-normal');
+                        }
+                        catch(ex){
+                            if(ex.faultcode == 'sf:INVALID_SESSION_ID'  ){
+                                alert('Your session has expired. Please refresh your page.');
+                            }
+                            else
+                                alert('deselectName 1 '+ex);
+                        }
+                    }
+                }
+                else
+                {
+                    document.getElementById('lefttorightenable{!componentID}').style.display='none';
+                    document.getElementById('lefttorightdisable{!componentID}').style.display='block'; 
+                    var newPos = localAvlArray{!componentID}.length;
+                   
+                    for(var i=1;i<=newPos;i++){
+                        try{
+                            $('#avllist{!componentID}-item-'+i).removeClass('aw-items-selected');
+                            $('#avllist{!componentID}-item-'+i).addClass('aw-items-normal');
+                        }
+                        catch(ex){
+                            if(ex.faultcode == 'sf:INVALID_SESSION_ID'  ){
+                                alert('Your session has expired. Please refresh your page.');
+                            }
+                            else
+                                alert('deselectName2  '+ex);
+                        }
+                    }
+                }
+            }
+            catch(err){             
+               alert('deselectName  '+err);
+            }
+        }
+        
+        function enablebuttonsAvilable{!componentID}()
+        {
+
+           
+            document.getElementById('lefttorightenable{!componentID}').style.display='none';
+            document.getElementById('lefttorightdisable{!componentID}').style.display='block';
+            
+            var selectedIndex = comboAvlobj{!componentID}.getSelectedItems();
+        
+            // validation for field count check.
+            if(comboSltobj{!componentID}.getItemCount() == 20){
+                deselectName{!componentID}('Current_Selected_Fields{!componentID}');
+                return false;
+            }
+            
+            var newPos = localAvlArray{!componentID}.length;
+            for(var i=0;i<newPos;i++){
+                if($('#avllist{!componentID}-item-'+i).hasClass("aw-items-selected")){
+                    selectedIndex = i;
+                    break;
+                }
+            }
+            
+            if(localAvlArray{!componentID}[selectedIndex][2] == 'No Matches Found.')
+                return false;
+                
+            if(selectedIndex >= 0)    // goes inside if there is an option selected,prevent active on blank space click
+            {
+                comboAvlobj{!componentID}.setSelectedItems(selectedIndex);
+                if(comboSltobj{!componentID}.getSelectedItems() >= 0) // if other list is selected then deselect other list
+                {  
+                    deselectName{!componentID}('Current_Selected_Fields{!componentID}');
+                }
+                document.getElementById('lefttorightenable{!componentID}').style.display='block';
+                document.getElementById('lefttorightdisable{!componentID}').style.display='none';
+                
+            }
+        }
+        
+        function Add_placeholder_onblur{!componentID}(th){
+            
+            if(th.value == ''){
+                document.getElementById(th.id).value='';
+                document.getElementById(th.id).placeholder = 'Search';
+            }
+        }
+        
+        // method call on restore click
+        function defaultfields{!componentID}()
+        {        
+            clear_grid2{!componentID}('btnReset');
+            flag{!componentID}=false;
+            isRestore{!componentID} = 1; 
+            
+            MainGridFilds = MainGridFildsDefalut;
+            setAvilabelFields{!componentID}('OpenActivity',true);         
+            
+            
+           
+            document.getElementById('_apply{!componentID}').style.display ='inline-block';
+            document.getElementById('_applydeactve{!componentID}').style.display ='none'; 
+            
+            deselectName{!componentID}('Current_Selected_Fields{!componentID}');
+            deselectName{!componentID}('All_Available_Fields{!componentID}');
+            
+            document.getElementById('fieldCount{!componentID}').innerHTML = localSltArray{!componentID}.length;
+            
+            document.getElementById('righttoleftenable{!componentID}').style.display='none';            
+            document.getElementById('righttoleftdisable{!componentID}').style.display='block';
+            document.getElementById('topenable{!componentID}').style.display='none';
+            document.getElementById('moveupenable{!componentID}').style.display='none';
+            document.getElementById('movedownenable{!componentID}').style.display='none';
+            document.getElementById('bottomenable{!componentID}').style.display='none';
+            document.getElementById('topdisable{!componentID}').style.display='block'; 
+            document.getElementById('moveupdisable{!componentID}').style.display='block';
+            document.getElementById('movedowndisable{!componentID}').style.display='block';
+            document.getElementById('bottomdisable{!componentID}').style.display='block'; 
+            document.getElementById('_apply{!componentID}').style.display ='inline-block';   
+            document.getElementById('_applydeactve{!componentID}').style.display ='none';   
+            document.getElementById('moveupdisable{!componentID}').style.display='block';
+            document.getElementById('movedowndisable{!componentID}').style.display='block';   
+            
+            checkForRestoreButton{!componentID}();
+        }
+        
+        function resetAvailablelist{!componentID}()
+        {       
+            if("{!UsingPageName}" == "ActivitySearchpage" ){                
+                setAvilabelFields{!componentID}('OpenActivity',false);
+            }
+            deselectName{!componentID}('All_Available_Fields{!componentID}');
+        }
+        
+        function getEnterEvent_select_contact{!componentID}(e,th)
+        {   
+            if(e.keyCode == 13)
+            {
+                search_flds{!componentID}();
+                document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                document.getElementById('clearsearchenb1{!componentID}').style.display = 'block';
+            }
+            else if(e.keyCode ==8 || e.keyCode ==46)
+            {
+                if(th.value != '')
+                 {
+                    document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                    document.getElementById('clearsearchenb1{!componentID}').style.display = 'block';
+                 }
+            
+                 if(th.value == '')
+                 {
+                    document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                    document.getElementById('clearsearchenb1{!componentID}').style.display = 'none';
+                    deselectName{!componentID}('Current_Selected_Fields{!componentID}');
+                    deselectName{!componentID}('All_Available_Fields{!componentID}');
+                    resetAvailablelist{!componentID}();
+                    var searchtxt=document.getElementById('searchcon_grid1{!componentID}').value; 
+                    searchtxt=searchtxt.trim();
+                    var len=localAvlArray{!componentID}.length; 
+                    
+                    for (var count=len-1; count>=0; count--) 
+                    {    
+                        if (localAvlArray{!componentID}[count][2].toLowerCase().indexOf(searchtxt.toLowerCase())==-1) 
+                        {
+                            localAvlArray{!componentID}.splice(count,1);
+                        }
+                    }
+                    if(localAvlArray{!componentID}.length == 0)
+                    {
+                        localAvlArray{!componentID}.push(['','','No Matches Found.']);
+                    }
+                    createAvlSelList{!componentID}(localAvlArray{!componentID}); 
+                                       
+                    document.getElementById('searchcon_grid1{!componentID}').value=searchtxt;
+                    
+                 }
+            }
+            else if(document.getElementById('searchcon_grid1{!componentID}').value!='')
+            {
+                if(e.keyCode!=8)
+                {
+                document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                document.getElementById('clearsearchenb1{!componentID}').style.display = 'block';
+                }
+            }   
+        }  
+        
+        function moveTop_Bottom{!componentID}(direction)
+        {
+
+            try
+            {
+               
+                isRestore{!componentID} = 0;
+                document.getElementById('_apply{!componentID}').style.display ='inline-block';  
+                document.getElementById('_applydeactve{!componentID}').style.display ='none';         
+               
+                var SlectedIndex = parseInt(comboSltobj{!componentID}.getSelectedItems());
+                
+                if(direction=='Top')
+                {   
+                    if("{!UsingPageName}" == "ActivitySearchpage"){
+                       var val = localSltArray{!componentID}[SlectedIndex] ; 
+                       localSltArray{!componentID}.unshift( localSltArray{!componentID}[SlectedIndex] );
+                       var val2 = val[1].split(':');
+                       if(val2[1] == "ActivityDate" || val2[1] == "Subject" || val2[1] == "WhatId" || val2[1] == "WhoId" || val2[1] == "Status" || val2[1] == "OwnerId"){
+                            
+                           fixedFields{!componentID}.push( fixedFields{!componentID}[SlectedIndex]);
+                                                         
+                            fixedFields{!componentID}.splice( ++SlectedIndex,1 );
+                             (--SlectedIndex); 
+                         }
+                       
+                        localSltArray{!componentID}.splice( ++SlectedIndex,1 );
+                        
+                        var value = localSltArray{!componentID}[0];
+                        
+                        createSeltList{!componentID}(localSltArray{!componentID}); 
+                          
+                        // change seleted css.
+                        comboSltobj{!componentID}.setSelectedItems(0);
+                        $('#sellist{!componentID}-item-0').removeClass('aw-items-normal');
+                        $('#sellist{!componentID}-item-0').addClass('aw-items-selected');
+                    
+                    }
+                    
+                }
+                else if(direction=='Bottom')
+                {           
+                    localSltArray{!componentID}.push( localSltArray{!componentID}[SlectedIndex] );
+                     var val = localSltArray{!componentID}[SlectedIndex] ; 
+                     var val2 = val[1].split(':');
+                    if(val2[1] == "ActivityDate" || val2[1] == "Subject" || val2[1] == "WhatId" || val2[1] == "WhoId" || val2[1] == "Status" || val2[1] == "OwnerId"){
+                       
+                       
+                        fixedFields{!componentID}.push( fixedFields{!componentID}[SlectedIndex]);
+                        
+                         
+                         fixedFields{!componentID}.splice( SlectedIndex,1 );
+                     }
+                    
+                    localSltArray{!componentID}.splice( SlectedIndex,1 );
+                   
+                    createSeltList{!componentID}(localSltArray{!componentID}); 
+                    
+                    // change seleted css.
+                    var newPos = localSltArray{!componentID}.length-1;
+                    comboSltobj{!componentID}.setSelectedItems(newPos);
+                    
+                    $('#sellist{!componentID}-item-'+newPos).removeClass('aw-items-normal');
+                    $('#sellist{!componentID}-item-'+newPos).addClass('aw-items-selected'); 
+                }
+                enablebuttonsotherdetailselectlist{!componentID}(0,0,0);
+                checkForRestoreButton{!componentID}();
+            }
+            catch(ex){
+                alert('moveTop_Bottom  '+ex);
+            }
+        }
+        // move up and down.
+        function moveUp_Down{!componentID}(direction)
+        {
+            try
+            {
+
+               
+                flag{!componentID}=true;
+                isRestore{!componentID} = 0;
+                document.getElementById('_apply{!componentID}').style.display ='inline-block';   
+                document.getElementById('_applydeactve{!componentID}').style.display ='none';             
+              
+                var SlectedIndex = parseInt(comboSltobj{!componentID}.getSelectedItems());
+                var newPos;
+                 
+                if(direction=='Top')
+                {                      
+                    newPos = SlectedIndex-1;
+                    var value = localSltArray{!componentID}[SlectedIndex];
+                    localSltArray{!componentID}.splice( SlectedIndex,1 );
+                    var value2 = value[1].split(':');
+                    if(value2[1] == "ActivityDate" || value2[1] == "Subject" || value2[1] == "WhatId" || value2[1] == "WhoId" || value2[1] == "Status" || value2[1] == "OwnerId"){
+                        fixedFields{!componentID}.splice( SlectedIndex,1 );  // added to handle fixed field array
+                        fixedFields{!componentID}.splice( newPos,0,value );
+                    }
+                    
+                    if("{!UsingPageName}" == "ActivitySearchpage" && SlectedIndex == 0){ //do changes for slectedindex == 1 by 0
+                        newPos = newPos+1;
+                    }
+                    localSltArray{!componentID}.splice(newPos,0,value);
+                         // added to handle fixed field array      
+                }
+                else
+                {  
+                    newPos = SlectedIndex+1;
+                    var value = localSltArray{!componentID}[SlectedIndex];
+                    localSltArray{!componentID}.splice( SlectedIndex,1 );
+                    var value2 = value[1].split(':');
+                    if(value2[1] == "ActivityDate" || value2[1] == "Subject" || value2[1] == "WhatId" || value2[1] == "WhoId" || value2[1] == "Status" || value2[1] == "OwnerId"){
+                        fixedFields{!componentID}.splice( SlectedIndex,1 );  // added to handle fixed field array
+                        fixedFields{!componentID}.splice( newPos,0,value ); // added to handle fixed field array
+                    }
+                    
+                    localSltArray{!componentID}.splice(newPos,0,value);   
+                    
+                }        
+                createSeltList{!componentID}(localSltArray{!componentID});       
+
+                // change seleted css.
+                comboSltobj{!componentID}.setSelectedItems(newPos);
+                $('#sellist{!componentID}-item-'+newPos).removeClass('aw-items-normal');
+                $('#sellist{!componentID}-item-'+newPos).addClass('aw-items-selected');
+                
+             
+                checkForRestoreButton{!componentID}();
+            }
+            catch(err){             
+               alert('moveUp_Down  '+err);
+            }
+        }
+        
+        /* To add the Selected field of Available Fields and remove from Selected Fields */
+        function addfld{!componentID}() 
+        {   
+            isRestore{!componentID} = 0;
+            var AvlSldIndex = parseInt(comboAvlobj{!componentID}.getSelectedItems());        
+            localSltArray{!componentID}.push(localAvlArray{!componentID}[AvlSldIndex]);
+            var tempAllAvailableFields = new Array();
+            for(i=0;i<localAvlArray{!componentID}.length;i++)
+            {
+                if(i!=AvlSldIndex)
+                tempAllAvailableFields.push(localAvlArray{!componentID}[i]);
+            }
+            
+            localAvlArray{!componentID}=tempAllAvailableFields;
+          
+            createAvlSelList{!componentID}(localAvlArray{!componentID});
+            createSeltList{!componentID}(localSltArray{!componentID});
+            
+            document.getElementById('fieldCount{!componentID}').innerHTML = localSltArray{!componentID}.length;   
+            document.getElementById('lefttorightenable{!componentID}').style.display='none';
+            document.getElementById('lefttorightdisable{!componentID}').style.display='block';
+            
+            document.getElementById('_apply{!componentID}').style.display ='inline-block'; 
+            document.getElementById('_applydeactve{!componentID}').style.display ='none';         
+            
+            enablebuttonsotherdetailselectlist{!componentID}(0,0,0);
+            deselectName{!componentID}('Current_Selected_Fields{!componentID}');
+            deselectName{!componentID}('All_Available_Fields{!componentID}');    
+            checkForRestoreButton{!componentID}();
+            return false;
+        }
+        
+        /* To remove the Selected field of Selected Fields and add to Available Fields */
+        function removefld{!componentID}()
+        {
+
+            
+            isRestore{!componentID} = 0;
+            var SlectedIndex = parseInt(comboSltobj{!componentID}.getSelectedItems());
+            localAvlArray{!componentID}.push(localSltArray{!componentID}[SlectedIndex]);
+            var tempAllSelectedFields = new Array();
+            var tempfixedselectedfields = new Array();
+            for(i=0;i<localSltArray{!componentID}.length;i++)
+            {
+                if(i!=SlectedIndex)
+                    tempAllSelectedFields.push(localSltArray{!componentID}[i]);
+            }
+            for(i=0;i<fixedFields{!componentID}.length;i++) //added to fix fixed field moving
+            {
+                if(i!=SlectedIndex)
+                    tempfixedselectedfields.push(fixedFields{!componentID}[i]);
+            }
+            fixedFields{!componentID} = tempfixedselectedfields ; 
+            
+            localSltArray{!componentID}=tempAllSelectedFields;
+            
+            createSeltList{!componentID}(localSltArray{!componentID});
+            createAvlSelList{!componentID}(localAvlArray{!componentID});
+            
+            deselectName{!componentID}('Current_Selected_Fields{!componentID}');
+            deselectName{!componentID}('All_Available_Fields{!componentID}');
+            
+            document.getElementById('fieldCount{!componentID}').innerHTML = localSltArray{!componentID}.length;
+            
+            document.getElementById('righttoleftenable{!componentID}').style.display='none';            
+            document.getElementById('righttoleftdisable{!componentID}').style.display='block';
+            document.getElementById('topenable{!componentID}').style.display='none';
+            document.getElementById('moveupenable{!componentID}').style.display='none';
+            document.getElementById('movedownenable{!componentID}').style.display='none';
+            document.getElementById('bottomenable{!componentID}').style.display='none';
+            document.getElementById('topdisable{!componentID}').style.display='block'; 
+            document.getElementById('moveupdisable{!componentID}').style.display='block';
+            document.getElementById('movedowndisable{!componentID}').style.display='block';
+            document.getElementById('bottomdisable{!componentID}').style.display='block'; 
+            document.getElementById('_apply{!componentID}').style.display ='inline-block';      
+            document.getElementById('_applydeactve{!componentID}').style.display ='none';         
+            
+            checkForRestoreButton{!componentID}();
+            if(document.getElementById('searchcon_grid1{!componentID}').value!=''){
+                search_flds{!componentID}();
+            }
+        }
+        
+        function applyWrenchSettings{!componentID}()
+        {   
+            flag{!componentID}=false;
+            
+            var currentSelectedlist = localSltArray{!componentID};
+            MainGridFilds = [];
+            
+            for(var i=0; i<currentSelectedlist.length; i++)
+            {        
+                MainGridFilds.push(currentSelectedlist[i][1]);
+            }   
+            
+            //  Method for Create/Update Navatar Setting Object.
+            MainGridFildsTemp{!componentID} = MainGridFilds;
+            if("{!UsingPageName}" == "ActivitySearchpage" )
+            {
+                SortAcc = 'true';
+            }
+            
+            updateSeting{!componentID}('wrench');
+            if("{!UsingPageName}" == "ActivitySearchpage" )
+            {
+                if(document.getElementById('searchcon_grid1{!componentID}').value=="Search" || document.getElementById('searchcon_grid1{!componentID}').val == "")
+                {
+                 document.getElementById('searchcon_grid1{!componentID}').placeholder = 'Search';
+                 document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                 document.getElementById('clearsearchenb1{!componentID}').style.display = 'none';
+                }
+                else
+                {
+                document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                document.getElementById('clearsearchenb1{!componentID}').style.display = 'block';
+                }
+                document.getElementById('searchcon_grid1{!componentID}').focus();
+                document.getElementById('searchcon_grid1{!componentID}').blur();
+            }
+            document.getElementById('SearchContent').value = '';
+            document.getElementById('ClearSearch').style.display = 'none';
+            document.getElementById('SearchContent').blur();
+            
+        }
+        
+        function updateSeting{!componentID}(opName)
+        { 
+           
+           
+            try
+            {     
+                 var query;
+                 // get Navatar Setup setting
+                if(isPEOrg == "true" || isPEOrg == 'true'){
+                    query ="select id, "+Namespaceprefix1+"AS_Setting_History__c FROM navpeII__Navatar_Setup__c where OwnerId = '{!$User.Id}' ";
+                }
+                else{
+                    query ="select id, "+Namespaceprefix1+"AS_Setting_History__c FROM "+Namespaceprefix1+"Navatar_Setup__c where OwnerId = '{!$User.Id}' ";
+                }
+                 
+                  
+                var resultdesc = sforce.connection.query(query);         
+                var recsize = resultdesc.getArray("size");                  
+                var Userprofile = '{!JSENCODE($Profile.Name)}';
+                //if Record exist previously.
+                
+                if(recsize == 0)       
+                {   
+                    var sett ;
+                    //if new setting record created.
+                    if(isPEOrg == "true" || isPEOrg == 'true'){
+                        sett = new sforce.SObject("navpeII__Navatar_Setup__c");
+                        if(Userprofile == 'System Administrator' || (Userprofile == "System Administrator") ){
+                            sett.set('navpeII__Admin_Setting__c',true);
+                             
+                        }
+                    }
+                    else{
+                         sett = new sforce.SObject(Namespaceprefix1+"Navatar_Setup__c");
+                         if(Userprofile == 'System Administrator' || (Userprofile == "System Administrator") ){
+                            sett.set(Namespaceprefix1+'Admin_Setting__c',true);
+                            
+                        }
+                    }
+                    
+                    
+                    sett.OwnerId = '{!$User.Id}';
+                    if("{!UsingPageName}" == "ActivitySearchpage")
+                    {
+                        sett.set(Namespaceprefix1+'AS_Setting_History__c' ,'activity:'+ MainGridFilds);
+                        
+                        
+                    }  
+                    result = sforce.connection.create([sett]);          
+                }
+                else
+                {
+                    // if record exist but blank
+                     
+                    var arrsetting = resultdesc.getArray("records");             
+                    var Setfields = '';
+                    
+                    if("{!UsingPageName}" == "ActivitySearchpage")
+                    {
+                        Setfields = arrsetting[0].get(Namespaceprefix1+'AS_Setting_History__c');
+                    }
+                    if(Setfields == '' || Setfields =='null'|| Setfields == null)
+                    {
+                        Setfields = arrsetting[0].get(Namespaceprefix1+'AS_Setting_History__c');
+                        Setfields = 'activity:'+ MainGridFilds;
+                                                      
+                    }
+                    else 
+                    {   // update old record
+                       
+                        if("{!UsingPageName}" == "ActivitySearchpage")
+                        {
+                            if(Setfields.indexOf('activity:') > -1)
+                            {
+                                var SetfieldSetting = Setfields.split('activity:');
+                                var lasthalf = SetfieldSetting[1].substring(SetfieldSetting[1].indexOf(';'),SetfieldSetting[1].length);
+                                Setfields= SetfieldSetting[0] + 'activity:'+ MainGridFilds;             
+                            }
+                            else{
+                                Setfields += 'activity:' + MainGridFilds;  
+                            }
+                        }  
+                                    
+                    }   
+                    var updateRecord=[];
+                    var update_setting;
+                    if(isPEOrg == "true" || isPEOrg == 'true'){
+                        update_setting = new sforce.SObject("navpeII__Navatar_Setup__c"); 
+                    }
+                    else{
+                        update_setting = new sforce.SObject(Namespaceprefix1+"Navatar_Setup__c");
+                    }
+                        
+                    update_setting.Id = arrsetting[0].get('Id');            
+                    if("{!UsingPageName}" == "ActivitySearchpage"){
+                        update_setting.set(Namespaceprefix1+'AS_Setting_History__c',Setfields);
+                    }
+                    updateRecord.push(update_setting);
+                    sforce.connection.update(updateRecord);
+                }   
+                     clear_grid('btnReset'); //clear search string in main grid in apply wrench settings to fix 00022065
+                     searchstring == false;
+                     document.getElementById('blurred').style.display = 'block';
+            
+                     closepopupwrench{!componentID}('fancybox_background','FancyboxContainer');
+            }
+            catch(ex){
+                if(ex.faultcode == 'sf:INVALID_SESSION_ID'  ){
+                    alert('Your session has expired. Please refresh your page.');
+                }
+                else
+                    alert('updateSeting  '+ex);
+            }         
+        }
+        function closepopupwrench{!componentID}(bgdivid,popupdivid)
+        {
+          
+            $('#msgBlankId').val('');
+            $('#msgBlankId').text('');
+            flag{!componentID}=false;
+            
+            if(isRestore{!componentID}==1){
+              MainGridFilds=MainGridFildsTemp{!componentID};
+            }
+            isRestore{!componentID}=0;
+            
+            deselectName{!componentID}('Current_Selected_Fields{!componentID}');
+            deselectName{!componentID}('All_Available_Fields{!componentID}');
+            document.getElementById('searchcon_grid1{!componentID}').value = '';
+            document.getElementById('searchcon_grid1{!componentID}').placeholder = 'Search';
+            disablePopupnewWrench{!componentID}(bgdivid);
+            $('.'+popupdivid).fadeOut("slow");
+            
+            
+            if("{!UsingPageName}" == "ActivitySearchpage")
+            {
+                if(document.getElementById('searchcon_grid1{!componentID}').value=="Search" || document.getElementById('searchcon_grid1{!componentID}').value== "")
+                {
+                 document.getElementById('searchcon_grid1{!componentID}').placeholder = 'Search';
+                 document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                 document.getElementById('clearsearchenb1{!componentID}').style.display = 'none';
+                }
+                else
+                {
+            
+                document.getElementById('clearsearchdsb1{!componentID}').style.display = 'none';
+                document.getElementById('clearsearchenb1{!componentID}').style.display = 'block';
+                }
+                document.getElementById('searchcon_grid1{!componentID}').focus();
+                document.getElementById('searchcon_grid1{!componentID}').blur();
+            }
+            
+            
+        }
+        
+        /*To search the field enter in the textbox */
+        function search_flds{!componentID}()
+        {    
+            
+            var searchtxt=document.getElementById('searchcon_grid1{!componentID}').value;
+                    
+            searchtxt=searchtxt.trim();
+            if(searchtxt=="" || searchtxt==null)
+            {
+            
+                $('#msgBlankId').text('Please enter a value.');
+                return false;
+            }
+            else
+            {
+                $('#msgBlankId').val('');
+                $('#msgBlankId').text('');
+                deselectName{!componentID}('Current_Selected_Fields{!componentID}');
+                deselectName{!componentID}('All_Available_Fields{!componentID}');
+                resetAvailablelist{!componentID}();
+                var len=localAvlArray{!componentID}.length; 
+                    
+                for (var count=len-1; count>=0; count--) 
+                {    
+                    if (localAvlArray{!componentID}[count][2].toLowerCase().indexOf(searchtxt.toLowerCase())==-1) 
+                    {
+                        localAvlArray{!componentID}.splice(count,1);
+                    }
+                }
+                if(localAvlArray{!componentID}.length == 0)
+                {
+                    localAvlArray{!componentID}.push(['','','No Matches Found.']);
+                }
+                createAvlSelList{!componentID}(localAvlArray{!componentID}); 
+                                   
+                document.getElementById('searchcon_grid1{!componentID}').value=searchtxt;
+            } 
+                          
+        }
+        
+        function setTabImageURLWrenchIconMain{!componentID}() 
+        {
+
+           
+            try{
+                
+                var ObjectName = 'Task';
+                var result = sforce.connection.describeTheme();
+                var resulttabs = result[0].themeItems;
+                var tabURL = '';
+                var strTabcolor = '';
+                var strtabIcon = '';
+                for (var i=0; i<resulttabs.length; i++) 
+                { 
+                    if(resulttabs[i].name != '' && resulttabs[i].name == ObjectName)
+                      {   strTabcolor = resulttabs[i].colors[0].color ;
+                          if(resulttabs[i].icons[4].theme =='theme4' && resulttabs[i].icons[4].height == '120'){
+                              strtabIcon = resulttabs[i].icons[3].url ;
+                          }
+                         // tabURL = resulttabs[j].iconUrl;   
+                          break;
+                      }
+                                     
+                   
+                }
+                var urlN;
+                
+                if(strtabIcon != null && strtabIcon != '')
+                    urlN = strtabIcon ;
+                
+                createStyleForTab{!componentID}(urlN,ObjectName,strTabcolor);    
+                
+            }
+            catch(ex){
+                if(ex.faultcode == 'sf:INVALID_SESSION_ID'  ){
+                    alert('Your session has expired. Please refresh your page.');
+                }
+                else
+                    alert('setTabImageURLWrenchIconMain  '+ex);
+            }   
+        }
+        
+        function createStyleForTab{!componentID}(urlN,ObjectName,strTabcolor)
+        {
+                
+            
+           
+             var ss1 = document.createElement('style');
+            var def = ".aw-image-"+ObjectName+"{background:url(\'"+urlN+"\') no-repeat;background-color: #4BC076 ; background-size: 100%;width: 23px !important;}";
+            ss1.setAttribute("type", "text/css");
+            var hh1 = document.getElementsByTagName('head')[0];
+            hh1.appendChild(ss1);
+            if (ss1.styleSheet) {   // IE
+                ss1.styleSheet.cssText = def;
+            } 
+            else {                // the world
+                var tt1 = document.createTextNode(def);
+                ss1.appendChild(tt1);
+            }  
+           
+        }
+    </script>
+  
+</apex:component>

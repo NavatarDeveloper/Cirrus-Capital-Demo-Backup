@@ -1,0 +1,28 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global">
+    <aura:attribute name="label" type="String" />
+    <aura:attribute name="value" type="String" />
+    <aura:attribute name="required" type="String" />
+    <aura:attribute name="disabled" type="String" />
+    <aura:attribute name="format" type="String" />
+    <aura:attribute name="displayDatePicker" type="String" />
+    <aura:attribute name="currentType" type="string" default="date" />
+    <aura:attribute name="class" type="string" />
+    <aura:attribute name="parent" type="Aura.Component" />
+    <aura:attribute name="fieldApiName" type="String" />
+    <aura:registerEvent name="updateStartDate" type="c:DateToggleEvent" />
+    
+    <aura:method name="switchdateType" action="{!c.switchType}" access="public">
+        <aura:attribute name="selected" type="Boolean" />
+    </aura:method>    
+    <div class="{!v.class}" style="{!v.class =='fieldAPI@EndDateTime'?'padding-top: 1.5rem;':''}">
+        <aura:if isTrue="{!v.currentType == 'date'}">
+            <lightning:input type="date" label="{!v.label}" required="{!v.required}" readonly="{!v.disabled}"
+                             value="{!v.value}" onchange="{!c.handledateToggle}" />
+            
+            <aura:set attribute="else">
+                <lightning:input type="datetime" label="{!v.label}" required="{!v.required}" readonly="{!v.disabled}"
+                                 value="{!v.value}" onchange="{!c.handledateToggle}" />
+            </aura:set>
+        </aura:if>
+    </div>
+</aura:component>

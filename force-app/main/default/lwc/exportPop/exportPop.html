@@ -1,0 +1,66 @@
+<template>
+    <div class="listdiv">
+        <lightning-quick-action-panel header="Export">
+            <div class="slds-modal__content slds-p-around_small">
+                <lightning-layout>
+                    <lightning-layout-item size="12">
+                        <lightning-combobox name="progress" label="Export As" value={exportvalue}
+                            placeholder="PDF" options={exportoptions} onchange={handleChange}>
+                        </lightning-combobox>
+                    </lightning-layout-item>
+                </lightning-layout>
+                <lightning-layout class="main-Container slds-m-top_small">
+                    <lightning-layout-item size="12">
+                        <div class="slds-section slds-is-open">
+                            <button aria-controls="expando-unique-id" aria-expanded="true"
+                                class="slds-button  expandablebtn" onclick={isExpandadvance}>
+                                <lightning-icon icon-name="utility:chevronright" size="xx-small"
+                                    alternative-text="Advanced" title="Advanced"
+                                    class="slds-m-right_xx-small hovLink" if:true={isCollapse}></lightning-icon>
+                                <lightning-icon icon-name="utility:chevrondown" size="xx-small"
+                                    alternative-text="Advanced" title="Advanced"
+                                    class="slds-m-right_xx-small hovLink" if:true={isExpand}></lightning-icon>
+                                <span class="slds-truncate" title="Advanced"
+                                    style="font-size:14px;">Advanced</span>
+                            </button>
+                            <div class="slds-section__content slds-p-horizontal_small"
+                                if:true={isExpandCollapseBox}>
+                                <lightning-layout>
+                                    <lightning-layout-item size="12">
+                                        <div class="slds-border_left slds-border_right slds-border_top">
+                                            <lightning-datatable key-field="id" data={dataCatogry}
+                                                resize-column-disabled="true" columns={columnsCatogry}
+                                                selected-rows={selectedRows} onrowselection={getSelectedRec}>
+                                            </lightning-datatable>
+                                        </div>
+                                        <lightning-input class="slds-text-align_right slds-m-top_x-small"
+                                            type="checkbox" label="Include all contacts for each firm"
+                                            name="input1"></lightning-input>
+                                    </lightning-layout-item>
+                                </lightning-layout>
+                            </div>
+                        </div>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+            
+</lightning-quick-action-panel> 
+<div class="slds-modal__footer">
+    <button class="slds-button slds-button_neutral" aria-label="Cancel"
+        onclick={closeExport}>Cancel</button>
+        <!--<template if:true={report.isUrl} href={report.Url} target="_blank"><button class="slds-button slds-button_brand">Export</button></template>
+        <template if:false={report.isUrl} href={report.Url} target="_blank"><button class="slds-button slds-button_brand">Export</button></template>-->
+        <template for:each={DataReport} for:item="report">
+            <span key={report.Id}>
+                <a if:true={report.isUrl} href={report.Url} target="_blank" class="slds-button slds-button_brand slds-m-left_x-small">{report.Report}</a>
+                <a if:false={report.isUrl} class="list slds-truncate">{report.Report}</a>
+            </span>
+            
+        </template>
+
+        
+        
+        
+</div>   
+    </div>   
+</template>

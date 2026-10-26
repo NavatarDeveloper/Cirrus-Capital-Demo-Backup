@@ -1,0 +1,29 @@
+[
+  {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Bain Capital",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Lauren Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Bain Capital has shown interest in co-investment opportunities within the healthtech sector, aligning with Purespringâ€™s growth ambitions.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"CVC Capital Partners",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Lauren Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"CVC Capital Partners brings a strong portfolio of healthcare companies, offering potential targets for strategic partnerships.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   }
+]

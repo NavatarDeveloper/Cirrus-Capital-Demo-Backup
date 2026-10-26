@@ -1,0 +1,17 @@
+.THIS .cls_ColumnFooter .slds-icon-text-default {
+    fill: rgb(0, 109, 204);
+    position: relative;
+    top: -1px;
+}
+
+.THIS .cls_ColumnFooter .slds-icon_xx-small {
+    width: 11px;
+    height: 11px;
+}
+.THIS .cls_relativePos .slds-icon-text-default {
+    fill: #fcaf17 !important;
+}
+.THIS .cls_relativePos .slds-icon_x-small {
+    width: 20px !important;
+    height: 20px !important;
+}

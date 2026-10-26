@@ -1,0 +1,42 @@
+<template>
+    <div class="slds-combobox_container main-Container">
+        <div class={boxClass}>
+            <div class="slds-combobox__form-element">
+             
+                <!-- sldsValidatorIgnoreNextLine -->
+                <!-- input -->
+                <lightning-input type="text" id="to" class="input_css" onkeyup={handleInputChange} onkeypress={handleKeyPress}
+                onblur={handleBlur} ></lightning-input>
+                <template for:each={items} for:item="selectedValue" for:index="index">
+                    <template if:true={selectedValue.isSelected}>
+                            <lightning-pill label={selectedValue.usermail} key={selectedValue.value} name={selectedValue.value} onremove={handleRemove} style="padding-right: 2px;"></lightning-pill>
+                    </template>
+                </template>
+                <!-- <input type="text" id="to" class="input" required onkeyup={handleInputChange} onkeypress={handleKeyPress}
+                    onblur={handleBlur} /> -->
+                <!-- input end -->
+                <template if:true={isDropDownVisible}>
+                    <div class="emaildropbox">
+                        <template if:true={itemvisible}>
+                            <ul class="drop_ul">
+                                <template for:each={itemvisible} for:item='item'>
+                                    <template if:false={item.isSelected}>
+                                        <div key={item.value} class="slds-p-around_xxx-small dropLists "
+                                            onclick={itemSelect} data-value={item.value}>
+                                            <!-- <lightning-icon icon-name="standard:account" size="small">
+                                            </lightning-icon> -->
+                                            <li class="slds-nav-vertical__item slds-p-left_small" role="listitem">
+                                                <p>{item.label}</p>
+                                                <p style="font-size: 11px;">{item.value}</p>
+                                            </li>
+                                        </div>
+                                    </template>
+                                </template>
+                            </ul>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

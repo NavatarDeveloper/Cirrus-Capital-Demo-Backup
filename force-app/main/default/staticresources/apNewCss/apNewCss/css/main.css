@@ -1,0 +1,261 @@
+@charset "utf-8";
+/* CSS Document */
+body{font-family:Arial, Helvetica, sans-serif; margin:0px; padding:10px; font-size:12px; color:#666666; line-height:16px;}
+form{margin:0;}
+.link{color:#447799; text-decoration:underline;}
+.link:hover{text-decoration:none;}
+.main .fLeft{float:left;}
+.main .clear{ clear:both; height:0px; overflow:hidden;}
+.main .center{display:inline-table;}
+.main .fRight{float:right;}
+.main .center_btns{margin:0 auto; padding-top:5px; width:150px; overflow:hidden;}
+.main{margin:0px; padding:0px; float:left; min-width:100%; width:auto; display:block;}
+/* for left column of first page */
+.main table.mainTable tr td{margin:0; padding:0;}
+.main .left_cont .box{background:#F2F2F2; border:1px solid #DFDFDF; border-top:none; min-height:546px;}
+.main .left_cont .box .widget{border:none; border-top:1px solid #eeeeee;}
+.main .left_cont .box table.widget tr td{background:none; border:none;}
+.main .left_cont .box table.widget tr.alt td{background:none;border:none;}
+.main .left_cont .box .filter_criteria table{width:100%;}
+.main .left_cont .box .filter_criteria table tr td{padding:5px 3px 5px 3px;}
+.main .left_cont .box .filter_criteria td.multi_btn{width:190px; float:left;}
+.main .left_cont .box .filter_criteria tr.error_message{}
+.main .left_cont .box .filter_criteria tr.error_message td{color:#FF0000; padding:0 0 0 20px;}
+.main .left_cont .box .SearchBtn{display:none;}
+.main .box span.error_message{color:#FF0000; padding:0; display:block;}
+/* for left column of first page */
+.main .left_cont h2{margin:0; color:#4D4D4D; padding:0; font-size:14px; font-weight:bold; text-shadow:0 1px 0 #FFFFFF; overflow:hidden; background:url(../images/gridHeaderBg.jpg) repeat-x left top; height:30px;}
+.main .left_cont h2 span.left{background:url(../images/leftcurvegrid.jpg) no-repeat left top; float:left; width:8px; height:30px; padding:0;}
+.main .left_cont h2 span{float:left; height:23px; padding:7px 0 0 0;}
+.main .left_cont h2 span.right{background:url(../images/rightcurvegrid.jpg) no-repeat right top; float:right; width:8px; height:30px; padding:0;}
+.main h1{font-size:18px; margin:0; padding:0 0 10px 0; line-height:18px; font-weight:normal; overflow:hidden;}
+.main h1 a{color:#666666; text-decoration:underline;}
+.main h1 a:hover{text-decoration:none;}
+.main h1 img{float:left; margin-right:6px;}
+.main h2{margin:0; color:#4D4D4D; padding:0; font-size:14px; font-weight:bold; text-shadow:0 1px 0 #FFFFFF; overflow:hidden; background:url(../images/gridHeaderBg.jpg) repeat-x left top; height:43px; position:relative;}
+.main h2 span.left{background:url(../images/leftcurvegrid.jpg) no-repeat left top; float:left; width:8px; height:43px; padding:0;}
+.main h2 span{float:left; height:30px; padding:13px 0 0 0;}
+.main h2 span strong{float:left; display:block;}
+.main h2 a{float:right; font-size:12px; display:block; position:absolute; right:15px; top:12px;}
+.main h2 a.separator{float:right; font-size:20px; display:block; position:absolute; right:105px; top:1px; width:0px; height:41px;color:#000000;border-left:1px solid #eeeeee;border-right:1px solid #fff;}
+.main h2 a.separator:hover{ color:#000000;}
+.main h2 span.right{background:url(../images/rightcurvegrid.jpg) no-repeat right top; float:right; width:8px; height:43px; padding:0;}
+.main p{ display:block; overflow:hidden;}
+.main .box{border:1px solid #F0F0F0; border-top:none; overflow:hidden; width:auto; padding:5px 10px 6px 10px; margin-bottom:10px;}
+.main .box input.radio{float:left; margin:1px 5px 0 0;}
+.main .box p.lookups label, .main .box p.lookups input{float:left; margin:5px 4px 0 0;}
+.main .box p.lookups label{padding:3px 0 0 0;}
+.main .box p.lookups a.btn{margin-left:10px;}
+.main .box label.radio{float:left; margin:0; cursor:pointer;}
+.main .box .widget{border:1px solid #eeeeee; border-top:none; border-bottom:none; margin:0; padding:0;}
+.main .box .widget tr td, .main .box .widget tr th{white-space:nowrap;}
+.main .box .widget.wrap tr td{white-space:normal;}
+.main .box .widget tr td select.char35{width:250px;}
+.main .box .widget tr td select.char10{width:80px;}
+.main .box .widget tr th, .main .box .widget tr td, .main table tr td, .main table tr th{padding:5px 5px 5px 10px; overflow:hidden;}
+.main .box .widget tr th{background:url(../images/gridHeaderBg.jpg) repeat-x left top; color:#4d4d4d;text-shadow:0 1px 0 #FFFFFF; padding:8px 10px 8px 10px;}
+.main .box .widget tr th a.sort{background:url(../images/icon_sort_arrow.png) no-repeat right -11px; padding:0 13px 0 0; outline:none; text-decoration:none; color:#4D4D4D;}
+.main .box .widget tr th.sortedColumn a.sort{background:url(../images/icon_sort_arrow.png) no-repeat right 4px; padding:0 13px 0 0; outline:none; text-decoration:none;}
+.main .box .widget tr th{border-right:1px solid #eeeeee; border-left:1px solid #fff;}
+.main .box .widget tr th.first{border-left:none;}
+.main .box .widget tr th.last{border-right:none;}
+.main .box .widget tr th:hover{background:url(../images/bg_widget_head.gif) repeat-x top;}
+.main .box .widget tr td{background:#FFFFFF;border-bottom:1px solid #eeeeee;}
+.main .box .widget tr td.sortedColumn{background:#f5f5f5;}
+.main .box .widget tr.alt td{background:#f5f5f5;}
+.main .box .widget tr td a{color:#447799; text-decoration:none;}
+.main .box .widget tr td a:hover{text-decoration:underline;}
+.main .box .btns{margin:10px 0 0 0;}
+.main .box .btn{background: transparent url(../images/buttonRightCurve.png) no-repeat top right;display:block;float:left;height:32px;padding-right:18px; text-decoration:none; font-family: Arial, Helvetica, sans-serif;font-size:12px; font-weight:bold;text-shadow:0 1px 1px #246795;}
+.main .box a.right{ float:right;}
+.main .box .btn span{background:transparent url(../images/buttonLeftCurve.png) no-repeat 0 0; display:block; line-height: 21px; padding: 6px 0 6px 18px; color: #fff; text-decoration:none;}
+.main .box .btn:hover{background-position:right -33px; text-decoration:none;}
+.main .box .btn:hover span{background-position:0 -33px; color:#fff;}
+.main .box .cancel span{background: transparent url(../images/cancelbuttonleftcurve.png) no-repeat 0 0; display: block; line-height: 21px; padding: 6px 0 6px 18px; color: #555555;} 								
+.main .box .cancel{background:transparent url(../images/cancelbuttonrightcurve.png) no-repeat top right; display: block;float:left; height:32px; padding-right:18px; text-decoration:none; font-family:Arial, Helvetica, sans-serif; font-size:12px; font-weight:bold;text-shadow:0 1px 1px #EAEAEA;}
+.main .box .cancel:hover span{background-position: 0 -33px; color:#555555;}
+.main .box .cancel:hover{background-position:right -33px; text-decoration:none;}
+.main .box .mleft5{margin:0px 0px 0px 5px;}
+.main .box input.text{border:1px solid #D7D7D7; padding:2px 3px;}
+.main .box input.search{background:url(../images/btn_search.png) no-repeat 3px 3px; border:none; height:20px; width:25px; cursor:pointer;}
+.main .box a{ color:#447799; text-decoration:underline;}
+.main .box a:hover{text-decoration:none;}
+.main .box p{margin:0; padding:5px 0 3px 0;}
+.main .box .bottom_btns{ float:none;}
+.main .box .btns_mid{margin:5px 0 0 0;}
+.main .box p.filters{line-height:18px; padding:5px 0 0 0;}
+.main .box p.filters a.help{overflow:hidden; background:url(../images/help-blue.png) no-repeat center; height:24px; width:24px; margin:0 0 0 5px; float:left;}
+.main .box p.filters input.text{float:left;}
+.main .box tr td .email_filter{margin:0; padding:0; font-size:12px; font-weight:bold; color:#CCCCCC;}
+.main .box tr td .email_filter a{padding:0px 3px; text-decoration:none;}
+.main .box tr td .email_filter a.active, .grid .email_filter a:hover{background:#447799; color:#fff;}
+.main .box tr td .pagination{float:left;}
+.main .box tr td .pagination .pages{padding:0px 0px 0px 50px;}
+.main .pagination .pages a{margin:0px 0px 0px 10px; text-decoration:none; color:#447799;}
+.main .pagination .pages a:hover{text-decoration:underline; color:#E27216;}
+.main .head_in{font-size:13px; margin:0; background:#bbb; padding:7px 5px; color:#FFFFFF;overflow:hidden;}
+.main .head_light{font-size:13px; margin:0; background:#ddd; padding:4px 5px 3px 5px; color:#FFFFFF;overflow:hidden;}
+.main .box div.required{border-left:4px solid #ca0200; padding:2px 3px; float:left;}
+.main .box div.required input{float:left;}
+.main table.email_options tr td{padding:5px 5px 5px 10px; height:auto;}
+.main table.email_options tr td label{float:left; padding:0 10px 0 0;}
+.main table.email_options tr td label.required{padding:5px 10px 0 0;}
+.main table.email_options tr td input{float:left;}
+.main table tr td p.complete{ background:url(../images/complete.png) no-repeat left center; padding:15px 0 10px 30px;}
+.main .box .emailFilter{width:650px;}
+.main .box .filter_criteria{float:left;}
+.main .box .filter_criteria table{border:1px solid #eeeeee; border-top:none;}
+.main .box .filter_criteria table tr td{border:none;}
+.main .box .filter_criteria .btns{margin:7px 0 0 0;}
+.main .box .filter_criteria td.multi_btn{width:220px;}
+.main .box .filter_criteria td.multi_btn input, .main .box .filter_criteria td.multi_btn a{float:left;}
+.main .box .filter_criteria td.multi_btn a{float:left; margin:3px 0 0 0; display:none;}
+.main .box .filter_criteria td.multi_btn a.search{background:url(../images/btn_search.png) no-repeat center; border:none; height:20px; margin:2px 2px 0px 2px;  width:22px; cursor:pointer;}
+.main .box .filter_criteria td.multi_btn input{margin-right:3px;}
+.main .box .filter_criteria td.multi_btn span{padding:3px 0px 0px 5px; float:left;}
+.main .box .filter_criteria tr.error_message{}
+.main .box .filter_criteria tr.error_message td{color:#FF0000; padding:0px 0 4px 43px; border:none;}
+.main .box .deal_btns{width:800px;}
+.main .box .deal_btns a{margin-right:5px;}
+.main { margin-right:3px;}
+/* for columns of fourth page */
+.main .left_two .box .filter_criteria{padding:5px 0px 20px 15px;}
+.main .left_two .box .filter_criteria input.text{margin:0px 3px 10px 0px;}
+.main .left_two .box .filter_criteria input{float:left; margin-right:3px;}
+.main .left_two .box .filter_criteria select{width:160px;margin:0px 0px 10px 0px; border:1px solid #D7D7D7; background:#FFFFFF;}
+.main .right_two .box .email_adds{float:left;}
+.main .right_two .box .email_adds_label{float:left; padding:0px 40px 0px 0px;}
+.main .right_two .box .email_adds textarea{border:1px solid #D7D7D7; margin:4px 0px 0px 0px;}
+.main .right_two .box .email_adds label{ font-size:11px; margin:0; padding:0;}
+.main .right_two .box .email_adds .notice{color:#FF0000; padding:10px 0px 10px 0px;}
+.main .right_two .box .email_adds .btns a{margin:0px 5px 0px 0px;}
+/* //for columns of fourth page */
+.main .error{height:auto;background:url(../images/bg_error.gif) repeat-x; padding-bottom:10px; float:left; width:100%;}
+.main .error p{display:block; margin:0; width:100%; padding:0; height:58px; background:url(../images/bg_error_right.gif) no-repeat right top;}
+.main .error p.hide, .grid .warning p.hide, .grid .success p.hide{background:none; padding:3px 10px 0 0; text-align:right; height:auto;}
+.main .error p.hide a, .grid .warning p.hide a, .grid .success p.hide a{padding:6px 0 5px 20px; text-align:right; height:auto; background:url(../images/icon_hide.gif) no-repeat left center; color:#666666; text-decoration:none;}
+.main .error p.hide a:hover, .grid .warning p.hide a:hover, .grid .success p.hide a:hover{text-decoration:underline;}
+.main .error p span{display:block; margin:0; padding:11px 0 0 55px; height:50px; background:url(../images/bg_error_left.gif) no-repeat left top;}
+.main .error p span strong{ color:#FF0000; font-size:14px; font-weight:bold;}
+.main .success{height:auto;background:url(../images/bg_success.gif) repeat-x; padding-bottom:10px;}
+.main .success p{display:block; margin:0; padding:0; height:58px; background:url(../images/bg_success_right.gif) no-repeat right top;}
+.main .success p span{display:block; width:100%; margin:0; padding:11px 0 0 55px; height:50px; background:url(../images/bg_success_left.gif) no-repeat left top;}
+.main .success p span strong{ color:#009900; font-size:14px; font-weight:bold;}
+.main .warning{height:auto;background:url(../images/bg_warning.gif) repeat-x; padding-bottom:10px; padding-bottom:10px; float:left; width:100%;}
+.main .warning p{display:block; margin:0; width:100%; padding:0; height:58px; background:url(../images/bg_warning_right.gif) no-repeat right top;}
+.main .warning p span{display:block; margin:0; padding:11px 0 0 55px; height:50px; background:url(../images/bg_warning_left.gif) no-repeat left top;}
+.main .warning p span strong{ color:#ff9105; font-size:14px; font-weight:bold;}
+.main .box .popup{border-top:1px solid #eeeeee; margin-bottom:5px;}
+.main .box .widget_list{height:400px;}
+.popup{width:400px;min-width:400px; position:absolute; margin-top:100px; margin-left:-200px; left:50%; display:none; z-index:999; background:#FFFFFF; padding:20px; border:1px solid #DFDFDF;}
+#tt {position:absolute; display:block;}
+#tttop {display:block; height:5px; margin-left:5px;}
+#ttcont {display:block; padding:2px 12px 3px 7px; margin-left:5px; background:rgb(247, 240, 185); border: 1px solid #f58220;}
+#ttbot {display:block; height:5px; margin-left:5px;overflow:hidden}
+
+
+
+/*Default hidden items*/
+#filter_1, #filter_2, #filter_3, .remove_row1, .remove_row2{display:none;}
+
+/* common filter styles */
+.aw-alternate-even{background-color:#ffffff;}
+.aw-alternate-odd{background-color:#F5F5F5;}
+.aw-alternate-even .aw-grid-cell {background-color:#ffffff;padding-left:5px;}
+.aw-alternate-odd  .aw-grid-cell {background-color:#F5F5F5;padding-left:5px;}
+.aw-mouseover-row{background: #daecfc;}
+.aw-mouseover-row .aw-grid-cell {background: #daecfc; cursor: pointer;}
+.aw-vista-strict .aw-header-0 .aw-grid-header .aw-item-box, .aw-vista-strict .aw-row-selector .aw-item-box{padding-left:11px;}
+.aw-vista .aw-grid-separator {background:url(../widgets/images/vista-grid.png) 0px 0px repeat-y;}
+.aw-vista .aw-sort-ascending .aw-grid-sort {background:url(../widgets/images/vista-grid.png) -25px -7px;}
+.aw-vista .aw-sort-descending .aw-grid-sort {background:url(../widgets/images/vista-grid.png) -45px -7px;}
+
+
+/*Active Widget add prospects page - Search Result*/
+#myGrid {width:100%; float:left;}
+#myGrid input.checkmain{margin:0 0 0 9px;}
+#myGrid input.checkin{margin:0 0 0 7px;}
+#myGrid input.checkdisable{margin:0 0 0 7px;}
+#myGrid .aw-column-0{width:50px; padding-left:10px;}
+#myGrid .aw-column-1{width:110px; padding-left:10px;}
+#myGrid .aw-column-2{width:150px; padding-left:10px;}
+#myGrid .aw-column-3{width:140px; padding-left:10px;}
+#myGrid .aw-column-4{width:140px; padding-left:10px;}
+#myGrid .aw-column-5{width:160px; padding-left:10px;}
+#myGrid .aw-column-6{width:140px; padding-left:10px;}
+#myGrid .aw-grid-cell {border-right: 0px solid threedlightshadow;}
+#myGrid .aw-grid-row {border-bottom: 1px solid #EEEEEE;}
+.aw-strict #myGrid .aw-grid-cell{padding-top:10px;height:21px;}
+.aw-strict #myGrid .aw-grid-row{padding:0;margin:0;}
+#myGrid .aw-grid-row {height:35px;}
+#myGrid .aw-templates-cell{padding-left:12px;}
+
+/* Active Widget add prospects page - Prospect List */
+#myGrid2 {width:100%; float:left;}
+#myGrid2 input.checkmain{margin:0 0 0 7px;}
+#myGrid2 input.checkin{margin:0 0 0 7px;}
+#myGrid2 .aw-column-0{width:100px;padding-left:10px;}
+#myGrid2 .aw-column-1{width:140px;padding-left:10px;}
+#myGrid2 .aw-column-2{width:110px;padding-left:10px;}
+#myGrid2 .aw-column-3{width:110px;padding-left:10px;}
+#myGrid2 .aw-column-4{width:110px;padding-left:10px;}
+#myGrid2 .aw-column-5{width:110px;padding-left:10px;}
+#myGrid2 .aw-column-6{width:110px;padding-left:10px;}
+#myGrid2 .aw-grid-cell {border-right: 0px solid threedlightshadow;}
+#myGrid2 .aw-grid-row {border-bottom: 1px solid #EEEEEE;}
+#myGrid2 .aw-templates-cell{padding-left:12px;}
+.aw-strict #myGrid2 .aw-grid-cell{padding-top:10px;height:21px;}
+.aw-strict #myGrid2 .aw-grid-row{padding:0;margin:0;}
+#myGrid2 .aw-grid-row {height:35px;}
+
+
+/* view target page grid styles */
+.viewtarget{border-right:2px solid #000; padding-right:2px;}
+#viewtarget {width:100%; float:left;}
+.viewtarget .aw-grid-control{height:231px;}
+#viewtarget input.checkmain{margin:0 0 0 9px;}
+#viewtarget input.checkin{margin:0 0 0 7px;}
+#viewtarget input.checkdisable{margin:0 0 0 7px;}
+#viewtarget #viewtarget-header-0{border-right:1px solid #eeeeee;}
+#viewtarget #viewtarget-header-1, #viewtarget #viewtarget-header-2, #viewtarget #viewtarget-header-3, #viewtarget #viewtarget-header-4, #viewtarget #viewtarget-header-5, #viewtarget #viewtarget-header-6, #viewtarget-header-7, #viewtarget-header-8, #viewtarget-header-9, #viewtarget-header-10, #viewtarget-header-11{border-left:1px solid #fff;border-right:1px solid #eeeeee;}
+.col_11 #viewtarget #viewtarget-header-11{border-right:none;}
+#viewtarget .aw-edit-cell{width:120px; text-align:left; background:#eee;}
+#viewtarget .aw-edit-cell input{width:120px; color:#000000; background:none; text-align:left; padding:0; margin:0;}
+#viewtarget .aw-column-0{width:70px; padding-left:10px;}
+#viewtarget .aw-column-1{width:140px; padding-left:10px;}
+#viewtarget .aw-column-2{width:170px; padding-left:10px;}
+#viewtarget .aw-column-2{width:170px; padding-left:10px; padding-right:10px;}
+#viewtarget .aw-column-2 .aw-edit-cell{width:170px; background:#eee;}
+#viewtarget .aw-column-2 .aw-edit-cell input{width:170px; color:#000000; background:none; padding:0; margin:0;}
+#viewtarget .aw-column-3{width:120px; padding-left:10px; text-align:right; padding-right:10px;}
+#viewtarget .aw-column-3 .aw-edit-cell{width:120px; background:#eee; text-align:right;}
+#viewtarget .aw-column-3 .aw-edit-cell input{width:120px; color:#000000; background:none; padding:0; margin:0; text-align:right;}
+/*#viewtarget .aw-cells-selected{width:120px; padding-left:10px; padding-right:10px; text-align:right;}*/
+#viewtarget .aw-column-4{width:140px; padding-left:10px;}
+#viewtarget .aw-column-5{width:120px; padding-left:10px;}
+#viewtarget .aw-column-6{width:60px; padding-left:10px;}
+#viewtarget .aw-column-7{width:60px; padding-left:10px;}
+#viewtarget .aw-column-8{width:60px; padding-left:10px;}
+#viewtarget .aw-column-9{width:60px; padding-left:10px;}
+#viewtarget .aw-column-10{width:60px; padding-left:10px;}
+#viewtarget .aw-column-11{width:60px; padding-left:10px;}
+#viewtarget .aw-grid-cell {border-right:0px solid threedlightshadow;}
+#viewtarget .aw-grid-row {border-bottom:1px solid #EEEEEE;}
+#viewtarget .aw-grid-row {height:35px;}
+#viewtarget .aw-templates-cell{padding-left:12px; padding-top:0;}
+#viewtarget .aw-grid-footer{padding-left:12px; padding-top:0;}
+#viewtarget .aw-cells-selected input{text-align:left;}
+#viewtarget .aw-column-3 input{text-align:right;}
+.aw-strict #viewtarget .aw-grid-cell{height:21px; padding-top:10px;}
+.aw-strict #viewtarget .aw-grid-row{padding:0;margin:0;}
+#viewtarget .checkbox{ margin-left:15px;}
+#viewtarget-footers{ padding-left:1px;}
+#viewtarget-footer-7{margin-left:16px;}
+/* //Active Widget add prospects page - Prospect List */
+
+#myGrid #myGrid-header-0, #myGrid2 #myGrid2-header-0{border-right:1px solid #eeeeee;}
+#myGrid #myGrid-header-1, #myGrid #myGrid-header-2, #myGrid #myGrid-header-3, #myGrid #myGrid-header-4, #myGrid #myGrid-header-5, #myGrid #myGrid-header-6, #myGrid2 #myGrid2-header-1, #myGrid2 #myGrid2-header-2, #myGrid2 #myGrid2-header-3, #myGrid2 #myGrid2-header-4, #myGrid2 #myGrid2-header-5, #myGrid2 #myGrid2-header-6{border-left:1px solid #fff;border-right:1px solid #eeeeee;}
+.col_4 #myGrid #myGrid-header-4, .col_4 #myGrid2 #myGrid2-header-4{border-right:none;}
+.col_5 #myGrid #myGrid-header-5, .col_5 #myGrid2 #myGrid2-header-5{border-right:none;}
+.col_6 #myGrid #myGrid-header-6, .col_6 #myGrid2 #myGrid2-header-6{border-right:none;}
+.col_11 #myGrid #myGrid-header-11, .col_11 #myGrid2 #myGrid2-header-11{border-right:none;}

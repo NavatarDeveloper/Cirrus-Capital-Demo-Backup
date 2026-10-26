@@ -1,0 +1,68 @@
+[
+	{
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Aon Hewitt",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Lauren Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Had a constructive meeting with Mary for Project Screen. She said that Aon had just completed their due-diligence on the deal and will be sending their report to us shortly. They found a couple of areas of concern that they are recommending we do further analysis on",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Ernst & Young (EY)",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Lauren Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Met with EY's advisory team who showcased their global network adept at handling cross-border M&A deals. They emphasized the role of digital transformation in deal value, introduced proprietary tools for due diligence, and presented compelling case studies of integrations. Their approach to transaction advisory was comprehensive.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"KPMG",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Christine Wilkinson",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"2",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"The meeting with KPMG centered on their deep sector-specific insights. They presented their analytics-driven approach to deal valuation, highlighted their recent successful deals, and shared insights on post-deal integration strategies. Their focus on innovation and agility was commendable.",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"PwC",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Lauren Murphy",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Renewable Energy Investments - You may have discussed the growing trend towards renewable energy investments, and how your firm can capitalize on this trend. This may have included topics such as the growth potential of renewable energy investments, government incentives for renewable energy projects, and potential risks associated with investing in renewable energy. ",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Deloitte",
+      "entityTypeUrl":"www.google.com",
+	  "relationshipOwnerType":"Christine Wilkinson",
+	  "relationshipOwnerUrl":"www.google.com",
+	  "addTierType":"1",
+	  "addTierUrl":"www.google.com",
+      "entityType1":"",
+      "interactionNotesType":"Carbon Footprint Reduction - You may have discussed strategies for reducing the carbon footprint of your portfolio companies, and how this can improve ESG metrics. This may have included topics such as carbon offset programs, supply chain optimization, and employee engagement programs. ",
+      "interactionNotesUrl":"www.google.com",     
+      "lognote":"Log Notes"
+   }
+   
+]

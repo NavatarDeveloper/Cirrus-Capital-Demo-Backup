@@ -1,0 +1,35 @@
+[
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Face-to-face meeting held with Arjun Nair (Brillio's CFO) at Brillio's headquarters in India. Robert Lozano and Mark Stanley presented an overview of potential sell-side strategies. Open dialogue about market positioning",
+      "date":"08/08/2022",
+      "nameName":"Preliminary Sell-Side Discussion with Brillio",
+      "Participants":"Arjun Nair",
+      "Tags":"Blackstone, Brillio Technologies, Project Eros"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Video call between Christine Wilkinson and Arjun Nair. Clarification regarding Brillio's tech assets and valuations was discussed",
+      "date":"01/08/2022",
+      "nameName":"Sell-Side Valuation Clarifications",
+      "Participants":"Arjun Nair",
+      "Tags":"Blackstone, Brillio Technologies, Project Eros"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Richard Fisher and Mark Stanley met with Brillio's executive team in a face-to-face meeting. Terms of potential deals and key players in the acquisition were discussed",
+      "date":"07/27/2022",
+      "nameName":"Negotiation Round with Brillio",
+      "Participants":"Lakshmi Patel",
+      "Tags":"Blackstone, Brillio Technologies, Project Eros"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Email correspondence between Michele Chandler and Arjun Nair. Confirmation of finalized terms and next steps. Agreement to proceed",
+      "date":"07/22/2022",
+      "nameName":"Finalizing Sell-Side Terms",
+      "Participants":"Arjun Nair",
+      "Tags":"Blackstone, Brillio Technologies, Project Eros"
+   }
+   
+]

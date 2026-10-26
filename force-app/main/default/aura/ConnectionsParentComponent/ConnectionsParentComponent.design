@@ -1,0 +1,22 @@
+<design:component label="Navatar Connections">
+    <design:attribute name="title" label="Connection Title"/><!--Modified by Anshika Ahuja for the Connection Title 17-6-21-->
+    <design:attribute  name="mainQuery" label="Main Query"  required="true" description="SELECT id, name, Title, Account.Name,Contact_Type__c FROM Contact"/>
+    <design:attribute  name="subQueries" label="Sub Queries"  required="true" description="SELECT Contact__c FROM Deal_Team__c WHERE Deal__c IN {SELECT Deal__c FROM Deal_Team__c WHERE Contact__c = '&lt;&lt;recordId&gt;&gt;'}; SELECT id FROM Contact WHERE accountId = '&lt;&lt;recordId&gt;&gt;'"/>
+    <design:attribute  name="hyperLinks" label="Hyperlinks" description="title:Account.Name,Account.Name:Id"/>
+    <design:attribute  name="imageField" label="Image Field" description="API name of field containing image URL"/>
+    <design:attribute  name="filter" label="Filter" description="Filter to be applied on main query"/>
+    <design:attribute  name="highlightField" label="Highlight Field" description="API name of the field to be highlighted"/>
+    <design:attribute  name="highlightColorCriteria" label="Highlight Color Criteria" description="Value1: TextColor:BackgroundColor, Value2: TextColor:BackgroundColor"/>
+    <design:attribute  name="sortBy" label="Sort By" description="Sorting criteria for main query"/>
+    <design:attribute  name="linkAndUrlDetails" label="Additional Links and URL" description="[{'title':'','url':'','IconLink':''},{'title':'','componentDef':'','componentAttributes':'','IconLink':''}]" />
+    <design:attribute  name="onClick" label="Onclick Connection" description="sdg tag1:title1, sdg tag2:title2"/>
+    <design:attribute  name="popupTitle" label="Connection Popup Title" description="&lt;&lt;fieldname&gt;&gt; title"/>
+    <design:attribute  name="connectionQueries" label="Connection Queries" required="false" description="Queries to get connection count"/>
+    <design:attribute  name="connectionLabel" label="Connection Label" required="false" description="Label to show with count of connections"/>
+    <design:attribute  name="listOffset" label="No of Records to display"/>  
+    <design:attribute name="col2Display" datasource="2,3" label="No of Columns to display"/>
+    
+    
+    <!--  <design:attribute  name="sortFieldNo" label="Sort Field Number" description="mention the field number common to all queries from which the results will be sorted"/>
+    <design:attribute  name="sortOrder" label="Sort Field Order" description="asc/desc" /> !-->
+</design:component>

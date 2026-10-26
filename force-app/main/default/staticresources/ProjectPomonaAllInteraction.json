@@ -1,0 +1,34 @@
+[
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Christine Wilkinson emailed Pierre Dubois and Emilie Leroux the finalized audit report, highlighting key findings and recommendations. A follow-up meeting was proposed to discuss the report in-depth",
+      "date":"08/08/2022",
+      "nameName":"Rosboro Audit Wrap-Up & Final Report",
+      "Participants":"Pierre Dubois",
+      "Tags":"Blackstone, Rosboro Company, Project Eros"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Mark Stanley and Michele Chandler met with the executive team of Rosboro in a face-to-face meeting in Paris. They shared feedback on the financial practices observed and suggested improvements for more streamlined operations",
+      "date":"01/08/2022",
+      "nameName":"Rosboro Audit: Feedback & Recommendations Session",
+      "Participants":"Emilie Leroux",
+      "Tags":"Blackstone, Rosboro Company, Project Eros"
+   },
+   {
+      "dynamicIcon":"utility:date_input",
+      "Details":"Richard Fisher led a video call with Pierre Dubois and his team to discuss the preliminary findings and gather more data for the audit, ensuring that all relevant financial documents were accessible",
+      "date":"07/27/2022",
+      "nameName":"Review of Rosboro's Financial Documents",
+      "Participants":"Pierre Dubois",
+      "Tags":"Blackstone, Rosboro Company, Project Eros"
+   },
+   {
+      "dynamicIcon":"utility:email",
+      "Details":"A face-to-face meeting was held at Rosboro's Parisian office with their Finance Head, Pierre Dubois. Robert Lozano and Christine Wilkinson introduced the scope and goals of the audit project",
+      "date":"07/22/2022",
+      "nameName":"Initiation of Audit Project for Rosboro Company",
+      "Participants":"Pierre Dubois",
+      "Tags":"Blackstone, Rosboro Company, Project Eros"
+   }
+]

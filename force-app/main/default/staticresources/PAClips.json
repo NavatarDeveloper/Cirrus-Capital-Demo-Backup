@@ -1,0 +1,22 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Scope",
+      "entityTypeUrl":"www.google.com",
+      "summary":"Summary of the areas that we analyzed for Voxys",
+      "notes":"In this project we evaluated the Voxys technology in the following areas:\nNatural Language Understanding – the ability for the technology to process customer questions\nAutomated Responses – the ability to automatically generate responses to common questions\nChatbots & Virtual Assistants – the use of these technologies to engage with customers real-time\nEnhanced Customer Engagement – interactive sessions that obtain insights and feedback that can be reused\nMultilingual Support – the ability to provide services in multiple languages\nOmnichannel Support – integrated supports across multiple channels and platforms",
+      "date":"10/01/2023",
+      "tags":"Voxys",
+	  "rowID":1
+   },   
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Summary",
+      "entityTypeUrl":"www.google.com",
+      "summary":"Summary of our activities in the project",
+      "notes":"The engagement was from July 2023 to September 2023. Most of the work was done remotely but we did have periodic trips to their contact centers in Dallas and Nashville\n\nOur main point of contact was Martin Williams, their CTO. As part of this project we did the following:\nReviewed documentation of their existing infrastructure in their contact center\nDiscussed the overall customer strategy with the leadership team and what the business achieved to gain through that strategy\nConducted interviews with key executives about issues they see today and plans to address them\nSite visits to observe the agents using the existing technology\nReview of the online and messaging tools currently being utilized\nReviewed their budget and investments plans for the next 5 years\nProvided a detailed assessment of their current state as well as recommendations for improving their use of generative ai\nCreated an executive summary for the leadership team",
+      "date":"10/02/2024",
+      "tags":"",
+	  "rowID":2
+   }
+]

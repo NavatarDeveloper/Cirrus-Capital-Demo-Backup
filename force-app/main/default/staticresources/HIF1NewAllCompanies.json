@@ -1,0 +1,67 @@
+[
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Akouos",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Akouos was identified as a key player in gene therapy for auditory disorders, aligning well with Purespring's focus areas.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ 
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "GenSight Biologics",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "2",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "GenSight Biologics is advancing gene therapies for eye diseases, offering complementary therapeutic potential for Purespring.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ 
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Vivet Therapeutics",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Vivet Therapeutics specializes in liver gene therapies, which could diversify Purespring's therapeutic platform.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ 
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "Nightstar Therapeutics",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "2",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "Nightstar Therapeutics is known for treatments in inherited retinal diseases, providing opportunities in rare genetic disorders.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ },
+ 
+ {
+  "lognoteIcon": "utility:new_direct_message",
+  "entityType": "MeiraGTx",
+  "entityTypeUrl": "www.google.com",
+  "relationshipOwnerType": "Lauren Murphy",
+  "relationshipOwnerUrl": "www.google.com",
+  "addTierType": "1",
+  "addTierUrl": "www.google.com",
+  "interactionNotesType": "MeiraGTx brings expertise in systemic gene therapies, expanding Purespring's portfolio in advanced genetic treatments.",
+  "interactionNotesUrl": "www.google.com",
+  "lognote": "Log Notes"
+ }
+ 
+]

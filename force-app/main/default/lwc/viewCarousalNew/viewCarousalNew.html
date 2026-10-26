@@ -1,0 +1,416 @@
+<template>
+    <template if:true={isModalOpenview}>
+        <!-- Modal/Popup Box starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-modal_small slds-fade-in-open main-Container">
+            <div class="slds-modal__container" style="max-width: 50rem">
+                <!-- Modal/Popup Box header here -->
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small" title="Close">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                </button>       
+                    <div class="slds-carousel">
+                        <lightning-layout multiple-rows="true">
+                            
+                            <!--Start First-->
+                            <lightning-layout-item size="12" class="slds-carousel__panel hideextraslide">
+                                <header class="slds-modal__header" style="text-align:left;">
+                                    <lightning-layout horizontal-align="spread" style="align-items: center;">
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item>
+                                                    <lightning-icon icon-name="standard:date_input" alternative-text="meeting" title="Meeting"></lightning-icon>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <h2  class="slds-text-heading_xx-small slds-hyphenate"><span style="font-weight:700;">{iconNameSlide1}</span><span class="slds-m-left_small">Normal</span></h2>
+                                                    <h2 id="modal-heading-02" class="slds-text-heading_small slds-hyphenate" style="font-weight:500;">{headingTextSlide1}</h2>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item style="align-items: center;display: flex;">
+                                                    <!-- <lightning-icon icon-name="utility:attach" alternative-text="attachment" title="attachment" size="small" class="cur_pointer" onclick={filesDisplayclick}>
+                                                    </lightning-icon> -->
+                                                    <lightning-icon icon-name="standard:attach"
+                                                    class="topic2 cur_point pillClass cur_pointer"
+                                                     variant="brand" size="medium" title="Attachment" onclick={filesDisplayclick}> 
+                                                    </lightning-icon>
+                                                    <lightning-button variant="brand" label="Edit" title="Edit" onclick={handleNoteClickTaskview} class="slds-m-left_x-small"></lightning-button>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                    
+                                    
+                                </header>
+                                <div class="slds-modal__content slds-p-vertical_small slds-p-horizontal_large" id="modal-content-id-1" style="overflow: auto; max-height: 500px">
+                                    <div class="slds-form-element slds-m-horizontal_small">
+                                        <label class="slds-form-element__label" style="font-weight:700" for="combobox-id-1"
+                                            id="combobox-label-id-33">Notes</label>
+                                        <p><lightning-formatted-text value={descriptionTextSlide1}></lightning-formatted-text></p>    
+                                    </div>
+                                    <div class="slds-grid">
+                                        <div class="slds-size_1-of-1">
+                                            <lightning-layout class="slds-p-horizontal_small">
+                                                <lightning-layout-item size="6" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label" style="font-weight:700">User</label>
+                                                    <p>{assignedto}</p>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="6" flexibility="auto">
+                                                    <label class="slds-form-element__label" style="font-weight:700">Date</label>
+                                                    <p>{dateSlide1}</p>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            
+                                            <lightning-layout class="slds-p-horizontal_small">
+                                                <lightning-layout-item size="12" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label" style="font-weight:700">Tags</label>
+                                                    <lightning-layout>
+                                                        <lightning-layout-item size="12">
+                                                            <template for:each={pillsSlide1} for:item="pill">
+                                                                <lightning-pill key={pill.id} label={pill.pillsLabel} class="cur_point" onclick={redirecttopage}>
+                                                                    <lightning-icon icon-name={pill.pillsIcon} alternative-text="Contact"></lightning-icon>
+                                                                </lightning-pill>
+                                                            </template>
+                                                        </lightning-layout-item>
+                                                    </lightning-layout>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            <template if:true={filesDisplay}>
+                                                <lightning-layout class=" slds-p-horizontal_small">
+                                                    <lightning-layout-item size="6" flexibility="auto" class="slds-p-top_x-small slds-p-bottom_x-small" onclick={redirecttopage}>
+                                                        <label class="slds-form-element__label" style="font-weight:700">Files</label>
+                                                        <div style="width:15rem">
+                                                            <div class="slds-file slds-file_card slds-file_loading">
+                                                            <figure onclick={redirecttopage} class="cur_point">
+                                                                <figcaption class="slds-file__title" style="background:#f3f3f3;padding: 0px 5px;cursor:pointer;">
+                                                                    <div class="slds-media slds-media_small slds-media_center">
+                                                                        <div class="slds-media__figure slds-line-height_reset">
+                                                                            <span class="slds-icon_container" title={ImageTitle}>
+                                                                                <lightning-icon icon-name={doctypeppt} alternative-text="ppt" title={ImageTitle} size="small">
+                                                                                </lightning-icon>
+                                                                            </span>
+                                                                        </div>
+                                                                         <div class="slds-media__body">
+                                                                            <span class="slds-file__text slds-truncate" title={ImageTitle}>{ImageTitle}</span>
+                                                                            <span class="slds-file__text slds-truncate" title={ImageTitle}>2 MB</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </figcaption>
+                                                            </figure>
+                                                            </div>
+                                                        </div>
+                                                    </lightning-layout-item>
+                                                </lightning-layout>
+                                            </template>
+                                        </div>
+                                    </div>        
+                                </div>
+                            </lightning-layout-item>
+                            <!--End First-->
+
+                            <!--Start Secound-->
+                            <lightning-layout-item size="12" class="slds-carousel__panel active">
+                                <header class="slds-modal__header" style="text-align:left;">
+                                    <lightning-layout horizontal-align="spread" style="align-items: center;">
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item>
+                                                    <lightning-icon icon-name="standard:call" alternative-text="call" title="Call"></lightning-icon>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <h2  class="slds-text-heading_xx-small slds-hyphenate"><span style="font-weight:700;">{iconNameSlide2}</span><span class="slds-m-left_small">Normal</span></h2>
+                                                    <h2  class="slds-text-heading_small slds-hyphenate" style="font-weight:500;">{headingTextSlide2}</h2>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item style="align-items: center;display: flex;">
+                                                    <!-- <lightning-icon icon-name="utility:attach" alternative-text="attachment" title="attachment" size="small" class="cur_pointer" onclick={filesDisplayclick}>
+                                                    </lightning-icon> -->
+                                                    <lightning-icon icon-name="standard:attach"
+                                                    class="topic2 cur_point pillClass cur_pointer"
+                                                     variant="brand" size="medium" title="Attachment" onclick={filesDisplayclick}> 
+                                                    </lightning-icon>
+                                                    <lightning-button variant="brand" label="Edit" title="Edit" onclick={handleNoteClickTaskview} class="slds-m-left_x-small"></lightning-button>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                    
+                                    
+                                </header>
+                                <div class="slds-modal__content slds-p-vertical_small slds-p-horizontal_large" >
+                                    <div class="slds-form-element slds-m-horizontal_small">
+                                        <label class="slds-form-element__label" style="font-weight:700" for="combobox-id-1"
+                                            >Notes</label>
+                                        <p style="height: 110px;"><lightning-formatted-text value={descriptionTextSlide2}></lightning-formatted-text></p>    
+                                    </div>
+                                    <div class="slds-grid">
+                                        <div class="slds-size_1-of-1">
+                                            <lightning-layout class="slds-p-horizontal_small">
+                                                <lightning-layout-item size="6" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label" style="font-weight:700">User</label>
+                                                    <p>{assignedto2}</p>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="6" flexibility="auto">
+                                                    <label class="slds-form-element__label" style="font-weight:700">Date</label>
+                                                    <p>{dateSlide2}</p>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            
+                                            <lightning-layout class="slds-p-horizontal_small">
+                                                <lightning-layout-item size="12" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label" style="font-weight:700">Tags</label>
+                                                    <lightning-layout>
+                                                        <lightning-layout-item size="12">
+                                                            <template for:each={pillsSlide2} for:item="pill">
+                                                                <lightning-pill key={pill.id} label={pill.pillsLabel} class="cur_point" onclick={redirecttopage}>
+                                                                    <lightning-icon icon-name={pill.pillsIcon} alternative-text="Contact"></lightning-icon>
+                                                                </lightning-pill>
+                                                            </template>
+                                                        </lightning-layout-item>
+                                                    </lightning-layout>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            <template if:true={filesDisplay}>
+                                                <lightning-layout class=" slds-p-horizontal_small">
+                                                    <lightning-layout-item size="6" flexibility="auto" class="slds-p-top_x-small slds-p-bottom_x-small" onclick={redirecttopage}>
+                                                        <label class="slds-form-element__label" style="font-weight:700">Files</label>
+                                                        <div style="width:15rem">
+                                                            <div class="slds-file slds-file_card slds-file_loading slds-has-title">
+                                                            <figure onclick={redirecttopage} class="cur_point">
+                                                                <figcaption class="slds-file__title" style="background:#f3f3f3;padding: 0px 5px;cursor:pointer;">
+                                                                    <div class="slds-media slds-media_small slds-media_center">
+                                                                        <div class="slds-media__figure slds-line-height_reset">
+                                                                            <span class="slds-icon_container" title="image">
+                                                                                <lightning-icon icon-name={doctypeppt} alternative-text="ppt" title="Image Title" size="small">
+                                                                                </lightning-icon>
+                                                                            </span>
+                                                                        </div>
+                                                                         <div class="slds-media__body">
+                                                                            <span class="slds-file__text slds-truncate" title={ImageTitle}>{ImageTitle}</span>
+                                                                            <span class="slds-file__text slds-truncate" title="Image Title">2 MB</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </figcaption>
+                                                            </figure>
+                                                            </div>
+                                                        </div>
+                                                    </lightning-layout-item>
+                                                </lightning-layout>
+                                            </template>
+                                        </div>
+                                    </div>        
+                                </div>
+                            </lightning-layout-item>
+                            <!--End Secound-->
+                            
+                            <!--Start Third-->
+                            <lightning-layout-item size="12" class="slds-carousel__panel hideextraslide">
+                                <header class="slds-modal__header" style="text-align:left;">
+                                    <lightning-layout horizontal-align="spread" style="align-items: center;">
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item>
+                                                    <lightning-icon icon-name="standard:email" alternative-text="event" title="Event"></lightning-icon>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <h2  class="slds-text-heading_xx-small slds-hyphenate"><span style="font-weight:700;">{iconNameSlide3}</span><span class="slds-m-left_small">Normal</span></h2>
+                                                    <h2  class="slds-text-heading_small slds-hyphenate" style="font-weight:500;">{headingTextSlide3}</h2>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item style="align-items: center;display: flex;">
+                                                    <lightning-icon icon-name="standard:attach"
+                                                    class="topic2 cur_point pillClass cur_pointer"
+                                                     variant="brand" size="medium" title="Attachment" onclick={filesDisplayclick}> 
+                                                    </lightning-icon>
+                                                    <lightning-button variant="brand" label="Edit" title="Edit" onclick={handleNoteClickTaskview} class="slds-m-left_x-small"></lightning-button>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                    
+                                    
+                                </header>
+                                <div class="slds-modal__content slds-p-vertical_small slds-p-horizontal_large" >
+                                    <div class="slds-form-element slds-m-horizontal_small">
+                                        <label class="slds-form-element__label" style="font-weight:700" for="combobox-id-1"
+                                            >Notes</label>
+                                        <p><lightning-formatted-text value={descriptionTextSlide3}></lightning-formatted-text></p>    
+                                    </div>
+                                    <div class="slds-grid">
+                                        <div class="slds-size_1-of-1">
+                                            <lightning-layout class="slds-p-horizontal_small">
+                                                <lightning-layout-item size="6" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label" style="font-weight:700">User</label>
+                                                    <p>{assignedto3}</p>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="6" flexibility="auto">
+                                                    <label class="slds-form-element__label" style="font-weight:700">Date</label>
+                                                    <p>{dateSlide3}</p>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            
+                                            <lightning-layout class="slds-p-horizontal_small">
+                                                <lightning-layout-item size="12" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label" style="font-weight:700">Tags</label>
+                                                    <lightning-layout>
+                                                        <lightning-layout-item size="12">
+                                                            <template for:each={pillsSlide3} for:item="pill">
+                                                                <lightning-pill key={pill.id} label={pill.pillsLabel} class="cur_point" onclick={redirecttopage}>
+                                                                    <lightning-icon icon-name={pill.pillsIcon} alternative-text="Contact"></lightning-icon>
+                                                                </lightning-pill>
+                                                            </template>
+                                                        </lightning-layout-item>
+                                                    </lightning-layout>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            <template if:true={filesDisplay}>
+                                                <lightning-layout class=" slds-p-horizontal_small">
+                                                    <lightning-layout-item size="6" flexibility="auto" class="slds-p-top_x-small slds-p-bottom_x-small" onclick={redirecttopage}>
+                                                        <label class="slds-form-element__label" style="font-weight:700">Files</label>
+                                                        <div style="width:15rem">
+                                                            <div class="slds-file slds-file_card slds-file_loading slds-has-title">
+                                                            <figure>
+                                                                <figcaption class="slds-file__title" style="background:#f3f3f3;padding: 0px 5px;cursor:pointer;">
+                                                                    <div class="slds-media slds-media_small slds-media_center">
+                                                                        <div class="slds-media__figure slds-line-height_reset">
+                                                                            <span class="slds-icon_container" title="image">
+                                                                                <lightning-icon icon-name="doctype:ppt" alternative-text="ppt" title="Image Title" size="small">
+                                                                                </lightning-icon>
+                                                                            </span>
+                                                                        </div>
+                                                                         <div class="slds-media__body">
+                                                                            <span class="slds-file__text slds-truncate" title="Image Title">Image Title</span>
+                                                                            <span class="slds-file__text slds-truncate" title="Image Title">2 MB</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </figcaption>
+                                                            </figure>
+                                                            </div>
+                                                        </div>
+                                                    </lightning-layout-item>
+                                                </lightning-layout>
+                                            </template>
+                                        </div>
+                                    </div>        
+                                </div>
+                            </lightning-layout-item>
+                            <!--End Third-->
+
+                            <!-- Start Fourth -->
+                            <lightning-layout-item size="12" class="slds-carousel__panel hideextraslide">
+                                <header class="slds-modal__header" style="text-align:left;">
+                                    <lightning-layout horizontal-align="spread" style="align-items: center;">
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item>
+                                                    <lightning-icon icon-name="standard:email" alternative-text="email" title="Email"></lightning-icon>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <h2  class="slds-text-heading_xx-small slds-hyphenate"><span style="font-weight:700;">{iconNameSlide4}</span><span class="slds-m-left_small">Normal</span></h2>
+                                                    <h2  class="slds-text-heading_small slds-hyphenate" style="font-weight:500;">{headingTextSlide4}</h2>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <lightning-layout style="align-items:center;gap:10px;">
+                                                <lightning-layout-item style="align-items: center;display: flex;">
+                                                    <lightning-icon icon-name="standard:attach"
+                                                    class="topic2 cur_point pillClass cur_pointer"
+                                                     variant="brand" size="medium" title="Attachment" onclick={filesDisplayclick}> 
+                                                    </lightning-icon>
+                                                    <lightning-button variant="brand" label="Edit" title="Edit" onclick={handleNoteClickTaskview} class="slds-m-left_x-small"></lightning-button>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                    
+                                    
+                                </header>
+                                <div class="slds-modal__content slds-p-vertical_small slds-p-horizontal_large" >
+                                    <div class="slds-form-element slds-m-horizontal_small">
+                                        <label class="slds-form-element__label" style="font-weight:700" for="combobox-id-1"
+                                            >Notes</label>
+                                        <p><lightning-formatted-text value={descriptionTextSlide4}></lightning-formatted-text></p>    
+                                    </div>
+                                    <div class="slds-grid">
+                                        <div class="slds-size_1-of-1">
+                                            <lightning-layout class="slds-p-horizontal_small">
+                                                <lightning-layout-item size="6" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label" style="font-weight:700">User</label>
+                                                    <p>{assignedto4}</p>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="6" flexibility="auto">
+                                                    <label class="slds-form-element__label" style="font-weight:700">Date</label>
+                                                    <p>{dateSlide4}</p>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            
+                                            <lightning-layout class="slds-p-horizontal_small">
+                                                <lightning-layout-item size="12" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label" style="font-weight:700">Tags</label>
+                                                    <lightning-layout>
+                                                        <lightning-layout-item size="12">
+                                                            <template for:each={pillsSlide4} for:item="pill">
+                                                                <lightning-pill key={pill.id} label={pill.pillsLabel} class="cur_point" onclick={redirecttopage}>
+                                                                    <lightning-icon icon-name={pill.pillsIcon} alternative-text="Contact"></lightning-icon>
+                                                                </lightning-pill>
+                                                            </template>
+                                                        </lightning-layout-item>
+                                                    </lightning-layout>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            <template if:true={filesDisplay}>
+                                                <lightning-layout class=" slds-p-horizontal_small">
+                                                    <lightning-layout-item size="6" flexibility="auto" class="slds-p-top_x-small slds-p-bottom_x-small" onclick={redirecttopage}>
+                                                        <label class="slds-form-element__label" style="font-weight:700">Files</label>
+                                                        <div style="width:15rem">
+                                                            <div class="slds-file slds-file_card slds-file_loading slds-has-title">
+                                                            <figure>
+                                                                <figcaption class="slds-file__title" style="background:#f3f3f3;padding: 0px 5px;cursor:pointer;">
+                                                                    <div class="slds-media slds-media_small slds-media_center">
+                                                                        <div class="slds-media__figure slds-line-height_reset">
+                                                                            <span class="slds-icon_container" title="image">
+                                                                                <lightning-icon icon-name="doctype:ppt" alternative-text="ppt" title="Image Title" size="small">
+                                                                                </lightning-icon>
+                                                                            </span>
+                                                                        </div>
+                                                                         <div class="slds-media__body">
+                                                                            <span class="slds-file__text slds-truncate" title="Image Title">Image Title</span>
+                                                                            <span class="slds-file__text slds-truncate" title="Image Title">2 MB</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </figcaption>
+                                                            </figure>
+                                                            </div>
+                                                        </div>
+                                                    </lightning-layout-item>
+                                                </lightning-layout>
+                                            </template>
+                                        </div>
+                                    </div>        
+                                </div>
+                            </lightning-layout-item>
+                            <!-- End Fourth -->
+                        </lightning-layout>
+                    </div>
+                    <lightning-button-icon icon-name="utility:left" variant="bare"  onclick={prevslides} disabled={prevdisableButton} title="Previous" alternative-text="View More" class="arrowBtn" style="position: absolute;"></lightning-button-icon>
+                    <!-- <button  value="prev" class="prev slds-button slds-button_neutral">Prev</button> -->
+                    <lightning-button-icon icon-name="utility:right" variant="bare"   onclick={nextslides} disabled={getdisabled} title="Next"  alternative-text="View More" class="arrowBtn" style="position: absolute;right:0;"></lightning-button-icon>
+                    <!-- <button  value="next" class="next slds-button slds-button_neutral" onclick={nextslide} disabled={getdisabled}>Next</button> -->      
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+        <c-add-Notes-Popup></c-add-Notes-Popup>
+    </template>
+</template>

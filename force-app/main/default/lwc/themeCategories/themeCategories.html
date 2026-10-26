@@ -1,0 +1,83 @@
+<template>
+    <div class="slds-theme_shade clsFullHeight tabhead slds-m-right_small border_nav">
+        <span>Testingh</span>
+        <lightning-vertical-navigation selected-item="allgrids" class="removeHyperlink">
+            <template if:true={isCategoriesOne}>
+                <lightning-vertical-navigation-section label="Categories" title="Categories">
+                    <lightning-vertical-navigation-item-badge data-id="all_id" label="All" name="allgrids"
+                        badge-count={allCategoryCount} onclick={onAllClick} title="All">
+                    </lightning-vertical-navigation-item-badge>                            
+                    <lightning-vertical-navigation-item-badge data-id="clips_id" label="Clips" name="clips"
+                        badge-count="1" onclick={onClipsClick} title="Clips">
+                    </lightning-vertical-navigation-item-badge>
+                    <lightning-vertical-navigation-item-badge data-id="intermdiary_id" label="Financial Sponsors"
+                        class="removeHyperlink remove-btn" name="Financial Sponsors" badge-count={financialSponsorsCount}
+                        onclick={onIntermedediaryClick} style="text-decoration:none ;" title="Intermediary">
+                    </lightning-vertical-navigation-item-badge>
+                    <lightning-vertical-navigation-item-badge label="Strategics Corporates" data-id="strategics_id"
+                        name="Strategics Corporates" badge-count="5" onclick={onStrategicsCorporatesClick} title="Strategics Corporates"
+                        class="remove-btn">
+                    </lightning-vertical-navigation-item-badge>
+                    <lightning-vertical-navigation-item-badge data-id="company_id" label="Companies" name="company"
+                        badge-count={companyCount} onclick={onCompanyClcik} title="Companies" class="remove-btn">
+                    </lightning-vertical-navigation-item-badge>                            
+                    <lightning-vertical-navigation-item-badge data-id="investmentBank_id" label="Investment Bank"
+                        class="removeHyperlink remove-btn" name="Investment Bank" badge-count={investmentBankCount}
+                        onclick={onInvestmentBank} style="text-decoration:none ;" title="Investment Bank ">
+                    </lightning-vertical-navigation-item-badge>
+                    <lightning-vertical-navigation-item-badge data-id="serviceProvider_id" label="Service Provider" name="Service Provider"
+                        badge-count={serviceProviderCount} onclick={onServiceProviderClick} title="Service Provider" class="remove-btn">
+                    </lightning-vertical-navigation-item-badge>                            
+                    <lightning-vertical-navigation-item-badge data-id="contact_id" label="Contacts" name="contact"
+                        badge-count="10" onclick={onContactClick} title="Contacts" class="remove-btn">
+                    </lightning-vertical-navigation-item-badge>
+                    <lightning-vertical-navigation-item-badge data-id="investors_id" label="Investors" name="Investors"
+                        badge-count="5" onclick={onInvestorClick} title="Investors" class="remove-btn">
+                    </lightning-vertical-navigation-item-badge>
+                    <lightning-vertical-navigation-item-badge label="Advisory" data-id="fundraising_id"
+                        name="Advisory" badge-count="1" onclick={onFundraisingClick} title="Advisory"
+                        class="remove-btn">
+                    </lightning-vertical-navigation-item-badge>
+                    <lightning-vertical-navigation-item-badge label="Capital Raise" data-id="capitalRaise_id"
+                        name="Capital Raise" badge-count="1" onclick={onCapitalClick} title="Capital Raise"
+                        class="remove-btn">
+                    </lightning-vertical-navigation-item-badge>
+                    <lightning-vertical-navigation-item-badge data-id="deal_id" label="Sell Side" name="Sell Side"
+                        badge-count="2" onclick={onDealClick} title="Sell Side" class="remove-btn">
+                    </lightning-vertical-navigation-item-badge>  
+                    <lightning-vertical-navigation-item-badge data-id="themes_id" label="Themes" name="Themes"
+                        badge-count={themeCount} onclick={onThemClcik} title="Themes" class="remove-btn">
+                    </lightning-vertical-navigation-item-badge>                          
+                </lightning-vertical-navigation-section>
+            </template>
+            <template if:true={isCategoriesTwo}>
+                <lightning-vertical-navigation-section label="Categories" title="Categories">
+                    <lightning-vertical-navigation-item-badge data-id="all_id" label="All" name="allgrids"
+                        badge-count="28" onclick={onAllClick} title="All">
+                    </lightning-vertical-navigation-item-badge>
+                    <lightning-vertical-navigation-item-badge data-id="company_id" label="Companies" name="company"
+                        badge-count="10" onclick={onCompanyClcik} title="Companies" class="remove-btn">
+                    </lightning-vertical-navigation-item-badge>                            
+                    <lightning-vertical-navigation-item-badge data-id="intermdiary_id" label="Financial Sponsors"
+                        class="removeHyperlink remove-btn" name="Financial Sponsors" badge-count={financialSponsorsCount}
+                        onclick={onIntermedediaryClick} style="text-decoration:none ;" title="Intermediary">
+                    </lightning-vertical-navigation-item-badge>
+                    <lightning-vertical-navigation-item-badge data-id="investmentBank_id" label="Investment Bank"
+                        class="removeHyperlink remove-btn" name="Investment Bank" badge-count={investmentBankCount}
+                        onclick={onInvestmentBank} style="text-decoration:none ;" title="Investment Bank ">
+                    </lightning-vertical-navigation-item-badge>
+                    <lightning-vertical-navigation-item-badge label="Strategics" data-id="strategics_id"
+                        name="Strategics" badge-count="5" onclick={onStrategicsCorporatesClick} title="Strategics"
+                        class="remove-btn">
+                    </lightning-vertical-navigation-item-badge>                            
+                    <lightning-vertical-navigation-item-badge data-id="contact_id" label="Contacts" name="contact"
+                        badge-count="0" onclick={onContactClick} title="Contacts" class="remove-btn">
+                    </lightning-vertical-navigation-item-badge>                            
+                    <lightning-vertical-navigation-item-badge data-id="clips_id" label="Clips" name="clips"
+                        badge-count="0" onclick={onClipsClick} title="Clips">
+                    </lightning-vertical-navigation-item-badge>
+                </lightning-vertical-navigation-section>
+            </template>
+        </lightning-vertical-navigation>
+    </div>
+</template>

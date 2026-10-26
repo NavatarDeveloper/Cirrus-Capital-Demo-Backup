@@ -1,0 +1,31 @@
+<!--
+New Implimentation:
+Developer       :   Raghvendra Jha
+Project         :   Activity Association
+Date            :   02-Oct-2019
+Description     :   Lightning component to create and display actiivty in grid.
+-->
+<aura:component
+  implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName,lightning:isUrlAddressable"
+  access="global">
+  <aura:attribute name="edgeCompId" type="String" />
+  <aura:attribute name="activitybuttons" type="String" default="" />
+  <aura:attribute name="status" type="String" default="" />
+  <aura:attribute name="type" type="String" default="" />
+  <aura:attribute name="taskfilter" type="String" default="" />
+  <aura:attribute name="activityfilter" type="String" default="" />
+  <!--Phase 3 CR: showTabs attribute will hide the ActivityTab component if no button is set in design.-->
+  <aura:attribute name="showTabs" type="boolean" default="true" />
+
+  <aura:attribute name="src" type="String" />
+
+  <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+  <div aura:id="{!'btndiv'+v.edgeCompId}" class="flexipageComponent" data-aura-class="flexipageComponent">
+   <aura:if isTrue="{!v.showTabs}">
+        <c:ActivityTab aura:id="{!v.edgeCompId}" applycss="true" recordId="{!v.recordId}" sObjectName="{!v.sObjectName}"
+      auraCompId="{!v.edgeCompId}" buttonsList="{!v.activitybuttons}"/>
+    </aura:if>
+    <iframe src="{!v.src}" height="597px" width="100%" style="border:1px solid #ccc;" />
+  </div>
+</aura:component>

@@ -1,0 +1,67 @@
+[
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Screens",
+      "firmNameUrl":"https://cirruscapital.lightning.force.com/lightning/r/Account/0018c00002TNXjcAAH/view",
+      "entityTypeUrl":"https://cirruscapital.lightning.force.com/lightning/r/navpeII__Pipeline__c/a0F8c00000jfUxmEAE/view",
+      "firmNameType":"Senture",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Management Meeting",
+      "description":"Provider of comprehensive contact center services supporting government agencies and commercial customers.",
+      "lognote":"Log Notes",
+      "interactiondateType":"10/08/2022",
+	  "addToThemeDateType": "10/11/2022"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Mozart",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"https://cirruscapital.lightning.force.com/lightning/r/navpeII__Pipeline__c/a0F8c00000jfUxlEAE/view",
+      "firmNameType":"Acquia",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Declined",
+      "description":"Unattractive Financial Metrics - Financial metrics did not meet the desired returns for the investment required.",
+      "lognote":"Log Notes",
+      "interactiondateType":"08/07/2022",
+	  "addToThemeDateType": "10/11/2022"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Cue",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Cisive",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Declined",
+      "description":"Market Conditions - Unfavorable market conditions, impacting investment returns due to low energy prices.",
+      "lognote":"Log Notes",
+      "interactiondateType":"07/20/2022",
+	  "addToThemeDateType": "10/11/2022"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Pearl",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Marco Technologies",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Declined",
+      "description":"Strategic Fit - The deal does not align with the firm's strategic investment criteria or portfolio objectives.",
+      "lognote":"Log Notes",
+      "interactiondateType":"10/11/2023",
+	  "addToThemeDateType": "10/11/2022"
+   },
+   {
+      "lognoteIcon":"utility:new_direct_message",
+      "entityType":"Project Capitol",
+      "firmNameUrl":"www.google.com",
+      "entityTypeUrl":"www.google.com",
+      "firmNameType":"Braidio",
+      "entityfirmNameUrlTypeUrl":"www.google.com",
+      "stage":"Declined",
+      "description":"Operational Risks - Significant operational risks and environmental liabilities make the company exposed.",
+      "lognote":"Log Notes",
+      "interactiondateType":"08/16/2023",
+	  "addToThemeDateType": "10/11/2022"
+   }
+]

@@ -1,0 +1,10 @@
+.iconColor{
+    --sds-c-icon-color-foreground-default: #FFFFFF;
+    --sds-c-icon-color-background: #747474;
+}
+.brandColor{
+    --slds-c-button-color-background:#0176D3;
+}
+.naturalColor{
+    --slds-c-button-color-background:#F3F3F3;
+}

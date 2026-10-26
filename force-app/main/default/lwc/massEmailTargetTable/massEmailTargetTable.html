@@ -1,0 +1,67 @@
+<template>
+    <div class="content">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading...">
+            </lightning-spinner>
+          </template>
+          <template if:false={isLoading}>
+        <div class="slds-grid slds-wrap">
+            <!-- <div class="slds-col slds-size_3-of-12 slds-m-top_medium cls_DsplyContacs">
+                <div style="align-self: center;">
+                    <span onkeypress={key_Code_Checker}>
+                    <lightning-input type="search" title="Clear" onchange={setSearchParam} 
+                        placeholder="Search this list..." name="input1" label="" value={previousSearch}>
+                    </lightning-input>
+                    </span>
+                </div>    -->
+                <!--<template if:true={consearchparam}>
+                    <div style="align-self: flex-end; padding-left: 5px;">
+                        <lightning-icon onclick={handleConSearch} icon-name="standard:search"
+                            alternative-text="Approved">
+                        </lightning-icon>
+                    </div>
+                </template>-->
+            <!-- </div> -->
+            <div class="slds-col slds-size_9-of-12"></div>
+            
+            <!--<template if:true={conRolelist}>-->
+                <div class="slds-col slds-size_12-of-12 cls_dataTableContainer">
+                    <!--template if:true={showNoRecord}>
+                        <div class="slds-size_1-of-1 slds-is-absolute emptyTableClass">
+                          <div class="slds-p-left_medium">
+                            <b>No data to display.</b>
+                          </div>
+                        </div>
+                      </template-->
+                    <lightning-datatable key-field="Id" selected-rows={selectedrows}
+                        data={mockData} sorted-by={sortBy}
+                        sorted-direction={sortDirection}
+                        onsort={handleSortdata}
+                        enable-infinite-loading onloadmore={handleloadMoreData}
+                        onrowselection={handlerowSelect} columns={columns}>
+                    </lightning-datatable>
+                </div>
+                <template if:true={recordSelected}>
+                <div class="slds-col slds-size_12-of-12 slds-m-top_small">
+                        {recordSelMsg}
+                </div>
+                </template>
+                <div class="slds-col slds-size_12-of-12 slds-m-top_small">
+                    <span>
+                        Total Records : {totalconList} &nbsp;
+                        <template if:true={enableshowall}>
+                            <a class="anchors" onclick={handleshowall}>
+                                Show All
+                            </a>
+                        </template>
+                    </span>
+                </div>
+        </div>
+    </template>
+    <template if:true={errorInfo}>
+        <!--c-info-modal modal-title={errorInfo.infoTitle} modalmessage={errorInfo.infoMessage}
+          onmodalclose={handlePopupClose}>
+        </c-info-modal-->
+      </template>
+    </div>
+</template>
