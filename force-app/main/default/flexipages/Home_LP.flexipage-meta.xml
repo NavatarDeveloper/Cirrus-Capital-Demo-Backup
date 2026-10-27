@@ -105,37 +105,56 @@
                 </componentInstanceProperties>
                 <componentName>navpeII:sdg</componentName>
                 <identifier>navpeII_sdg5</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!$User.Profile.Name}</leftValue>
-                        <operator>NE</operator>
-                        <rightValue>Cirrus WM User</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!$User.Username}</leftValue>
-                        <operator>NE</operator>
-                        <rightValue>rlozano@cirruscapitals.com</rightValue>
-                    </criteria>
-                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
-                <componentName>jpmcHomeUpcomingMeetings</componentName>
-                <identifier>c_jpmcHomeUpcomingMeetings</identifier>
-                <visibilityRule>
-                    <booleanFilter>1 OR 2</booleanFilter>
-                    <criteria>
-                        <leftValue>{!$User.Profile.Name}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Cirrus WM User</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!$User.Username}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>rlozano@cirruscapitals.com</rightValue>
-                    </criteria>
-                </visibilityRule>
+                <componentInstanceProperties>
+                    <name>DefaultPageSize</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>EinsteinTheme</name>
+                    <value>Standard</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>HideOnError</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>PreventResponsiveness</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>SDGConfiguration</name>
+                    <value>CustomObject:Smart_Caller_My_Home</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>SVGName</name>
+                    <value>standard:account</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>ShowDebug</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>Title</name>
+                    <value>My Call List</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>UseBackground</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>UseCache</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>enableToggle</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentName>navpeII:sdg</componentName>
+                <identifier>navpeII_sdg3</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -261,56 +280,6 @@
                         <rightValue>IR Only</rightValue>
                     </criteria>
                 </visibilityRule>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>DefaultPageSize</name>
-                    <value>10</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>EinsteinTheme</name>
-                    <value>Standard</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>HideOnError</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>PreventResponsiveness</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>SDGConfiguration</name>
-                    <value>CustomObject:Smart_Caller_My_Home</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>SVGName</name>
-                    <value>standard:account</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>ShowDebug</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>Title</name>
-                    <value>My Call List</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>UseBackground</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>UseCache</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>enableToggle</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentName>navpeII:sdg</componentName>
-                <identifier>navpeII_sdg3</identifier>
             </componentInstance>
         </itemInstances>
         <name>top</name>

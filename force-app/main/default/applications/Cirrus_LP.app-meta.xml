@@ -17,6 +17,60 @@
     <navType>Standard</navType>
     <profileActionOverrides>
         <actionName>View</actionName>
+        <content>Hedge_Fund_Due_Diligence</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>navpeII__Pipeline__c</pageOrSobjectType>
+        <recordType>navpeII__Pipeline__c.Hedge_Fund_Due_Diligence</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Hedge_Fund_Due_Diligence</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>navpeII__Pipeline__c</pageOrSobjectType>
+        <recordType>navpeII__Pipeline__c.Hedge_Fund_Due_Diligence</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Hedge_Fund_Due_Diligence</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>navpeII__Pipeline__c</pageOrSobjectType>
+        <recordType>navpeII__Pipeline__c.Hedge_Fund_Due_Diligence</recordType>
+        <type>Flexipage</type>
+        <profile>Cirrus LP User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Hedge_Fund_Due_Diligence</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>navpeII__Pipeline__c</pageOrSobjectType>
+        <recordType>navpeII__Pipeline__c.Hedge_Fund_Due_Diligence</recordType>
+        <type>Flexipage</type>
+        <profile>Cirrus LP User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Hedge_Fund_Due_Diligence</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>navpeII__Pipeline__c</pageOrSobjectType>
+        <recordType>navpeII__Pipeline__c.Hedge_Fund_Due_Diligence</recordType>
+        <type>Flexipage</type>
+        <profile>Cirrus WM User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Hedge_Fund_Due_Diligence</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>navpeII__Pipeline__c</pageOrSobjectType>
+        <recordType>navpeII__Pipeline__c.Hedge_Fund_Due_Diligence</recordType>
+        <type>Flexipage</type>
+        <profile>Cirrus WM User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
         <content>Master_Secondaries</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>navpeII__Pipeline__c</pageOrSobjectType>
@@ -525,14 +579,6 @@
         <pageOrSobjectType>standard-home</pageOrSobjectType>
         <type>Flexipage</type>
         <profile>Admin</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>Tab</actionName>
-        <content>Home_LP</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>standard-home</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Cirrus WM User</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>

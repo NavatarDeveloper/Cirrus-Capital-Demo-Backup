@@ -8,6 +8,8 @@ import State from '@salesforce/schema/Lead.State';
 export default class Notification_popupWM extends NavigationMixin(LightningElement) {
 
 @track isModalOpen = false;
+// JPMC demo: shows the Note Template picklist in the Events note pop-up (Home page only)
+showNoteTemplate = true;
 
 
 
@@ -54,6 +56,12 @@ export default class Notification_popupWM extends NavigationMixin(LightningEleme
         this.isModalOpen = false;
         const objChild = this.template.querySelector('c-add-Note-Meeting-Call-Email-Home-Notification-Pop-C-L-P-2');
         objChild.openModal(this.recordId);
+    }
+
+    handleNoteClickRefCitadel() {
+        this.isModalOpen = false;
+        const objChild = this.template.querySelector('c-add-Note-Meeting-Call-Email-Home-Notification-Pop');
+        objChild.openModalRefCitadel(this.recordId);
     }
 
     handleNoteClick2() {

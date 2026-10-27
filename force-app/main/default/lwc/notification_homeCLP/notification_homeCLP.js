@@ -5,8 +5,6 @@ import { NavigationMixin } from 'lightning/navigation';
 export default class Notification_Home extends LightningElement {
     
 @track isModalOpen = false;
-// JPMC demo: shows the Note Template picklist in the Events note pop-up (Home page only)
-showNoteTemplate = true;
 /*phase 2 */
     // clrChange(event){
     //     let bgWhite = this.template.querySelector('.clrChange');
@@ -60,12 +58,6 @@ showNoteTemplate = true;
         const objChild = this.template.querySelector('c-add-Note-Meeting-Call-Email-Home-Notification-Pop-C-L-P');
         objChild.openModal(this.recordId);
         //alert("EVENTS POPUP will appear at All Interaction Page, Check from dev's org");
-    }
-
-    handleNoteClickRefCitadel() {
-        this.isModalOpen = false;
-        const objChild = this.template.querySelector('c-add-Note-Meeting-Call-Email-Home-Notification-Pop');
-        objChild.openModalRefCitadel(this.recordId);
     }
 
     handleNoteClick2() {
