@@ -1,0 +1,76 @@
+<template>
+
+    <!--Start Upper Section-->
+    <div class="slds-p-bottom_none slds-m-bottom_small slds-theme_shade slds-box slds-p-horizontal_none main-Container main-cont">
+        <div class="slds-grid slds-p-bottom_medium slds-wrap slds-p-horizontal_small slds-theme_shade" style="align-items:center;">
+            <div class="slds-col slds-size_8-of-12">
+                <ul class="slds-list_horizontal slds-has-block-links_space" style="align-items:center;">
+                    <li>
+                        <span class="slds-page-header__title slds-text-align_left slds-m-left_xx-small" title="Interactions">Interactions</span>
+                    </li>
+                    <li>
+                        <lightning-helptext content="Latest meetings, calls, emails and tasks logged against this deal." class="help_txt"></lightning-helptext>
+                    </li>
+                </ul>
+            </div>
+            <div class="slds-col slds-size_4-of-12 slds-text-align_right">
+                <!-- Log a Call: display only, as the HTML -->
+                <lightning-icon icon-name="utility:new_direct_message"
+                    alternative-text="Log a Call" size="x-small" title="Log a Call"
+                    class="logcallbtn bg-color-blue"></lightning-icon>
+            </div>
+        </div>
+        <!--End Header-->
+        <div class="slds-grid allcardheight">
+            <template for:each={interactions} for:item="interaction">
+                <!--Start Box-->
+                <div key={interaction.id} class="slds-col slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                    <div class="cur_point_div">
+                        <lightning-card>
+                            <div class="col-grid">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-layout vertical-align="stretch">
+                                        <lightning-layout-item>
+                                            <div class="slds-p-right_xx-small">
+                                                <lightning-badge label={interaction.badge} class="dat_time_badge"></lightning-badge>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item>
+                                            <div class="icon_div cur_def">
+                                                <lightning-icon icon-name={interaction.icon} size="xx-small"
+                                                    alternative-text={interaction.iconName} title={interaction.iconName}></lightning-icon>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                                <div>
+                                    <lightning-button label={interaction.buttonLabel} title={interaction.buttonLabel}
+                                        icon-name={interaction.utility} data-id={interaction.id} onclick={handleEditNote}
+                                        class="cls_butonSize1"></lightning-button>
+                                </div>
+                            </div>
+                            <div class="slds-text-align_left slds-m-top_x-small interesttextcss" title={interaction.title}>
+                                <a href="javascript:void(0);" class="interaction_sub subject_text" data-id={interaction.id}
+                                    onclick={openViewer}>{interaction.title}</a>
+                            </div>
+                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small des-css" title={interaction.description}>
+                                <p><lightning-formatted-text value={interaction.description}></lightning-formatted-text></p>
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+                <!--End Box-->
+            </template>
+        </div>
+
+        <div class="view-all-wrapper slds-theme_shade slds-text-align_right slds-p-horizontal_x-small slds-p-top_x-small slds-p-bottom_xxx-small">
+            <a href="javascript:void(0)" onclick={viewAll} title="View All" class="view-all">View All</a>
+        </div>
+    </div>
+    <!--End Upper Section-->
+
+    <c-jpmc-deal-interaction-viewer onedit={handleViewerEdit}></c-jpmc-deal-interaction-viewer>
+    <c-jpmc-deal-events-popup></c-jpmc-deal-events-popup>
+    <c-jpmc-deal-task-popup></c-jpmc-deal-task-popup>
+
+</template>

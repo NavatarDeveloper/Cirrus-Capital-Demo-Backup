@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hedge_Fund_Due_Diligence</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Hedge_Fund_Due_Diligence</compactLayoutAssignment>
+    <description>JPMC demo: hedge fund manager due diligence (Project Screens).</description>
+    <label>Hedge Fund Due Diligence</label>
+    <picklistValues>
+        <picklist>Deal_Type_CI__c</picklist>
+        <values>
+            <fullName>Hedge Fund Due Diligence</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>IC_Decision__c</picklist>
+        <values>
+            <fullName>Vote in progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Strategy__c</picklist>
+        <values>
+            <fullName>Global Macro</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Source__c</picklist>
+        <values>
+            <fullName>Manager Introduction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal Relationship</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Stage__c</picklist>
+        <values>
+            <fullName>Research</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Initial DD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pre-IC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Full DD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined%2FDead</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

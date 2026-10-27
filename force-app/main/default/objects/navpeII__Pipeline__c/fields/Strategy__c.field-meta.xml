@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Strategy__c</fullName>
+        <label>Strategy</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Core</fullName>
+                    <default>false</default>
+                    <label>Core</label>
+                </value>
+                <value>
+                    <fullName>Core Plus</fullName>
+                    <default>false</default>
+                    <label>Core Plus</label>
+                </value>
+                <value>
+                    <fullName>Value-Add</fullName>
+                    <default>false</default>
+                    <label>Value-Add</label>
+                </value>
+                <value>
+                    <fullName>Opportunistic</fullName>
+                    <default>false</default>
+                    <label>Opportunistic</label>
+                </value>
+                <value>
+                    <fullName>Development</fullName>
+                    <default>false</default>
+                    <label>Development</label>
+                </value>
+                <value>
+                    <fullName>Strategy Values</fullName>
+                    <default>false</default>
+                    <isActive>false</isActive>
+                    <label>Strategy Values</label>
+                </value>
+                <value>
+                    <fullName>Global Macro</fullName>
+                    <default>false</default>
+                    <label>Global Macro</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+</CustomField>

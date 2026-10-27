@@ -1,0 +1,74 @@
+<template>
+
+    <!--Start Main Container-->
+    <div class="slds-theme_default main-Container-deal">
+        <div class="slds-grid slds-wrap">
+
+            <!--Start Left: Tagged-->
+            <div class="slds-col slds-size_3-of-12">
+                <div class="slds-p-right_small">
+                    <div class="slds-box slds-theme_shade" style="display: flex;">
+                        <span class="slds-page-header__title slds-text-align_left slds-m-left_xx-small fit-width-content" title="Tagged">Tagged</span>
+                        <lightning-helptext content="Firms, contacts, deals, themes and clips tagged in this deal's interactions. Click a count to see those interactions." class="info"></lightning-helptext>
+                    </div>
+
+                    <lightning-radio-group name="taggedGroup" label="Tagged" options={taggedOptions} onchange={handleTagged}
+                        value={taggedValue} type="button" class="radioBtns"></lightning-radio-group>
+
+                    <div class="slds-box slds-box_small slds-p-horizontal_none slds-p-around_none">
+                        <div class="iconC heightC">
+                            <lightning-datatable key-field="entityType" hide-checkbox-column data={taggedData}
+                                columns={taggedColumns} onrowaction={handleTaggedAction} class={taggedTableClass}>
+                            </lightning-datatable>
+                            <template lwc:if={isTaggedEmpty}>
+                                <div class="slds-text-align_center slds-text-color_weak slds-p-around_small">No records to display</div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--End Left-->
+
+            <!--Start Right-->
+            <div class="slds-col slds-size_9-of-12">
+                <c-jpmc-deal-interaction-card record-id={recordId}></c-jpmc-deal-interaction-card>
+
+                <!--Start Deal Team-->
+                <div class="slds-grid slds-wrap slds-m-top_medium">
+                    <div class="slds-col slds-size_12-of-12">
+                        <div class="slds-grid slds-wrap slds-p-vertical_xx-small slds-box slds-theme_shade" style="align-items:center">
+                            <div class="slds-col slds-size_3-of-12" style="display: flex;">
+                                <span class="slds-page-header__title slds-text-align_left slds-m-left_xx-small fit-width-content" title="Deal Team">Deal Team</span>
+                                <lightning-helptext content="Internal deal team and external contacts working on this deal." class="info"></lightning-helptext>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12 slds-text-align_center">
+                                <lightning-radio-group name="teamGroup" label="Deal Team" options={teamOptions}
+                                    onchange={handleTeam} value={teamValue} type="button" class="radioBtnsInterExter"></lightning-radio-group>
+                            </div>
+                            <!-- Add / Remove Team Member: display only, as the HTML -->
+                            <div class="slds-col slds-size_3-of-12 slds-text-align_right addMinus">
+                                <lightning-icon icon-name="utility:new" alternative-text="Add Team Member"
+                                    title="Add Team Member" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                <lightning-icon icon-name="utility:ban" alternative-text="Remove Team Member"
+                                    class="slds-m-left_xx-small" title="Remove Team Member" size="x-small"></lightning-icon>
+                            </div>
+                        </div>
+
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="cont-tab-height">
+                                <lightning-datatable class="tabcont contactDataTable shadowremovedatatable rt_3" key-field="id"
+                                    data={teamData} columns={teamColumns} show-row-number-column
+                                    hide-checkbox-column>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--End Deal Team-->
+            </div>
+            <!--End Right-->
+
+        </div>
+    </div>
+    <!--End Main Container-->
+</template>

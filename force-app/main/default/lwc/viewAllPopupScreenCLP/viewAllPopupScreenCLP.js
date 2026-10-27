@@ -1,4 +1,5 @@
 import { api, LightningElement, track } from 'lwc';
+import * as CITADEL from 'c/jpmcCitadelData';
 import ESGAllInteraction from '@salesforce/resourceUrl/ESGAllInteraction';
 import ESGSentureEarlyLookIntractionViewAll from '@salesforce/resourceUrl/ESGSentureEarlyLookIntractionViewAll';
 import PayrollBenefitAllInteraction from '@salesforce/resourceUrl/PayrollBenefitAllInteraction';
@@ -95,6 +96,11 @@ export default class ViewAllPopupScreenCLP extends LightningElement {
         //alert(JSON.stringify(event.detail.action ) +  event.detail.action.name);
         if (event.detail.action.name === 'callname') {
             const objChild = this.template.querySelector('c-all-Interaction-View-Pop-C-L-P');
+            if (this.recordId == CITADEL.CITADEL_ID) {
+                // JPMC v1q: open the viewer on the clicked row, arrows walk the rows currently listed
+                objChild.openModal(this.recordId, {subject: event.detail.row.nameName, subjects: this.data.map(r => r.nameName)});
+                return;
+            }
             objChild.openModal(this.recordId);
         }
         else if (event.detail.action.name === 'references') {
@@ -345,129 +351,11 @@ export default class ViewAllPopupScreenCLP extends LightningElement {
                 }
 
                 else if(this.recordId=='0018c00002rOVLBAA4'){
-                    this.headerText = 'All Interactions With Citadel'
-                    this.data = [
-                        {
-                            "dynamicIcon": "utility:date_input",
-                            "date": "01/15/2025",
-                            "nameName": "Strategic Alignment Discussion",
-                            "Details": "JPM met with Jonathan Carter to discuss Citadel’s positioning within JPM’s recommended hedge fund list. Topics included Citadel’s 21% ROI, risk-adjusted returns, and co-investment opportunities in AI and renewable energy sectors.",
-                            "subject": "www.google.com",
-                            "Participants": "Jonathan Carter, Lauren Murphy",
-                            "Tags": "Citadel, CalPERS, AI Investments, Renewable Energy, Strategic Alignment"
-                           },
-                           {
-                            "dynamicIcon": "utility:survey",
-                            "date": "01/10/2025",
-                            "nameName": "Q4 2024 Hedge Fund Benchmarking Survey",
-                            "Details": "The following questions and Citadel's responses were logged from JPM’s Q4 2024 Hedge Fund Benchmarking Survey:\n\nSurvey Questions and Responses:\n1. What was the 1-year ROI for 2024?\n- Response: 12%\n2. What is the ESG impact metric for your portfolio (e.g., carbon reduction)?\n- Response: 30% reduction in carbon emissions since 2022\n3. What are the primary sectors of focus?\n- Response: AI, Renewable Energy, and Healthcare\n4. What is the Sharpe Ratio for the fund?\n- Response: 1.8\n5. What percentage of the portfolio is allocated to renewable energy projects?\n- Response: 40%\n6. What is the AUM of the fund?\n- Response: $45 billion\n7. What is the management fee (%)?\n- Response: 1.5%\n8. What is the performance fee (%)?\n- Response: 20%\n9. What is the geographic focus of the fund?\n- Response: North America and Asia\n10. How does the fund rank on JPM’s ESG scale?\n- Response: 85 (out of 100)",
-                            "subject": "www.google.com",
-                            "Participants": "Sophia Bennett, Lauren Murphy",
-                            "Tags": "Citadel, Q4 2024 Survey, ESG Alignment, AI Investments, Renewable Energy"
-                           },
-                           {
-                            "dynamicIcon": "utility:email",
-                            "date": "05/01/2025",
-                            "subject": "www.google.com",
-                            "nameName": "Follow-Up: 2024 Performance Summary",
-                            "Details": "",
-                            "Participants": "Robert Jones, Jonathan Carter",
-                            "Tags": "Citadel, 2024 ROI, AI Investments, Healthcare, LP Engagement",
-                            "peopleuser": "click here to view all people"
-                           },
-                           {
-                            "dynamicIcon": "utility:date_input",
-                            "date": "12/20/2024",
-                            "subject": "www.google.com",
-                            "nameName": "Survey Question:  What are the primary sectors of focus? ",
-                            "Details": "Response: Healthcare",
-                            "Participants": "Sophia Bennett",
-                            "Tags": "Citadel, Macroeconomic Trends, Sector Risks, LP Advisory",
-                            "peopleuser": "click here to view all people"
-                           },
-                           {
-                            "dynamicIcon": "utility:call",
-                            "date": "10/12/2024",
-                            "subject": "www.google.com",
-                            "nameName": "LP Collaboration Planning",
-                            "Details": "Discussion between Jonathan Carter and JPM on structuring a collaborative LP roundtable. Topics included key LP concerns, sector preferences, and fund transparency. Citadel agreed to co-host with a focus on AI and renewable energy themes.",
-                            "Participants": "Jonathan Carter",
-                            "Tags": "Citadel, LP Roundtable, AI Investments, Renewable Energy",
-                            "peopleuser": "click here to view all people"
-                           },
-                           {
-                            "dynamicIcon": "utility:date_input",
-                            "date": "11/30/2024",
-                            "subject": "www.google.com",
-                            "nameName": "Hedge Fund Benchmarking Workshop",
-                            "Details": "Attended a workshop with Sophia Bennett to compare Citadel’s performance against other top hedge funds. Key areas discussed included risk-adjusted returns and sector allocation trends. JPM proposed creating a benchmarking report for LPs.",
-                            "Participants": "Sophia Bennett",
-                            "Tags": "Citadel, Hedge Fund Benchmarking, Sector Allocation, LP Reporting",
-                            "peopleuser": "click here to view all people"
-                           },
-                           {
-                            "dynamicIcon": "utility:call",
-                            "date": "11/20/2024",
-                            "subject": "www.google.com",
-                            "nameName": "Quarterly LP Update",
-                            "Details": "Conference call between Jonathan Carter and JPM to review Citadel’s quarterly report for LPs. Topics included fund performance, key wins in renewable energy, and AI investments. JPM suggested including benchmarking data for the next report.",
-                            "Participants": "Jonathan Carter",
-                            "Tags": "Citadel, Quarterly Update, Renewable Energy, AI Investments",
-                            "peopleuser": "click here to view all people"
-                           },
-                           {
-                            "dynamicIcon": "utility:email",
-                            "date": "11/15/2024",
-                            "subject": "www.google.com",
-                            "nameName": "Follow-Up: Co-Investment Opportunity",
-                            "Details": "From: Robert Jones (JPM)To: Sophia Bennett (Citadel)Subject: Follow-Up: Co-Investment OpportunityHi Sophia,Following up on our discussion about co-investment opportunities in healthcare AI startups. Let’s connect next week to review potential firms.Best regards,Robert",
-                            "Participants": "Robert Jones, Sophia Bennett",
-                            "Tags": "Citadel, Co-Investment, Healthcare AI, LP Engagement",
-                            "peopleuser": "click here to view all people"
-                           },
-                           {
-                            "dynamicIcon": "utility:date_input",
-                            "date": "10/11/2024",
-                            "subject": "www.google.com",
-                            "nameName": "Technology Trends Roundtable",
-                            "Details": "Participated in a roundtable discussion with Jonathan Carter on technology trends. Focused on the impact of generative AI on supply chain management and investment opportunities. Agreed to collaborate on a research paper for LPs.",
-                            "Participants": "Jonathan Carter",
-                            "Tags": "Citadel, Generative AI, Supply Chain, Technology Trends",
-                            "peopleuser": "click here to view all people"
-                           },
-                           {
-                            "dynamicIcon": "utility:call",
-                            "date": "10/30/2024",
-                            "subject": "www.google.com",
-                            "nameName": "ESG Framework Review",
-                            "Details": "Discussion with Sophia Bennett to refine Citadel’s ESG investment framework. JPM provided feedback on LP priorities, focusing on climate tech and social impact projects. Planned a joint LP presentation to showcase Citadel’s ESG initiatives.",
-                            "Participants": "Sophia Bennett",
-                            "Tags": "Citadel, ESG Investments, Climate Tech, Social Impact",
-                            "peopleuser": "click here to view all people"
-                           },
-                           {
-                            "dynamicIcon": "utility:date_input",
-                            "date": "10/20/2024",
-                            "subject": "www.google.com",
-                            "nameName": "Emerging Markets Strategy",
-                            "Details": "Held a strategy session with Jonathan Carter to discuss Citadel’s expansion into emerging markets. Topics included geopolitical risks, sector-specific opportunities, and LP preferences. Follow-up scheduled to finalize the strategy report.",
-                            "Participants": "Jonathan Carter",
-                            "Tags": "Citadel, Emerging Markets, Geopolitical Risks, Strategy Development",
-                            "peopleuser": "click here to view all people"
-                           },
-                           {
-                            "dynamicIcon": "utility:email",
-                            "date": "10/10/2024",
-                            "subject": "www.google.com",
-                            "nameName": "Research Summary: Renewable Energy",
-                            "Details": "From: Robert Jones (JPM)To: Jonathan Carter (Citadel)Subject: Research Summary: Renewable EnergyHi Jonathan,Attached is the research summary on renewable energy investments in emerging markets. Let me know if this aligns with Citadel’s goals for 2025.Best regards,Robert",
-                            "Participants": "Robert Jones, Jonathan Carter",
-                            "Tags": "Citadel, Renewable Energy, Emerging Markets, Research Summary",
-                            "peopleuser": "click here to view all people"
-                           }
-
-                        
-                    ];
+                    // JPMC v1q: all 20 interactions (jpmcCitadelData)
+                    this.headerText = 'All Interactions With Citadel';
+                    this.data = CITADEL.viewAllRows();
+                    // Citadel: Details column clipped (single line) instead of wrapped
+                    this.columns = this.columns.map(c => c.fieldName === 'Details' ? Object.assign({}, c, {wrapText: false}) : c);
                 }
                 
                 else if(this.recordId=='0018c00002fv1h2AAA')
@@ -1050,180 +938,12 @@ export default class ViewAllPopupScreenCLP extends LightningElement {
                 }
 
                 else if(this.recordId=='0018c00002rOVLBAA4'){
-                    if(this.timeRefname=='6'){
-                        this.headerText = 'All Interactions With CalPERS';
-                        this.data=[
-                            {
-                                "dynamicIcon": "utility:date_input",
-                                "date": "01/15/2025",
-                                "nameName": "Strategic Alignment Discussion",
-                                "Details": "Met with Jonathan Carter (Citadel) and Marcie Frost (CalPERS) to discuss CalPERS’ strategic objectives for 2025. Citadel showcased its AI-driven investments and renewable energy portfolio. Agreed to explore a potential allocation to Citadel’s flagship fund.",
-                                "subject": "www.google.com",
-                                "Participants": "Jonathan Carter, Marcie Frost",
-                                "Tags": "Citadel, CalPERS, AI Investments, Renewable Energy, Strategic Alignment"
-                               },
-                               {
-                                "dynamicIcon": "utility:survey",
-                                "date": "01/10/2025",
-                                "nameName": "Performance Benchmarking",
-                                "Details": "Held a call between Sophia Bennett (Citadel) and Marcie Frost (CalPERS) to discuss Citadel’s 2024 performance metrics. CalPERS expressed interest in understanding Citadel’s approach to risk-adjusted returns. Follow-up planned to share a detailed performance report.",
-                                "subject": "www.google.com",
-                                "Participants": "Sophia Bennett, Marcie Frost",
-                                "Tags": "Citadel, CalPERS, Performance Benchmarking, Risk-Adjusted Returns"
-                               },
-                               {
-                                "dynamicIcon": "utility:email",
-                                "date": "05/01/2025",
-                                "nameName": "Follow-Up: ESG Strategy",
-                                "Details": "From: Sophia Bennett (Citadel)To: Marcie Frost (CalPERS)Subject: Follow-Up: ESG StrategyHi Marcie,Thank you for the productive discussion on ESG initiatives. Attached is an overview of Citadel’s ESG-focused projects. Let me know if you'd like to discuss further.Best regards,Sophia",
-                                "subject": "www.google.com",
-                                "Participants": "Sophia Bennett, Marcie Frost",
-                                "Tags": "Citadel, CalPERS, ESG Investments, Renewable Energy, Follow-Up"
-                               },
-                               {
-                                "dynamicIcon": "utility:date_input",
-                                "date": "12/20/2024",
-                                "nameName": "Emerging Markets Roundtable",
-                                "Details": "Participated in a roundtable with Jonathan Carter (Citadel) and Marcie Frost (CalPERS) to discuss investment opportunities in emerging markets. Citadel presented insights into its renewable energy projects in Asia. CalPERS shared its priorities for geographic diversification.",
-                                "subject": "www.google.com",
-                                "Participants": "Jonathan Carter, Marcie Frost",
-                                "Tags": "Citadel, CalPERS, Emerging Markets, Renewable Energy, Geographic Diversification"
-                               },
-                               {
-                                "dynamicIcon": "utility:call",
-                                "date": "10/12/2024",
-                                "nameName": "Co-Investment Opportunities",
-                                "Details": "Discussed potential co-investment opportunities between Citadel and CalPERS. Focused on collaborative projects in healthcare AI and renewable energy. Agreed to structure a detailed proposal for joint initiatives targeting emerging markets.",
-                                "subject": "www.google.com",
-                                "Participants": "Jonathan Carter, Marcie Frost",
-                                "Tags": "Citadel, CalPERS, Co-Investment, Healthcare AI, Renewable Energy"
-                               },
-                               {
-                                "dynamicIcon": "utility:email",
-                                "date": "01/12/2024",
-                                "nameName": "Introduction to Citadel’s Capabilities",
-                                "Details": "From: Jonathan Carter (Citadel)To: Marcie Frost (CalPERS)Subject: Introduction to Citadel’s CapabilitiesHi Marcie,It was great connecting at the recent LP roundtable. I wanted to share an overview of Citadel’s flagship fund and performance highlights. Looking forward to your feedback.Best regards,Jonathan",
-                                "subject": "www.google.com",
-                                "Participants": "Jonathan Carter, Marcie Frost",
-                                "Tags": "Citadel, CalPERS, Introduction, Fund Overview, Performance Highlights"
-                               }
-                        ]
-                    }
-
-                    else if(this.timeRefname=='12'){
-                        this.headerText = 'Interactions';
-                        this.data=[
-                            {
-                                "dynamicIcon": "utility:date_input",
-                                "date": "02/15/2025",
-                                "nameName": "Citadel's AI Investment Strategy Review",
-                                "Details": "JPM met with Jonathan Carter (Citadel) to discuss Citadel’s AI-driven investment strategies. Topics included recent deployments in quantitative trading models, expansion into AI-enhanced portfolio management, and new data partnerships.",
-                                "subject": "www.google.com",
-                                "Participants": "Jonathan Carter, Lauren Murphy",
-                                "Tags": "Citadel, AI Investments, Quant Trading, Portfolio Management"
-                               },
-                               {
-                                "dynamicIcon": "utility:survey",
-                                "date": "10/02/2025",
-                                "nameName": "Q1 2025 Hedge Fund Benchmarking Survey",
-                                "Details": "Citadel responded to JPM’s latest benchmarking survey: ROI 14%, ESG impact metric 25% carbon reduction since 2022, primary sectors AI, Renewable Energy, Fixed Income, Sharpe Ratio 1.9, AUM $48B, management fee 1.4%, performance fee 18%.",
-                                "subject": "www.google.com",
-                                "Participants": "Sophia Bennett, Lauren Murphy",
-                                "Tags": "Citadel, Q1 2025 Survey, ESG, AI, Fixed Income"
-                               },
-                               {
-                                "dynamicIcon": "utility:email",
-                                "date": "05/02/2025",
-                                "nameName": "Follow-Up: Quantitative Trading Developments",
-                                "Details": "From: Lauren Murphy (JPM) - To: Sophia Bennett (Citadel) - Subject: Follow-Up: Quantitative Trading Developments - Hi Sophia, Thank you for the discussion on Citadel’s new quant trading models. Attached is a brief on JPM’s analysis of similar strategies. Let’s discuss next steps in the coming weeks. Best, Lauren",
-                                "subject": "www.google.com",
-                                "Participants": "Lauren Murphy, Sophia Bennett",
-                                "Tags": "Citadel, Quant Trading, Follow-Up, AI Strategy"
-                               },
-                               {
-                                "dynamicIcon": "utility:date_input",
-                                "date": "01/25/2025",
-                                "nameName": "Fixed Income Strategy and ESG Integration",
-                                "Details": "Citadel provided insights on fixed income arbitrage opportunities and their increased exposure to sustainable bonds. The discussion highlighted emerging market sovereign debt and opportunities in carbon credit-backed securities.",
-                                "subject": "www.google.com",
-                                "Participants": "Jonathan Carter, Lauren Murphy",
-                                "Tags": "Citadel, Fixed Income, ESG Investments, Carbon Credits"
-                               },
-                               {
-                                "dynamicIcon": "utility:call",
-                                "date": "01/15/2025",
-                                "nameName": "Co-Investment in Renewable Energy",
-                                "Details": "Discussed potential co-investments in offshore wind and hydrogen projects between Citadel and JPM LPs. JPM is reviewing feasibility for structured deals.",
-                                "subject": "www.google.com",
-                                "Participants": "Jonathan Carter, Lauren Murphy",
-                                "Tags": "Citadel, Renewable Energy, Co-Investment, ESG"
-                               },
-                               {
-                                "dynamicIcon": "utility:email",
-                                "date": "10/01/2025",
-                                "nameName": "Introduction to Citadel’s ESG Framework",
-                                "Details": "From: Jonathan Carter (Citadel) - To: Lauren Murphy (JPM) - Subject: Introduction to Citadel’s ESG Framework - Hi Lauren, Great to connect last week. Here’s a breakdown of our new ESG-aligned funds and sustainability strategy. Looking forward to your thoughts. Best, Jonathan",
-                                "subject": "www.google.com",
-                                "Participants": "Jonathan Carter, Lauren Murphy",
-                                "Tags": "Citadel, ESG Investments, Sustainability Strategy"
-                               },
-                               {
-                                "dynamicIcon": "utility:date_input",
-                                "date": "12/20/2024",
-                                "nameName": "AI & Systematic Trading Strategy Review",
-                                "Details": "Discussion focused on machine learning-driven trade execution models and algorithmic arbitrage in high-frequency trading. JPM is exploring potential knowledge-sharing opportunities.",
-                                "subject": "www.google.com",
-                                "Participants": "Jonathan Carter, Lauren Murphy",
-                                "Tags": "Citadel, AI Investments, Systematic Trading, High-Frequency Trading"
-                               },
-                               {
-                                "dynamicIcon": "utility:survey",
-                                "date": "12/15/2024",
-                                "nameName": "Q4 2024 Hedge Fund Performance Review",
-                                "Details": "Citadel reported a Sharpe Ratio of 1.85, with a focus on AI-driven portfolio adjustments, ESG compliance, and regional allocations.",
-                                "subject": "www.google.com",
-                                "Participants": "Sophia Bennett, Lauren Murphy",
-                                "Tags": "Citadel, Q4 2024 Survey, Performance Metrics, ESG Alignment"
-                               },
-                               {
-                                "dynamicIcon": "utility:call",
-                                "date": "10/12/2024",
-                                "nameName": "Emerging Market Debt Opportunities",
-                                "Details": "Citadel provided insights into Asian sovereign bonds and private credit structures JPM is considering for LP allocations.",
-                                "subject": "www.google.com",
-                                "Participants": "Jonathan Carter, Lauren Murphy",
-                                "Tags": "Citadel, Fixed Income, Emerging Markets, Private Credit"
-                               },
-                               {
-                                "dynamicIcon": "utility:email",
-                                "date": "05/12/2024",
-                                "nameName": "AI Trading Strategy Overview",
-                                "Details": "From: Sophia Bennett (Citadel) - To: Lauren Murphy (JPM) - Subject: AI Trading Strategy Overview - Hi Lauren, Attached is a summary of Citadel’s AI-powered risk models. Let me know if you’d like to set up a deeper dive session. Best, Sophia",
-                                "subject": "www.google.com",
-                                "Participants": "Sophia Bennett, Lauren Murphy",
-                                "Tags": "Citadel, AI Investments, Trading Models"
-                               },
-                               {
-                                "dynamicIcon": "utility:date_input",
-                                "date": "11/20/2024",
-                                "nameName": "Annual Strategy Meeting – Citadel & JPM",
-                                "Details": "Annual discussion on Citadel’s fund performance, risk exposure, and upcoming market trends. Special focus on energy transition and digital assets.",
-                                "subject": "www.google.com",
-                                "Participants": "Jonathan Carter, Lauren Murphy",
-                                "Tags": "Citadel, Annual Review, Risk Management, Market Trends"
-                               },
-                               {
-                                "dynamicIcon": "utility:survey",
-                                "date": "10/11/2024",
-                                "nameName": "Hedge Fund Liquidity & Risk Survey",
-                                "Details": "Citadel’s response highlighted market liquidity strategies and counterparty risk mitigation policies.",
-                                "subject": "www.google.com",
-                                "Participants": "Sophia Bennett, Lauren Murphy",
-                                "Tags": "Citadel, Liquidity Management, Risk Mitigation"
-                               }
-                        ]
-                    }
-
+                    // JPMC v1q: Tagged count clicked on the Citadel page -> interactions tagged with / involving that name
+                    const citadelTag = decodeURIComponent(this.timeRefname || '');
+                    this.headerText = 'Interactions With Citadel – ' + citadelTag;
+                    this.data = CITADEL.viewAllRows(citadelTag);
+                    // Citadel: Details column clipped (single line) instead of wrapped
+                    this.columns = this.columns.map(c => c.fieldName === 'Details' ? Object.assign({}, c, {wrapText: false}) : c);
                     }
 
 

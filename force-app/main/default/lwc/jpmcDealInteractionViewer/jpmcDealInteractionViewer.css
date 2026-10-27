@@ -1,0 +1,53 @@
+.viewer-container {
+    position: relative;
+}
+/* title shrinks (truncates), action buttons keep one line - as the HTML v-head */
+.header-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+.header-text {
+    min-width: 0;
+}
+.header-actions {
+    display: flex;
+    align-items: center;
+    flex: none;
+    white-space: nowrap;
+}
+.topic2 {
+    --sds-c-icon-color-foreground-default: #FFFFFF;
+    --sds-c-icon-color-background: #006DCC;
+}
+.pillClass {
+    --slds-c-pill-line-height: 20px;
+    margin: 0 6px 6px 0;
+}
+.cur_pointer {
+    cursor: pointer;
+}
+.arrowBtn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.arrow-left {
+    left: 0;
+}
+.arrow-right {
+    right: 0;
+}
+.slds-modal {
+    z-index: 9001;
+}
+.slds-backdrop {
+    z-index: 9000;
+}

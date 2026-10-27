@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hedge_Fund_Due_Diligence</fullName>
+    <fields>Name</fields>
+    <fields>Fund_Manager__c</fields>
+    <fields>Fund_Name__c</fields>
+    <label>Hedge Fund Due Diligence</label>
+</CompactLayout>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>navpeII__Stage__c</fullName>
+        <deprecated>false</deprecated>
+        <label>Stage</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Deal Received</fullName>
+                    <default>false</default>
+                    <label>Deal Received</label>
+                </value>
+                <value>
+                    <fullName>NDA Signed</fullName>
+                    <default>false</default>
+                    <label>NDA Signed</label>
+                </value>
+                <value>
+                    <fullName>Management Meeting</fullName>
+                    <default>false</default>
+                    <label>Management Meeting</label>
+                </value>
+                <value>
+                    <fullName>IOI</fullName>
+                    <default>false</default>
+                    <label>IOI</label>
+                </value>
+                <value>
+                    <fullName>IC Review</fullName>
+                    <default>false</default>
+                    <label>IC Review</label>
+                </value>
+                <value>
+                    <fullName>LOI</fullName>
+                    <default>false</default>
+                    <label>LOI</label>
+                </value>
+                <value>
+                    <fullName>Due Diligence</fullName>
+                    <default>false</default>
+                    <label>Due Diligence</label>
+                </value>
+                <value>
+                    <fullName>Closing</fullName>
+                    <default>false</default>
+                    <label>Closing</label>
+                </value>
+                <value>
+                    <fullName>Closed</fullName>
+                    <default>false</default>
+                    <label>Closed</label>
+                </value>
+                <value>
+                    <fullName>Research</fullName>
+                    <default>false</default>
+                    <label>Research</label>
+                </value>
+                <value>
+                    <fullName>Initial DD</fullName>
+                    <default>false</default>
+                    <label>Initial DD</label>
+                </value>
+                <value>
+                    <fullName>Pre-IC</fullName>
+                    <default>false</default>
+                    <label>Pre-IC</label>
+                </value>
+                <value>
+                    <fullName>Full DD</fullName>
+                    <default>false</default>
+                    <label>Full DD</label>
+                </value>
+                <value>
+                    <fullName>Approved</fullName>
+                    <default>false</default>
+                    <label>Approved</label>
+                </value>
+                <value>
+                    <fullName>Declined/Dead</fullName>
+                    <default>false</default>
+                    <label>Declined</label>
+                </value>
+                <value>
+                    <fullName>Exited</fullName>
+                    <default>false</default>
+                    <label>Exited</label>
+                </value>
+                <value>
+                    <fullName>Lost</fullName>
+                    <default>false</default>
+                    <label>Lost</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+</CustomField>
