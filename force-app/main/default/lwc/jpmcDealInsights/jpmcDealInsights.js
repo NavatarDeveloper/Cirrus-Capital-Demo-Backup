@@ -9,14 +9,15 @@ const COUNT_COLUMN = {
 };
 const nameColumn = (label, name) => ({
     label, fieldName: 'entityType', type: 'button', hideDefaultActions: true,
-    typeAttributes: { label: { fieldName: 'entityType' }, variant: 'base', name, title: { fieldName: 'entityType' } }
+    typeAttributes: { label: { fieldName: 'entityType' }, variant: 'base', name, title: { fieldName: 'entityType' } },
+    cellAttributes: { class: 'tag-name' }
 });
 
 const TAGGED = {
     Firms: { data: DEAL.TAGGED_FIRMS, columns: [nameColumn('Name', 'firm'), COUNT_COLUMN] },
     Contacts: { data: DEAL.TAGGED_CONTACTS, columns: [nameColumn('Name', 'contact'), COUNT_COLUMN] },
     Deals: { data: DEAL.TAGGED_DEALS, columns: [nameColumn('Name', 'deal'), COUNT_COLUMN] },
-    Themes: { data: DEAL.TAGGED_THEMES, columns: [Object.assign(nameColumn('Name', 'theme'), { cellAttributes: { class: 'truncate_text_themes' } })] },
+    Themes: { data: DEAL.TAGGED_THEMES, columns: [Object.assign(nameColumn('Name', 'theme'), { cellAttributes: { class: 'tag-name truncate_text_themes' } })] },
     Clips: {
         data: DEAL.TAGGED_CLIPS,
         columns: [
@@ -127,6 +128,21 @@ export default class JpmcDealInsights extends NavigationMixin(LightningElement) 
             display: block !important;
             overflow: hidden !important;
             cursor: text;
+        }
+        .tag-name button.slds-button{
+            white-space: nowrap !important;
+            text-overflow: ellipsis !important;
+            overflow: hidden !important;
+            display: block !important;
+            max-width: 100% !important;
+            text-align: left !important;
+            line-height: 18px !important;
+            text-decoration: none !important;
+        }
+        .tag-name button.slds-button:hover,
+        .tag-name button.slds-button:focus{
+            text-decoration: underline !important;
+            box-shadow: none !important;
         }
         .shadowremovedatatable .slds-th__action {
             background: #f3f3f3 !important;

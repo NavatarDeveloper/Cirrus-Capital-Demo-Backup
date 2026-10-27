@@ -10,7 +10,7 @@
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>navpeII__Pipeline__c.New_Task</value>
+                            <value>navpeII__Pipeline__c.Create_Deal_Task</value>
                         </valueListItems>
                         <valueListItems>
                             <value>navpeII__Pipeline__c.New_Team_Member</value>
@@ -309,6 +309,18 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tabset</componentName>
                 <identifier>flexipage_tabset</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>jpmcDealCreateTaskHost</componentName>
+                <identifier>c_jpmcDealCreateTaskHost</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>jpmcDealApprovalToast</componentName>
+                <identifier>c_jpmcDealApprovalToast</identifier>
             </componentInstance>
         </itemInstances>
         <mode>Replace</mode>
