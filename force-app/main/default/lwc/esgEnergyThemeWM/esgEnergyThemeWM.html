@@ -1,0 +1,334 @@
+<template>
+    <template if:true={show}>
+        <div class="acuity" onclick={rootClick}>
+            <!-- notification megaphone (navatarAcuityNotificationLwc) -->
+            <div class="notify-row">
+                <button class="megaphone" title="Notifications" onclick={toggleNotif}><lightning-icon icon-name="utility:announcement" size="small" alternative-text="Notifications"></lightning-icon></button>
+                <template if:true={notifOpen}>
+                    <section class="notif-pop" onclick={stop}>
+                        <div class="notif-head">
+                            <div class="nh-l"><span class="t">Notifications</span><lightning-button-icon icon-name="utility:refresh" variant="bare" alternative-text="Refresh" title="Refresh"></lightning-button-icon></div>
+                            <lightning-button-icon class="nh-x" icon-name="utility:close" variant="bare" alternative-text="Close" title="Close" onclick={closeNotif}></lightning-button-icon>
+                        </div>
+                        <div class="notif-empty"><b>No Notification</b></div>
+                    </section>
+                </template>
+            </div>
+
+            <!-- row 1: description + interactions -->
+            <div class="th-row th-row1">
+                <div class="th-left">
+                    <div class="shade-box desc-head"><span class="ptitle" title="Description">Description</span><lightning-helptext class="help" content="Lorem ipsum dolor sit amet, consectetur ullamcorper aliquam"></lightning-helptext></div>
+                    <div class="desc-body">
+                        <div class="txt" title={rec.description}>{rec.description}</div>
+                        <div class="tm">Team</div>
+                        <div class="tn" title={rec.team}>{rec.team}</div>
+                    </div>
+                </div>
+                <div class="th-right">
+                    <div class="int-box">
+                        <div class="int-head"><span class="ptitle">Interactions</span><lightning-helptext class="help" content="Lorem ipsum dolor sit amet, consectetur ullamcorper aliquam"></lightning-helptext>
+                            <button class="lac2" title="new_direct_message"><lightning-icon icon-name="utility:new_direct_message" size="small" alternative-text="new_direct_message"></lightning-icon></button></div>
+                        <div class="ints">
+                            <template for:each={cards} for:item="c">
+                                <article key={c.key} class="icard">
+                                    <div class="icard-top">
+                                        <span class="grp"><span class="dbadge">{c.date}</span><span class="ichip" title="calls"><lightning-icon icon-name="utility:date_input" size="x-small"></lightning-icon></span></span>
+                                        <button class="slds-button slds-button_neutral notebtn" onclick={editNote}><lightning-icon icon-name="utility:edit" size="xx-small"></lightning-icon>Edit Note</button>
+                                    </div>
+                                    <a class="subj" title={c.subject} onclick={cardSubject}>{c.subject}</a>
+                                    <p class="inotes">{c.notes}</p>
+                                </article>
+                            </template>
+                        </div>
+                        <div class="int-foot"><a class="ghost" onclick={openNotify}>Notification</a><a class="va" onclick={openViewAll}>View All</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- row 2: categories + sections -->
+            <div class="th-row">
+                <nav class="cat-nav" aria-label="Categories">
+                    <h2 title="Categories">Categories</h2>
+                    <ul>
+                        <template for:each={navItems} for:item="n">
+                            <li key={n.key} class={n.cls}><a data-cat={n.key} title={n.label} onclick={catClick}>{n.label}<span class="bdg">{n.count}</span></a></li>
+                        </template>
+                    </ul>
+                </nav>
+                <div class="th-right">
+                    <template if:true={isGrid}>
+                        <template for:each={sections} for:item="s">
+                            <div key={s.key} class="sec">
+                                <div class="sec-h">
+                                    <div class="l"><span class="ttl" title={s.title}>{s.title}</span>
+                                        <div class="srt"><span>Sorted by</span>
+                                            <button class="sortcb" data-sec={s.key} onclick={sortToggle}>{s.sortLabel}<lightning-icon icon-name="utility:down" size="xx-small"></lightning-icon></button>
+                                            <div class={s.sortDdClass}>
+                                                <template for:each={s.sortOpts} for:item="o"><div key={o.key} class={o.cls} data-sec={s.key} data-opt={o.label} onclick={sortPick}>{o.label}</div></template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="r">
+                                        <button class="addmin add" title="Add" onclick={sectionAdd}><lightning-icon icon-name="utility:new" size="x-small" alternative-text="Add"></lightning-icon></button>
+                                        <button class="addmin rmv" title="Remove" data-sec={s.key} onclick={sectionRemove}><lightning-icon icon-name="utility:ban" size="x-small" alternative-text="Remove"></lightning-icon></button>
+                                    </div>
+                                </div>
+                                <div class="sec-t">
+                                    <table class="dtt">
+                                        <colgroup><template for:each={s.cols} for:item="h"><col key={h.key} style={h.style} /></template></colgroup>
+                                        <thead><tr><template for:each={s.cols} for:item="h"><th key={h.key} class={h.thClass} title={h.label}>{h.label}</th></template></tr></thead>
+                                        <tbody>
+                                            <template for:each={s.rows} for:item="r">
+                                                <tr key={r.key}>
+                                                    <template for:each={r.cells} for:item="cell">
+                                                        <td key={cell.key} class={cell.tdClass} title={cell.value}>
+                                                            <template if:true={cell.isLog}><button class="ln" title="Log Note" onclick={logNote}><lightning-icon icon-name="utility:new_direct_message" size="xx-small" alternative-text="Log Note"></lightning-icon></button></template>
+                                                            <template if:true={cell.isTxt}>{cell.value}</template>
+                                                            <template if:true={cell.isUrl}><a class="lk">{cell.value}</a></template>
+                                                            <template if:true={cell.isBtn}><button class={cell.btnClass} data-sec={s.key} data-idx={r.idx} onclick={rowClick}>{cell.value}</button></template>
+                                                        </td>
+                                                    </template>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                    <div class="sec-f"><button data-sec={s.key} title="View All" onclick={sectionViewAll}>View All</button></div>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:false={isGrid}>
+                        <div class="sec">
+                            <div class="sec-h">
+                                <div class="l"><span class="ttl" title={viewSection.title}>{viewSection.title}</span>
+                                    <div class="srt"><span>Sorted by</span>
+                                        <button class="sortcb" data-sec={viewSection.key} onclick={sortToggle}>{viewSection.sortLabel}<lightning-icon icon-name="utility:down" size="xx-small"></lightning-icon></button>
+                                        <div class={viewSection.sortDdClass}>
+                                            <template for:each={viewSection.sortOpts} for:item="o"><div key={o.key} class={o.cls} data-sec={viewSection.key} data-opt={o.label} onclick={sortPick}>{o.label}</div></template>
+                                        </div>
+                                    </div>
+                                </div>
+                                <template if:true={removeMode}>
+                                    <div class="mid"><lightning-button label="Cancel" onclick={viewCancel}></lightning-button><lightning-button variant="brand" label="Remove" onclick={viewRemove}></lightning-button></div>
+                                    <div class="r"><button class="addmin rmv" title="Remove"><lightning-icon icon-name="utility:ban" size="x-small" alternative-text="Remove"></lightning-icon></button></div>
+                                </template>
+                                <template if:false={removeMode}>
+                                    <div class="r">
+                                        <button class="addmin add" title="Add" onclick={sectionAdd}><lightning-icon icon-name="utility:new" size="x-small" alternative-text="Add"></lightning-icon></button>
+                                        <button class="addmin rmv" title="Remove" data-sec={viewSection.key} onclick={sectionRemove}><lightning-icon icon-name="utility:ban" size="x-small" alternative-text="Remove"></lightning-icon></button>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="sec-t">
+                                <table class="dtt">
+                                    <colgroup><col style="width:32px" /><template for:each={viewSection.cols} for:item="h"><col key={h.key} style={h.style} /></template></colgroup>
+                                    <thead><tr><th class="chk"><input type="checkbox" checked={allChecked} onchange={chkAll} /></th><template for:each={viewSection.cols} for:item="h"><th key={h.key} class={h.thClass} title={h.label}>{h.label}</th></template></tr></thead>
+                                    <tbody>
+                                        <template for:each={viewSection.rows} for:item="r">
+                                            <tr key={r.key}>
+                                                <td class="chk"><input type="checkbox" data-idx={r.idx} checked={r.checked} onchange={chkRow} /></td>
+                                                <template for:each={r.cells} for:item="cell">
+                                                    <td key={cell.key} class={cell.tdClass} title={cell.value}>
+                                                        <template if:true={cell.isLog}><button class="ln" title="Log Note" onclick={logNote}><lightning-icon icon-name="utility:new_direct_message" size="xx-small" alternative-text="Log Note"></lightning-icon></button></template>
+                                                        <template if:true={cell.isTxt}>{cell.value}</template>
+                                                        <template if:true={cell.isUrl}><a class="lk">{cell.value}</a></template>
+                                                        <template if:true={cell.isBtn}><button class={cell.btnClass} data-sec={viewSection.key} data-idx={r.idx} onclick={rowClick}>{cell.value}</button></template>
+                                                    </td>
+                                                </template>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <template if:true={removeMode}>
+                                <div class="rm-foot"><lightning-button label="Cancel" onclick={viewCancel}></lightning-button><lightning-button variant="brand" label="Remove" onclick={viewRemove}></lightning-button></div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <!-- View All interactions -->
+        <template if:true={viewAllOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label={viewAllTitle} class="mdl va-modal" onclick={closeVaFlt}>
+                <div class="mdl-box">
+                    <div class="va-wrap">
+                        <lightning-button-icon class="va-close" icon-name="utility:close" variant="bare" size="large" alternative-text="Close" title="Close" onclick={closeViewAll}></lightning-button-icon>
+                        <div class="va-head"><lightning-icon icon-name="standard:groups" size="medium"></lightning-icon><h2>{viewAllTitle}</h2></div>
+                        <div class="va-tools">
+                            <div class="s"><input class="slds-input" type="search" aria-label="Search" /></div>
+                            <lightning-button-icon class="flt" icon-name="utility:filterList" variant="bare" alternative-text="Filter" title="Filter" onclick={toggleVaFlt}></lightning-button-icon>
+                            <template if:true={vaFltOpen}>
+                                <div class="flt-pop" onclick={stop}>
+                                    <div class="h">Filters<lightning-button-icon icon-name="utility:close" variant="bare" size="small" alternative-text="Close" title="Close" onclick={closeVaFlt}></lightning-button-icon></div>
+                                    <div class="b">
+                                        <template for:each={vaFilters} for:item="f"><label key={f.key}><input type="checkbox" data-key={f.key} checked={f.checked} onchange={vaFilterChange} />{f.label}</label></template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                        <div class="va-body">
+                            <table class="va-t">
+                                <thead><tr><th class="w50 c">Type</th><th class="w110">Date</th><th>Subject</th><th class="w450">Details</th><th>Participants</th><th>Tags</th></tr></thead>
+                                <tbody>
+                                    <template for:each={interactions} for:item="it">
+                                        <tr key={it.key}>
+                                            <td class="ty"><lightning-icon icon-name="utility:date_input" size="x-small"></lightning-icon></td>
+                                            <td>{it.date}</td>
+                                            <td title={it.subject}><button class="lk" onclick={vaSubject}>{it.subject}</button></td>
+                                            <td class="det">{it.notes}</td>
+                                            <td title={it.people}><button class="lk" onclick={openTagged}>{it.people}</button></td>
+                                            <td title={it.tags}><button class="lk" onclick={openTagged}>{it.tags}</button></td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="mdl-backdrop"></div>
+        </template>
+
+        <!-- Tagged (View All › Participants / Tags) -->
+        <template if:true={taggedOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Tagged" class="mdl lvl2 tagged-modal">
+                <div class="mdl-box">
+                    <button class="m-close" title="Close" onclick={closeTagged}><lightning-icon icon-name="utility:close" size="small" alternative-text="Close"></lightning-icon></button>
+                    <div class="m-head">Tagged</div>
+                    <div class="tg-body">
+                        <template for:each={tagged} for:item="t">
+                            <div key={t.key} class="tg-row"><lightning-icon icon-name={t.icon} size="small"></lightning-icon><a title={t.name}>{t.name}</a></div>
+                        </template>
+                    </div>
+                    <div class="m-foot"><lightning-button variant="brand" label="OK" onclick={closeTagged}></lightning-button></div>
+                </div>
+            </section>
+            <div class="mdl-backdrop lvl2"></div>
+        </template>
+
+        <!-- Interaction viewer (cards and View All) -->
+        <template if:true={viewerOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label={vSlide.subject} class={viewerClass}>
+                <div class="mdl-box mw50">
+                    <button class="m-close" title="Close" onclick={closeViewer}><lightning-icon icon-name="utility:close" size="small" alternative-text="Close"></lightning-icon></button>
+                    <div class="v-head">
+                        <lightning-icon icon-name={vSlide.icon} size="medium"></lightning-icon>
+                        <div class="v-title"><div class="meta"><b>{vSlide.type}</b><span>Normal</span></div><div class="t slds-truncate" title={vSlide.subject}>{vSlide.subject}</div></div>
+                        <span class="sp"></span>
+                        <button class="attach" title="Attachment" onclick={vToggleFiles}><lightning-icon icon-name="standard:attach" size="medium" alternative-text="Attachment"></lightning-icon></button>
+                        <button class="vbtn" title="Edit" onclick={vEdit}><lightning-icon icon-name="utility:edit_form" size="x-small" alternative-text="Edit"></lightning-icon></button>
+                        <button class="vbtn del" title="Delete"><lightning-icon icon-name="utility:delete" size="x-small" alternative-text="Delete"></lightning-icon></button>
+                    </div>
+                    <div class="v-body">
+                        <div class="lbl b">Notes</div><div class="notes">{vSlide.notes}</div>
+                        <div class="v-grid mt8"><div><div class="lbl b">{vUserLabel}</div><div>{vSlide.user}</div></div><div><div class="lbl b">Date</div><div>{vSlide.date}</div></div></div>
+                        <div class="lbl b mt8">Interaction Type</div><div></div>
+                        <div class="lbl b mt8">Summary</div><div></div>
+                        <div class="lbl b mt8">Tags</div>
+                        <div class="pills">
+                            <template for:each={vSlide.tags} for:item="p">
+                                <lightning-pill key={p.key} label={p.name} onremove={noop}><lightning-icon icon-name={p.icon} alternative-text={p.name}></lightning-icon></lightning-pill>
+                            </template>
+                        </div>
+                        <template if:true={vFilesOpen}>
+                            <div class="lbl b mt8">Files</div>
+                            <div class="filecard"><div class="ph"></div><div class="cap"><lightning-icon icon-name="doctype:ppt" size="small"></lightning-icon><div><div class="slds-truncate fc-t"></div><div class="fc-s">2 MB</div></div></div></div>
+                        </template>
+                    </div>
+                    <div class="v-arrows">
+                        <lightning-button-icon class="v-arrow l" icon-name="utility:left" variant="bare" size="large" alternative-text="Previous" title="Previous" disabled={vPrevDisabled} onclick={vPrev}></lightning-button-icon>
+                        <lightning-button-icon class="v-arrow r" icon-name="utility:right" variant="bare" size="large" alternative-text="Next" title="Next" disabled={vNextDisabled} onclick={vNext}></lightning-button-icon>
+                    </div>
+                </div>
+            </section>
+            <div class={viewerBackdropClass}></div>
+        </template>
+
+        <!-- Meeting Clip carousel -->
+        <template if:true={clipOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label={clip.entityType} class="mdl mdl-medium viewer">
+                <div class="mdl-box mw50">
+                    <button class="m-close" title="Close" onclick={closeClip}><lightning-icon icon-name="utility:close" size="small" alternative-text="Close"></lightning-icon></button>
+                    <div class="v-head">
+                        <lightning-icon icon-name="standard:event" size="medium"></lightning-icon>
+                        <div class="v-title"><div class="meta"><b>Meeting</b><span>Clip</span></div><div class="t slds-truncate" title={clip.entityType}>{clip.entityType}</div></div>
+                        <span class="sp"></span>
+                        <button class="attach" title="Attachment" onclick={cToggleFiles}><lightning-icon icon-name="standard:attach" size="medium" alternative-text="Attachment"></lightning-icon></button>
+                        <lightning-button class="ml8" variant="brand" label="Edit" onclick={closeClip}></lightning-button>
+                    </div>
+                    <div class="v-body">
+                        <div class="lbl b">Summary</div><div>{clip.summary}</div>
+                        <div class="lbl b mt8">Notes</div><div class="notes">{clip.notes}</div>
+                        <div class="lbl b mt8">Date</div><div>{clip.date}</div>
+                        <div class="lbl b mt8">Tags</div>
+                        <template if:true={cFilesOpen}>
+                            <div class="lbl b mt8">Files</div>
+                            <div class="filecard"><div class="ph"></div><div class="cap"><lightning-icon icon-name="doctype:ppt" size="small"></lightning-icon><div><div class="slds-truncate fc-t">Image Title</div><div class="fc-s">2 MB</div></div></div></div>
+                        </template>
+                    </div>
+                    <div class="v-arrows">
+                        <lightning-button-icon class="v-arrow l" icon-name="utility:left" variant="bare" size="large" alternative-text="Previous" title="Previous" disabled={cPrevDisabled} onclick={cPrev}></lightning-button-icon>
+                        <lightning-button-icon class="v-arrow r" icon-name="utility:right" variant="bare" size="large" alternative-text="Next" title="Next" disabled={cNextDisabled} onclick={cNext}></lightning-button-icon>
+                    </div>
+                </div>
+            </section>
+            <div class="mdl-backdrop"></div>
+        </template>
+
+        <!-- Add To Theme -->
+        <template if:true={addRecOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Add To Theme" class="mdl">
+                <div class="mdl-box">
+                    <button class="m-close" title="Close" onclick={closeAddRec}><lightning-icon icon-name="utility:close" size="small" alternative-text="Close"></lightning-icon></button>
+                    <div class="m-head">Add To Theme</div>
+                    <div class="m-body ar-body">
+                        <div class="ar-row">
+                            <select class="slds-select ar-obj" onchange={arObjChange}>
+                                <template for:each={arObjects} for:item="o"><option key={o} value={o}>{o}</option></template>
+                            </select>
+                            <div class="inp-ico left ar-inp"><lightning-icon icon-name="utility:search" size="x-small"></lightning-icon><input class="slds-input ar-search" placeholder={arPlaceholder} autocomplete="off" onfocus={arFocus} oninput={arInput} onblur={arBlur} /></div>
+                            <template if:true={arListOpen}>
+                                <ul class="drop_ul ar-list">
+                                    <template for:each={arOptions} for:item="o">
+                                        <li key={o.key} data-name={o.name} data-type={o.type} onmousedown={arPick}><template if:false={o.none}><lightning-icon icon-name={o.icon} size="x-small"></lightning-icon></template>{o.name}</li>
+                                    </template>
+                                </ul>
+                            </template>
+                        </div>
+                        <div class="pills">
+                            <template for:each={arPicks} for:item="p">
+                                <lightning-pill key={p.key} label={p.name} data-name={p.name} onremove={arRemove}><lightning-icon icon-name={p.icon} alternative-text={p.name}></lightning-icon></lightning-pill>
+                            </template>
+                        </div>
+                        <div class="ar-adv"><a>Advanced</a></div>
+                    </div>
+                    <div class="m-foot">
+                        <lightning-button label="Cancel" onclick={closeAddRec}></lightning-button>
+                        <lightning-button variant="brand" label="Save" onclick={closeAddRec}></lightning-button>
+                    </div>
+                </div>
+            </section>
+            <div class="mdl-backdrop"></div>
+        </template>
+
+        <!-- Meeting reminder (hidden "Notification" link) -->
+        <template if:true={notifyOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meeting reminder" class="mdl">
+                <div class="mdl-box">
+                    <div class="notify-body">Meeting: "Discuss BPO opportunities" is about to start. Would you like to take notes?</div>
+                    <div class="m-foot">
+                        <lightning-button label="No" onclick={closeNotify}></lightning-button>
+                        <lightning-button variant="brand" label="Yes" onclick={closeNotify}></lightning-button>
+                    </div>
+                </div>
+            </section>
+            <div class="mdl-backdrop"></div>
+        </template>
+
+        <c-esg-energy-theme-w-m-note></c-esg-energy-theme-w-m-note>
+    </template>
+</template>

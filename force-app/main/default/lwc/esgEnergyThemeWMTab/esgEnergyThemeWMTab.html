@@ -1,0 +1,306 @@
+<template>
+    <template if:true={show}>
+        <!-- ================= Details ================= -->
+        <template if:true={isDetails}>
+            <div class="th-fields">
+                <div class="field"><label>Theme Name</label><div class="v">{rec.name}</div>
+                    <lightning-button-icon class="pen" icon-name="utility:edit" variant="bare" alternative-text="Edit Theme Name" title="Edit Theme Name" onclick={openEdit}></lightning-button-icon></div>
+                <div class="field"><label>Description</label><div class="v">{rec.description}</div>
+                    <lightning-button-icon class="pen" icon-name="utility:edit" variant="bare" alternative-text="Edit Description" title="Edit Description" onclick={openEdit}></lightning-button-icon></div>
+                <div class="field"><label>Last Modified By</label><div class="v"><span class="usr"><lightning-avatar size="x-small" variant="square" src={userPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar><a class="u-link">{lastModBy}</a></span>{lastModText}</div></div>
+                <div class="field"><label>Owner</label><div class="v"><span class="usr"><lightning-avatar size="x-small" variant="square" src={userPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar><a class="u-link">{rec.details.owner}</a></span></div>
+                    <lightning-button-icon class="pen" icon-name="utility:change_owner" variant="bare" alternative-text="Change Owner" title="Change Owner" onclick={openOwner}></lightning-button-icon></div>
+                <div class="field"><label>Created By</label><div class="v"><span class="usr"><lightning-avatar size="x-small" variant="square" src={userPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar><a class="u-link">{createdBy}</a></span>{createdText}</div></div>
+                <div class="field"><label>Rank</label><div class="v">{rec.details.rank}</div>
+                    <lightning-button-icon class="pen" icon-name="utility:edit" variant="bare" alternative-text="Edit Rank" title="Edit Rank" onclick={openEdit}></lightning-button-icon></div>
+            </div>
+
+            <template if:true={isEdit}>
+                <section role="dialog" tabindex="-1" aria-modal="true" aria-label={editTitle} class="mdl wide">
+                    <div class="mdl-box">
+                        <button class="m-close" title="Cancel and close" onclick={closeModal}><lightning-icon icon-name="utility:close" size="small" alternative-text="Cancel and close"></lightning-icon></button>
+                        <div class="m-head">{editTitle}</div>
+                        <div class="m-body edit-body">
+                            <div class="req-note"><span class="req">*</span> = Required Information</div>
+                            <div class="form-row g32">
+                                <div class="fg"><label class="lbl"><span class="req">*</span>Theme Name</label><input class="slds-input" value={rec.name} /></div>
+                                <div class="fg"><label class="lbl">Description</label><textarea class="slds-textarea ta56 edit-desc" aria-label="Description"></textarea></div>
+                            </div>
+                            <div class="form-row g32">
+                                <div class="fg"><label class="lbl">Last Modified By</label><div class="ro"><span class="usr"><lightning-avatar size="x-small" variant="square" src={userPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar>{lastModBy}</span>{lastModText}</div></div>
+                                <div class="fg"><label class="lbl">Owner</label><div class="ro"><span class="usr"><lightning-avatar size="x-small" variant="square" src={userPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar>{rec.details.owner}</span></div></div>
+                            </div>
+                            <div class="form-row g32">
+                                <div class="fg"><label class="lbl">Created By</label><div class="ro"><span class="usr"><lightning-avatar size="x-small" variant="square" src={userPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar>{createdBy}</span>{createdText}</div></div>
+                                <div class="fg"><label class="lbl">Rank</label><input class="slds-input" value={rec.details.rank} /></div>
+                            </div>
+                        </div>
+                        <div class="m-foot m-foot-c">
+                            <lightning-button label="Cancel" onclick={closeModal}></lightning-button>
+                            <lightning-button label="Save &amp; New" onclick={saveEdit}></lightning-button>
+                            <lightning-button variant="brand" label="Save" onclick={saveEdit}></lightning-button>
+                        </div>
+                    </div>
+                </section>
+                <div class="mdl-backdrop"></div>
+            </template>
+
+            <template if:true={isOwner}>
+                <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Change Owner" class="mdl">
+                    <div class="mdl-box">
+                        <button class="m-close" title="Cancel and close" onclick={closeModal}><lightning-icon icon-name="utility:close" size="small" alternative-text="Cancel and close"></lightning-icon></button>
+                        <div class="m-head">Change Owner</div>
+                        <div class="m-body owner-body">
+                            <div class="req-note"><span class="req">*</span> = Required Information</div>
+                            <div class="fg"><label class="lbl"><span class="req">*</span>Select New Owner</label><div class="inp-ico"><input class="slds-input" placeholder="Search Users..." /><lightning-icon icon-name="utility:search" size="x-small"></lightning-icon></div></div>
+                            <div class="sp40"></div>
+                            <label class="chkline"><input type="checkbox" checked />Send notification email</label>
+                        </div>
+                        <div class="m-foot">
+                            <lightning-button label="Cancel" onclick={closeModal}></lightning-button>
+                            <lightning-button variant="brand" label="Change Owner" onclick={saveOwner}></lightning-button>
+                        </div>
+                    </div>
+                </section>
+                <div class="mdl-backdrop"></div>
+            </template>
+        </template>
+
+        <!-- ================= Theme Team ================= -->
+        <template if:true={isTeam}>
+            <div class="team-wrap">
+                <div class="sec-h">
+                    <div class="l"><span class="ttl">Team</span></div>
+                    <template if:true={teamRemove}>
+                        <div class="mid"><lightning-button label="Cancel" onclick={teamCancel}></lightning-button><lightning-button variant="brand" label="Remove" onclick={teamDoRemove}></lightning-button></div>
+                    </template>
+                    <div class="r">
+                        <template if:true={showTeamAdd}><button class="addmin add" title="Add Team Member" onclick={openTeamModal}><lightning-icon icon-name="utility:new" size="x-small" alternative-text="Add Team Member"></lightning-icon></button></template>
+                        <button class="addmin rmv" title="Remove Team Member" onclick={teamRmMode}><lightning-icon icon-name="utility:ban" size="x-small" alternative-text="Remove Team Member"></lightning-icon></button>
+                    </div>
+                </div>
+                <div class="sec-t">
+                    <table class="dtt team-t">
+                        <thead><tr>
+                            <th class="num"></th>
+                            <template if:true={teamRemove}><th class="chk"><input type="checkbox" checked={teamAllChecked} onchange={teamChkAll} /></th></template>
+                            <th>Name</th><th>Title</th><th>Role</th>
+                        </tr></thead>
+                        <tbody>
+                            <template for:each={teamRows} for:item="m">
+                                <tr key={m.key}>
+                                    <td class="num">{m.num}</td>
+                                    <template if:true={teamRemove}><td class="chk"><input type="checkbox" data-key={m.key} checked={m.checked} onchange={teamChk} /></td></template>
+                                    <td>{m.name}</td><td>{m.title}</td>
+                                    <td class="role">
+                                        <template if:true={m.editing}><input class="slds-input role-inp" value={m.role} onkeydown={roleKey} onblur={roleBlur} /></template>
+                                        <template if:false={m.editing}>
+                                            <span>{m.role}</span>
+                                            <template if:false={teamRemove}><lightning-button-icon class="pen" icon-name="utility:edit" variant="bare" alternative-text="Edit Role" title="Edit Role" data-key={m.key} onclick={editRole}></lightning-button-icon></template>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <template if:true={isTeamModal}>
+                <section role="dialog" tabindex="-1" aria-modal="true" aria-label="New Team Member" class="mdl mdl-small">
+                    <div class="mdl-box">
+                        <button class="m-close" title="Close" onclick={closeModal}><lightning-icon icon-name="utility:close" size="small" alternative-text="Close"></lightning-icon></button>
+                        <div class="m-head">New Team Member</div>
+                        <div class="m-body team-body">
+                            <div class="fg"><label class="lbl">Theme</label><div class="ro">{rec.name}</div></div>
+                            <template if:true={tmShowSearch}>
+                                <div class="fg mt12">
+                                    <div class="inp-ico left"><lightning-icon icon-name="utility:search" size="x-small"></lightning-icon><input class="slds-input" placeholder="search people..." autocomplete="off" onfocus={tmFocus} oninput={tmInput} onblur={tmBlur} /></div>
+                                    <template if:true={tmListOpen}>
+                                        <ul class="drop_ul full">
+                                            <template for:each={tmOptions} for:item="o">
+                                                <li key={o.key} data-name={o.name} onmousedown={tmSelect}><template if:false={o.none}><lightning-icon icon-name="standard:user" size="x-small"></lightning-icon></template>{o.name}</li>
+                                            </template>
+                                        </ul>
+                                    </template>
+                                </div>
+                            </template>
+                            <template if:false={tmShowSearch}>
+                                <lightning-pill label={tmPick} onremove={tmClear}><lightning-icon icon-name="standard:user" alternative-text={tmPick}></lightning-icon></lightning-pill>
+                            </template>
+                            <div class="fg mt22"><label class="lbl">Role</label>
+                                <select class="slds-select" onchange={tmRoleChange}><template for:each={roles} for:item="r"><option key={r} value={r}>{r}</option></template></select></div>
+                        </div>
+                        <div class="m-foot">
+                            <lightning-button variant="brand" label="Cancel" onclick={closeModal}></lightning-button>
+                            <lightning-button variant="brand" label="Save" onclick={tmSave}></lightning-button>
+                        </div>
+                    </div>
+                </section>
+                <div class="mdl-backdrop"></div>
+            </template>
+        </template>
+
+        <!-- ================= SDG grid ================= -->
+        <template if:true={isGrid}>
+            <div class={sdgClass} onclick={gridClick}>
+                <div class={spinnerClass}><i></i></div>
+                <div class="sdg-h">
+                    <button class="chev" title="Collapse" onclick={toggleCollapse}><lightning-icon icon-name="utility:chevrondown" size="xx-small" alternative-text="Collapse"></lightning-icon></button>
+                    <a class="ttl">{gridTitle}</a>
+                    <div class="bgroup">
+                        <button title="Manage fields." onclick={openFields}><lightning-icon icon-name="utility:custom_apps" size="xx-small" alternative-text="Manage fields."></lightning-icon></button>
+                        <button title="Open SDG record."><lightning-icon icon-name="utility:setup" size="xx-small" alternative-text="Open SDG record."></lightning-icon></button>
+                        <button title="Toggle Filters." class={filterBtnClass} onclick={toggleFilters}><lightning-icon icon-name="utility:filterList" size="xx-small" alternative-text="Toggle Filters."></lightning-icon></button>
+                        <button title="Reload." onclick={reload}><lightning-icon icon-name="utility:refresh" size="xx-small" alternative-text="Reload."></lightning-icon></button>
+                    </div>
+                </div>
+                <div class="sdg-body">
+                    <div class={filtersClass}>
+                        <template for:each={gCols} for:item="c">
+                            <div key={c.key} class="fi">
+                                <template if:true={c.isPick}>
+                                    <div><label class="lbl">{c.filterLabel}</label>
+                                        <select class="slds-select multi" multiple size="4" data-fpick={c.idx} onchange={fPickChange}>
+                                            <template for:each={c.picks} for:item="o"><option key={o.key} value={o.label}>{o.label}</option></template>
+                                        </select></div>
+                                </template>
+                                <template if:false={c.isPick}>
+                                    <div><label class="lbl">{c.filterLabel}</label>
+                                        <select class="slds-select" data-fop={c.idx} onchange={fOpChange}>
+                                            <template for:each={c.ops} for:item="o"><option key={o.key} value={o.label} selected={o.selected}>{o.label}</option></template>
+                                        </select></div>
+                                    <div><label class="lbl">&nbsp;</label><input class="slds-input" data-fcol={c.idx} oninput={fTextInput} /></div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                    <table class="sdg-table">
+                        <colgroup><col style="width:58px" /><template for:each={gCols} for:item="c"><col key={c.key} style={c.style} /></template><col style={notesColStyle} /></colgroup>
+                        <thead><tr>
+                            <th class="chk"><input type="checkbox" checked={allRowsChecked} onchange={rowChkAll} /></th>
+                            <template for:each={gCols} for:item="c">
+                                <th key={c.key} class={c.thClass} data-idx={c.idx} title={c.label} onclick={sortBy}>{c.label}<lightning-icon class="arr" icon-name="utility:arrowup" size="xx-small"></lightning-icon></th>
+                            </template>
+                            <th></th>
+                        </tr></thead>
+                        <tbody>
+                            <template if:true={hasRows}>
+                                <template for:each={gRows} for:item="r">
+                                    <tr key={r.key}>
+                                        <td class="chk"><input type="checkbox" data-key={r.key} checked={r.checked} onchange={rowChk} /></td>
+                                        <template for:each={r.cells} for:item="cell">
+                                            <td key={cell.key} class="mail" title={cell.value}>
+                                                <template if:true={cell.isLink}><a>{cell.value}</a></template>
+                                                <template if:true={cell.isEmail}><lightning-icon icon-name="utility:email" size="xx-small" alternative-text="Email"></lightning-icon><a class="ml6">{cell.value}</a></template>
+                                                <template if:true={cell.isText}>{cell.value}</template>
+                                            </td>
+                                        </template>
+                                        <td class="vis">
+                                            <span class="sdg-notes">
+                                                <button class="slds-button slds-button_neutral nbtn" data-rel={r.name} onclick={openNote}>Notes</button><button class="slds-button slds-button_neutral nmore" title="More options" data-key={r.key} onclick={toggleDd}><lightning-icon icon-name="utility:down" size="xx-small" alternative-text="More options"></lightning-icon></button>
+                                                <div class={r.ddClass}><a data-rel={r.name} onclick={openTask}>Task</a><a onclick={closeDd}>Tearsheet</a></div>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </template>
+                            <template if:false={hasRows}>
+                                <tr class="empty"><td colspan={colCount} class="nodata">No data returned</td></tr>
+                            </template>
+                        </tbody>
+                    </table>
+                    <template if:true={hasAnyRows}>
+                        <div class="pageOptions">
+                            <label>Page <select onchange={pageChange}><template for:each={pageOpts} for:item="p"><option key={p.key} value={p.value} selected={p.selected}>{p.value}</option></template></select></label>
+                            <label>Page Size <select onchange={sizeChange}><template for:each={sizeOpts} for:item="p"><option key={p.key} value={p.value} selected={p.selected}>{p.value}</option></template></select></label>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <template if:true={isSnote}>
+                <section role="dialog" tabindex="-1" aria-modal="true" aria-label="New Note" class="mdl wide">
+                    <div class="mdl-box">
+                        <button class="m-close" title="Cancel and close" onclick={closeModal}><lightning-icon icon-name="utility:close" size="small" alternative-text="Cancel and close"></lightning-icon></button>
+                        <div class="m-head">New Note</div>
+                        <div class="m-body edit-body">
+                            <div class="fg"><label class="lbl">Related To</label><div class="ro">{relName}</div></div>
+                            <div class="fg"><label class="lbl"><span class="req">*</span>Subject</label><input class="slds-input" /></div>
+                            <div class="fg"><label class="lbl">Notes</label><textarea class="slds-textarea ta140"></textarea></div>
+                        </div>
+                        <div class="m-foot m-foot-c">
+                            <lightning-button label="Save &amp; New" onclick={saveNote}></lightning-button>
+                            <lightning-button label="Cancel" onclick={closeModal}></lightning-button>
+                            <lightning-button variant="brand" label="Save" onclick={saveNote}></lightning-button>
+                        </div>
+                    </div>
+                </section>
+                <div class="mdl-backdrop"></div>
+            </template>
+
+            <template if:true={isStask}>
+                <section role="dialog" tabindex="-1" aria-modal="true" aria-label="New Task" class="mdl wide">
+                    <div class="mdl-box">
+                        <button class="m-close" title="Cancel and close" onclick={closeModal}><lightning-icon icon-name="utility:close" size="small" alternative-text="Cancel and close"></lightning-icon></button>
+                        <div class="m-head">New Task</div>
+                        <div class="m-body edit-body">
+                            <div class="form-row g32">
+                                <div class="fg"><label class="lbl"><span class="req">*</span>Subject</label><div class="inp-ico"><input class="slds-input" /><lightning-icon icon-name="utility:search" size="x-small"></lightning-icon></div></div>
+                                <div class="fg"><label class="lbl">Related To</label><div class="ro">{relName}</div></div>
+                            </div>
+                            <div class="form-row g32">
+                                <div class="fg"><label class="lbl">Due Date</label><div class="inp-ico"><input class="slds-input" /><lightning-icon icon-name="utility:event" size="x-small"></lightning-icon></div></div>
+                                <div class="fg"><label class="lbl"><span class="req">*</span>Assigned To</label><span class="slds-pill ro-pill"><span class="slds-pill__icon_container"><lightning-icon icon-name="standard:user" size="x-small" alternative-text="User"></lightning-icon></span><span class="slds-pill__label">Alice Jonas</span></span></div>
+                            </div>
+                            <div class="form-row g32">
+                                <div class="fg"><label class="lbl">Status</label><select class="slds-select"><option>Not Started</option><option>In Progress</option><option>Completed</option></select></div>
+                                <div class="fg"><label class="lbl">Priority</label><select class="slds-select"><option>High</option><option selected>Normal</option><option>Low</option></select></div>
+                            </div>
+                            <div class="fg"><label class="lbl">Comments</label><textarea class="slds-textarea ta80"></textarea></div>
+                        </div>
+                        <div class="m-foot m-foot-c">
+                            <lightning-button label="Cancel" onclick={closeModal}></lightning-button>
+                            <lightning-button variant="brand" label="Save" onclick={saveTask}></lightning-button>
+                        </div>
+                    </div>
+                </section>
+                <div class="mdl-backdrop"></div>
+            </template>
+
+            <template if:true={isFields}>
+                <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Select Fields to Display" class="mdl medium">
+                    <div class="mdl-box">
+                        <button class="m-close" title="Close" onclick={closeModal}><lightning-icon icon-name="utility:close" size="small" alternative-text="Close"></lightning-icon></button>
+                        <div class="m-head">Select Fields to Display</div>
+                        <div class="m-body">
+                            <div class="mf-grid">
+                                <div><div class="lbl">Field Finder</div>
+                                    <div class="cls_box">
+                                        <div class="ff-obj">{g.obj} <span class="slds-pill ro-pill"><span class="slds-pill__label">{g.obj}</span></span></div>
+                                        <select class="slds-select ff-sel"><template for:each={ffOptions} for:item="f"><option key={f.key} value={f.label}>{f.label}</option></template></select>
+                                        <lightning-button class="ff-add" variant="brand" label="Add" onclick={mfAdd}></lightning-button>
+                                    </div></div>
+                                <div><div class="lbl">Visible Fields</div>
+                                    <ul class="cls_Listbox">
+                                        <template for:each={mfRows} for:item="f">
+                                            <li key={f.key} class={f.cls} data-idx={f.idx} onclick={mfPick}>{f.label}<button title="Remove" data-idx={f.idx} onclick={mfRemove}><lightning-icon icon-name="utility:clear" size="xx-small" alternative-text="Remove"></lightning-icon></button></li>
+                                        </template>
+                                    </ul></div>
+                                <div class="mf-move">
+                                    <lightning-button-icon icon-name="utility:arrowup" alternative-text="Move up" title="Move up" data-dir="-1" onclick={mfMove}></lightning-button-icon>
+                                    <lightning-button-icon icon-name="utility:arrowdown" alternative-text="Move down" title="Move down" data-dir="1" onclick={mfMove}></lightning-button-icon>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m-foot">
+                            <lightning-button label="Cancel" onclick={closeModal}></lightning-button>
+                            <lightning-button variant="brand" label="Save" onclick={mfSave}></lightning-button>
+                        </div>
+                    </div>
+                </section>
+                <div class="mdl-backdrop"></div>
+            </template>
+        </template>
+    </template>
+</template>
