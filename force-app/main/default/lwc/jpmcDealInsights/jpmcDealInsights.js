@@ -82,6 +82,10 @@ export default class JpmcDealInsights extends NavigationMixin(LightningElement) 
     get teamData() {
         return this.isInternal ? DEAL.TEAM_INTERNAL : DEAL.TEAM_EXTERNAL;
     }
+    // External hides its icon-column header labels; Internal keeps Name / Title / Role
+    get teamTableClass() {
+        return 'tabcont contactDataTable shadowremovedatatable rt_3' + (this.isInternal ? '' : ' externalTeam');
+    }
     get teamColumns() {
         return this.isInternal ? COLUMNS_INTERNAL : COLUMNS_EXTERNAL;
     }
@@ -205,7 +209,7 @@ export default class JpmcDealInsights extends NavigationMixin(LightningElement) 
         .slds-th__action{font-size: 12px; color: #3E3E3C; font-weight: 700}
         .contactDataTable td .slds-icon{fill: #0070D2}
         .companyTable table tr th:nth-child(2) .slds-th__action .slds-truncate,
-        .contactDataTable table tr th:nth-last-child(-n+3) .slds-th__action .slds-truncate{display: none}
+        .externalTeam table tr th:nth-last-child(-n+3) .slds-th__action .slds-truncate{display: none}
         .slds-grid_vertical-align-center{display: flex;justify-content: center;}
         @media (max-width: 64em) {
             .radioBtns .slds-button.slds-radio_button{

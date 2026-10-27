@@ -45,7 +45,7 @@ export function cardInteractions() {
         buttonLabel: 'Edit Note',
         utility: 'utility:edit',
         title: it.subject,
-        description: it.notes.replace(/\n\n+/g, '\n')
+        description: it.notes
     }));
 }
 

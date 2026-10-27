@@ -86,6 +86,19 @@
 .des-css{
     min-height: 30px;
 }
+/* as the HTML .icard p: notes keep their line breaks, 4 lines then ellipsis */
+.card-notes {
+    margin: 8px 0 12px;
+    min-height: 30px;
+    font-size: 12px;
+    line-height: 1.25;
+    color: #3e3e3c;
+    white-space: pre-line;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
 .help_txt{
     padding-left: 4px;
     position: relative;

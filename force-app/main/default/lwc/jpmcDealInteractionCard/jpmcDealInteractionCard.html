@@ -53,9 +53,7 @@
                                 <a href="javascript:void(0);" class="interaction_sub subject_text" data-id={interaction.id}
                                     onclick={openViewer}>{interaction.title}</a>
                             </div>
-                            <div class="slds-text-title slds-m-top_x-small text_detailCard slds-m-bottom_small des-css" title={interaction.description}>
-                                <p><lightning-formatted-text value={interaction.description}></lightning-formatted-text></p>
-                            </div>
+                            <p class="card-notes" title={interaction.description}>{interaction.description}</p>
                         </lightning-card>
                     </div>
                 </div>
