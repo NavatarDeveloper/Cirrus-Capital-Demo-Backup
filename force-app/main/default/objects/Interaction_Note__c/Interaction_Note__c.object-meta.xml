@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Formatted (rich text) notes for an interaction (Event), saved from the Home page Events note (JPMC demo). Activities can't hold rich text, so the formatted notes live here, one record per Event; the Event's Description keeps a plain-text copy for search, summaries and card previews.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>false</enableReports>
+    <enableSearch>false</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>Read</externalSharingModel>
+    <label>Interaction Note</label>
+    <nameField>
+        <displayFormat>IN-{0000}</displayFormat>
+        <label>Interaction Note Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Interaction Notes</pluralLabel>
+    <sharingModel>Read</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

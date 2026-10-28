@@ -5,8 +5,8 @@ private class JpmcHomeMeetingsServiceTest {
 
     @TestSetup
     static void setup() {
-        Account firm = new Account(Name = 'Test Firm');
-        Account fund = new Account(Name = 'Test Fund');
+        Account firm = new Account(Name = 'Test Firm', AUM_mn__c = 100); // AUM (mn) is required on Account
+        Account fund = new Account(Name = 'Test Fund', AUM_mn__c = 100);
         Database.insert(new List<Account>{ firm, fund }, true, AccessLevel.SYSTEM_MODE);
 
         Contact primary = new Contact(FirstName = 'Primary', LastName = 'Contact', AccountId = firm.Id);
@@ -116,7 +116,7 @@ private class JpmcHomeMeetingsServiceTest {
     // ---------- Window ----------
 
     @IsTest
-    static void skipsMeetingsOutsideTheEightDayWindow() {
+    static void skipsMeetingsOutsideTheSevenDayWindow() {
         Datetime later = Datetime.now().addDays(10);
         Database.insert(new Event(Subject = 'Later', StartDateTime = later, EndDateTime = later.addHours(1)), true, AccessLevel.SYSTEM_MODE);
         Datetime earlier = Datetime.now().addDays(-3);
@@ -126,7 +126,7 @@ private class JpmcHomeMeetingsServiceTest {
         List<JpmcHomeMeetingsController.Meeting> meetings = JpmcHomeMeetingsController.getUpcomingMeetings();
         Test.stopTest();
 
-        Assert.areEqual(1, meetings.size(), 'only the meeting inside today..next 8 days is listed');
+        Assert.areEqual(1, meetings.size(), 'only the meeting inside today..next 7 days is listed');
         Assert.areEqual(SUBJECT, meetings[0].subject, 'the in-window meeting is listed');
     }
 

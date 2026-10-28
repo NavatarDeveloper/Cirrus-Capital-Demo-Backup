@@ -7,8 +7,8 @@
 public with sharing class JpmcHomeMeetingsSelector {
 
     /**
-     * Meetings in the grid window
-     * (today to the next 8 days) where the user is an invitee.
+     * Meetings in the same window as the standard "Upcoming Meetings" SDG
+     * (today to the next 7 days) where the user is an invitee.
      * @param userId the user whose invitations are read
      * @return parent Event Ids; empty set when there are none
      */
@@ -20,7 +20,7 @@ public with sharing class JpmcHomeMeetingsSelector {
             WHERE RelationId = :userId
                 AND IsInvitee = true
                 AND Event.ActivityDate >= TODAY
-                AND Event.ActivityDate <= NEXT_N_DAYS:8
+                AND Event.ActivityDate <= NEXT_N_DAYS:7
             WITH USER_MODE
             LIMIT 200
         ]) {
@@ -45,7 +45,7 @@ public with sharing class JpmcHomeMeetingsSelector {
             WHERE IsChild = false
                 AND (OwnerId = :userId OR Id IN :invitedEventIds)
                 AND ActivityDate >= TODAY
-                AND ActivityDate <= NEXT_N_DAYS:8
+                AND ActivityDate <= NEXT_N_DAYS:7
             WITH USER_MODE
             ORDER BY ActivityDate ASC, StartDateTime ASC
             LIMIT 50

@@ -5,6 +5,7 @@ import { refreshApex } from '@salesforce/apex';
 import USER_TIME_ZONE from '@salesforce/i18n/timeZone';
 import getUpcomingMeetings from '@salesforce/apex/JpmcHomeMeetingsController.getUpcomingMeetings';
 import getSdgRecordId from '@salesforce/apex/JpmcHomeMeetingsController.getSdgRecordId';
+import getInteractionNote from '@salesforce/apex/JpmcInteractionNoteController.getNote';
 
 // Tag icon per object (Funds use the account icon, as on the Home page HTML)
 const TAG_ICONS = {
@@ -274,6 +275,29 @@ export default class JpmcHomeUpcomingMeetings extends NavigationMixin(LightningE
         event.preventDefault();
         const recordId = event.currentTarget.dataset.id;
         this.selectedMeeting = this.meetings.find(meeting => meeting.recordId === recordId);
+        this.loadMeetingNotes(recordId);
+    }
+
+    // Viewer shows the saved notes formatted (v2 item 10); without formatted notes it shows the
+    // plain Description as before. Loaded fresh, so notes saved with Edit Note show at once.
+    loadMeetingNotes(recordId) {
+        getInteractionNote({ eventId: recordId, subject: null, activityDate: null })
+            .then(saved => {
+                if (!saved || !this.selectedMeeting || this.selectedMeeting.recordId !== recordId) {
+                    return;
+                }
+                const description = saved.plainNotes || '';
+                this.selectedMeeting = {
+                    ...this.selectedMeeting,
+                    richNotes: saved.richNotes,
+                    hasRichNotes: !!saved.richNotes,
+                    description,
+                    hasDescription: !saved.richNotes && !!description
+                };
+            })
+            .catch(() => {
+                // keep showing the Description from the grid data
+            });
     }
 
     handleCloseMeeting() {

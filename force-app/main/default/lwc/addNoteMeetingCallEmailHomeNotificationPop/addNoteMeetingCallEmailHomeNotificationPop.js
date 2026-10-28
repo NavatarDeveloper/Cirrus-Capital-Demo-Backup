@@ -3,6 +3,9 @@ import { api, LightningElement, track } from 'lwc';
 import getSearchableObjName from '@salesforce/apex/navatarAtTagCon.getSearchableObjName';
 import getRelatedData from '@salesforce/apex/navatarAtTagCon.getRelatedData';
 import {ShowToastEvent} from 'lightning/platformShowToastEvent';
+import searchTags from '@salesforce/apex/JpmcNoteTagController.searchTags';
+import getInteractionNote from '@salesforce/apex/JpmcInteractionNoteController.getNote';
+import saveInteractionNote from '@salesforce/apex/JpmcInteractionNoteController.saveNote';
 
 const columns = [
     { label: 'Name', type: 'text', fieldName: 'Deals', hideDefaultActions: true, cellAttributes: { class: 'slds-text-body_regular textColor' } },
@@ -18,16 +21,171 @@ const NOTE_TEMPLATES = {
 };
 
 /* JPMC demo: Import Notes text for the "Reference Call – Thomas Hale (Millennium) re: Citadel" note */
-const REF_CITADEL_IMPORT_NOTES = 'REFERENCE CHECK\nManager / Fund: Citadel / Citadel Tactical Trading Fund\nReferee: Thomas Hale\nReferee firm and role: Millennium Management, Portfolio Manager (Global Macro)\nRelationship to manager: Former PM on the Citadel Tactical Trading team; reported to Michael Sanderson\nPeriod of overlap: 2015-2022\nReference type: Manager-provided\nReference provided by: Sophia Bennett, Head of Investor Relations, Citadel\n\n1. Investment process and discipline\n- Repeatable process: macro views expressed through rates, FX and commodity options\n- Every new idea goes through the weekly risk committee before sizing; no exceptions for senior PMs\n2. Risk management\n- Drawdown limits per book (5% soft, 7.5% hard); central risk can cut positions without PM sign-off\n- Saw it enforced in March 2020 - books cut within a day, fund recovered by Q3\n3. Team and key person\n- Michael Sanderson runs the book day to day; deputy CIO cover since 2024 is credible\n- Junior PM turnover is high, senior team stable\n4. Culture and governance\n- Demanding and performance-driven; compliance strong and independent of the investment team\n5. Capacity and scalability\n- Main concern: fund has soft-closed twice; strategy works best below current size\n- Recommends securing capacity in writing before allocating\n6. Would you invest with or work with them again?\n- Yes - would allocate; rates the risk culture above most multi-strategy peers\n\nRed flags:\n- None on integrity or operations. Watch capacity and pass-through expenses\nOther managers mentioned:\n- Balyasny Asset Management - two former Tactical Trading PMs moved there in 2023\nOverall view: Positive\n\nFollow-ups:\n- Confirm capacity reservation wording in the side letter - Robert Lozano\n- Share reference summary with IC members before the final vote - Lauren Murphy';
+const REF_CITADEL_IMPORT_NOTES = 'REFERENCE CHECK\nManager / Fund: Citadel / Citadel Tactical Trading Fund\nReferee: Thomas Hale\nReferee firm and role: Millennium Management, Portfolio Manager (Global Macro)\nRelationship to manager: Former PM on the Citadel Tactical Trading team; reported to Michael Sanderson\nPeriod of overlap: 2015-2022\nReference type: Manager-provided\nReference provided by: Sophia Bennett, Head of Investor Relations, Citadel\n\n1. Investment process and discipline\n- Repeatable process: macro views expressed through rates, FX and commodity options\n- Every new idea goes through the weekly risk committee before sizing; no exceptions for senior PMs\n2. Risk management\n- Drawdown limits per book (5% soft, 7.5% hard); central risk can cut positions without PM sign-off\n- Saw it enforced in March 2020 - books cut within a day, fund recovered by Q3\n3. Team and key person\n- Michael Sanderson runs the book day to day; deputy CIO cover since 2024 is credible\n- Junior PM turnover is high, senior team stable\n4. Culture and governance\n- Demanding and performance-driven; compliance strong and independent of the investment team\n5. Capacity and scalability\n- Main concern: fund has soft-closed twice; strategy works best below current size\n- Recommends securing capacity in writing before allocating\n6. Would you invest with or work with them again?\n- Yes - would allocate; rates the risk culture above most multi-strategy peers\n\nRed flags:\n- None on integrity or operations. Watch capacity and pass-through expenses\nOther managers mentioned:\n- ExodusPoint Capital Management - two former Tactical Trading PMs moved there in 2023\nOverall view: Positive\n\nFollow-ups:\n- Confirm capacity reservation wording in the side letter - Robert Lozano\n- Share reference summary with IC members before the final vote - Lauren Murphy';
+
+/* Related To of the reference-call interaction created on first Save */
+const REF_CITADEL_RELATED_TO = 'Citadel';
 
 /* Import Notes text used by the original Events notes */
 const IMPORT_NOTES_DEFAULT = 'Meeting with Tiago Brown Christine and I met with Tiago at their office in New York City. This was out first in-person meeting with Tiago – we have been in touch with him for the past couple of years, mainly through email.Taskdesk is an interesting company. It is trying to be a disrupter in an industry that typically has been very conservative about adopting any new technology. Our takeaway was that, in order to make any headway, they will need to get a flagship customer in 2023. Otherwise, they run the risk of running out of cash.Tiago has done quite well taking the company to its current state. While he gave no indication about raising capital, Christine and I felt that we need to figure out a way to stay close to him. I will try to set up another meeting towards the end of Q1. In addition, we should add Taskdesk to our active watchlist and keep tabs on any news / developments';
 
-// plain text -> rich text value (one paragraph per line)
-const toNotesHtml = (text) => text.split('\n').map(line => {
-    const safe = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    return safe ? `<p>${safe}</p>` : '<p><br></p>';
-}).join('');
+/* JPMC demo v2 (Home page): rich text Notes - formats shown in the toolbar
+   (header and table have no button; they keep template headings and pasted tables) */
+const JPMC_NOTE_FORMATS = ['font', 'size', 'bold', 'italic', 'underline', 'strike', 'list', 'indent', 'align', 'link', 'clean', 'header', 'table'];
+
+// @mention list: size used to place it next to the typed text
+const MENTION_LIST_WIDTH = 300;
+const MENTION_LIST_HEIGHT = 230;
+// fallback when the cursor can't be measured: bottom-right inside the Notes box
+const MENTION_DEFAULT_STYLE = 'top:auto;bottom:12px;left:auto;right:24px;min-width:18rem;margin:0;';
+
+// @mention tag icon per object (Funds use the account icon, as on the Home page HTML)
+const TAG_ICONS = {
+    Account: 'standard:account',
+    Contact: 'standard:contact',
+    navpeII__Fund__c: 'standard:account',
+    navpeII__Pipeline__c: 'custom:custom47',
+    Theme__c: 'custom:custom20'
+};
+
+const escapeHtml = (value) => String(value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/* Plain text -> formatted rich text (same rules as textToRich() in Home_Page_JPMC_v2a.html):
+   first line in CAPS -> heading; "1. ..." -> bold section; "- x" -> bullet list;
+   "Label: value" (label up to 40 chars) -> bold label; blank line -> spacing */
+const textToRich = (text) => {
+    if (!text) {
+        return '';
+    }
+    const lines = String(text).replace(/\r/g, '').split('\n');
+    let out = '';
+    let bullets = null;
+    const flushBullets = () => {
+        if (bullets) {
+            out += '<ul>' + bullets.map(item => `<li>${item || '<br>'}</li>`).join('') + '</ul>';
+            bullets = null;
+        }
+    };
+    lines.forEach((raw, index) => {
+        const line = raw.trim();
+        if (/^[-•·*]\s?/.test(line)) {
+            (bullets = bullets || []).push(escapeHtml(line.replace(/^[-•·*]\s?/, '')));
+            return;
+        }
+        flushBullets();
+        if (!line) {
+            out += '<p><br></p>';
+            return;
+        }
+        if (index === 0 && line === line.toUpperCase() && /[A-Z]/.test(line)) {
+            out += `<h3>${escapeHtml(line)}</h3>`;
+            return;
+        }
+        if (/^\d+\.\s/.test(line)) {
+            out += `<p><b>${escapeHtml(line)}</b></p>`;
+            return;
+        }
+        const labelMatch = line.match(/^([^:]{2,40}):\s*(.*)$/);
+        if (labelMatch && !/^https?$/i.test(labelMatch[1])) {
+            out += `<p><b>${escapeHtml(labelMatch[1])}:</b>${labelMatch[2] ? ' ' + escapeHtml(labelMatch[2]) : ''}</p>`;
+            return;
+        }
+        out += `<p>${escapeHtml(line)}</p>`;
+    });
+    flushBullets();
+    return out.replace(/(<p><br><\/p>)+$/, '');
+};
+
+/* Pasted HTML (Word / Outlook / browser) -> clean rich text (same rules as cleanPaste() in
+   Home_Page_JPMC_v2a.html): keeps p, br, b/strong, i/em, u, s, lists, links (http/https/mailto),
+   h1-h4 and tables; Word list paragraphs become real bullets; fonts, colours, classes and
+   inline styles are removed */
+const KEEP_TAGS = {
+    P: 1, BR: 1, B: 1, STRONG: 1, I: 1, EM: 1, U: 1, S: 1, STRIKE: 1, UL: 1, OL: 1, LI: 1, A: 1,
+    H1: 1, H2: 1, H3: 1, H4: 1, DIV: 1, BLOCKQUOTE: 1, TABLE: 1, TBODY: 1, THEAD: 1, TR: 1, TD: 1, TH: 1
+};
+const cleanPaste = (html) => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('style,script,meta,link,title,xml').forEach(node => node.remove());
+    [...doc.querySelectorAll('span')].forEach(span => {
+        if (/mso-list:\s*ignore/i.test(span.getAttribute('style') || '')) {
+            span.remove();
+        }
+    });
+    // Word list paragraphs -> <ul><li>
+    [...doc.querySelectorAll('p')].forEach(paragraph => {
+        if (!/MsoListParagraph/i.test(paragraph.className || '') && !/mso-list/i.test(paragraph.getAttribute('style') || '')) {
+            return;
+        }
+        const item = doc.createElement('li');
+        item.innerHTML = paragraph.innerHTML.replace(/^(\s|&nbsp;|[·•o§-])+/, '');
+        const previous = paragraph.previousElementSibling;
+        if (previous && previous.tagName === 'UL' && previous.dataset.word) {
+            previous.appendChild(item);
+        } else {
+            const list = doc.createElement('ul');
+            list.dataset.word = '1';
+            list.appendChild(item);
+            paragraph.before(list);
+        }
+        paragraph.remove();
+    });
+    const walk = (node) => [...node.childNodes].forEach(child => {
+        if (child.nodeType === 8) {
+            child.remove();
+            return;
+        }
+        if (child.nodeType !== 1) {
+            return;
+        }
+        walk(child);
+        const tag = child.tagName;
+        if (!KEEP_TAGS[tag]) {
+            // keep bold / italic written as inline style on spans
+            const style = child.getAttribute('style') || '';
+            let wrapper = null;
+            if (/font-weight:\s*(bold|[6-9]00)/i.test(style)) {
+                wrapper = doc.createElement('b');
+            } else if (/font-style:\s*italic/i.test(style)) {
+                wrapper = doc.createElement('i');
+            }
+            if (wrapper) {
+                while (child.firstChild) {
+                    wrapper.appendChild(child.firstChild);
+                }
+                child.replaceWith(wrapper);
+            } else {
+                child.replaceWith(...child.childNodes);
+            }
+            return;
+        }
+        const href = tag === 'A' ? child.getAttribute('href') : null;
+        [...child.attributes].forEach(attribute => child.removeAttribute(attribute.name));
+        if (href && /^(https?:|mailto:)/i.test(href.trim())) {
+            child.setAttribute('href', href.trim());
+        }
+        if (tag === 'DIV') {
+            const paragraph = doc.createElement('p');
+            while (child.firstChild) {
+                paragraph.appendChild(child.firstChild);
+            }
+            child.replaceWith(paragraph);
+        }
+    });
+    walk(doc.body);
+    [...doc.body.querySelectorAll('p')].forEach(paragraph => {
+        if (!paragraph.textContent.replace(/ /g, '').trim() && !paragraph.querySelector('br')) {
+            paragraph.innerHTML = '<br>';
+        }
+    });
+    return doc.body.innerHTML.trim();
+};
+
+// Text of rich text HTML (fallback for @mention when the cursor can't be read)
+const richToText = (html) => String(html || '')
+    .replace(/<\/(p|h[1-6]|li|div)>/gi, '\n').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 
 
 export default class AddNotesPopupHomeNotification extends LightningElement {
@@ -1027,7 +1185,7 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
         { id: 4, Deals: 'Citadel Tactical Trading Fund', name: 'Fund', dynamicIcon: 'standard:account' },
         { id: 5, Deals: 'Project Screens', name: 'Deal', dynamicIcon: 'custom:custom47' },
         { id: 6, Deals: 'Millennium Management', name: 'Company', dynamicIcon: 'standard:account' },
-        { id: 7, Deals: 'Balyasny Asset Management', name: 'Company', dynamicIcon: 'standard:account' }
+        { id: 7, Deals: 'ExodusPoint Capital Management', name: 'Company', dynamicIcon: 'standard:account' }
     ];
     selectedRowsRefCitadel = [1, 2, 3, 4, 5, 6, 7];
 
@@ -1055,12 +1213,240 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
     handleNoteTemplateChange(event) {
         this.noteTemplateValue = event.detail.value;
         if (this.noteTemplateValue) {
-            this.notesValue = toNotesHtml(NOTE_TEMPLATES[this.noteTemplateValue]);
+            this.notesValue = textToRich(NOTE_TEMPLATES[this.noteTemplateValue]);
+        }
+    }
+
+    /* ---------- JPMC demo v2: rich text Notes (Home page only) ---------- */
+    jpmcNoteFormats = JPMC_NOTE_FORMATS;
+    mentionQuery = '';
+    mentionTimer;
+    @track mentionResults = [];
+    showMention = false;
+    mentionStyle = MENTION_DEFAULT_STYLE;
+
+    get hasNoMentionResults() {
+        return this.mentionResults.length === 0;
+    }
+
+    get jpmcNotesEditor() {
+        return this.template.querySelector('.jpmc-rte lightning-input-rich-text');
+    }
+
+    handleJpmcNotesChange(event) {
+        this.notesValue = event.target.value;
+        this.checkMention();
+    }
+
+    // Paste keeps formatting: HTML (Word / Outlook / browser) is cleaned, plain text is formatted
+    handleJpmcPaste = (event) => {
+        const clipboard = event.clipboardData;
+        if (!clipboard) {
+            return;
+        }
+        const html = clipboard.getData('text/html');
+        const text = clipboard.getData('text/plain');
+        if (!html && !text) {
+            return;
+        }
+        let rich;
+        try {
+            rich = html ? cleanPaste(html) : textToRich(text);
+        } catch (e) {
+            rich = textToRich(text || richToText(html));
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        this.insertRichAtCursor(rich);
+    };
+
+    // Puts rich text where the cursor is (marker text, then swap it for the HTML)
+    insertRichAtCursor(rich) {
+        const editor = this.jpmcNotesEditor;
+        const marker = 'JPMCPASTEMARK' + Date.now();
+        let current = null;
+        try {
+            editor.insertTextAtCursor(marker);
+            current = editor.value;
+        } catch (e) {
+            current = null;
+        }
+        if (!current || !current.includes(marker)) {
+            this.notesValue = (this.notesValue || '') + rich;
+            return;
+        }
+        const [left, right] = current.split(marker);
+        const openTags = left.match(/<(p|h[1-6]|li)(\s[^>]*)?>/gi) || [];
+        const lastOpen = openTags.length ? openTags[openTags.length - 1] : '<p>';
+        const block = lastOpen.replace(/^<([a-z0-9]+).*$/i, '$1').toLowerCase();
+        this.notesValue = (left + `</${block}>` + rich + `<${block}>` + right)
+            .replace(/<(p|h[1-6]|li)>\s*<\/\1>/gi, '');
+    }
+
+    // "@" + 2 characters before the cursor opens the tag list
+    checkMention() {
+        let before = '';
+        try {
+            const selection = window.getSelection();
+            if (selection && selection.rangeCount && selection.anchorNode && selection.anchorNode.nodeType === 3) {
+                before = selection.anchorNode.textContent.slice(0, selection.anchorOffset);
+            }
+        } catch (e) {
+            before = '';
+        }
+        const caretRect = this.getCaretRect();
+        if (!before) {
+            const lines = richToText(this.notesValue).replace(/\n+$/, '').split('\n');
+            before = lines[lines.length - 1] || '';
+        }
+        const match = before.match(/@([\w .&()/'-]{2,})$/);
+        if (!match) {
+            this.closeMention();
+            return;
+        }
+        const query = match[1];
+        this.positionMention(caretRect);
+        if (query === this.mentionQuery) {
+            return;
+        }
+        this.mentionQuery = query;
+        clearTimeout(this.mentionTimer);
+        // eslint-disable-next-line @lwc/lwc/no-async-operation
+        this.mentionTimer = setTimeout(() => {
+            searchTags({ searchTerm: query })
+                .then(rows => {
+                    if (this.mentionQuery !== query) {
+                        return;
+                    }
+                    this.mentionResults = rows.map(row => ({ ...row, iconName: TAG_ICONS[row.objectName] || 'standard:record' }));
+                    this.showMention = true;
+                })
+                .catch(() => {
+                    this.mentionResults = [];
+                    this.showMention = true;
+                });
+        }, 300);
+    }
+
+    // On-screen box of the cursor, tried several ways (some browsers / security layers hide one
+    // or another): the letter just before the cursor, the selection's own boxes, the line's box.
+    // Returns { top, bottom, right, isLine } or null when the cursor can't be measured.
+    getCaretRect() {
+        const hasSize = rect => rect && (rect.width || rect.height);
+        let range;
+        try {
+            const selection = window.getSelection();
+            if (!selection || !selection.rangeCount) {
+                return null;
+            }
+            range = selection.getRangeAt(0);
+        } catch (e) {
+            return null;
+        }
+        try {
+            const node = range.startContainer;
+            const offset = range.startOffset;
+            if (node && node.nodeType === 3 && offset > 0) {
+                const charRange = document.createRange();
+                charRange.setStart(node, offset - 1);
+                charRange.setEnd(node, offset);
+                const charRect = charRange.getBoundingClientRect();
+                if (hasSize(charRect)) {
+                    return { top: charRect.top, bottom: charRect.bottom, right: charRect.right, isLine: false };
+                }
+            }
+        } catch (e) {
+            // try the next way
+        }
+        try {
+            const rects = range.getClientRects();
+            const rect = rects && rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+            if (hasSize(rect)) {
+                return { top: rect.top, bottom: rect.bottom, right: rect.right, isLine: false };
+            }
+        } catch (e) {
+            // try the next way
+        }
+        try {
+            const container = range.startContainer;
+            const element = container.nodeType === 1 ? container : container.parentElement;
+            const rect = element ? element.getBoundingClientRect() : null;
+            if (hasSize(rect)) {
+                // the line's box: its height is right, but not where the text ends
+                return { top: rect.top, bottom: rect.bottom, right: rect.right, isLine: true };
+            }
+        } catch (e) {
+            // cursor can't be measured
+        }
+        return null;
+    }
+
+    // Places the tag list inside the Notes box: just right of the "@text" when there is room,
+    // otherwise just below (or above) that line. Unknown cursor: bottom-right inside the box.
+    positionMention(caret) {
+        const wrapper = this.template.querySelector('.jpmc-rte');
+        const box = wrapper ? wrapper.getBoundingClientRect() : null;
+        if (!box || !caret || caret.bottom <= box.top || caret.top >= box.bottom) {
+            this.mentionStyle = MENTION_DEFAULT_STYLE;
+            return;
+        }
+        const lineTop = caret.top - box.top;
+        const lineBottom = caret.bottom - box.top;
+        const rightOfText = caret.right - box.left + 6;
+        const roomOnRight = !caret.isLine && rightOfText + MENTION_LIST_WIDTH <= box.width - 8;
+        let vertical;
+        let left;
+        if (roomOnRight) {
+            left = rightOfText;
+            // start level with the line, or end level with it when there is no room below in the box
+            vertical = box.height - lineTop >= MENTION_LIST_HEIGHT
+                ? `top:${Math.round(lineTop)}px;bottom:auto;`
+                : `top:auto;bottom:${Math.round(box.height - lineBottom)}px;`;
+        } else {
+            left = Math.max(8, Math.min(caret.right - box.left - 40, box.width - MENTION_LIST_WIDTH - 8));
+            vertical = box.height - lineBottom >= MENTION_LIST_HEIGHT
+                ? `top:${Math.round(lineBottom + 2)}px;bottom:auto;`
+                : `top:auto;bottom:${Math.round(box.height - lineTop + 2)}px;`;
+        }
+        this.mentionStyle = `${vertical}left:${Math.round(left)}px;right:auto;min-width:18rem;margin:0;`;
+    }
+
+    closeMention() {
+        clearTimeout(this.mentionTimer);
+        this.mentionQuery = '';
+        this.mentionResults = [];
+        this.showMention = false;
+    }
+
+    // Picking a name puts it in Notes in place of "@text" and adds the tag pill
+    handleMentionPick(event) {
+        event.preventDefault();
+        const option = this.mentionResults.find(row => row.recordId === event.currentTarget.dataset.id);
+        if (!option) {
+            return;
+        }
+        const typed = '@' + escapeHtml(this.mentionQuery);
+        const html = this.notesValue || '';
+        const at = html.lastIndexOf(typed);
+        if (at >= 0) {
+            this.notesValue = html.slice(0, at) + escapeHtml(option.name) + '&nbsp;' + html.slice(at + typed.length);
+        }
+        if (!this.allTaggedRecords.some(tagged => tagged.Id === option.recordId)) {
+            this.allTaggedRecords.push({ Name: option.name, Id: option.recordId, iconName: option.iconName, objectName: option.objectName });
+        }
+        this.closeMention();
+        const editor = this.jpmcNotesEditor;
+        if (editor) {
+            editor.focus();
         }
     }
 
     resetJpmcState() {
         this.noteTemplateValue = '';
+        if (this.showNoteTemplate) {
+            this.closeMention();
+            this.allTaggedRecords = [];
+        }
         if (this.isRefCitadel || this.isMeetingNote) {
             this.isRefCitadel = false;
             this.isMeetingNote = false;
@@ -1088,6 +1474,8 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
         this.tags1 = !!meetingNote.contactName;
         this.tags2 = false;
         this.tags3 = false;
+        this.noteEventId = meetingNote.recordId;
+        this.loadSavedNote();
     }
 
     @api
@@ -1106,6 +1494,61 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
         this.tags1 = true;
         this.tags2 = false;
         this.tags3 = false;
+        this.noteEventId = null;
+        this.loadSavedNote();
+    }
+
+    /* ---------- JPMC demo v2 item 8: save notes on the interaction ---------- */
+    noteEventId;
+    jpmcNoteSaved = false;
+    isSavingNote = false;
+
+    // Reopening a JPMC note loads what was saved (formatted; plain-text notes show as before)
+    loadSavedNote() {
+        getInteractionNote({ eventId: this.noteEventId, subject: this.subject, activityDate: this.datevalAssignTo })
+            .then(saved => {
+                if (!saved || !saved.eventId) {
+                    return;
+                }
+                this.noteEventId = saved.eventId;
+                if (saved.richNotes) {
+                    this.notesValue = saved.richNotes;
+                } else if (saved.plainNotes) {
+                    this.notesValue = saved.plainNotes.split('\n').map(line => (line ? `<p>${escapeHtml(line)}</p>` : '<p><br></p>')).join('');
+                }
+            })
+            .catch(error => this.showSaveError(error));
+    }
+
+    // Save the notes first; on success the normal Save (toast / Suggested Tags) carries on
+    saveJpmcNote() {
+        if (this.isSavingNote) {
+            return;
+        }
+        const editor = this.jpmcNotesEditor;
+        this.isSavingNote = true;
+        saveInteractionNote({
+            eventId: this.noteEventId,
+            subject: this.subject,
+            activityDate: this.datevalAssignTo,
+            relatedToName: this.isRefCitadel ? REF_CITADEL_RELATED_TO : null,
+            richNotes: editor ? editor.value : this.notesValue
+        })
+            .then(eventId => {
+                this.noteEventId = eventId;
+                this.jpmcNoteSaved = true;
+                this.handleSave();
+            })
+            .catch(error => this.showSaveError(error))
+            .finally(() => {
+                this.isSavingNote = false;
+                this.jpmcNoteSaved = false;
+            });
+    }
+
+    showSaveError(error) {
+        const message = error && error.body && error.body.message ? error.body.message : 'The notes could not be saved.';
+        this.dispatchEvent(new ShowToastEvent({ variant: 'error', mode: 'sticky', title: 'Notes not saved', message }));
     }
 
     // "Details" under Suggested Tags show the note just saved
@@ -1342,6 +1785,11 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
         // });
         // this.dispatchEvent(event);
 
+        // JPMC notes are saved on the interaction before the normal Save carries on
+        if ((this.isMeetingNote || this.isRefCitadel) && !this.jpmcNoteSaved) {
+            this.saveJpmcNote();
+            return;
+        }
         if(this.isMeetingNote){
             this.isModalOpen = false;
             this.resetJpmcState();
@@ -1599,12 +2047,13 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
        the note gets its import text and a toast confirms it */
     handleJpmcImportFile(event) {
         const file = event.target.files && event.target.files[0];
+        // imported text loads formatted (same rules as templates)
         if (this.isRefCitadel) {
-            this.notesValue = toNotesHtml(REF_CITADEL_IMPORT_NOTES);
+            this.notesValue = textToRich(REF_CITADEL_IMPORT_NOTES);
         } else if (this.isMeetingNote) {
-            this.notesValue = toNotesHtml('Imported notes from ' + (file ? file.name : 'file'));
+            this.notesValue = textToRich('Imported notes from ' + (file ? file.name : 'file'));
         } else {
-            this.notesValue = IMPORT_NOTES_DEFAULT;
+            this.notesValue = textToRich(IMPORT_NOTES_DEFAULT);
         }
         this.isImportNote = false;
         this.isModalOpen = true;
@@ -1836,9 +2285,34 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
             position: absolute;
             right: 2px;
             top: 0px;
+        }
+        .jpmc-rte .slds-rich-text-editor__toolbar.slds-shrink-none{
+            display: flex !important;
+        }
+        .jpmc-rte .slds-rich-text-area__content{
+            min-height: 220px;
+            max-height: 340px;
+            overflow-y: auto;
+        }
+        .jpmc-rte h1, .jpmc-rte h2, .jpmc-rte h3, .jpmc-rich h1, .jpmc-rich h2, .jpmc-rich h3{
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            color: #032d60 !important;
+            margin: 0 0 6px !important;
+        }
+        .jpmc-rich ul, .jpmc-rich ol{
+            margin: 0 0 6px;
+            padding-left: 22px;
         }`;
 
         this.template.querySelector('.main-Container-addnotemeetingemailcallHomeNotification')?.appendChild(style);
+
+        // JPMC demo v2: paste into Notes keeps formatting (listener runs before the editor's own)
+        const jpmcRte = this.template.querySelector('.jpmc-rte');
+        if (jpmcRte && !jpmcRte.dataset.pasteBound) {
+            jpmcRte.dataset.pasteBound = 'true';
+            jpmcRte.addEventListener('paste', this.handleJpmcPaste, true);
+        }
     }
     // jagriti : 10nov : 9pm
 }

@@ -197,7 +197,12 @@
                     </table>
 
                     <p class="field-label slds-m-top_small">Description</p>
-                    <template lwc:if={selectedMeeting.hasDescription}>
+                    <template lwc:if={selectedMeeting.hasRichNotes}>
+                        <div class="jpmc-rich">
+                            <lightning-formatted-rich-text value={selectedMeeting.richNotes}></lightning-formatted-rich-text>
+                        </div>
+                    </template>
+                    <template lwc:elseif={selectedMeeting.hasDescription}>
                         <lightning-formatted-text value={selectedMeeting.description} linkify class="description"></lightning-formatted-text>
                     </template>
 

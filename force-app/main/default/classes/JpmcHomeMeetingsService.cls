@@ -8,7 +8,7 @@ public with sharing class JpmcHomeMeetingsService {
     private static final String ORGANIZER_RESPONSE = 'Organizer';
 
     /**
-     * Upcoming meetings (today to the next 8 days) the current user owns or is invited to.
+     * Upcoming meetings (today to the next 7 days) the current user owns or is invited to.
      * @return meetings soonest first; empty list when there are none
      */
     public static List<JpmcHomeMeetingsController.Meeting> getUpcomingMeetings() {
