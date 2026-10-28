@@ -1,5 +1,7 @@
 import { LightningElement, track, api } from 'lwc';
 import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 
 export default class AllInteractionViewPopCLP extends LightningElement {
     @track isModalOpenview = false;
@@ -1039,6 +1041,15 @@ export default class AllInteractionViewPopCLP extends LightningElement {
         }
         
 
+        else if(recordsID==EXODUS.EXODUS_ID) {
+            // ExodusPoint (CD-230): clicked interaction in the active slide; arrows walk the listed rows
+            const opts = arguments[1] || {};
+            this.firmSlideData = EXODUS;
+            this.citadelSubjects = opts.subjects && opts.subjects.length ? opts.subjects : EXODUS.INTERACTIONS.map(x => x.subject);
+            this.citadelIndex = Math.max(0, this.citadelSubjects.indexOf(opts.subject));
+            this.showCitadelSlide();
+        }
+
         else if(recordsID=='0018c00002rOVLBAA4') {
             // JPMC v1q: show the clicked interaction in the active slide (B); arrows walk the listed rows
             const opts = arguments[1] || {};
@@ -1182,9 +1193,20 @@ export default class AllInteractionViewPopCLP extends LightningElement {
      @track typeIconB = 'standard:date_input';
      citadelSubjects = null;
      citadelIndex = 0;
+     firmSlideData = null;
+
+     // Delete Notification (Citadel only, demo): per interaction, kept while the page is open
+     deletedNoti = [];
+     get showDelNoti(){ return !!this.citadelSubjects; }
+     get delNotiDone(){ return this.deletedNoti.includes(this.headingB); }
+     get delNotiLabel(){ return this.delNotiDone ? 'Notification Deleted' : 'Delete Notification'; }
+     handleDelNoti(){
+         this.deletedNoti = [...this.deletedNoti, this.headingB];
+         this.dispatchEvent(new ShowToastEvent({title: 'Notification was deleted.', variant: 'success'}));
+     }
 
      showCitadelSlide(){
-         const s = CITADEL.viewerSlide(this.citadelSubjects[this.citadelIndex]);
+         const s = (this.firmSlideData || CITADEL).viewerSlide(this.citadelSubjects[this.citadelIndex]);
          this.typeLabelB = s.type;
          this.typeIconB = s.typeIcon;
          this.headingB = s.heading;

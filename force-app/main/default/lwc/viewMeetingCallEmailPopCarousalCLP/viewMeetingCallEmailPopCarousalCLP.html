@@ -138,6 +138,7 @@
                                                      variant="brand" size="medium" title="Attachment" onclick={filesDisplayclick}> 
                                                     </lightning-icon>
                                                     <lightning-button variant="brand" label="Edit" title="Edit" onclick={handleNoteClickTaskview} class="slds-m-left_x-small"></lightning-button>
+                                                    <template if:true={showDelNoti}><lightning-button label={delNotiLabel} title="Delete the notification for this interaction" disabled={delNotiDone} onclick={handleDelNoti} class="slds-m-left_x-small" style="white-space:nowrap"></lightning-button></template>
                                                 </lightning-layout-item>
                                             </lightning-layout>
                                         </lightning-layout-item>

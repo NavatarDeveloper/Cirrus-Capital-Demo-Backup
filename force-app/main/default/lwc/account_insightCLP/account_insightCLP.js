@@ -3,6 +3,7 @@ import { NavigationMixin } from 'lightning/navigation';
 import { publish, MessageContext } from "lightning/messageService";
 import ICON_CHANNEL from "@salesforce/messageChannel/lwcChannel__c";
 import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
 import deals_houlihanLokeyEurope from '@salesforce/resourceUrl/deals_houlihanLokeyEurope';
 import contact_houlihanLokeyEurope from '@salesforce/resourceUrl/contact_houlihanLokeyEurope';
 import firm_houlihanLokeyEurope from '@salesforce/resourceUrl/firm_houlihanLokeyEurope';
@@ -278,6 +279,26 @@ export default class Account_insightCLP extends NavigationMixin(LightningElement
                 {entityType: 'HL Meeting', entityTypeUrl: 'www.google.com', briefType: 'Summary notes for HL Meeting'},
                 {entityType: 'Houlihan Lokey Summary Prep', entityTypeUrl: 'www.google.com', briefType: 'Preparation for a meeting to discuss the relationship and cover activity in BPO and CX sectors'},
             ];
+        }
+
+        if (this.recordId == EXODUS.EXODUS_ID) {
+            // ExodusPoint (CD-230): same Acuity layout, content from cirrusExodusPointData
+            this.isHulian = false;
+            this.isAdvisorTable = false;
+            this.isIntractionCardCLP = true;
+            this.isInstitutionRecord = false;
+            this.isDealSectionHide = true;
+            this.isDealHeading = true;
+            this.isMyFunds = false;
+            this.isPrimaryDeals = false;
+            this.NoCenterMsg = 'No Deals';
+            this.data_company = EXODUS.TAGGED_FIRMS;
+            this.data_people = EXODUS.TAGGED_PEOPLE;
+            this.data_Deal = EXODUS.TAGGED_PRODUCTS;
+            this.data_theme = EXODUS.TAGGED_THEMES;
+            this.data_clip = EXODUS.TAGGED_CLIPS;
+            this.data3 = EXODUS.CONTACTS;
+            this.data = EXODUS.DEALS;
         }
 
         if (this.recordId == '0018c00002rOVLBAA4') {
@@ -1683,6 +1704,15 @@ export default class Account_insightCLP extends NavigationMixin(LightningElement
 
     handleRowActions(event) {
         // Citadel (JPMC v1q): a Tagged count opens View All filtered to that firm / person / product
+        // ExodusPoint (CD-230): a Tagged count opens View All filtered to that name
+        if (this.recordId === EXODUS.EXODUS_ID && ['tier', 'people', 'deal'].includes(event.detail.action.name)) {
+            const exodusDef = {
+                componentDef: "c:viewAllPopupScreenCLP",
+                attributes: {propertyValue: "100", recordId: this.recordId, timeRef: true, timeRefname: encodeURIComponent(event.detail.row.entityType)}
+            };
+            this[NavigationMixin.Navigate]({type: 'standard__webPage', attributes: {url: '/one/one.app#' + btoa(JSON.stringify(exodusDef))}});
+            return;
+        }
         if (this.recordId === CITADEL.CITADEL_ID && ['tier', 'people', 'deal'].includes(event.detail.action.name)) {
             var citadelDef = {
                 componentDef: "c:viewAllPopupScreenCLP",
@@ -1866,6 +1896,11 @@ export default class Account_insightCLP extends NavigationMixin(LightningElement
             objChild.openModal_clips(this.recordId);
         }
 
+        if (this.recordId == EXODUS.EXODUS_ID && event.detail.action.name==='clipName') {
+            // ExodusPoint (CD-230): open the clicked clip
+            this.template.querySelector('c-clip-View-Pop-C-L-P').openModal_clips(this.recordId, event.detail.row.entityType);
+            return;
+        }
         if(event.detail.action.name==='clipName') {
             const objChild = this.template.querySelector('c-clip-View-Pop-C-L-P');
             objChild.openModal_clips(this.recordId);
@@ -2030,6 +2065,9 @@ columns_coinsvestment = [
                 recordId: this.recordId
             }
         };
+        if (this.recordId == EXODUS.EXODUS_ID) {
+            compDefinition.attributes.timeRefname = encodeURIComponent(event.detail.row.ContactsReferences);
+        }
         if (this.recordId == CITADEL.CITADEL_ID) {
             // JPMC v1q: "Deals With <contact>" needs the contact name (encoded: btoa is Latin-1 only)
             compDefinition.attributes.timeRefname = encodeURIComponent(event.detail.row.ContactsReferences);
@@ -2052,6 +2090,9 @@ columns_coinsvestment = [
                 interaction:false,
             }
         };
+        if (this.recordId == EXODUS.EXODUS_ID) {
+            compDefinition.attributes.timeRefname = encodeURIComponent(event.detail.row.ContactsReferences);
+        }
         if (this.recordId == CITADEL.CITADEL_ID) {
             // JPMC v1q: "Meetings with <contact>" needs the contact name (encoded: btoa is Latin-1 only)
             compDefinition.attributes.timeRefname = encodeURIComponent(event.detail.row.ContactsReferences);

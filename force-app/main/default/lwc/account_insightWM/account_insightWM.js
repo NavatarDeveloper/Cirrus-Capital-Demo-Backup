@@ -81,7 +81,10 @@ export default class Account_insightWM extends NavigationMixin(LightningElement)
     isAllRecordTypeVisbileTable = true;
     isDealHeadingextra = false; 
     isDealSectionHide=true; 
+    // Citadel shows the same page as Cirrus LP (account_insightCLP)
+    get isCitadel(){ return this.recordId == '0018c00002rOVLBAA4'; }
     connectedCallback(){
+        if(this.isCitadel){ return; }
         if(this.recordId == '0018c00002TNXjcAAH'){
             this.isAddDealIcon_Company = false;
         }
@@ -2265,7 +2268,8 @@ columns_coinsvestment = [
         }
    //This fuction used for styling
    renderedCallback() {
-   
+    if(this.isCitadel){ return; }
+
 
     const style = document.createElement('style');
     style.innerText = `.tabhead span.slds-truncate {

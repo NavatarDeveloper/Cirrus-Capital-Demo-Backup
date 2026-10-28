@@ -1,0 +1,11 @@
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0">
+<html>
+<head>
+<style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#fff}#acuityFrame{border:0;width:100%;height:100%;display:block}</style>
+</head>
+<body>
+<iframe id="acuityFrame" title="Acuity"></iframe>
+<script>document.getElementById('acuityFrame').src = '/resource/Acuity_ExodusPoint?t=' + Date.now();</script>
+</body>
+</html>
+</apex:page>

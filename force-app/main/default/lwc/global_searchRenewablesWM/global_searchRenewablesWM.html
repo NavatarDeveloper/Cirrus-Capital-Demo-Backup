@@ -1,0 +1,1767 @@
+<template>
+    <div class="main-Container-search">
+        <!--Start Modal-->
+        <template if:true={isCreateRecord}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container" style="width:30rem;">
+                    <lightning-icon variant="inverse" size="small" icon-name="utility:close" alternative-text="close!"
+                        title="Close" class="slds-text-align_right slds-m-bottom_small slds-text-link_reset"
+                        onclick={closeCreateRecord}></lightning-icon>
+                    <div class="slds-modal__header">
+                        <h1 class="slds-modal__title slds-hyphenate">Create Theme</h1>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-layout>
+                            <lightning-layout-item size="12">
+                                <lightning-input type="text" label="Theme" placeholder="Enter Name"></lightning-input>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <lightning-layout class="main-Container slds-m-top_small">
+                            <lightning-layout-item size="12">
+                                <div class="slds-section slds-is-open slds-m-vertical_none">
+                                    <button aria-controls="expando-unique-id" aria-expanded="true"
+                                        class="slds-button expandablebtn" onclick={isExpandadvance}>
+                                        <lightning-icon icon-name="utility:chevronright" size="xx-small"
+                                            alternative-text="Advanced" title="Advanced"
+                                            class="slds-m-right_xx-small hovLink" if:true={isCollapse}></lightning-icon>
+                                        <lightning-icon icon-name="utility:chevrondown" size="xx-small"
+                                            alternative-text="Advanced" title="Advanced"
+                                            class="slds-m-right_xx-small hovLink" if:true={isExpand}></lightning-icon>
+                                        <span class="slds-truncate" title="Advanced"
+                                            style="font-size:14px;">Advanced</span>
+                                    </button>
+                                    <div class="slds-section__content slds-p-horizontal_small"
+                                        if:true={isExpandCollapseBox}>
+                                        <lightning-layout>
+                                            <lightning-layout-item size="12">
+                                                <div class="slds-border_left slds-border_right slds-border_top">
+                                                    <lightning-datatable key-field="id" data={dataCatogry}
+                                                        resize-column-disabled="true" columns={columnsCatogry}
+                                                        selected-rows={selectedRows} onrowselection={getSelectedRec}>
+                                                    </lightning-datatable>
+                                                </div>
+                                                <p class="slds-m-top_small"> {itemCount} items selected</p>
+                                                <lightning-input class="slds-text-align_right slds-m-top_x-small"
+                                                    type="checkbox" label="Include all contacts for each firm"
+                                                    name="input1"></lightning-input>
+                                            </lightning-layout-item>
+                                        </lightning-layout>
+                                    </div>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" aria-label="Cancel" title="Cancel"
+                            onclick={closeCreateRecord}>Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={redirectToRecordPage} title="Create">Create</button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+        <!--End Modal-->
+
+    <!--Start Modal-->
+        <template if:true={isAddTo}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container" style="width:30rem;">
+                    <lightning-icon variant="inverse" size="small" icon-name="utility:close" alternative-text="close!"
+                        title="Close" class="slds-text-align_right slds-m-bottom_small slds-text-link_reset"
+                        onclick={closeAddTo}></lightning-icon>
+                    <div class="slds-modal__header">
+                        <h1 class="slds-modal__title slds-hyphenate">Add To Theme</h1>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-layout>
+                            <lightning-layout-item size="12">
+                                <!--<lightning-input name="enter-search" label="Theme" type="search" placeholder="S earch"></lightning-input>-->
+
+                                <div class="slds-form-element__control">
+                                                    <div class="slds-combobox_container">
+                                                        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click themeOption">
+                                                            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+
+                                                                <input type="text" value={value} class="slds-input slds-combobox__input" aria-autocomplete="list" aria-controls="listbox-id-1" aria-expanded="false" aria-haspopup="listbox" onkeyup={handleChangeTheme} onclick={showThemeOption} onblur={hideThemeOption}  role="combobox" placeholder="Select a Theme"/>
+                                                                
+                                                            </div>
+                                                            
+                                                            <div data-id="listbox-id-1" class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox" > 
+                                                                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                            
+                                                                    <template for:each={themeOption} for:item="record">
+                                                                        <li class="slds-listbox__item cls_slds_combobox"  key={record.value} onclick={selectTheme} data-id={record.label} role="presentation" data-name={record.value}>
+                                                                            <div class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" role="option">
+                                                                                <span class="slds-media__body">
+                                                                                <span class="slds-listbox__option-text slds-listbox__option-text_entity" data-id={record.label} onclick={selectTheme}>{record.label}</span>
+                                                                                </span>
+                                                                            </div>
+                                                                            </li>
+                                                                    </template>
+                                                                </ul>
+                                                            </div>
+                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                               <!--  <lightning-combobox
+                                    name="progress"
+                                    label="Theme"
+                                    value={value}
+                                    placeholder="Search"
+                                    options={options_theme}>
+                                </lightning-combobox> -->
+
+                            </lightning-layout-item>
+                        </lightning-layout>                        
+                       
+                        <lightning-layout class="main-Container">
+                            <lightning-layout-item size="12">
+                                <div class="slds-section slds-is-open">
+                                    <button aria-controls="expando-unique-id" aria-expanded="true"
+                                        class="slds-button expandablebtn" onclick={isExpandadvance}>
+                                        <lightning-icon icon-name="utility:chevronright" size="xx-small"
+                                            alternative-text="Advanced" title="Advanced"
+                                            class="slds-m-right_xx-small hovLink" if:true={isCollapse}></lightning-icon>
+                                        <lightning-icon icon-name="utility:chevrondown" size="xx-small"
+                                            alternative-text="Advanced" title="Advanced"
+                                            class="slds-m-right_xx-small hovLink" if:true={isExpand}></lightning-icon>
+                                        <span class="slds-truncate" title="Advanced"
+                                            style="font-size:14px;">Advanced</span>
+                                    </button>
+                                    <div class="slds-section__content slds-p-horizontal_small"
+                                        if:true={isExpandCollapseBox}>
+                                        <lightning-layout>
+                                            <lightning-layout-item size="12">
+                                                <div class="slds-border_left slds-border_right slds-border_top">
+                                                    <lightning-datatable key-field="id" data={dataCatogry_addToTheme}
+                                                        resize-column-disabled="true" columns={columnsCatogry}
+                                                        selected-rows={selectedRows} onrowselection={getSelectedRec}>
+                                                    </lightning-datatable>
+                                                </div>
+                                                <p class="slds-m-top_small"> {itemCount_addToTheme} items selected</p>
+                                                <lightning-input class="slds-text-align_right slds-m-top_x-small"
+                                                    type="checkbox" label="Include all contacts for each firm"
+                                                    name="input1"></lightning-input>
+                                            </lightning-layout-item>
+                                        </lightning-layout>
+                                    </div>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" aria-label="Cancel"
+                            onclick={closeAddTo} title="Cancel">Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={redirectToAddToTheme} title="Save">Save</button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+        <!--End Modal-->
+
+        <!--Start Modal-->
+        <template if:true={isExport}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container" style="width:30rem;">
+                    <lightning-icon variant="inverse" size="small" icon-name="utility:close" alternative-text="close!"
+                        title="Close" class="slds-text-align_right slds-m-bottom_small slds-text-link_reset"
+                        onclick={closeExport}></lightning-icon>
+                    <div class="slds-modal__header">
+                        <h1 class="slds-modal__title slds-hyphenate">Export</h1>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-layout>
+                            <lightning-layout-item size="12">
+                                <lightning-combobox name="progress" label="Export As" value={exportvalue}
+                                    placeholder="Excel" options={exportoptions} onchange={handleChange}>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <lightning-layout class="main-Container slds-m-top_small">
+                            <lightning-layout-item size="12">
+                                <div class="slds-section slds-is-open">
+                                    <button aria-controls="expando-unique-id" aria-expanded="true"
+                                        class="slds-button  expandablebtn" onclick={isExpandadvance}>
+                                        <lightning-icon icon-name="utility:chevronright" size="xx-small"
+                                            alternative-text="Advanced" title="Advanced"
+                                            class="slds-m-right_xx-small hovLink" if:true={isCollapse}></lightning-icon>
+                                        <lightning-icon icon-name="utility:chevrondown" size="xx-small"
+                                            alternative-text="Advanced" title="Advanced"
+                                            class="slds-m-right_xx-small hovLink" if:true={isExpand}></lightning-icon>
+                                        <span class="slds-truncate" title="Advanced"
+                                            style="font-size:14px;">Advanced</span>
+                                    </button>
+                                    <div class="slds-section__content slds-p-horizontal_small"
+                                        if:true={isExpandCollapseBox}>
+                                        <lightning-layout>
+                                            <lightning-layout-item size="12">
+                                                <div class="slds-border_left slds-border_right slds-border_top">
+                                                    <lightning-datatable key-field="id" data={dataCatogry}
+                                                        resize-column-disabled="true" columns={columnsCatogry}
+                                                        selected-rows={selectedRows} onrowselection={getSelectedRec}>
+                                                    </lightning-datatable>
+                                                </div>
+                                                <lightning-input class="slds-text-align_right slds-m-top_x-small"
+                                                    type="checkbox" label="Include all contacts for each firm"
+                                                    name="input1"></lightning-input>
+                                            </lightning-layout-item>
+                                        </lightning-layout>
+                                    </div>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" aria-label="Cancel"
+                            onclick={closeExport} title="Cancel">Cancel</button>
+                        <button class="slds-button slds-button_brand" title="Export">Export</button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+        <!--End Modal-->
+        <!--Start Modal-->
+        <template if:true={isRange}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <lightning-icon variant="inverse" size="small" icon-name="utility:close" alternative-text="close!"
+                        title="Close" class="slds-text-align_right slds-m-bottom_small slds-text-link_reset"
+                        onclick={closeRange}></lightning-icon>
+                    <div class="slds-modal__header">
+                        <h1 class="slds-modal__title slds-hyphenate">Filters</h1>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-layout style="gap:10px;">
+                            <lightning-layout-item size="2">
+                                <label class="slds-form-element__label">View</label>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="5">
+                                <lightning-combobox name="progress" variant="label-hidden" value={rangevalue}
+                                    placeholder="All Feilds" options={rangeoptions} onchange={handleChangerange}>
+                                </lightning-combobox>
+                                <lightning-input name="enter-search" variant="label-hidden" type="search"
+                                    placeholder="Search" class="slds-m-top_small"></lightning-input>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <lightning-layout>
+                            <lightning-layout-item style="width:100%;">
+                                <lightning-dual-listbox name="Feilds" variant="label-hidden"
+                                    source-label="Available Fields" selected-label="Selected Feilds"
+                                    options={optionsdualSelect} onchange={handleChangedualSelect}>
+                                </lightning-dual-listbox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" aria-label="Cancel"
+                            onclick={closeRange}>Cancel</button>
+                        <button class="slds-button slds-button_neutral" aria-label="Cancel">Revert to Default</button>
+                        <button class="slds-button slds-button_brand">Apply</button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+        <!--End Modal-->
+        <template if:true={AddAllPop}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container" style="width:30rem;">
+                    <lightning-icon variant="inverse" size="small" icon-name="utility:close" alternative-text="close!"
+                        title="Close" class="slds-text-align_right slds-m-bottom_small slds-text-link_reset"
+                        onclick={closealladdpop}></lightning-icon>
+                    <div class="slds-modal__header">
+                        <h1 class="slds-modal__title slds-hyphenate">Add to Theme</h1>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-layout class="main-Container slds-m-top_small">
+                            <lightning-layout-item size="12">
+                                <lightning-layout>
+                                    <lightning-layout-item size="12">
+                                        <div class="slds-border_left slds-border_right slds-border_top">
+                                            <lightning-datatable key-field="id" data={dataCatogry}
+                                                resize-column-disabled="true" columns={columnsCatogry}
+                                                selected-rows={selectedRows} onrowselection={getSelectedRec}>
+                                            </lightning-datatable>
+                                        </div>
+                                        <lightning-input class="slds-text-align_right slds-m-top_x-small"
+                                            type="checkbox" label="Include all the contacts for each firm"
+                                            name="input1"></lightning-input>
+                                    </lightning-layout-item>
+                                </lightning-layout>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" aria-label="Cancel"
+                            onclick={closealladdpop}>Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={navigateToThemes}>Add</button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+        <!-- style : (1) page header as per POC -->
+        <div class="slds-page-header slds-m-bottom_x-small">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <lightning-layout style="align-items: center;justify-content: space-between;">
+                        <lightning-layout-item>
+                            <div class="slds-media__figure headerSearch">
+                                <lightning-icon icon-name="standard:search" title="Search" size="medium"
+                                    class="slds-text-align_left"></lightning-icon>
+                                <div class="slds-page-header__name-title">
+                                    <div class="entityNameTitle slds-line-height--reset">Research</div>
+                                            <div 
+                                        class="slds-page-header__title slds-m-right--small slds-align-middle clip-text slds-line-clamp">
+                                        Renewables<span if:true={noAdvanceSearch}
+                                            class="slds-m-left_medium slds-m-right_x-small slds-text-align_left slds-text-link_reset slds-text-link"
+                                            style="font-weight:400;font-size:14px;"
+                                            onclick={isExpandCollapseLink}  title="Advanced">Advanced</span></div>
+
+                                </div>
+                            </div>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                            <template if:true={mainSearch}>
+                                <lightning-button-group>
+                                    <lightning-button label="Create Theme" title="Create Theme"
+                                        onclick={onHnadleCreate}></lightning-button>
+                                    <lightning-button label="Add To Theme" title="Add To Theme" onclick={onHandleAddTo}>
+                                    </lightning-button>
+                                    <lightning-button label="Export" title="Export" onclick={onHandleExport}>
+                                    </lightning-button>
+                                </lightning-button-group>
+                            </template>
+                            <template if:true={mainSearchfromTheme}>
+                                <lightning-button label="Add to Theme" title="Create" onclick={navigateToThemespop}>
+                                </lightning-button>
+                            </template>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </div>
+        </div>
+        <!-- end -->
+
+        <!--Start Advanced Search-->
+        <template if:true={advanceSearch}>
+            <lightning-layout class="slds-box slds-theme_default slds-m-vertical_small main-Container">
+                <lightning-layout-item size="12" class="back_grey">
+                    <div class="slds-section slds-is-open">
+                        <div class="slds-section__content slds-p-horizontal_xx-large">
+                            <div style="display: inline-flex;">
+                                <p class="slds-text-heading_small" style="font-weight:500;">Search By Keyword(s)</p>
+                                <lightning-helptext content="Lorem ipsum dolor sit amet, consectetur ullamcorper aliquam" style="padding-left: 4px;position: absolute;
+                                right: 30px;"></lightning-helptext>
+                            </div>
+                           
+                            <lightning-layout class="slds-m-top_small">
+                                <lightning-layout-item size="12" class="slds-border_bottom slds-p-bottom_medium">
+                                    <lightning-layout>
+                                        <lightning-layout-item size="3">
+                                            <lightning-input type="text" placeholder='Renewables' variant="label-hidden">
+                                            </lightning-input>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                            <p class="slds-text-heading_small slds-p-top_small" style="font-weight:500;">Search For
+                                Specific Records</p>
+                            <lightning-layout class="slds-border_bottom slds-p-bottom_medium">
+
+                                <lightning-layout-item size="12" data-id="myLayoutItem">
+
+                                    <!-- <template if:true={addSpecficRecordRow}> -->
+                                    <template for:each={listOfAccounts} for:item="rec">
+                                        <lightning-layout data-id="myLayout" key={rec}
+                                            class="slds-m-top_small dnone myLayoutc" style="align-items: center;">
+                                            <lightning-layout-item size="4">
+                                                <div class="slds-form-element">
+                                                    <div class="slds-form-element__control">
+                                                        <div class="slds-combobox-group">
+                                                            <div
+                                                                class="slds-combobox_object-switcher slds-combobox-addon_start">
+                                                                <div class="slds-form-element">
+                                                                    <div class="slds-form-element__control">
+                                                                        <lightning-combobox name="progress"
+                                                                            variant="label-hidden" value={valueSpecefic}
+                                                                            placeholder="Select Progress"
+                                                                            options={optionsSpecefic}
+                                                                            onchange={handleChangeSpecefic}>
+                                                                        </lightning-combobox>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div
+                                                                class="slds-combobox_container slds-combobox-addon_end">
+                                                                <div
+                                                                    class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click">
+                                                                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                                                        role="none">
+                                                                        <input type="text"
+                                                                            class="slds-input slds-combobox__input"
+                                                                            aria-autocomplete="list"
+                                                                            aria-controls="listbox-id-1"
+                                                                            aria-expanded="false"
+                                                                            aria-haspopup="listbox" role="combobox"
+                                                                            placeholder="Search..." />
+                                                                        <span
+                                                                            class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right"
+                                                                            title="Description of icon when needed">
+                                                                            <lightning-icon icon-name="utility:search"
+                                                                                size="x-small"
+                                                                                alternative-text="search!"
+                                                                                title="Search"></lightning-icon>
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="8" class="addMinus">
+                                                    <lightning-icon icon-name="utility:new" alternative-text="Add" onclick={addNewRow} title="Add" size="x-small" class="cur_point slds-m-left_small"></lightning-icon>
+
+                                                    <lightning-icon icon-name="utility:ban" if:true={rec.hideBtn} onclick={removeRow}  alternative-text="Remove" class="cur_point slds-m-left_small"  title="Remove" size="x-small"></lightning-icon>
+                                                <!-- <lightning-button-icon icon-name="utility:ban" alternative-text="Remove" title="Remove"></lightning-button-icon> -->
+                                            </lightning-layout-item>
+                                        </lightning-layout>
+                                    </template>
+                                    <!-- </template> -->
+
+                                </lightning-layout-item>
+
+                            </lightning-layout>
+                            <p class="slds-text-heading_small slds-p-top_small" style="font-weight:500;">Search By Field Parameters
+                                <c-wrenchlwc style="position:absolute;margin-left:10px;"></c-wrenchlwc>
+                            </p>
+                            <lightning-layout class="slds-border_bottom slds-p-bottom_medium">
+                                <lightning-layout-item size="12" data-id="myLayoutItem">
+
+                                    <!-- <template if:true={addSpecficRecordRow}> -->
+                                    <template for:each={listOfAccountsPara} for:item="rec">
+                                        <lightning-layout data-id="myLayout" key={rec}
+                                            class="slds-m-top_small dnone myLayoutc" style="align-items: center;">
+                                            <lightning-layout-item size="2">
+                                                <div class="slds-form-element__control">
+                                                <div class="slds-combobox_container">
+                                                    <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click fieldOption">
+                                                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+
+                                                            <input type="text" value={value1} class="slds-input slds-combobox__input" aria-autocomplete="list" aria-controls="listbox-id-1" aria-expanded="false" aria-haspopup="listbox" onkeyup={handleChangeField} onclick={showFieldOption} onblur={hideFieldOption}  role="combobox" placeholder="Select Field" />
+                                                            
+                                                        </div>
+                                                        
+                                                        <div data-id="listbox-id-1" class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox"> 
+                                                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                        
+                                                                <template for:each={fieldOptions} for:item="record">
+                                                                    <li class="slds-listbox__item cls_slds_combobox"  key={record.value} onclick={selectField} data-id={record.label} role="presentation" data-name={record.value}>
+                                                                        <div class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" role="option">
+                                                                            <span class="slds-media__body">
+                                                                            <span class="slds-listbox__option-text slds-listbox__option-text_entity" data-id={record.label} onclick={selectField}>{record.label}</span>
+                                                                            </span>
+                                                                        </div>
+                                                                        </li>
+                                                                </template>
+                                                            </ul>
+                                                        </div>
+                                                        
+                                                    </div>
+                                                </div>
+                                                </div>
+
+                                                
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="2" class="slds-m-left_medium">
+                                                <lightning-combobox name="progress" value={value10} label="Operator" 
+                                                    placeholder="Select Operator" variant="label-hidden"
+                                                    options={optionsOperator}>
+                                                </lightning-combobox>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="2" class="slds-m-left_medium slds-is-relative">
+                                                <lightning-input type="text" label="Value" placeholder="Value"
+                                                    variant="label-hidden"></lightning-input>
+                                                                                               
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="6" class="addMinus">
+                                                    <lightning-icon icon-name="utility:new" alternative-text="Add" onclick={addNewRowpara} title="Add" size="x-small" class="cur_point slds-m-left_small"></lightning-icon>
+
+                                                    <lightning-icon icon-name="utility:ban" if:true={rec.hideBtnpara} onclick={removeRow}  alternative-text="Remove" class="cur_point slds-m-left_small"  title="Remove" size="x-small"></lightning-icon>
+                                            </lightning-layout-item>
+                                        </lightning-layout>
+                                    </template>
+                                    <!-- </template> -->
+
+                                </lightning-layout-item>
+
+                            </lightning-layout>
+
+                            <lightning-layout class="slds-m-top_medium slds-text-align_center">
+                                <lightning-layout-item size="12">
+                                    <lightning-button variant="brand" label="Research" onclick={researchResult} title="Research">
+                                    </lightning-button>
+                                    <lightning-button label="Close" title="Close" onclick={closeAdvance}
+                                        class="slds-m-left_x-small"></lightning-button>
+                                </lightning-layout-item>
+                            </lightning-layout>
+
+                        </div>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+        </template>
+        <!--End Advanced Search-->
+        
+        <!--Start Default Page-->
+        <template if:true={isDefaultPageResult}>
+            <div class="slds-grid slds-wrap main-Container slds-m-bottom_small">
+                <!--Left Side Section-->
+                <div class="slds-col slds-size_2-of-12">
+                    <div class="slds-theme_shade slds-p-bottom_xx-large clsFullHeight tabhead">
+                        <lightning-vertical-navigation selected-item="allgrids" class="removeHyperlink" shaded>
+                            <lightning-vertical-navigation-section label="Search Results">
+                                <lightning-vertical-navigation-item-badge data-id="all_id" label="All Categories"
+                                    name="allgrids" badge-count="58" onclick={onAllClick} title="All Categories">
+                                </lightning-vertical-navigation-item-badge>
+
+                                <lightning-vertical-navigation-item-badge data-id="interactions_id" label="Interactions"
+                                    name="Interactions" badge-count="6" onclick={onInteractionsClick} title="Interactions">
+                                </lightning-vertical-navigation-item-badge>
+
+                                <lightning-vertical-navigation-item-badge data-id="HedgeFunds_id" label="Hedge Funds"
+                                    name="Hedge Funds" badge-count="10" onclick={onHedgeFundsClcik} title="Hedge Funds">
+                                </lightning-vertical-navigation-item-badge>
+
+                                <lightning-vertical-navigation-item-badge data-id="contact_id" label="Contacts"
+                                    name="contact" badge-count="10" onclick={onContactClick} title="Contacts">
+                                </lightning-vertical-navigation-item-badge>
+
+                                <lightning-vertical-navigation-item-badge data-id="FundInvestments_id" label="Deals"
+                                    name="Deals" badge-count="8" onclick={onFundInvestmentsClcik} title="Deals">
+                                </lightning-vertical-navigation-item-badge>
+
+                                <lightning-vertical-navigation-item-badge data-id="ExternalFunds_id" label="Funds"
+                                    name="Funds" badge-count="8" onclick={onExternalFundsClcik} title="Funds">
+                                </lightning-vertical-navigation-item-badge>
+
+                                <lightning-vertical-navigation-item-badge data-id="PlacementAgents_id" label="LPs"
+                                    name="LPs" badge-count="6" onclick={onPlacementAgentsClcik} title="LPs">
+                                </lightning-vertical-navigation-item-badge>
+
+                                <lightning-vertical-navigation-item-badge data-id="clips_id" label="Clips"
+                                    name="clips" badge-count="5" onclick={onClipsClick} title="Clips">
+                                </lightning-vertical-navigation-item-badge>
+
+                                <lightning-vertical-navigation-item-badge data-id="Files_id" label="Files"
+                                    name="Files" badge-count="5" onclick={onFilesClick} title="Files">
+                                </lightning-vertical-navigation-item-badge>
+
+                            </lightning-vertical-navigation-section>
+                        </lightning-vertical-navigation>
+                    </div>
+                </div>
+                <!--Left Side Section-->
+         
+                <!--Right Side Section-->
+                <!--Start Default Grid Section-->
+                <template if:true={isDeafultGrid}>
+                    <!--Start Grid Container-->
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small main-Container">
+                        
+                        
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                <!-- <li>
+                                                    <lightning-icon icon-name="action:add_contact" size="x-small"
+                                                        alternative-text="Contact" title="Contact"
+                                                        class="slds-text-align_left ">
+                                                    </lightning-icon>
+                                                </li> -->
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Interactions ">Interactions </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <!-- <div class="slds-col slds-size_2-of-12 slds-text-align_right">
+                                            <template if:true={mainSearchfromTheme}>
+                                                <lightning-button label="Add" title="Create"></lightning-button>    
+                                        </template>
+                                        </div> -->
+                                        
+                                    </div>
+                                    <!--End Header-->
+                            </div>
+                        </div>
+                        <!--End Grid-->
+                        <!--Start-->
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={data_interaction}
+                                            columns={column_interaction} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_right slds-p-right_small slds-theme_shade">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onInteractionsClick}></lightning-button>
+                                    </div>
+                                </div>
+            
+                            </div>
+                        </div>
+                        <!--End-->
+
+                        <!--Start-->
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Hedge Funds">Hedge Funds </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                                    <!--End Header-->
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={HedgeFundsData}
+                                            columns={column_HedgeFunds} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onHedgeFundsClcik}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->
+
+                        <!--Start-->
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Contacts">Contacts </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                                    <!--End Header-->
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={data_contact}
+                                            columns={columns_contact} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onContactClick}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->
+
+                        <!--Start-->
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Deals">Deals </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                                    <!--End Header-->
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={FundInvestmentsData}
+                                            columns={columns_FundInvestments} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onFundInvestmentsClcik}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->
+
+                        <!--Start-->
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                    
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Funds">Funds </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={ExternalFundsData}
+                                            columns={columns_ExternalFunds} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onExternalFundsClcik}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->
+
+                        <!--Start-->
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                    
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="LPs">LPs </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={PlacementAgentsData}
+                                            columns={column_PlacementAgents} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onPlacementAgentsClcik}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->
+
+                        <!--Start-->
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Clips">Clips</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                                    <!--End Header-->
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={data_clips}
+                                            columns={column_clips} onrowaction={onClipsClick}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onClipsClick}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->
+
+                        <!--Start-->
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Clips">Files</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                                    <!--End Header-->
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={data_files}
+                                            columns={column_files} onrowaction={onFilesClick}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View Alll" title="View All"
+                                            class="slds-m-left_x-small" onclick={onFilesClick}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->
+                        
+
+                        
+                    
+         
+                       
+                    </div>
+                    <!--End Grid Container-->         
+                </template>
+                <!--End Default Grid Section-->
+
+
+                <template if:true={isDataTableInteractions}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <!--<div class="slds-p-vertical_small">-->
+                                <div>
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left  slds-m-top_xx-small"
+                                                        title="Interaction ">Interactions </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Header-->
+         
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <!--Start-->
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={data_Interactionsmain}
+                                            columns={column_interaction} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                        <!--End-->
+                        <!-- </div> -->
+                    </div>
+                </template>
+                <!--Grid-->
+
+                <!--Grid-->
+                <template if:true={isPrivateEquity}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                              
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Private Equity ">Private Equity </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={PrivateEquityDataMain}
+                                            columns={column_privateEquity} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                        
+                    </div>
+         
+                </template>
+                <!--Grid-->
+
+
+                <!--Grid-->
+                <template if:true={isHedgeFunds}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <!--<div class="slds-p-vertical_small">-->
+                                <div>
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                <!-- <li>
+                                                    <lightning-icon icon-name="action:add_contact" size="x-small"
+                                                        alternative-text="Contact" title="Contact"
+                                                        class="slds-text-align_left ">
+                                                    </lightning-icon>
+                                                </li> -->
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Hedge Funds">Hedge Funds </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Header-->
+                                </div>
+                            </div>
+                        </div>
+                        <!--Start-->
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={HedgeFundsMainData}
+                                            columns={column_HedgeFunds} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                        <!--End-->
+                        <!-- </div> -->
+                    </div>
+         
+                </template>
+                <!--Grid-->
+
+
+                <!--Grid-->
+                <template if:true={isCredits}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <!--<div class="slds-p-vertical_small">-->
+                                <div>
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                <!-- <li>
+                                                    <lightning-icon icon-name="action:add_contact" size="x-small"
+                                                        alternative-text="Contact" title="Contact"
+                                                        class="slds-text-align_left ">
+                                                    </lightning-icon>
+                                                </li> -->
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Credit">Credit</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Header-->
+                                </div>
+                            </div>
+                        </div>
+                        <!--Start-->
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={CreditData}
+                                            columns={columns_CreditInvestments} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                        <!--End-->
+                        <!-- </div> -->
+                    </div>
+         
+                </template>
+                <!--Grid-->
+
+
+                <!--Grid-->
+                <template if:true={isPrimeBrokers}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <div>
+                                    
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Prime Brokers">Prime Brokers</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                   
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={PrimeBrokersMainData}
+                                            columns={column_PrimeBrokers} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                    </div>
+         
+                </template>
+                <!--Grid-->
+
+                <!--Grid-->
+                <template if:true={isPlacementAgents}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <div>
+                                   
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="LPs">LPs </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={PlacementAgentsMainData}
+                                            columns={column_PlacementAgents} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                        
+                    </div>
+         
+                </template>
+                <!--Grid-->
+
+
+                <!--Grid-->
+                <template if:true={isDataTableContactClick}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <!--<div class="slds-p-vertical_small">-->
+                                <div>
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Contacts">Contacts</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Header-->
+                                </div>
+                            </div>
+                        </div>
+                        <!--Start-->
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={data_contactmain}
+                                            columns={columns_contact} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                        <!--End-->
+                        <!-- </div> -->
+                    </div>
+         
+                </template>
+                <!--Grid-->
+
+
+                <!--Grid-->
+                <template if:true={isFundInvestments}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <!--<div class="slds-p-vertical_small">-->
+                                <div>
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Deals">Deals </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Header-->
+                                </div>
+                            </div>
+                        </div>
+                        <!--Start-->
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={FundInvestmentsMainData}
+                                            columns={columns_FundInvestments} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                        <!--End-->
+                        <!-- </div> -->
+                    </div>
+         
+                </template>
+                <!--Grid-->
+
+                <!--Grid-->
+                <template if:true={isDirectInvestments}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Direct Investments">Direct Investments</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={DirectInvestmentsDataMain}
+                                            columns={columns_DirectInvestments} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                    </div>
+         
+                </template>
+                <!--Grid-->
+
+                <!--Grid-->
+                <template if:true={isRealEstateInvestments}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Real Estate Investments">Real Estate Investments</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={RealEstateInvestmentsDataMain}
+                                            columns={columns_RealEstateInvestments} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                    </div>
+         
+                </template>
+                <!--Grid-->
+
+                <!--Grid-->
+                <template if:true={isExternalFunds}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Funds">Funds </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={ExternalFundsDataMain}
+                                            columns={columns_ExternalFunds} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                        
+                    </div>
+         
+                </template>
+                <!--Grid-->
+
+
+                 <!--Grid-->
+                 <template if:true={isClips}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <!--<div class="slds-p-vertical_small">-->
+                                <div>
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Clips">Clips</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Header-->
+                                </div>
+                            </div>
+                        </div>
+                        <!--Start-->
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={data_clipsMain}
+                                            columns={column_clips} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                        <!--End-->
+                        <!-- </div> -->
+                    </div>
+         
+                </template>
+                <!--Grid-->
+
+
+                <!--Grid-->
+                <template if:true={isFiles}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <!--<div class="slds-p-vertical_small">-->
+                                <div>
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Clips">Files</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Header-->
+                                </div>
+                            </div>
+                        </div>
+                        <!--Start-->
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={data_filesMain}
+                                            columns={column_files} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                        <!--End-->
+                        <!-- </div> -->
+                    </div>
+         
+                </template>
+                <!--Grid-->
+
+                
+         
+         
+            <!--Left Side Section-->
+         
+            </div>
+        </template>
+        <!--End Default Page-->
+
+
+        <!--Start Default Page-->
+        <template if:true={isResearchResult}>
+            <div class="slds-grid slds-wrap main-Container slds-m-bottom_small">
+                <!--Left Side Section-->
+                <div class="slds-col slds-size_2-of-12">
+                    <div class="slds-theme_shade slds-p-bottom_xx-large clsFullHeight tabhead">
+                        <lightning-vertical-navigation selected-item="allgrids" class="removeHyperlink" shaded>
+                            <lightning-vertical-navigation-section label="Search Results">
+                                <lightning-vertical-navigation-item-badge data-id="all_id" label="All Categories"
+                                    name="allgrids" badge-count="6" onclick={onAllClick} title="All Categories">
+                                </lightning-vertical-navigation-item-badge>
+         
+                                <lightning-vertical-navigation-item-badge data-id="company_id" label="Private Equity" name="Private Equity"
+                                    badge-count="6" onclick={onCompanyClcik} title="Private Equity">
+                                </lightning-vertical-navigation-item-badge>
+         
+         
+                            </lightning-vertical-navigation-section>
+                        </lightning-vertical-navigation>
+                    </div>
+                </div>
+                <!--Left Side Section-->
+         
+                <!--Right Side Section-->
+                <!--Start Default Grid Section-->
+                <template if:true={isDeafultGrid}>
+                    <!--Start Grid Container-->
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small main-Container">
+                        
+                        <!--Start-->
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Private Equity">Private Equity </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                                    <!--End Header-->
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={companyDataResult}
+                                            columns={companyColumns} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onCompanyClcik}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->    
+                        
+                        
+                        
+         
+                                       
+                    </div>
+                    <!--End Grid Container-->
+         
+                </template>
+                <!--End Default Grid Section-->
+         
+                
+         
+                <template if:true={isPreviewIamge}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small clsFullHeight">
+                        <!-- <div style="max-height: 70vh;
+                       overflow-y: auto;">  -->
+                        <div class="slds-page-header slds-page-header_record-home slds-p-horizontal_none clsFullRightColumnHeight">
+                            <div class="noResults slds-p-vertical--xx-large slds-m-top--large slds-align--absolute-center slds-grid--vertical slds-text-align--center slds-text-color--weak"
+                                data-aura-rendered-by="465:8941;a">
+                                <figure class="slds-p-bottom--xx-large" data-aura-rendered-by="466:8941;a"><span
+                                        data-aura-rendered-by="469:8941;a" class="uiImage" data-aura-class="uiImage"><img
+                                            data-aura-rendered-by="467:8941;a" src="/img/search/no-results.png" class=""
+                                            alt=""></span></figure>
+                                <div class="slds-text-heading--large noResultsTitle slds-p-bottom--large"
+                                    data-aura-rendered-by="470:8941;a">No results for {resultText}</div>
+                                <div class="slds-text-heading--small noResultsMessage" data-aura-rendered-by="472:8941;a">
+                                    <div class="slds-hide" data-aura-rendered-by="473:8941;a">
+                                        <!--render facet: 474:8941;a-->
+                                    </div>
+                                    <div class="tips" data-aura-rendered-by="476:8941;a">
+                                        <!-- You may find what you're looking for under Search Results or Show More. -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- </div> -->
+                </template>
+         
+         
+                <!--Grid-->
+                <template if:true={isCompanyTable}>
+                    <div class="slds-col slds-size_10-of-12 slds-p-left_small">
+                        <div class="slds-grid slds-wrap slds-p-around_medium slds-theme_shade slds-box">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="sep_border"></div>
+                                <!--<div class="slds-p-vertical_small">-->
+                                <div>
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">
+                                                <!-- <li>
+                                                    <lightning-icon icon-name="action:add_contact" size="x-small"
+                                                        alternative-text="Contact" title="Contact"
+                                                        class="slds-text-align_left ">
+                                                    </lightning-icon>
+                                                </li> -->
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Private Equity ">Private Equity </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="slds-col slds-size_6-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space slds-float_right">
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Header-->
+                                </div>
+                            </div>
+                        </div>
+                        <!--Start-->
+                        <div class="slds-box slds-box_x-small slds-p-around_none">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={companyDataResultMain}
+                                            columns={companyColumns} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+         
+                            </div>
+                        </div>
+                        <!--End-->
+                        <!-- </div> -->
+                    </div>
+         
+                </template>
+                <!--Grid-->
+                 
+                <!--Left Side Section-->
+         
+            </div>
+        </template>
+        <!--End Default Page-->
+
+   
+   <!--End-->
+</div>
+   <c-all-Interaction-Pop></c-all-Interaction-Pop>
+   <c-clip-View-Pop></c-clip-View-Pop>
+</template>

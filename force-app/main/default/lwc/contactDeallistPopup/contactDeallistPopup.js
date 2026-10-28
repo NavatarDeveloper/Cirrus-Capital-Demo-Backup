@@ -1,5 +1,6 @@
 import { api, LightningElement, track } from 'lwc';
 import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
 export default class ContactDeallistPopup extends LightningElement {
 
     @api recordId;
@@ -7,6 +8,12 @@ export default class ContactDeallistPopup extends LightningElement {
     headerNameText = 'Deals With Danny Gross';
 
     connectedCallback(){
+        if (this.recordId == EXODUS.EXODUS_ID) {
+            // ExodusPoint (CD-230): no deals
+            this.headerNameText = 'Deals With ' + decodeURIComponent(this.timeRefname || 'Mark Ellison');
+            this.data = [];
+            return;
+        }
         if (this.recordId == CITADEL.CITADEL_ID && this.timeRefname && CITADEL.contactDealRows(decodeURIComponent(this.timeRefname))) {
             // JPMC v1q: Deals With <contact>; source firm/contact show names, links come from the url fields
             const name = decodeURIComponent(this.timeRefname);

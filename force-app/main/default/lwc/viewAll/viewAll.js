@@ -1,5 +1,6 @@
 import { api, LightningElement, track } from 'lwc';
 import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
 // const columns = [
 //     { label: 'Type', fieldName: '', initialWidth:30, hideDefaultActions: true, type: 'text', sortable: false, cellAttributes: { class: 'slds-text-link slds-text-body_regular', iconName: { fieldName: 'dynamicIcon' } } },
 //     {label: 'Date', fieldName: 'date', type: 'text',hideDefaultActions: true, initialWidth: 130,sortable: false,},
@@ -325,6 +326,11 @@ export default class ViewAll extends LightningElement {
             //     this.headerText='';
             //     this.data=[];
             // }
+        }
+        else if(this.recordId==EXODUS.EXODUS_ID){
+            // ExodusPoint (CD-230): no emails
+            this.headerText='Emails With '+this.timeRefname;
+            this.data=[];
         }
         else if(this.recordId==CITADEL.CITADEL_ID && CITADEL.contactEmailRows(this.timeRefname)){
             // JPMC v1q: Emails With <contact>; saved emails open the Navatar interaction from the subject

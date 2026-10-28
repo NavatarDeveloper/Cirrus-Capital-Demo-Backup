@@ -1,5 +1,6 @@
 import { api, LightningElement, track } from 'lwc';
 import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
 import ESGAllInteraction from '@salesforce/resourceUrl/ESGAllInteraction';
 import ESGSentureEarlyLookIntractionViewAll from '@salesforce/resourceUrl/ESGSentureEarlyLookIntractionViewAll';
 import PayrollBenefitAllInteraction from '@salesforce/resourceUrl/PayrollBenefitAllInteraction';
@@ -96,6 +97,10 @@ export default class ViewAllPopupScreenCLP extends LightningElement {
         //alert(JSON.stringify(event.detail.action ) +  event.detail.action.name);
         if (event.detail.action.name === 'callname') {
             const objChild = this.template.querySelector('c-all-Interaction-View-Pop-C-L-P');
+            if (this.recordId == EXODUS.EXODUS_ID) {
+                objChild.openModal(this.recordId, {subject: event.detail.row.nameName, subjects: this.data.map(r => r.nameName)});
+                return;
+            }
             if (this.recordId == CITADEL.CITADEL_ID) {
                 // JPMC v1q: open the viewer on the clicked row, arrows walk the rows currently listed
                 objChild.openModal(this.recordId, {subject: event.detail.row.nameName, subjects: this.data.map(r => r.nameName)});
@@ -348,6 +353,13 @@ export default class ViewAllPopupScreenCLP extends LightningElement {
                             "Tags": "CalPERS, Citadel Performance, Emerging Markets"
                            }
                     ]
+                }
+
+                else if(this.recordId==EXODUS.EXODUS_ID){
+                    // ExodusPoint (CD-230): all interactions
+                    this.headerText = 'All Interactions With ExodusPoint Capital Management';
+                    this.data = EXODUS.viewAllRows();
+                    this.columns = this.columns.map(c => c.fieldName === 'Details' ? Object.assign({}, c, {wrapText: false}) : c);
                 }
 
                 else if(this.recordId=='0018c00002rOVLBAA4'){
@@ -936,6 +948,14 @@ export default class ViewAllPopupScreenCLP extends LightningElement {
                     
                     
                 }
+
+                else if(this.recordId==EXODUS.EXODUS_ID){
+                    // ExodusPoint (CD-230): Tagged count clicked -> interactions tagged with / involving that name
+                    const exodusTag = decodeURIComponent(this.timeRefname || '');
+                    this.headerText = 'Interactions With ExodusPoint Capital Management – ' + exodusTag;
+                    this.data = EXODUS.viewAllRows(exodusTag);
+                    this.columns = this.columns.map(c => c.fieldName === 'Details' ? Object.assign({}, c, {wrapText: false}) : c);
+                    }
 
                 else if(this.recordId=='0018c00002rOVLBAA4'){
                     // JPMC v1q: Tagged count clicked on the Citadel page -> interactions tagged with / involving that name

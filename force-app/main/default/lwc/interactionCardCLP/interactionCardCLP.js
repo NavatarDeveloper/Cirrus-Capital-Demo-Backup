@@ -1,5 +1,6 @@
 import { LightningElement, api } from 'lwc';
 import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
 import { NavigationMixin } from 'lightning/navigation';
 
 export default class InteractionCardCLP extends NavigationMixin(LightningElement) {
@@ -1130,6 +1131,11 @@ export default class InteractionCardCLP extends NavigationMixin(LightningElement
             ]
         }
 
+        else if(this.recordId==EXODUS.EXODUS_ID) {
+            // ExodusPoint (CD-230): latest 4 interactions
+            this.interactions = EXODUS.cardInteractions();
+        }
+
         else if(this.recordId=='0018c00002rOVLBAA4') {
             // JPMC v1q: latest 4 interactions (jpmcCitadelData)
             this.interactions = CITADEL.cardInteractions();
@@ -1277,6 +1283,10 @@ export default class InteractionCardCLP extends NavigationMixin(LightningElement
 
     meetingCallEmailViewpopupCarousal(event){
         const objChild = this.template.querySelector('c-view-Meeting-Call-Email-Pop-Carousal-C-L-P');
+        if (this.recordId == EXODUS.EXODUS_ID) {
+            objChild.openModal(this.recordId, Number(String(event.currentTarget.dataset.id).replace('exodus-card-', '')) || 0);
+            return;
+        }
         if (this.recordId == CITADEL.CITADEL_ID) {
             // JPMC v1q: open the viewer on the clicked card
             objChild.openModal(this.recordId, Number(String(event.currentTarget.dataset.id).replace('citadel-card-', '')) || 0);

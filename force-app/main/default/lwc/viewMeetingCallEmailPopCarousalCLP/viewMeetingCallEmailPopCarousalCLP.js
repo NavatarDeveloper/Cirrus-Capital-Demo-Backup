@@ -1,5 +1,7 @@
 import { LightningElement, track, api } from 'lwc';
 import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import standardClpDoc from '@salesforce/resourceUrl/standardClpDoc';
 
 export default class ViewMeetingCallEmailPopCarousalCLP extends LightningElement {
@@ -2540,6 +2542,13 @@ export default class ViewMeetingCallEmailPopCarousalCLP extends LightningElement
             this.iconNameSlide4='Meeting';          
         }
 
+        else if(this.recordId==EXODUS.EXODUS_ID) {
+            // ExodusPoint (CD-230): the 4 card interactions; clicked card in the active slide
+            this.citadelSlides = EXODUS.carouselSlides();
+            this.citadelIndex = Math.min(Math.max(Number(arguments[1]) || 0, 0), this.citadelSlides.length - 1);
+            this.showCitadelSlide();
+        }
+
         else if(this.recordId=='0018c00002rOVLBAA4') {
             // JPMC v1q: same 4 interactions as the cards; the clicked card shows in the active slide (2), arrows walk the 4
             this.citadelSlides = CITADEL.carouselSlides();
@@ -2762,6 +2771,16 @@ export default class ViewMeetingCallEmailPopCarousalCLP extends LightningElement
      @track typeIconSlide2 = 'standard:call';
      citadelSlides = null;
      citadelIndex = 0;
+
+     // Delete Notification (Citadel only, demo): per interaction, kept while the page is open
+     deletedNoti = [];
+     get showDelNoti(){ return !!this.citadelSlides; }
+     get delNotiDone(){ return this.deletedNoti.includes(this.headingTextSlide2); }
+     get delNotiLabel(){ return this.delNotiDone ? 'Notification Deleted' : 'Delete Notification'; }
+     handleDelNoti(){
+         this.deletedNoti = [...this.deletedNoti, this.headingTextSlide2];
+         this.dispatchEvent(new ShowToastEvent({title: 'Notification was deleted.', variant: 'success'}));
+     }
 
      showCitadelSlide(){
          const s = this.citadelSlides[this.citadelIndex];

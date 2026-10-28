@@ -1,5 +1,6 @@
 import { LightningElement,track,api,wire } from 'lwc';
 import { NavigationMixin } from "lightning/navigation";
+import * as EXODUS from 'c/cirrusExodusPointData';
 import { publish, MessageContext } from 'lightning/messageService'; //Added by Anshika Ahuja
 import messagingChannel from "@salesforce/messageChannel/EditUtilityBarChannel__c"; //Added by Anshika Ahuja
 
@@ -56,6 +57,49 @@ export default class ClipViewPopCLP extends NavigationMixin(LightningElement) {
          this.isPills3 = false;
          this.isPills4 = false;
          this.isPills5 = true;
+      }
+
+      else if(this.recordId==EXODUS.EXODUS_ID){
+         // ExodusPoint (CD-230): clip picked by name (2nd argument)
+         const c = EXODUS.clipViewer(arguments[1]);
+         const t = c.tags;
+         this.headingTextnew = c.heading;
+         this.summaryText = c.summary;
+         this.notes = c.notes;
+         this.date = c.date;
+         this.tag1 = t[0] ? t[0].label : '';
+         this.iconTag = t[0] ? t[0].icon : '';
+         this.isPills = !!t[0];
+         this.tag2 = t[1] ? t[1].label : '';
+         this.iconTag2 = t[1] ? t[1].icon : '';
+         this.isPills2 = !!t[1];
+         this.tag3 = t[2] ? t[2].label : '';
+         this.iconTag3 = t[2] ? t[2].icon : '';
+         this.isPills3 = !!t[2];
+         this.tag4 = t[3] ? t[3].label : '';
+         this.iconTag4 = t[3] ? t[3].icon : '';
+         this.isPills4 = !!t[3];
+         this.tag5 = t[4] ? t[4].label : '';
+         this.iconTag5 = t[4] ? t[4].icon : '';
+         this.isPills5 = !!t[4];
+         this.tag6 = t[5] ? t[5].label : '';
+         this.iconTag6 = t[5] ? t[5].icon : '';
+         this.isPills6 = !!t[5];
+         this.tag7 = t[6] ? t[6].label : '';
+         this.iconTag7 = t[6] ? t[6].icon : '';
+         this.isPills7 = !!t[6];
+         this.tag8 = t[7] ? t[7].label : '';
+         this.iconTag8 = t[7] ? t[7].icon : '';
+         this.isPills8 = !!t[7];
+         this.tag9 = t[8] ? t[8].label : '';
+         this.iconTag9 = t[8] ? t[8].icon : '';
+         this.isPills9 = !!t[8];
+         this.tag10 = t[9] ? t[9].label : '';
+         this.iconTag10 = t[9] ? t[9].icon : '';
+         this.isPills10 = !!t[9];
+         this.tag11 = t[10] ? t[10].label : '';
+         this.iconTag11 = t[10] ? t[10].icon : '';
+         this.isPills11 = !!t[10];
       }
 
       else if(this.recordId=='0018c00002rOVLBAA4'){

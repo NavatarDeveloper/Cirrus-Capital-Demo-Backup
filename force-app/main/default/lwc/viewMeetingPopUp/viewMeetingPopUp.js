@@ -1,5 +1,6 @@
 import { api, LightningElement, track } from 'lwc';
 import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
 
 export default class ViewMeetingPopUp extends LightningElement {
 
@@ -82,7 +83,10 @@ export default class ViewMeetingPopUp extends LightningElement {
 
     handleRowActions(event) {
         //alert(JSON.stringify(event.detail.action ) +  event.detail.action.name);
-        if (event.detail.action.name === 'callname' && this.recordId == CITADEL.CITADEL_ID) {
+        if (event.detail.action.name === 'callname' && this.recordId == EXODUS.EXODUS_ID) {
+            this.template.querySelector('c-all-Interaction-View-Pop-C-L-P').openModal(this.recordId, {subject: event.detail.row.nameName, subjects: this.data.map(r => r.nameName)});
+        }
+        else         if (event.detail.action.name === 'callname' && this.recordId == CITADEL.CITADEL_ID) {
             // JPMC v1q: open the viewer on the clicked row, arrows walk the rows listed
             this.template.querySelector('c-all-Interaction-View-Pop-C-L-P').openModal(this.recordId, {subject: event.detail.row.nameName, subjects: this.data.map(r => r.nameName)});
         }
@@ -194,6 +198,13 @@ export default class ViewMeetingPopUp extends LightningElement {
                     else{
                         this.data = [];
                     }
+            }
+            else if(this.recordId==EXODUS.EXODUS_ID && this.timeRefname) {
+                // ExodusPoint (CD-230): Meetings with <contact>
+                const name = decodeURIComponent(this.timeRefname);
+                this.headerText='Meetings with '+name;
+                this.data = EXODUS.contactMeetingRows(name);
+                this.columns = this.columns.map(c => c.fieldName === 'Details' ? Object.assign({}, c, {wrapText: false}) : c);
             }
             else if(this.recordId==CITADEL.CITADEL_ID && this.timeRefname) {
                 // JPMC v1q: Meetings with <contact> (meetings and calls only)

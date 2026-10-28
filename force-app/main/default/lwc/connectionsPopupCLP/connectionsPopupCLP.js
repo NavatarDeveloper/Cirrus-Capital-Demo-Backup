@@ -1,5 +1,6 @@
 import { api, LightningElement, track } from 'lwc';
 import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
 import { NavigationMixin } from 'lightning/navigation';
 
 export default class ConnectionsPopupCLP extends NavigationMixin(LightningElement) {
@@ -62,6 +63,13 @@ export default class ConnectionsPopupCLP extends NavigationMixin(LightningElemen
             ];
         }
        
+        else if(this.recordId==EXODUS.EXODUS_ID){
+            // ExodusPoint (CD-230)
+            this.headerText = 'Connections of ' + (this.timeRefname || 'Mark Ellison');
+            this.dataInternal = EXODUS.CONNECTIONS_INTERNAL;
+            this.dataExternal = EXODUS.CONNECTIONS_EXTERNAL;
+        }
+
         else if(this.recordId=='0018c00002rOVLBAA4'){
             // JPMC v1q connections (jpmcCitadelData)
             this.headerText = 'Connections of Citadel';
