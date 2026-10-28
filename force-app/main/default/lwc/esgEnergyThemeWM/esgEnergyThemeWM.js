@@ -1,11 +1,11 @@
 import { LightningElement, api, track } from 'lwc';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
-import * as D from 'c/esgEnergyThemeWMData';
+import { dataFor, PILL_ICON } from 'c/esgEnergyThemeWMData';
 
-// Acuity tab of Theme "ESG – Energy" (a0p8c000007se6OAAQ) for dmatthews in Cirrus WM, per Theme_ESG_Energy_v1a.html.
-// Theme_Landing_Page_WM shows it instead of landingPageThemeWM only for that user and record; it also renders
-// nothing on any other record. All content is static demo data and nothing is written to the org.
-const pillOf = (name, type, key) => ({ key: key || name + type, name, icon: D.PILL_ICON[type] || D.PILL_ICON.account });
+// Acuity tab of the Cirrus WM theme pages for dmatthews: "ESG – Energy" (Theme_ESG_Energy_v1a.html), "Healthcare
+// Technology", "Global Macro" and "Emerging Markets – Asia" (Theme_*_v1.html). Theme_Landing_Page_WM shows it instead
+// of landingPageThemeWM only for that user and those records; it also renders nothing on any other record. All content is static demo data and nothing is written to the org.
+const pillOf = (name, type, key) => ({ key: key || name + type, name, icon: PILL_ICON[type] || PILL_ICON.account });
 const VA_FILTERS = ['All Type', 'Emails', 'Meetings', 'Calls', 'Tasks', 'Events'];
 const AR_OBJECTS = ['Firm', 'Contact', 'Deal', 'Fundraising', 'Fund', 'Theme', 'Clip'];
 
@@ -38,14 +38,16 @@ export default class EsgEnergyThemeWM extends LightningElement {
     @track arListOpen = false;
     @track arPicks = [];
 
-    rec = D.REC;
     arObjects = AR_OBJECTS;
-    viewAllTitle = `All Interactions With ${D.REC.name}.`;
-    cards = D.CARDS.map((c, i) => ({ ...c, key: 'card' + i }));
-    interactions = D.INTERACTIONS.map((r, i) => ({ ...r, key: 'int' + i }));
-    tagged = D.TAGGED.map(([n, t], i) => pillOf(n, t, 'tg' + i));
 
-    get show() { return D.isThemeRecord(this.recordId); }
+    // record data set (ESG – Energy, Healthcare Technology, Global Macro or Emerging Markets – Asia)
+    get D() { return dataFor(this.recordId); }
+    get show() { return !!this.D; }
+    get rec() { return this.D.REC; }
+    get viewAllTitle() { return `All Interactions With ${this.D.REC.name}.`; }
+    get cards() { return this.D.CARDS.map((c, i) => ({ ...c, key: 'card' + i })); }
+    get interactions() { return this.D.INTERACTIONS.map((r, i) => ({ ...r, key: 'int' + i })); }
+    get tagged() { return this.D.TAGGED.map(([n, t], i) => pillOf(n, t, 'tg' + i)); }
 
     /* ---------- notification ---------- */
     toggleNotif(e) { e.stopPropagation(); this.notifOpen = !this.notifOpen; }
@@ -55,21 +57,21 @@ export default class EsgEnergyThemeWM extends LightningElement {
 
     /* ---------- categories ---------- */
     get navItems() {
-        return [{ key: 'all', label: 'All', count: D.REC.allCount }]
-            .concat(D.CATS.map((c) => ({ key: c.key, label: c.label, count: D.DS[c.key].length })))
+        return [{ key: 'all', label: 'All', count: this.D.REC.allCount }]
+            .concat(this.D.CATS.map((c) => ({ key: c.key, label: c.label, count: this.D.DS[c.key].length })))
             .map((i) => ({ ...i, cls: i.key === this.curCat ? 'on' : '' }));
     }
     get isGrid() { return this.curCat === 'all'; }
-    get sections() { return D.CATS.map((c) => this.buildSection(c, D.DS[c.key].slice(0, 5), false)); }
-    get viewSection() { return this.buildSection(D.CATS.find((c) => c.key === this.curCat), D.DS[this.curCat], true); }
+    get sections() { return this.D.CATS.map((c) => this.buildSection(c, this.D.DS[c.key].slice(0, 5), false)); }
+    get viewSection() { return this.buildSection(this.D.CATS.find((c) => c.key === this.curCat), this.D.DS[this.curCat], true); }
 
     buildSection(c, rows, inView) {
-        const opts = inView ? D.SORT_VIEW : D.SORT_GRID;
+        const opts = inView ? this.D.SORT_VIEW : this.D.SORT_GRID;
         const sel = this.sortSel[c.key] || opts[0];
         const open = this.sortOpenKey === c.key;
         return {
             key: c.key,
-            title: `${c.label} (${D.DS[c.key].length})`,
+            title: `${c.label} (${this.D.DS[c.key].length})`,
             sortLabel: sel,
             sortDdClass: open ? 'sort-dd open' : 'sort-dd',
             sortOpts: opts.map((o) => ({ key: o, label: o, cls: o === sel ? 'sel' : '' })),
@@ -87,7 +89,7 @@ export default class EsgEnergyThemeWM extends LightningElement {
         };
     }
     get allChecked() {
-        const n = D.DS[this.curCat] ? D.DS[this.curCat].length : 0;
+        const n = this.D.DS[this.curCat] ? this.D.DS[this.curCat].length : 0;
         return n > 0 && Object.values(this.checked).filter(Boolean).length === n;
     }
 
@@ -125,7 +127,7 @@ export default class EsgEnergyThemeWM extends LightningElement {
     chkAll(e) {
         const v = e.target.checked;
         const m = {};
-        D.DS[this.curCat].forEach((r, i) => { m[i] = v; });
+        this.D.DS[this.curCat].forEach((r, i) => { m[i] = v; });
         this.checked = m;
     }
     chkRow(e) { this.checked = { ...this.checked, [e.target.dataset.idx]: e.target.checked }; }
@@ -143,7 +145,7 @@ export default class EsgEnergyThemeWM extends LightningElement {
     closeNotify() { this.notifyOpen = false; }
     cardSubject() { this.openViewer('card'); }
 
-    get vList() { return this.vMode === 'va' ? D.VA_SLIDES : D.CARD_SLIDES; }
+    get vList() { return this.vMode === 'va' ? this.D.VA_SLIDES : this.D.CARD_SLIDES; }
     get vSlide() {
         const s = this.vList[this.vIdx];
         return { ...s, tags: s.tags.map(([n, t]) => pillOf(n, t)) };
@@ -190,25 +192,25 @@ export default class EsgEnergyThemeWM extends LightningElement {
     closeTagged() { this.taggedOpen = false; }
 
     /* ---------- Clip carousel ---------- */
-    get clip() { return D.DS.clips[this.cIdx]; }
+    get clip() { return this.D.DS.clips[this.cIdx]; }
     get cPrevDisabled() { return this.cIdx === 0; }
-    get cNextDisabled() { return this.cIdx === D.DS.clips.length - 1; }
+    get cNextDisabled() { return this.cIdx === this.D.DS.clips.length - 1; }
     openClip(i) { this.cIdx = i; this.cFilesOpen = false; this.clipOpen = true; }
     closeClip() { this.clipOpen = false; }
     cPrev() { if (this.cIdx > 0) this.cIdx--; }
-    cNext() { if (this.cIdx < D.DS.clips.length - 1) this.cIdx++; }
+    cNext() { if (this.cIdx < this.D.DS.clips.length - 1) this.cIdx++; }
     cToggleFiles() { this.cFilesOpen = !this.cFilesOpen; }
 
     /* ---------- Add To Theme ---------- */
     get arSource() {
         return {
-            Firm: D.SDG.firms.rows.map((r) => [r[0], 'account']),
-            Contact: D.EMAIL_CONTACT_NAMES.map((n) => [n, 'contact']),
-            Deal: D.DS.deals.map((r) => [r.entityType, 'c47']),
+            Firm: this.D.SDG.firms.rows.map((r) => [r[0], 'account']),
+            Contact: this.D.EMAIL_CONTACT_NAMES.map((n) => [n, 'contact']),
+            Deal: this.D.DS.deals.map((r) => [r.entityType, 'c47']),
             Fundraising: [],
-            Fund: D.DS.fund.map((r) => [r.DealName, 'c47']),
-            Theme: D.THEMES.map((t) => [t, 'c20']),
-            Clip: D.DS.clips.map((r) => [r.entityType, 'c34'])
+            Fund: this.D.DS.fund.map((r) => [r.DealName, 'c47']),
+            Theme: this.D.THEMES.map((t) => [t, 'c20']),
+            Clip: this.D.DS.clips.map((r) => [r.entityType, 'c34'])
         }[this.arObj];
     }
     get arOptions() {

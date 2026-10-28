@@ -1,15 +1,15 @@
 import { LightningElement, api, track, wire } from 'lwc';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
-import { getRecord, getFieldValue } from 'lightning/uiRecordApi';
-import * as D from 'c/esgEnergyThemeWMData';
+import { getRecords } from 'lightning/uiRecordApi';
+import { dataFor } from 'c/esgEnergyThemeWMData';
 
-// Details / Theme Team / All Firms / All Contacts / My Lists tabs of Theme "ESG – Energy" for dmatthews in Cirrus WM,
-// per Theme_ESG_Energy_v1a.html. Stands in for force:detailPanel, themeTeamTable and the navpeII:sdg grids on
-// Theme_Landing_Page_WM for that user and record only. Static demo data; edits stay in the page and are never saved.
+// Details / Theme Team / All Firms / All Contacts / My Lists tabs of the Cirrus WM theme pages for dmatthews
+// ("ESG – Energy", "Healthcare Technology", "Global Macro", "Emerging Markets – Asia"), per the Theme_*.html files.
+// Stands in for force:detailPanel, themeTeamTable and the navpeII:sdg grids on Theme_Landing_Page_WM for that user
+// and those records only. Static demo data; edits stay in the page and are never saved.
 const OPS = ['Equals', 'Not Equals', 'Starts with', 'Ends with', 'Contains', 'Does not contain'];
 const titleCase = (s) => s[0] + s.slice(1).toLowerCase();
-// Robert Lozano: owner, creator and last modifier in the Details tab; his profile photo goes next to each name
-const DETAILS_USER_ID = '0058c00000AG23yAAD';
+// profile photo next to each name in the Details tab (owner, creator, last modifier)
 const PHOTO_FIELD = 'User.SmallPhotoUrl';
 const match = (s, op, v) => {
     switch (op) {
@@ -27,42 +27,58 @@ export default class EsgEnergyThemeWMTab extends LightningElement {
     @api view = 'details';      // details | team | firms | contacts | lists
 
     @track modal = '';          // edit | owner | team | snote | stask | fields
-    rec = D.REC;
-
-    get show() { return D.isThemeRecord(this.recordId); }
+    // record data set (ESG – Energy, Healthcare Technology, Global Macro or Emerging Markets – Asia)
+    get D() { return dataFor(this.recordId); }
+    get show() { return !!this.D; }
+    get rec() { return this.D.REC; }
     get isDetails() { return this.view === 'details'; }
     get isTeam() { return this.view === 'team'; }
-    get isGrid() { return !!D.SDG[this.view]; }
+    get isGrid() { return this.show && !!this.D.SDG[this.view]; }
 
     connectedCallback() {
+        if (!this.show) return;
+        this.members = this.D.THEME_TEAM.map((m, i) => ({ key: 'm' + i, name: m[0], title: m[1], role: m[2] }));
         if (this.isGrid) this.initGrid();
     }
     closeModal() { this.modal = ''; }
     toast(title, variant) { this.dispatchEvent(new ShowToastEvent({ title, variant: variant || 'success' })); }
 
     /* ================= Details ================= */
-    get photoUserId() { return this.show && this.isDetails ? DETAILS_USER_ID : undefined; }
-    @wire(getRecord, { recordId: '$photoUserId', fields: [PHOTO_FIELD] }) photoUser;
-    get userPhoto() { return this.photoUser && this.photoUser.data ? getFieldValue(this.photoUser.data, PHOTO_FIELD) : undefined; }
+    get photoRequest() {
+        if (!this.show || !this.isDetails) return undefined;
+        const d = this.D.REC.details;
+        const ids = [...new Set([d.lastMod[0], d.owner, d.created[0]].map((n) => this.D.USER_IDS[n]).filter(Boolean))];
+        return ids.length ? [{ recordIds: ids, fields: [PHOTO_FIELD] }] : undefined;
+    }
+    @wire(getRecords, { records: '$photoRequest' }) photoUsers;
+    photoOf(name) {
+        const id = this.D.USER_IDS[name];
+        const res = this.photoUsers && this.photoUsers.data ? this.photoUsers.data.results : [];
+        const hit = id && res.find((r) => r.result && r.result.id && r.result.id.substring(0, 15) === id.substring(0, 15));
+        return hit ? hit.result.fields.SmallPhotoUrl.value : undefined;
+    }
+    get lastModPhoto() { return this.photoOf(this.D.REC.details.lastMod[0]); }
+    get ownerPhoto() { return this.photoOf(this.D.REC.details.owner); }
+    get createdPhoto() { return this.photoOf(this.D.REC.details.created[0]); }
     renderedCallback() {
         // native textarea (sized like the HTML): fill the Description when the Edit pop-up opens
         const ta = this.template.querySelector('.edit-desc');
-        if (ta && !ta.dataset.filled) { ta.value = D.REC.description; ta.dataset.filled = '1'; }
+        if (ta && !ta.dataset.filled) { ta.value = this.D.REC.description; ta.dataset.filled = '1'; }
     }
     get isEdit() { return this.modal === 'edit'; }
     get isOwner() { return this.modal === 'owner'; }
-    get editTitle() { return 'Edit ' + D.REC.name; }
-    get lastModBy() { return D.REC.details.lastMod[0]; }
-    get createdBy() { return D.REC.details.created[0]; }
-    get lastModText() { return ', ' + D.REC.details.lastMod[1]; }
-    get createdText() { return ', ' + D.REC.details.created[1]; }
+    get editTitle() { return 'Edit ' + this.D.REC.name; }
+    get lastModBy() { return this.D.REC.details.lastMod[0]; }
+    get createdBy() { return this.D.REC.details.created[0]; }
+    get lastModText() { return ', ' + this.D.REC.details.lastMod[1]; }
+    get createdText() { return ', ' + this.D.REC.details.created[1]; }
     openEdit() { this.modal = 'edit'; }
     openOwner() { this.modal = 'owner'; }
-    saveEdit() { this.modal = ''; this.toast(`Recent "${D.REC.name}" was saved.`); }
+    saveEdit() { this.modal = ''; this.toast(`Recent "${this.D.REC.name}" was saved.`); }
     saveOwner() { this.modal = ''; this.toast('Owner was changed.'); }
 
     /* ================= Theme Team ================= */
-    @track members = D.THEME_TEAM.map((m, i) => ({ key: 'm' + i, name: m[0], title: m[1], role: m[2] }));
+    @track members = [];
     @track teamRemove = false;
     @track teamChecked = {};
     @track editRoleKey = '';
@@ -79,7 +95,7 @@ export default class EsgEnergyThemeWMTab extends LightningElement {
     get isTeamModal() { return this.modal === 'team'; }
     get tmOptions() {
         const q = this.tmQuery.toLowerCase();
-        const l = D.PEOPLE.filter((p) => p.toLowerCase().includes(q)).map((p) => ({ key: p, name: p }));
+        const l = this.D.PEOPLE.filter((p) => p.toLowerCase().includes(q)).map((p) => ({ key: p, name: p }));
         return l.length ? l : [{ key: 'none', name: 'No results', none: true }];
     }
     get tmShowSearch() { return !this.tmPick; }
@@ -150,7 +166,7 @@ export default class EsgEnergyThemeWMTab extends LightningElement {
     fPick = {};
 
     initGrid() {
-        const src = D.SDG[this.view];
+        const src = this.D.SDG[this.view];
         this.g = { ...src, sort: src.sortCol, dir: 1, page: 1, size: 10, vis: src.cols.map((c) => c[0]) };
         this.gView = src.rows.slice();
     }

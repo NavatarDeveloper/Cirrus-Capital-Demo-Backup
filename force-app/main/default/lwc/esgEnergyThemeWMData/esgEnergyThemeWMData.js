@@ -1,9 +1,9 @@
-// Demo content for Theme "ESG – Energy" (Theme__c a0p8c000007se6OAAQ), per Theme_ESG_Energy_v1a.html.
-// Data only. Used by esgEnergyThemeWM / esgEnergyThemeWMTab, which Theme_Landing_Page_WM (Cirrus WM)
-// shows to dmatthews on this record only. Nothing here is written to the org.
+// Demo content for the Cirrus WM theme pages shown to dmatthews: Theme "ESG – Energy" (Theme__c a0p8c000007se6OAAQ),
+// per Theme_ESG_Energy_v1a.html, plus the record sets in hfThemesWMData (Healthcare Technology, Global Macro,
+// Emerging Markets – Asia). Data only. esgEnergyThemeWM / esgEnergyThemeWMTab call dataFor(recordId) and render
+// nothing on any other record. Nothing here is written to the org.
+import { HEALTHCARE, GLOBAL_MACRO, EM_ASIA } from 'c/hfThemesWMData';
 
-export const THEME_ID = 'a0p8c000007se6OAAQ';
-export const isThemeRecord = (id) => !!id && id.substring(0, 15) === THEME_ID.substring(0, 15);
 
 // Pill / tag types -> SLDS icon names
 export const PILL_ICON = {
@@ -18,7 +18,7 @@ const T_DATE = 'standard:date_input';
 const T_CALL = 'standard:call';
 const T_EMAIL = 'standard:email';
 
-export const REC = {
+const REC = {
     name: 'ESG – Energy',
     description: "Cirrus's energy transition hedge fund programme. Tracks research, due diligence and monitoring of managers in renewables, power, carbon and transition credit, plus the LPs we share ideas with.",
     team: 'Robert Lozano, Lauren Murphy, Robert Jones, Christine Wilkinson',
@@ -26,7 +26,7 @@ export const REC = {
     allCount: 52
 };
 
-export const THEME_TEAM = [
+const THEME_TEAM = [
     ['Robert Lozano', 'Director', 'Lead'],
     ['Christine Wilkinson', 'Senior Partner', 'Team Member'],
     ['Lauren Murphy', 'Analyst', 'Team Member'],
@@ -35,27 +35,27 @@ export const THEME_TEAM = [
 export const PEOPLE = ['Alice Jonas', 'Robert Lozano', 'Christine Wilkinson', 'Mark Stanley', 'Michele Chandler', 'Laruen Murphy', 'Jonathan Carter', 'Sophia Bennett'];
 
 /* interactionCard — 4 cards */
-export const CARDS = [
+const CARDS = [
     { date: '10/22/2026', subject: 'Call: GreenBridge – side letter terms', notes: 'MFN on fees agreed; USD 100m capacity held. Legal review before IC on 11/12.' },
     { date: '10/19/2026', subject: 'Meeting: Equinox – Carbon & Climate Fund intro', notes: 'First meeting. EU, UK and California carbon; follow-ups on liquidity and roll methodology.' },
     { date: '10/14/2026', subject: 'Email: RE: Borealis Q3 letter and capacity', notes: 'Q3 +4.2%, YTD +9.8%. USD 50m held for Cirrus until 12/15.' },
     { date: '10/06/2026', subject: 'Meeting: GreenBridge ODD site visit', notes: 'Controls satisfactory. One finding: no named CFO backup.' }
 ];
 /* card viewer — 4 slides, opens on slide 2 */
-export const CARD_SLIDES = [
+const CARD_SLIDES = [
     { icon: T_CALL, type: 'Call', subject: CARDS[0].subject, notes: CARDS[0].notes, user: 'Robert Lozano', date: '10/22/2026', tags: [['Marcus Hale', 'contact'], ['GreenBridge Capital', 'account']] },
     { icon: T_DATE, type: 'Meeting', subject: CARDS[1].subject, notes: CARDS[1].notes, user: 'Robert Lozano', date: '10/19/2026', tags: [['Hannah Lindqvist', 'contact'], ['Equinox Alpha Group', 'account']] },
     { icon: T_EMAIL, type: 'Email', subject: CARDS[2].subject, notes: CARDS[2].notes, user: 'Lauren Murphy', date: '10/14/2026', tags: [['Thomas Becker', 'contact'], ['Borealis Capital', 'account']] },
     { icon: T_DATE, type: 'Meeting', subject: CARDS[3].subject, notes: CARDS[3].notes, user: 'Robert Jones', date: '10/06/2026', tags: [['Elena Vasquez', 'contact'], ['GreenBridge Capital', 'account']] }
 ];
 /* View All viewer — 3 slides, opens on slide 2, "Assigned To" */
-export const VA_SLIDES = [
+const VA_SLIDES = [
     { icon: T_DATE, type: 'Call', subject: CARDS[0].subject, notes: CARDS[0].notes, user: 'Robert Lozano', date: '10/22/2026', tags: [['Marcus Hale', 'contact'], ['GreenBridge Capital', 'account']] },
     { icon: T_DATE, type: 'Meeting', subject: CARDS[1].subject, notes: CARDS[1].notes, user: 'Robert Lozano', date: '10/19/2026', tags: [['Hannah Lindqvist', 'contact'], ['Equinox Alpha Group', 'account']] },
     { icon: T_DATE, type: 'Email', subject: CARDS[2].subject, notes: CARDS[2].notes, user: 'Lauren Murphy', date: '10/14/2026', tags: [['Thomas Becker', 'contact'], ['Borealis Capital', 'account']] }
 ];
 /* View All table — "All Interactions With ESG – Energy." */
-export const INTERACTIONS = [
+const INTERACTIONS = [
     ['10/22/2026', 'Call: GreenBridge – side letter terms', 'MFN on fees agreed; USD 100m capacity held. Legal review before IC on 11/12.', 'Marcus Hale', 'GreenBridge Capital'],
     ['10/19/2026', 'Meeting: Equinox – Carbon & Climate Fund intro', 'First meeting. EU, UK and California carbon; follow-ups on liquidity and roll methodology.', 'Hannah Lindqvist', 'Equinox Alpha Group'],
     ['10/14/2026', 'Email: RE: Borealis Q3 letter and capacity', 'Q3 +4.2%, YTD +9.8%. USD 50m held for Cirrus until 12/15.', 'Thomas Becker', 'Borealis Capital'],
@@ -74,7 +74,7 @@ const CLIPS = [
     { entityType: 'GreenBridge ODD – site visit takeaways', summary: '', notes: 'No material issues. Recommend a named CFO backup as a condition before IC.', interactionNotesType: "From Robert Jones's 10/06 site visit at GreenBridge.", date: '10/07/2026' },
     { entityType: 'Ardent decline – lessons learned', summary: '', notes: 'Style drift went unnoticed for a year. Drift check added to Initial DD.', interactionNotesType: 'From the 06/30 Pre-IC meeting where Project Ember was declined.', date: '07/02/2026' }
 ];
-export const DS = {
+const DS = {
     clips: CLIPS,
     hf: [
         { entityType: 'GreenBridge Capital', relationshipOwnerType: 'Robert Lozano', addTierType: '1', interactionNotesType: 'Side letter agreed in principle on 10/22; USD 100m capacity held. Full DD, IC on 11/12.' },
@@ -178,7 +178,7 @@ export const THEMES = ['ESG - Energy', 'Technology and Healthcare', 'AI-driven I
 export const EMAIL_CONTACT_NAMES = ['Jonathan Stott', 'John LaRocca', 'Bradley Reed', 'Constantine Skarvelis', 'Charles Engros', 'Bradley Edmister', 'Barbara Shander', 'Eric Tajcher', 'Colby Smith', 'Martin Lipton', 'Bruce Biegel', 'Gary Bilsland', 'Andrea Joselit', 'Julie Muething', 'Brock Denton', 'Michael Moeddel', 'Avani Desai', 'Brett Paschke', 'Paul Hindsley', 'Meredith Beck', 'Rich Babcock', 'Blaine Raddon', 'Robert Metzger', 'Jo Trahms', 'Ellen-Blair Chube', 'William Hunsinger', 'Larry Bastida', 'D. Robert Proffitt', 'Charles Wiebe', 'Greg Widroe', 'Christopher Deaton', 'Michael Nessler', 'Brian Cole', 'Marc Cooper', 'Erin Gruber', 'Chris Powers'];
 
 /* SDG grids (All Firms / All Contacts / My Lists). cols: [label, width, kind] */
-export const SDG = {
+const SDG = {
     firms: {
         title: 'Firms', obj: 'Firm', sortCol: 0, notesW: '18.5%',
         ff: ['Firm', 'Record Type', 'Entity Type', 'Tier', 'Industry', 'Website', 'Phone'],
@@ -204,3 +204,38 @@ export const SDG = {
         rows: []
     }
 };
+/* Details tab: user Ids for the profile photo next to each name (Robert Jones has no user) */
+const USER_IDS = {
+    'Robert Lozano': '0058c00000AG23yAAD',
+    'Lauren Murphy': '0058c00000AG24GAAT',
+    'Christine Wilkinson': '0058c00000C0DG3AAN',
+    'Michele Chandler': '0058c00000CewwlAAB',
+    'Mark Stanley': '0058c00000DjzMvAAJ'
+};
+
+/* Per-record sets; the components read everything through dataFor(recordId) */
+const ESG_ENERGY = {
+    id: 'a0p8c000007se6OAAQ', REC, THEME_TEAM, CARDS, CARD_SLIDES, VA_SLIDES, INTERACTIONS, DS,
+    SDG_ROWS: { firms: SDG.firms.rows, contacts: SDG.contacts.rows }
+};
+const RECORDS = [ESG_ENERGY, HEALTHCARE, GLOBAL_MACRO, EM_ASIA];
+const SHARED = { PILL_ICON, PEOPLE, TAGGED, CATS, SORT_GRID, SORT_VIEW, THEMES, EMAIL_CONTACT_NAMES, USER_IDS };
+const cache = {};
+
+export const dataFor = (id) => {
+    if (!id) return null;
+    const id15 = id.substring(0, 15);
+    if (!(id15 in cache)) {
+        const r = RECORDS.find((x) => x.id.substring(0, 15) === id15);
+        cache[id15] = r ? {
+            ...SHARED, ...r,
+            SDG: {
+                firms: { ...SDG.firms, rows: r.SDG_ROWS.firms },
+                contacts: { ...SDG.contacts, rows: r.SDG_ROWS.contacts },
+                lists: SDG.lists
+            }
+        } : null;
+    }
+    return cache[id15];
+};
+export const isThemeRecord = (id) => !!dataFor(id);

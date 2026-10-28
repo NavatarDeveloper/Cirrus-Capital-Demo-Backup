@@ -62,7 +62,7 @@
                 <componentName>landingPageThemeWM</componentName>
                 <identifier>c_landingPageThemeWM</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                    <booleanFilter>((1 OR 2) AND 4 AND 5 AND 6) OR 3</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Username}</leftValue>
                         <operator>NE</operator>
@@ -77,6 +77,21 @@
                         <leftValue>{!Record.Rank__c}</leftValue>
                         <operator>NE</operator>
                         <rightValue>1</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Healthcare Technology</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Global Macro</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Emerging Markets – Asia</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -86,7 +101,7 @@
                 <componentName>esgEnergyThemeWM</componentName>
                 <identifier>c_esgEnergyThemeWM</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+                    <booleanFilter>((1 AND 2) OR 4 OR 5 OR 6) AND 3</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Username}</leftValue>
                         <operator>EQUAL</operator>
@@ -101,6 +116,21 @@
                         <leftValue>{!Record.Rank__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>1</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Healthcare Technology</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Global Macro</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Emerging Markets – Asia</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -114,7 +144,7 @@
                 <componentName>force:detailPanel</componentName>
                 <identifier>force_detailPanel</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                    <booleanFilter>((1 OR 2) AND 4 AND 5 AND 6) OR 3</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Username}</leftValue>
                         <operator>NE</operator>
@@ -129,6 +159,21 @@
                         <leftValue>{!Record.Rank__c}</leftValue>
                         <operator>NE</operator>
                         <rightValue>1</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Healthcare Technology</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Global Macro</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Emerging Markets – Asia</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -142,7 +187,7 @@
                 <componentName>esgEnergyThemeWMTab</componentName>
                 <identifier>c_esgEnergyThemeWMTab_details</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+                    <booleanFilter>((1 AND 2) OR 4 OR 5 OR 6) AND 3</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Username}</leftValue>
                         <operator>EQUAL</operator>
@@ -157,6 +202,21 @@
                         <leftValue>{!Record.Rank__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>1</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Healthcare Technology</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Global Macro</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Emerging Markets – Asia</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -170,7 +230,7 @@
                 <componentName>themeTeamTable</componentName>
                 <identifier>c_themeTeamTable</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                    <booleanFilter>((1 OR 2) AND 4 AND 5 AND 6) OR 3</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Username}</leftValue>
                         <operator>NE</operator>
@@ -185,6 +245,21 @@
                         <leftValue>{!Record.Rank__c}</leftValue>
                         <operator>NE</operator>
                         <rightValue>1</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Healthcare Technology</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Global Macro</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Emerging Markets – Asia</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -198,7 +273,7 @@
                 <componentName>esgEnergyThemeWMTab</componentName>
                 <identifier>c_esgEnergyThemeWMTab_team</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+                    <booleanFilter>((1 AND 2) OR 4 OR 5 OR 6) AND 3</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Username}</leftValue>
                         <operator>EQUAL</operator>
@@ -213,6 +288,21 @@
                         <leftValue>{!Record.Rank__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>1</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Healthcare Technology</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Global Macro</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Emerging Markets – Asia</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -270,7 +360,7 @@
                 <componentName>navpeII:sdg</componentName>
                 <identifier>navpeII_sdg</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                    <booleanFilter>((1 OR 2) AND 4 AND 5 AND 6) OR 3</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Username}</leftValue>
                         <operator>NE</operator>
@@ -285,6 +375,21 @@
                         <leftValue>{!Record.Rank__c}</leftValue>
                         <operator>NE</operator>
                         <rightValue>1</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Healthcare Technology</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Global Macro</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Emerging Markets – Asia</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -298,7 +403,7 @@
                 <componentName>esgEnergyThemeWMTab</componentName>
                 <identifier>c_esgEnergyThemeWMTab_firms</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+                    <booleanFilter>((1 AND 2) OR 4 OR 5 OR 6) AND 3</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Username}</leftValue>
                         <operator>EQUAL</operator>
@@ -313,6 +418,21 @@
                         <leftValue>{!Record.Rank__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>1</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Healthcare Technology</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Global Macro</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Emerging Markets – Asia</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -370,7 +490,7 @@
                 <componentName>navpeII:sdg</componentName>
                 <identifier>navpeII_sdg2</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                    <booleanFilter>((1 OR 2) AND 4 AND 5 AND 6) OR 3</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Username}</leftValue>
                         <operator>NE</operator>
@@ -385,6 +505,21 @@
                         <leftValue>{!Record.Rank__c}</leftValue>
                         <operator>NE</operator>
                         <rightValue>1</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Healthcare Technology</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Global Macro</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Emerging Markets – Asia</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -398,7 +533,7 @@
                 <componentName>esgEnergyThemeWMTab</componentName>
                 <identifier>c_esgEnergyThemeWMTab_contacts</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+                    <booleanFilter>((1 AND 2) OR 4 OR 5 OR 6) AND 3</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Username}</leftValue>
                         <operator>EQUAL</operator>
@@ -413,6 +548,21 @@
                         <leftValue>{!Record.Rank__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>1</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Healthcare Technology</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Global Macro</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Emerging Markets – Asia</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -476,7 +626,7 @@
                 <componentName>navpeII:sdg</componentName>
                 <identifier>navpeII_sdg3</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                    <booleanFilter>((1 OR 2) AND 4 AND 5 AND 6) OR 3</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Username}</leftValue>
                         <operator>NE</operator>
@@ -491,6 +641,21 @@
                         <leftValue>{!Record.Rank__c}</leftValue>
                         <operator>NE</operator>
                         <rightValue>1</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Healthcare Technology</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Global Macro</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Emerging Markets – Asia</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -504,7 +669,7 @@
                 <componentName>esgEnergyThemeWMTab</componentName>
                 <identifier>c_esgEnergyThemeWMTab_lists</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+                    <booleanFilter>((1 AND 2) OR 4 OR 5 OR 6) AND 3</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Username}</leftValue>
                         <operator>EQUAL</operator>
@@ -519,6 +684,21 @@
                         <leftValue>{!Record.Rank__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>1</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Healthcare Technology</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Global Macro</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Emerging Markets – Asia</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>

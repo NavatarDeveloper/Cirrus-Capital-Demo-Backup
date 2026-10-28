@@ -1,5 +1,11 @@
 import { LightningElement,track,api } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
+// Theme records built from Theme_Healthcare_Technology_v1 / Global_Macro_v1 / Emerging_Markets_Asia_v1.html
+const THEME_RECORD_IDS = {
+    'Healthcare Technology': 'a0piw000000TMzdAAG',
+    'Global Macro': 'a0piw000000TN4TAAW',
+    'Emerging Markets – Asia': 'a0piw000000TN65AAG'
+};
 export default class AllThemesCLP extends NavigationMixin(LightningElement) {
     newThemePop = false;
     newThemeNoPop = false;
@@ -25,6 +31,27 @@ export default class AllThemesCLP extends NavigationMixin(LightningElement) {
             "datecreated": "03/10/2022",
             "createdby": "Robert Lozano",
             "team": "Christine Wilkinson, Robert Lozano, Michele Chandler"
+           },
+           {
+            "nameName": "Healthcare Technology",
+            "Details": "Tracks Cirrus's exposure to healthcare technology across hedge fund managers: digital health, medtech, healthcare IT and life science tools. Used to monitor sector concentration and overlap between managers.",
+            "datecreated": "02/09/2025",
+            "createdby": "Christine Wilkinson",
+            "team": "Christine Wilkinson, Lauren Murphy, Robert Jones"
+           },
+           {
+            "nameName": "Global Macro",
+            "Details": "Discretionary and systematic macro managers trading rates, FX, commodities and equity indices. Tracks due diligence, crisis-period performance and how each manager diversifies the Cirrus book.",
+            "datecreated": "11/03/2024",
+            "createdby": "Mark Stanley",
+            "team": "Mark Stanley, Robert Lozano, Lauren Murphy, Robert Jones"
+           },
+           {
+            "nameName": "Emerging Markets – Asia",
+            "Details": "Hedge fund managers investing in Asia ex-Japan emerging markets: China, India, Southeast Asia and Korea. Tracks due diligence, country exposure and the LPs we compare notes with.",
+            "datecreated": "05/14/2025",
+            "createdby": "Robert Lozano",
+            "team": "Robert Lozano, Michele Chandler, Lauren Murphy, Robert Jones"
            },
            {
             "nameName": "Long Only Equity",
@@ -62,13 +89,6 @@ export default class AllThemesCLP extends NavigationMixin(LightningElement) {
             "team": "Robert Lozano, Lauren Murphy"
            },
            {
-            "nameName": "Emerging Markets – Asia",
-            "Details": "Tracks all activities, opportunities, and investments across hedge funds and LPs in Asia's emerging markets.",
-            "datecreated": "01/08/2023",
-            "createdby": "Michele Chandler",
-            "team": "Lauren Murphy, Michele Chandler"
-           },
-           {
             "nameName": "ESG – Infrastructure",
             "Details": "Covers infrastructure-related ESG investment opportunities and regulatory shifts, including regional impact analysis.",
             "datecreated": "09/20/2023",
@@ -81,13 +101,6 @@ export default class AllThemesCLP extends NavigationMixin(LightningElement) {
             "datecreated": "12/31/2024",
             "createdby": "Christine Wilkinson",
             "team": "Christine Wilkinson, Robert Lozano"
-           },
-           {
-            "nameName": "Technology in Healthcare",
-            "Details": "Organizes efforts and insights into hedge funds and LPs operating in healthcare technology investments, consolidating emerging opportunities and trends.",
-            "datecreated": "05/18/2023",
-            "createdby": "Robert Lozano",
-            "team": "Lauren Murphy, Michele Chandler"
            },
            {
             "nameName": "West Region",
@@ -165,13 +178,6 @@ export default class AllThemesCLP extends NavigationMixin(LightningElement) {
             "datecreated": "03/15/2023",
             "createdby": "Michele Chandler",
             "team": "Michele Chandler, Lauren Murphy"
-           },
-           {
-            "nameName": "Global Macro Hedge Funds",
-            "Details": "Tracks hedge funds specializing in global macro strategies, including geopolitical and market trend-driven investments.",
-            "datecreated": "01/11/2023",
-            "createdby": "Christine Wilkinson",
-            "team": "Christine Wilkinson, Robert Lozano"
            }
     ];
     columns = [
@@ -220,7 +226,18 @@ export default class AllThemesCLP extends NavigationMixin(LightningElement) {
                 },
               
             });
-        } 
+        }
+
+        else if (THEME_RECORD_IDS[event.detail.row.nameName]) {
+            this[NavigationMixin.Navigate]({
+                type: 'standard__recordPage',
+                attributes: {
+                    recordId: THEME_RECORD_IDS[event.detail.row.nameName],
+                    objectApiName: 'Theme__c',
+                    actionName: 'view'
+                }
+            });
+        }
 
         else if (event.detail.row.nameName === 'Survey Response – Primary Focus Healthcare') {
             this[NavigationMixin.Navigate]({

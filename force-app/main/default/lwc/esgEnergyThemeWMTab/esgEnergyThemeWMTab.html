@@ -7,10 +7,10 @@
                     <lightning-button-icon class="pen" icon-name="utility:edit" variant="bare" alternative-text="Edit Theme Name" title="Edit Theme Name" onclick={openEdit}></lightning-button-icon></div>
                 <div class="field"><label>Description</label><div class="v">{rec.description}</div>
                     <lightning-button-icon class="pen" icon-name="utility:edit" variant="bare" alternative-text="Edit Description" title="Edit Description" onclick={openEdit}></lightning-button-icon></div>
-                <div class="field"><label>Last Modified By</label><div class="v"><span class="usr"><lightning-avatar size="x-small" variant="square" src={userPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar><a class="u-link">{lastModBy}</a></span>{lastModText}</div></div>
-                <div class="field"><label>Owner</label><div class="v"><span class="usr"><lightning-avatar size="x-small" variant="square" src={userPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar><a class="u-link">{rec.details.owner}</a></span></div>
+                <div class="field"><label>Last Modified By</label><div class="v"><span class="usr"><lightning-avatar size="x-small" variant="square" src={lastModPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar><a class="u-link">{lastModBy}</a></span>{lastModText}</div></div>
+                <div class="field"><label>Owner</label><div class="v"><span class="usr"><lightning-avatar size="x-small" variant="square" src={ownerPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar><a class="u-link">{rec.details.owner}</a></span></div>
                     <lightning-button-icon class="pen" icon-name="utility:change_owner" variant="bare" alternative-text="Change Owner" title="Change Owner" onclick={openOwner}></lightning-button-icon></div>
-                <div class="field"><label>Created By</label><div class="v"><span class="usr"><lightning-avatar size="x-small" variant="square" src={userPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar><a class="u-link">{createdBy}</a></span>{createdText}</div></div>
+                <div class="field"><label>Created By</label><div class="v"><span class="usr"><lightning-avatar size="x-small" variant="square" src={createdPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar><a class="u-link">{createdBy}</a></span>{createdText}</div></div>
                 <div class="field"><label>Rank</label><div class="v">{rec.details.rank}</div>
                     <lightning-button-icon class="pen" icon-name="utility:edit" variant="bare" alternative-text="Edit Rank" title="Edit Rank" onclick={openEdit}></lightning-button-icon></div>
             </div>
@@ -27,11 +27,11 @@
                                 <div class="fg"><label class="lbl">Description</label><textarea class="slds-textarea ta56 edit-desc" aria-label="Description"></textarea></div>
                             </div>
                             <div class="form-row g32">
-                                <div class="fg"><label class="lbl">Last Modified By</label><div class="ro"><span class="usr"><lightning-avatar size="x-small" variant="square" src={userPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar>{lastModBy}</span>{lastModText}</div></div>
-                                <div class="fg"><label class="lbl">Owner</label><div class="ro"><span class="usr"><lightning-avatar size="x-small" variant="square" src={userPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar>{rec.details.owner}</span></div></div>
+                                <div class="fg"><label class="lbl">Last Modified By</label><div class="ro"><span class="usr"><lightning-avatar size="x-small" variant="square" src={lastModPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar>{lastModBy}</span>{lastModText}</div></div>
+                                <div class="fg"><label class="lbl">Owner</label><div class="ro"><span class="usr"><lightning-avatar size="x-small" variant="square" src={ownerPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar>{rec.details.owner}</span></div></div>
                             </div>
                             <div class="form-row g32">
-                                <div class="fg"><label class="lbl">Created By</label><div class="ro"><span class="usr"><lightning-avatar size="x-small" variant="square" src={userPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar>{createdBy}</span>{createdText}</div></div>
+                                <div class="fg"><label class="lbl">Created By</label><div class="ro"><span class="usr"><lightning-avatar size="x-small" variant="square" src={createdPhoto} fallback-icon-name="standard:user" alternative-text="User"></lightning-avatar>{createdBy}</span>{createdText}</div></div>
                                 <div class="fg"><label class="lbl">Rank</label><input class="slds-input" value={rec.details.rank} /></div>
                             </div>
                         </div>
