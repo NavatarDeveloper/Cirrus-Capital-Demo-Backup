@@ -322,7 +322,7 @@
                                     <div class="entityNameTitle slds-line-height--reset">Research</div>
                                             <div 
                                         class="slds-page-header__title slds-m-right--small slds-align-middle clip-text slds-line-clamp">
-                                        Renewables<span if:true={noAdvanceSearch}
+                                        Renewables<span if:false={advanceSearch}
                                             class="slds-m-left_medium slds-m-right_x-small slds-text-align_left slds-text-link_reset slds-text-link"
                                             style="font-weight:400;font-size:14px;"
                                             onclick={isExpandCollapseLink}  title="Advanced">Advanced</span></div>
@@ -533,41 +533,69 @@
                         <lightning-vertical-navigation selected-item="allgrids" class="removeHyperlink" shaded>
                             <lightning-vertical-navigation-section label="Search Results">
                                 <lightning-vertical-navigation-item-badge data-id="all_id" label="All Categories"
-                                    name="allgrids" badge-count="58" onclick={onAllClick} title="All Categories">
+                                    name="allgrids" badge-count="101" onclick={onAllClick} title="All Categories">
                                 </lightning-vertical-navigation-item-badge>
+         
+                               
 
                                 <lightning-vertical-navigation-item-badge data-id="interactions_id" label="Interactions"
-                                    name="Interactions" badge-count="6" onclick={onInteractionsClick} title="Interactions">
+                                name="Interactions" badge-count="5" onclick={onInteractionsClick} title="Interactions">
                                 </lightning-vertical-navigation-item-badge>
 
-                                <lightning-vertical-navigation-item-badge data-id="HedgeFunds_id" label="Hedge Funds"
-                                    name="Hedge Funds" badge-count="10" onclick={onHedgeFundsClcik} title="Hedge Funds">
+                                <!-- <lightning-vertical-navigation-item-badge data-id="PrivateEquity_id" label="Private Equity" name="Private Equity"
+                                    badge-count="7" onclick={onPrivateEquityClcik} title="Private Equity">
+                                </lightning-vertical-navigation-item-badge> -->
+
+                                <lightning-vertical-navigation-item-badge data-id="Credit_id" label="Credit" name="Credit"
+                                    badge-count="5" onclick={onCreditClcik} title="Credit">
                                 </lightning-vertical-navigation-item-badge>
 
-                                <lightning-vertical-navigation-item-badge data-id="contact_id" label="Contacts"
-                                    name="contact" badge-count="10" onclick={onContactClick} title="Contacts">
+                                <lightning-vertical-navigation-item-badge data-id="HedgeFunds_id" label="Hedge Funds" name="Hedge Funds"
+                                    badge-count="10" onclick={onHedgeFundsClcik} title="Hedge Funds">
                                 </lightning-vertical-navigation-item-badge>
 
-                                <lightning-vertical-navigation-item-badge data-id="FundInvestments_id" label="Deals"
-                                    name="Deals" badge-count="8" onclick={onFundInvestmentsClcik} title="Deals">
+                                <lightning-vertical-navigation-item-badge data-id="PrivateEquity_id" label="Private Equity" name="Private Equity"
+                                    badge-count="7" onclick={onPrivateEquityClcik} title="Private Equity">
                                 </lightning-vertical-navigation-item-badge>
 
-                                <lightning-vertical-navigation-item-badge data-id="ExternalFunds_id" label="Funds"
-                                    name="Funds" badge-count="8" onclick={onExternalFundsClcik} title="Funds">
+                                <lightning-vertical-navigation-item-badge data-id="PrimeBrokers_id" label="Prime Brokers" name="Prime Brokers"
+                                    badge-count="10" onclick={onPrimeBrokersClcik} title="Prime Brokers">
                                 </lightning-vertical-navigation-item-badge>
 
-                                <lightning-vertical-navigation-item-badge data-id="PlacementAgents_id" label="LPs"
-                                    name="LPs" badge-count="6" onclick={onPlacementAgentsClcik} title="LPs">
+                                <lightning-vertical-navigation-item-badge data-id="PlacementAgents_id" label="Placement Agents" name="Placement Agents"
+                                    badge-count="10" onclick={onPlacementAgentsClcik} title="Placement Agents">
+                                </lightning-vertical-navigation-item-badge>
+
+                                <lightning-vertical-navigation-item-badge data-id="contact_id" label="Contacts" name="contact"
+                                    badge-count="18" onclick={onContactClick} title="Contacts">
+                                </lightning-vertical-navigation-item-badge>
+
+                            <!--Rename "Private Equity Investments" to "Fund" on dated 29-01-2025-->
+                                <lightning-vertical-navigation-item-badge data-id="FundInvestments_id" label="Funds" name="Funds"
+                                    badge-count="10" onclick={onFundInvestmentsClcik} title="Funds">
+                                </lightning-vertical-navigation-item-badge>
+
+                                <lightning-vertical-navigation-item-badge data-id="DirectInvestments_id" label="Direct Investments"
+                                    class="removeHyperlink" name="Direct Investments" badge-count="5" onclick={onDirectInvestmentsClick}
+                                    style="text-decoration:none ;" title="Direct Investments">
+                                </lightning-vertical-navigation-item-badge>
+
+                                <lightning-vertical-navigation-item-badge data-id="realEstateInvestments_id" label="Real Estate Investments" name="Real Estate Investments"
+                                    badge-count="5" onclick={onrealEstateInvestmentsClcik} title="Real Estate Investments">
+                                </lightning-vertical-navigation-item-badge>
+
+                                <lightning-vertical-navigation-item-badge data-id="ExternalFunds_id" label="External Funds" name="External Funds"
+                                    badge-count="16" onclick={onExternalFundsClcik} title="External Funds">
                                 </lightning-vertical-navigation-item-badge>
 
                                 <lightning-vertical-navigation-item-badge data-id="clips_id" label="Clips"
-                                    name="clips" badge-count="5" onclick={onClipsClick} title="Clips">
-                                </lightning-vertical-navigation-item-badge>
+                                name="clips" badge-count="5" onclick={onClipsClick} title="Clips">
+                            </lightning-vertical-navigation-item-badge>
 
-                                <lightning-vertical-navigation-item-badge data-id="Files_id" label="Files"
-                                    name="Files" badge-count="5" onclick={onFilesClick} title="Files">
-                                </lightning-vertical-navigation-item-badge>
-
+                            <lightning-vertical-navigation-item-badge data-id="Files_id" label="Files"
+                                name="Files" badge-count="5" onclick={onFilesClick} title="Files">
+                            </lightning-vertical-navigation-item-badge>
+         
                             </lightning-vertical-navigation-section>
                         </lightning-vertical-navigation>
                     </div>
@@ -634,6 +662,7 @@
                         </div>
                         <!--End-->
 
+                        
                         <!--Start-->
                         <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
                             <div class="slds-col slds-size_1-of-1">
@@ -686,7 +715,178 @@
                                                 <li>
                                                     <span
                                                         class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
-                                                        title="Contacts">Contacts </span>
+                                                        title="Credit">Credit</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                                    <!--End Header-->
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={CreditData}
+                                            columns={columns_CreditInvestments} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onCreditClcik}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->
+
+                        <!--Start-->
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                    
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Private Equity">Private Equity </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                                   
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={privateEquityData}
+                                            columns={column_privateEquity} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onPrivateEquityClcik}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->
+
+
+
+
+                         <!--Start-->
+                         <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                    
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Prime Brokers">Prime Brokers</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                                   
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={PrimeBrokersData}
+                                            columns={column_PrimeBrokers} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onPrimeBrokersClcik}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->
+
+
+                        <!--Start-->
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                    
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Placement Agents">Placement Agents</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={PlacementAgentsData}
+                                            columns={column_PlacementAgents} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onPlacementAgentsClcik}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->
+
+                        <!--Start-->
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                    <!--Start Header-->
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Contacts">Contacts</span>
                                                 </li>
                                             </ul>
                                         </div>
@@ -728,7 +928,7 @@
                                                 <li>
                                                     <span
                                                         class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
-                                                        title="Deals">Deals </span>
+                                                        title="Funds">Funds</span>
                                                 </li>
                                             </ul>
                                         </div>
@@ -770,7 +970,88 @@
                                                 <li>
                                                     <span
                                                         class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
-                                                        title="Funds">Funds </span>
+                                                        title="Direct Investments">Direct Investments</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={DirectInvestmentsData}
+                                            columns={columns_DirectInvestments} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onDirectInvestmentsClick}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->
+
+                        <!--Start-->
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="Real Estate Investments">Real Estate Investments</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                         
+                                    </div>
+                            </div>
+                        </div>
+                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
+                                    <div>
+                                        <lightning-datatable class="heightDataTable"
+                                            hide-checkbox-column="true" key-field="id" data={RealEstateInvestmentsData}
+                                            columns={columns_RealEstateInvestments} onrowaction={handleContactRow}>
+                                        </lightning-datatable>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
+                                    <div class="slds-page-header__col-actions">
+                                        <lightning-button variant="base" label="View All" title="View All"
+                                            class="slds-m-left_x-small" onclick={onrealEstateInvestmentsClcik}></lightning-button>
+                                    </div>
+                                </div>
+                               
+         
+                            </div>
+                        </div>
+                        <!--End-->
+
+                        <!--Start-->
+                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1">
+                                    
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
+                                                <li>
+                                                    <span
+                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
+                                                        title="External Funds">External Funds</span>
                                                 </li>
                                             </ul>
                                         </div>
@@ -801,46 +1082,6 @@
                         </div>
                         <!--End-->
 
-                        <!--Start-->
-                        <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
-                            <div class="slds-col slds-size_1-of-1">
-                                    
-                                    <div class="slds-grid slds-wrap">
-                                        <div class="slds-col slds-size_10-of-12">
-                                            <ul class="slds-list_horizontal slds-has-block-links_space">                                                
-                                                <li>
-                                                    <span
-                                                        class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
-                                                        title="LPs">LPs </span>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                         
-                                    </div>
-                            </div>
-                        </div>
-                        <div class="slds-box slds-box_x-small slds-p-around_none tabhead">
-                            <div class="slds-grid slds-wrap">
-                                <div class="slds-col slds-size_1-of-1 slds-text-align_left">
-                                    <div>
-                                        <lightning-datatable class="heightDataTable"
-                                            hide-checkbox-column="true" key-field="id" data={PlacementAgentsData}
-                                            columns={column_PlacementAgents} onrowaction={handleContactRow}>
-                                        </lightning-datatable>
-                                    </div>
-                                </div>
-                                
-                                <div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-align_right slds-p-right_small">
-                                    <div class="slds-page-header__col-actions">
-                                        <lightning-button variant="base" label="View All" title="View All"
-                                            class="slds-m-left_x-small" onclick={onPlacementAgentsClcik}></lightning-button>
-                                    </div>
-                                </div>
-                               
-         
-                            </div>
-                        </div>
-                        <!--End-->
 
                         <!--Start-->
                         <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
@@ -883,6 +1124,7 @@
                             </div>
                         </div>
                         <!--End-->
+
 
                         <!--Start-->
                         <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-p-vertical_xx-small slds-p-horizontal_medium slds-box slds-m-top_small">
@@ -1203,7 +1445,7 @@
                                                 <li>
                                                     <span
                                                         class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
-                                                        title="LPs">LPs </span>
+                                                        title="Placement Agents">Placement Agents</span>
                                                 </li>
                                             </ul>
                                         </div>
@@ -1303,7 +1545,7 @@
                                                 <li>
                                                     <span
                                                         class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
-                                                        title="Deals">Deals </span>
+                                                        title="Funds">Funds</span>
                                                 </li>
                                             </ul>
                                         </div>
@@ -1442,7 +1684,7 @@
                                                 <li>
                                                     <span
                                                         class="slds-page-header__title slds-text-align_left slds-m-top_xx-small"
-                                                        title="Funds">Funds </span>
+                                                        title="External Funds ">External Funds </span>
                                                 </li>
                                             </ul>
                                         </div>
