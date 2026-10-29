@@ -16,6 +16,7 @@ export default class ViewMeetingCallEmailPopCarousalCLP extends LightningElement
          // to open modal set isModalOpen tarck value as true
         this.isModalOpenview = true;
         this.citadelSlides = null;
+        this.isCitadelView = false;
 
         if(this.recordId=='a0p8c000007rmmsAAAe') {
             this.headingTextSlide1='Updates from Elon Musk';
@@ -2553,6 +2554,7 @@ export default class ViewMeetingCallEmailPopCarousalCLP extends LightningElement
             // JPMC v1q: same 4 interactions as the cards; the clicked card shows in the active slide (2), arrows walk the 4
             this.citadelSlides = CITADEL.carouselSlides();
             this.citadelIndex = Math.min(Math.max(Number(arguments[1]) || 0, 0), this.citadelSlides.length - 1);
+            this.isCitadelView = true;
             this.showCitadelSlide();
         }
 
@@ -2774,7 +2776,11 @@ export default class ViewMeetingCallEmailPopCarousalCLP extends LightningElement
 
      // Delete Notification (Citadel only, demo): per interaction, kept while the page is open
      deletedNoti = [];
-     get showDelNoti(){ return !!this.citadelSlides; }
+     // Citadel (JPMC v1s): Edit / Delete Notification shown as icon buttons; other firms keep the text buttons
+     isCitadelView = false;
+     // Citadel: long notes scroll inside the popup instead of being cut off
+     get notesBodyStyle(){ return this.isCitadelView ? 'overflow: auto; max-height: 500px' : 'max-height: 500px;'; }
+     get showDelNoti(){ return !!this.citadelSlides && !this.isCitadelView; }
      get delNotiDone(){ return this.deletedNoti.includes(this.headingTextSlide2); }
      get delNotiLabel(){ return this.delNotiDone ? 'Notification Deleted' : 'Delete Notification'; }
      handleDelNoti(){

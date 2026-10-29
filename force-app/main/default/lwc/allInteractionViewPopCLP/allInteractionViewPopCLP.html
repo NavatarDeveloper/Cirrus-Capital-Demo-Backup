@@ -179,7 +179,11 @@
                                                     class="topic2 cur_point pillClass cur_pointer"
                                                      variant="brand" size="medium" title="Attachment" onclick={filesDisplayclick}> 
                                                     </lightning-icon>
-                                                    <lightning-button variant="brand" label="Edit" title="Edit" onclick={handleNoteClickTaskview} class="slds-m-left_x-small"></lightning-button>
+                                                    <template if:false={isCitadelView}><lightning-button variant="brand" label="Edit" title="Edit" onclick={handleNoteClickTaskview} class="slds-m-left_x-small"></lightning-button></template>
+                                                    <template if:true={isCitadelView}>
+                                                        <button class="cit-ibtn cit-ibtn_blue" title="Edit" onclick={handleNoteClickTaskview}><lightning-icon icon-name="utility:edit_form" variant="inverse" size="x-small" alternative-text="Edit"></lightning-icon></button>
+                                                        <button class="cit-ibtn cit-ibtn_red" title={delNotiLabel} disabled={delNotiDone} onclick={handleDelNoti}><lightning-icon icon-name="utility:delete" variant="inverse" size="x-small" alternative-text={delNotiLabel}></lightning-icon></button>
+                                                    </template>
                                                     <template if:true={showDelNoti}><lightning-button label={delNotiLabel} title="Delete the notification for this interaction" disabled={delNotiDone} onclick={handleDelNoti} class="slds-m-left_x-small" style="white-space:nowrap"></lightning-button></template>
                                                 </lightning-layout-item>
                                             </lightning-layout>
@@ -188,10 +192,10 @@
                                     
                                     
                                 </header>
-                                <div class="slds-modal__content slds-p-vertical_small slds-p-horizontal_large" >
+                                <div class="slds-modal__content slds-p-vertical_small slds-p-horizontal_large" style={notesBodyStyle}>
                                     <div class="slds-form-element slds-m-horizontal_small">
                                         <label class="slds-form-element__label" style="font-weight:700" for="combobox-id-1"
-                                            >Notes</label>                                        
+                                            >Notes</label>
                                         <p><lightning-formatted-rich-text value={notesB}></lightning-formatted-rich-text></p>        
                                     </div>
                                     <div class="slds-grid">

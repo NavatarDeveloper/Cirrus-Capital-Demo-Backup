@@ -169,6 +169,7 @@ export function viewerSlide(subject) {
 
 /* ---------- Tagged ---------- */
 const FIRM_IDS = {
+    'ExodusPoint Capital Management': '001iw000007qQQkAAM',
     'Cambridge Associates': '0018c00002rOTLNAA4',
     'Two Sigma': '0018c00002rOVLAAA4',
     'CalPERS': '0018c0000341ax8AAA',

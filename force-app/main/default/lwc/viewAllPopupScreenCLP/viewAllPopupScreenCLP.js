@@ -36,6 +36,8 @@ export default class ViewAllPopupScreenCLP extends LightningElement {
 
     headerText='';
     popoverFilterCheckbox = false;
+    // Citadel (JPMC v1s): extra class turns on the wrapped-text rules in renderedCallback
+    get tableClass(){ return this.recordId == CITADEL.CITADEL_ID ? 'viewallScreen citadelWrap' : 'viewallScreen'; }
     get checkBoxOptions() {
         return [
             { label: 'Email', value: 'option1' },
@@ -366,8 +368,8 @@ export default class ViewAllPopupScreenCLP extends LightningElement {
                     // JPMC v1q: all 20 interactions (jpmcCitadelData)
                     this.headerText = 'All Interactions With Citadel';
                     this.data = CITADEL.viewAllRows();
-                    // Citadel: Details column clipped (single line) instead of wrapped
-                    this.columns = this.columns.map(c => c.fieldName === 'Details' ? Object.assign({}, c, {wrapText: false}) : c);
+                    // Citadel (JPMC v1s): all text wraps - Subject joins Details, Participants and Tags
+                    this.columns = this.columns.map(c => c.fieldName === 'name' ? Object.assign({}, c, {wrapText: true}) : c);
                 }
                 
                 else if(this.recordId=='0018c00002fv1h2AAA')
@@ -962,8 +964,8 @@ export default class ViewAllPopupScreenCLP extends LightningElement {
                     const citadelTag = decodeURIComponent(this.timeRefname || '');
                     this.headerText = 'Interactions With Citadel – ' + citadelTag;
                     this.data = CITADEL.viewAllRows(citadelTag);
-                    // Citadel: Details column clipped (single line) instead of wrapped
-                    this.columns = this.columns.map(c => c.fieldName === 'Details' ? Object.assign({}, c, {wrapText: false}) : c);
+                    // Citadel (JPMC v1s): all text wraps - Subject joins Details, Participants and Tags
+                    this.columns = this.columns.map(c => c.fieldName === 'name' ? Object.assign({}, c, {wrapText: true}) : c);
                     }
 
 
@@ -1198,6 +1200,51 @@ export default class ViewAllPopupScreenCLP extends LightningElement {
         }
         .viewallScreen .slds-button:active{
             border:none;
+        }
+        /* Citadel (JPMC v1s): Subject, Participants and Tags wrap instead of ellipsis; rows top-aligned with the Details text */
+        .viewallScreen.citadelWrap tbody .slds-button{
+            white-space: normal;
+            overflow: visible;
+            overflow-wrap: anywhere;
+        }
+        /* hover: underline each wrapped line of the text (as the HTML), not a border across the button */
+        .viewallScreen.citadelWrap tbody .slds-button,
+        .viewallScreen.citadelWrap tbody .slds-button:hover,
+        .viewallScreen.citadelWrap tbody .slds-button:focus,
+        .viewallScreen.citadelWrap tbody .slds-button:active{
+            border: none !important;
+            box-shadow: none !important;
+            outline: none;
+        }
+        /* the cell wrappers also underline on hover, which draws one line across the whole button - keep only the button text underline */
+        /* Subject is the row-header (th) cell, so th needs the same rules as td */
+        .viewallScreen.citadelWrap tbody td, .viewallScreen.citadelWrap tbody td *,
+        .viewallScreen.citadelWrap tbody td:hover, .viewallScreen.citadelWrap tbody td *:hover,
+        .viewallScreen.citadelWrap tbody th, .viewallScreen.citadelWrap tbody th *,
+        .viewallScreen.citadelWrap tbody th:hover, .viewallScreen.citadelWrap tbody th *:hover{
+            text-decoration: none !important;
+        }
+        .viewallScreen.citadelWrap tbody td button.slds-button:hover,
+        .viewallScreen.citadelWrap tbody th button.slds-button:hover{
+            text-decoration: underline !important;
+        }
+        /* SLDS kinetics (kx-type="underline") animates a line across the whole button box on hover - turn it off, the text underline above is enough */
+        .viewallScreen.citadelWrap tbody [kx-type="underline"]::before,
+        .viewallScreen.citadelWrap tbody [kx-type="underline"]::after,
+        .viewallScreen.citadelWrap tbody [kx-type="underline"]:hover::before,
+        .viewallScreen.citadelWrap tbody [kx-type="underline"]:hover::after{
+            content: none !important;
+            display: none !important;
+        }
+        .viewallScreen.citadelWrap tbody [kx-type="underline"], .viewallScreen.citadelWrap tbody [kx-type="underline"]:hover{
+            background-image: none !important;
+        }
+        .viewallScreen.citadelWrap tbody td, .viewallScreen.citadelWrap tbody th{
+            vertical-align: top !important;
+        }
+        .viewallScreen.citadelWrap .detail-text lightning-base-formatted-text, .viewallScreen.citadelWrap .detail-text .slds-hyphenate{
+            white-space: pre-line;
+            line-height: 1.45;
         }
         `;
             this.template.querySelector('lightning-datatable').appendChild(butnText);

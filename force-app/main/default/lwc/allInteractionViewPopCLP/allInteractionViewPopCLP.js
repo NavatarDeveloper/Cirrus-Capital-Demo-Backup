@@ -13,6 +13,7 @@ export default class AllInteractionViewPopCLP extends LightningElement {
          // to open modal set isModalOpen tarck value as true
          this.isModalOpenview = true;
          this.citadelSubjects = null;
+         this.isCitadelView = false;
         //  setTimeout(() => {
  
         //      let sectmodal = this.template.querySelector(".slds-modal");
@@ -1055,6 +1056,7 @@ export default class AllInteractionViewPopCLP extends LightningElement {
             const opts = arguments[1] || {};
             this.citadelSubjects = opts.subjects && opts.subjects.length ? opts.subjects : CITADEL.INTERACTIONS.map(x => x.subject);
             this.citadelIndex = Math.max(0, this.citadelSubjects.indexOf(opts.subject));
+            this.isCitadelView = true;
             this.showCitadelSlide();
         }
 
@@ -1197,7 +1199,11 @@ export default class AllInteractionViewPopCLP extends LightningElement {
 
      // Delete Notification (Citadel only, demo): per interaction, kept while the page is open
      deletedNoti = [];
-     get showDelNoti(){ return !!this.citadelSubjects; }
+     // Citadel (JPMC v1s): Edit / Delete Notification shown as icon buttons; other firms keep the text buttons
+     isCitadelView = false;
+     // Citadel: long notes scroll inside the popup instead of being cut off
+     get notesBodyStyle(){ return this.isCitadelView ? 'overflow: auto; max-height: 500px' : ''; }
+     get showDelNoti(){ return !!this.citadelSubjects && !this.isCitadelView; }
      get delNotiDone(){ return this.deletedNoti.includes(this.headingB); }
      get delNotiLabel(){ return this.delNotiDone ? 'Notification Deleted' : 'Delete Notification'; }
      handleDelNoti(){
