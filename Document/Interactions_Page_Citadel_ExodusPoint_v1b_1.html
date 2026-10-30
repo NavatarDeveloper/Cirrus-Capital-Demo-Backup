@@ -1,0 +1,1720 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Interactions With Citadel | Salesforce</title>
+<!--
+  JPMC demo – v1b (icon buttons in interaction viewer; wrapped text in interaction tables) – Tagged-firm Interactions page v1 – ExodusPoint Capital Management only (forked from Interactions_Page_Citadel_v1; same chassis, record body hidden; data from JPMC_Page_Citadel_v1b). Open with ?tag=<name> to filter. Static replica of CirrusCapital › Cirrus LP › Firm "Citadel" (Account 0018c00002rOVLBAA4).
+  Built from the org components: account_insightCLP, interactionCardCLP, viewMeetingCallEmailPopCarousalCLP,
+  addNoteMeetingCallEmailPop, addNotesPopup, viewAllPopupScreenCLP, allInteractionViewPopCLP, connectionsPopupCLP,
+  clipViewPopCLP, navatarAcuityNotificationLwc, sDG_Information, and packaged navpeII sdg / navatar* utility LWCs.
+  Popups only — every link that navigates in Salesforce is inert here.
+-->
+<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=XHu5XtiQZJAOUG79os0gW0UM_WPun_v2kEjU3YIMx7rHa3vji7eqQKVxA3DdeCH3lbYskJeeHoDYjQTZGcYHozBKhMH91T1lJ-lNo6JBkG9DBPOy_lc82rTs8uuxt8W9IDeP1qjXvnIbktTa_01LOONmSDAVdhDvulHo8rXJCj5KRvDyqQmQLWBy0anRrxJVcxnMiX8xHxFzxReG15XQcj0hVHchGlWPqzeug6aLfhEB0fIO_Vzdpt3U1a03CJ4vTcnuy5RwDE9RR-1AC9XnUSRuWqlMxwYFqF8EpZFsrXdfBiXXlTJjNEXn4ajT6OvQWapz-4rzTgubW2mQnmZbbVj0ogZ8tx_Fs057edpp1hjYbeRoMv5zkK6lZEV3kxf4_s0uAmJrEvfnccZ1jlCG0-zaI2HN5PYRvoSawVGqRPM7JRYmePDADUPcXYorLNEOxxuTBM5OAZfOdx5MIj4dkLINF7kvZnI26CgRn9oNvlESFj20GbpgAdhOmj-tHcIA27E5dUsRBWQ-elFrO8RiWhx4Qm_SQ-1IgQ9A4eGh9SU7we3l1YMxeJZcZUPw4NAPerYWHn0BtBkZrxP0vWaKwKmE5f-jmt1uaWoRQUg0EmAH9UGAuPFs2mApRA1KPpuVnqjrtMI7lgSQb2XnEhIHX7vJ65UdCDatSvDkpUWaAQAZlEC9cMX4DqkziJIQIqt3j5kKKUJonpFlc5mEOl09pJ5IM3lKTLRn-bVMYZVIhQ2pJgWrTW5EUPKkyd2RrKJk3ROe7zRdqXtm5mc92DU4yQ3djkyTC_YqZoMlePwWLMCDtEj-f4_1wWR3H9yqeDpphVcjleWCaqNHbNrnnSAU7z8HveqpVAG1Tl2iDjcOKUHnLYbHqRXA6J60QCtphu7ZYuxjBB3oDoaobnO9BHaAsnwQ9TGy1149CSkqbuep4hAAT_F4Z1J3ZcORfp2gzkTkrTETC96HjoLRbcwiKWwOngsUQlY2F18HM4FE0ZgIrdsmevaLEc4_SZL2tk-EF23ZA6mWqCTjgaAIq9Qm4ddD4rVCzPQOaaLaeiIM6jQyV8OM9-THwodJFUbqOO5ZyIx0aCxa4_l9F718nR7kmmtcWZHqVm3sBALA7aZQVBfwl4g-Ycw8So8b-aY3OQI8_EEk5xH4sClr27JXyv6AAGNMb8-o2Vk2fsrFKv7rh2d64UwzY9g6q1IrpaccbTVDy5dI56DxFjSdX81-ZwmU9xFBxdLAyr3LcK_GTHXVskTWKFwVAAxkfhXgY8ePiPBpsphcn61fqPyNkpx_VoSaoKM59HeJtszD2DEs05gP7HEXufzv5lEkYXFygHrV9Mlflk3fL-LwVRr3mCgx9qXcQJQJ3_UfD8v0RjZoszg0Yzt6yg4dh83-e2Q9wLH3enXSR17g5guhEPOzXeVXGF1NqFGuRcwzvEyg64qMZXoiEo46YI_Kt3G8be-gkgHjV5LAUWq7q_-eY_nLSKv4iGr74XkdOMoM4M1AY88bCfgtQ9Kj0n5gF3YyYSL4ZOynHMw6DtIb2abtuPaqXvFq-yBAhnAEweDlh7B1dPjJXinevLCbcw97Lgi9yV7c3KecqXGIq29lbCUG58TztneEYXNyfNjjo1spSvFixvp2qqmN5PjyGfEb6K1Jd6TWlowRPcty7HDlhM62nzIcZZN_NjHa3sJWAdxugTGBJvBrV6ilChJQ8-Cem1gpKRk8U3sVZbcxTUJXOQrnGkrRs_c6R7wgioQ0-Kyp23Vyq40i407hO0q10dCcepQgTG2CZqEW_Zz9PxUlmJYF8brBdw2fOF7ytYPYr8Aj-nx35aclexeo_o86gcBrFs2S3uUgxE5Erek9tfk1VWqHsrt4DNkHFdrScOx9MVx0ZwDyDBTFIUsRf-tPN5qUo84mkMrTnMznNiJ0D_2QyJdEHZx4qNM4yW3ubhgfjRkwYmcxqezcTYFnitS9F473G9VSwpP6LLz1ZARZNMTZrMlCGD9j0rbRg_jsearUkrybUtc1OkCt9JOQpiIgxTxhLF5ic1VhWiw4JZB9ITCyGtyuaa0RmOtx_KHJBhjAgMSq_2XOGECWl911r_ucR3qUNOpkZQS29C-MXX-VKXbOJziKPs_LMdqGZXLN8f9IzWFUbVaL1xWTAwrOinE-rYVVKgKNYuxiyyEs8K2dx_PsnZhngaMQ_kgM67I0G_JuaBelqOuQMe0c6WmTwnTQzA-LahwlKxeaSJeQJ8FLp2UOzJV-L0drzpZ2LDlsnTzSfpsSL8vIXY4rhJumbxqMKyO6VRBw2HGBW39eGrdzBEubA5brGpA3jWBzvesmfh0ZrgCyCf4LtlLCbdjPSdXuNPuUQdIffiliiIsl0GY1U-1Mcd8-HlV2xEJpjRoNGP1BbUcBFC794jtx8EJU_0HWBxWeUCVLWQOGdnAVkChOG5X1ieH3fhtGufn-KqpwdeZNZD_GQ8Rrxi5wzB_nP1B8ZTJqUxXn1eKO40aKhtCo4-1enfFJoqo3QQubvTh4Ba588NwYBkJPlavadH7rMVzTT0CgUdkpwnS2NeZGnmjXy26CGsm-CgWy8NAFU4oSBHG63GT_Tpq0YJGroGK3WQmNgMBhUiF9XCGQavmjlAPi1ObRAzyaRFdG3dJnEEGiuzFMYRRLAvuA0ouFq9GfN2Xy7_spMs5KgSXvEKNGP5kdRL-fJFVC8bEjX1nalJIMYkggcTxJZuNMby6SHfwnBopBYyO7A_VIpzgHgroSZIlaB821XhUIvjjLS12ZXz4F8exKDWL1pJunw5S9YGRkpUXtm2M" charset="UTF-8"></script><style>
+:root{
+  --brand:#0176d3; --brand2:#0070d2; --brand-dark:#014486; --link:#0176d3; --text:#181818; --text-weak:#444; --muted:#706e6b;
+  --border:#e5e5e5; --border-strong:#c9c9c9; --shade:#f3f3f3; --hover:#f3f3f3; --tip:#16325c; --tile:#006dcc;
+  --banner-top:#1b5297; --banner-mid:#2f6fb8; --page-bg:#b0c4df; --error:#ba0517; --success:#2e844a;
+  --radius:4px; --shadow:0 2px 2px 0 rgba(0,0,0,.1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Salesforce Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;color:var(--text);background:var(--page-bg)}
+a{color:var(--link);text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.35}
+svg{display:inline-block;vertical-align:middle}
+.ico{width:14px;height:14px;fill:currentColor}
+.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Global header ---------- */
+.g-header{position:fixed;top:0;left:0;right:0;z-index:50;background:#fff}
+.g-top{height:50px;display:flex;align-items:center;padding:0 24px 0 20px;gap:12px}
+.logo{border:1px solid #3b6fb6;border-radius:4px;color:#3b6fb6;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:12px;letter-spacing:.5px;padding:8px 12px;background:#fff}
+.g-search{flex:0 1 400px;margin:0 auto;height:32px;border:1px solid var(--border-strong);border-radius:4px;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--muted);background:#fff;cursor:text}
+.g-icons{display:flex;align-items:center;gap:6px}
+.g-icons .gi{width:32px;height:32px;border:none;background:none;display:flex;align-items:center;justify-content:center;color:#747474;border-radius:4px}
+.g-icons .gi:hover{background:var(--hover)}
+.g-icons .gi svg{width:20px;height:20px;fill:currentColor}
+.fav{display:flex;border:1px solid var(--border-strong);border-radius:4px;overflow:hidden}
+.fav button{border:none;background:#fff;height:24px;width:24px;display:flex;align-items:center;justify-content:center;color:#fff}
+.fav button:first-child{background:var(--brand)}
+.fav button:last-child{color:#747474;border-left:1px solid var(--border-strong)}
+.avatar{width:34px;height:34px;border-radius:50%;background:#1e3a5f;display:flex;align-items:center;justify-content:center;border:none;margin-left:4px}
+.g-nav{height:40px;display:flex;align-items:center;padding:0 12px 0 20px;border-bottom:3px solid var(--brand)}
+.launcher{border:none;background:none;width:32px;height:32px;display:grid;grid-template-columns:repeat(3,5px);gap:3px;align-content:center;justify-content:center;border-radius:4px}
+.launcher i{width:5px;height:5px;border-radius:50%;background:#5c5c5c}
+.launcher:hover{background:var(--hover)}
+.app-name{font-size:18px;margin:0 22px 0 12px;font-weight:400;white-space:nowrap}
+.nav-items{display:flex;height:100%;align-items:stretch;flex:1;min-width:0;overflow:hidden}
+.nav-item{display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--text);position:relative;border-top:3px solid transparent;white-space:nowrap}
+.nav-item:hover{background:var(--hover);text-decoration:none}
+.nav-item.active{background:rgba(1,118,211,.08);border-top-color:var(--brand)}
+.nav-item .chev{margin-left:14px;width:14px;height:14px;fill:#5c5c5c}
+.nav-edit{border:none;background:none;color:#5c5c5c}
+
+/* ---------- Page ---------- */
+.page{position:relative;padding:100px 12px 60px;min-height:100vh}
+.banner{position:absolute;left:0;right:0;top:90px;height:200px;z-index:0;
+  background:
+   repeating-radial-gradient(circle at 20% 40%,rgba(255,255,255,.07) 0 2px,transparent 2px 22px),
+   repeating-radial-gradient(circle at 70% 10%,rgba(255,255,255,.06) 0 2px,transparent 2px 26px),
+   linear-gradient(180deg,var(--banner-top) 0%,var(--banner-mid) 45%,var(--page-bg) 100%)}
+.page>*:not(.banner){position:relative;z-index:1}
+.page>.rec-header{z-index:5;position:sticky;top:90px}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+.rec-header{display:flex;align-items:center;padding:14px 16px;background:var(--shade);border:1px solid var(--border);border-radius:var(--radius)}
+.rec-icon{width:32px;height:32px;border-radius:4px;background:#5867e8;display:flex;align-items:center;justify-content:center;margin-right:12px}
+.rec-icon svg{width:32px;height:32px;fill:#fff}
+.rec-title small{display:block;font-size:12px;color:var(--text)}
+.rec-title h1{margin:0;font-size:18px;font-weight:700}
+.rec-actions{margin-left:auto;display:flex;align-items:center;gap:20px}
+.btn{height:32px;padding:0 16px;border:1px solid var(--border-strong);background:#fff;color:var(--brand);border-radius:4px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--shade)}
+.btn.brand{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.brand:hover{background:var(--brand-dark)}
+.btn.brand2{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.btn.icon{width:32px;padding:0;justify-content:center;color:#5c5c5c}
+.btn-group{display:flex}
+.btn-group .btn{border-radius:0;margin-left:-1px}
+.btn-group .btn:first-child{border-radius:4px 0 0 4px;margin-left:0}
+.btn-group .btn:last-child{border-radius:0 4px 4px 0}
+.dd-wrap{position:relative}
+.dropdown{position:absolute;right:0;top:36px;background:#fff;border:1px solid var(--border);border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.16);min-width:220px;padding:4px 0;display:none;z-index:40}
+.dropdown.open{display:block}
+.dropdown a{display:block;padding:8px 14px;color:var(--text)}
+.dropdown a:hover{background:var(--hover);text-decoration:none}
+
+.tabs-card{margin-top:14px;padding:12px 16px 20px;min-height:400px}
+.tabbar{display:flex;border-bottom:1px solid var(--border-strong);margin-bottom:12px;overflow:hidden}
+.tab{background:none;border:none;padding:10px 12px;margin-right:24px;font-size:16px;color:var(--text);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{border-bottom-color:var(--border-strong)}
+.tab.active{font-weight:700;border-bottom-color:var(--brand)}
+.panel{display:none}
+.panel.active{display:block}
+
+/* help text tooltip (lightning-helptext) */
+.help{position:relative;display:inline-flex;align-items:center;margin-left:6px;top:-2px;cursor:default}
+.help svg{width:13px;height:13px;fill:#747474}
+.help:hover svg{fill:#355d96}
+.help .tip{display:none;position:absolute;left:-14px;top:22px;z-index:30;background:var(--tip);color:#fff;font-size:13px;font-weight:400;line-height:1.4;padding:8px 12px;border-radius:4px;width:max-content;max-width:20rem;white-space:normal;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.help .tip::before{content:"";position:absolute;top:-6px;left:16px;border:6px solid transparent;border-top:0;border-bottom-color:var(--tip)}
+.help:hover .tip{display:block}
+.help .tip p{margin:0 0 6px}
+
+/* ---------- Acuity layout (account_insightCLP) ---------- */
+.notify-row{display:flex;justify-content:flex-end;margin-bottom:8px;position:relative}
+.megaphone{position:relative;border:none;background:none;padding:4px;margin-left:8px}
+.megaphone svg{width:24px;height:24px;fill:#0070d2}
+.countDot{position:absolute;top:11px;right:-8px;background:rgb(209,19,19);border:1px solid #fff;border-radius:1.5rem;color:#fff;min-width:1rem;height:1rem;line-height:1rem;font-size:.625rem;font-weight:700;padding:0 .25rem;text-align:center}
+.notif-pop{position:absolute;top:46px;right:-9px;z-index:20;width:32rem;max-width:calc(100vw - 40px);background:#fff;border:1px solid #dddbda;border-radius:4px;box-shadow:0 2px 3px 0 rgba(0,0,0,.16);display:none}
+.notif-pop.open{display:block}
+.notif-pop::before{content:"";position:absolute;top:-8px;right:18px;width:14px;height:14px;background:#fff;border-left:1px solid #dddbda;border-top:1px solid #dddbda;transform:rotate(45deg)}
+.notif-head{display:flex;align-items:center;justify-content:space-between;padding:12px}
+.notif-head .t{font-size:18px;font-weight:700;margin-left:4px}
+.notif-head button{border:none;background:none;color:#747474;padding:2px}
+.notif-row{display:grid;grid-template-columns:8.33% 58.33% 33.33%;align-items:center;border-top:1px solid var(--border);padding:10px 0}
+.notif-row .x{border:none;background:none;color:#747474}
+.notif-row a.noti{font-weight:700;color:var(--text)}
+.notif-row a.noti:hover{color:rgb(1,118,211)}
+
+.acuity{display:grid;grid-template-columns:minmax(0,25%) minmax(0,75%);align-items:stretch}
+.left-col{padding-right:.75rem;min-width:0;align-self:start}
+.right-col{display:flex;flex-direction:column;min-width:0}
+.shade-box{background:var(--shade);border:1px solid var(--border);border-radius:.25rem;padding:1rem;display:flex;align-items:center}
+.ptitle{font-size:1.125rem;font-weight:700;margin-left:2px}
+
+.radioBtns{display:flex}
+.radioBtns button{width:20%;min-width:0;border:none;border-right:1px solid #9a9a9a;background:#787878;color:#fff;height:2rem;line-height:1.875rem;padding:0 7px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radioBtns button:first-child{border-radius:.25rem 0 0 .25rem}
+.radioBtns button:last-child{border-right:none;border-radius:0 .25rem .25rem 0}
+.radioBtns button.on{background:var(--brand)}
+.tag-box{border:1px solid var(--border);border-radius:.25rem;background:#fff;height:933px;overflow-y:auto}
+@media (min-width:1513px){.tag-box{height:903px}}
+
+.dt{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}
+.dt th{background:var(--shade);font-size:12px;color:#3e3e3c;font-weight:700;text-align:left;padding:0 8px;height:32px;border-bottom:1px solid var(--border);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt th.c{text-align:center}
+.dt th+th{border-left:1px solid var(--border)}
+.dt th:hover{box-shadow:inset 0 1px 0 #dddbda,inset 0 -1px 0 #dddbda;background:#fff}
+.dt td{height:40px;padding:0 8px;border-bottom:1px solid var(--border);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.dt td.c{text-align:center}
+.dt th svg{width:16px;height:16px;fill:#5c5c5c}
+.lnkbtn{border:none;background:none;padding:0;color:var(--brand);font:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:inherit}
+.lnkbtn:hover{text-decoration:underline}
+.txt-black{color:#000;cursor:text}
+.txt-black:hover{text-decoration:none}
+
+/* interactions (interactionCardCLP) */
+.int-box{border:1px solid var(--border);border-radius:.25rem;background:var(--shade);margin-bottom:.75rem}
+.int-head{display:flex;align-items:center;padding:16px 12px}
+.lac{margin-left:auto;width:20px;height:20px;background:var(--brand);border:none;border-radius:3px;display:flex;align-items:center;justify-content:center;padding:1px .5px}
+.lac svg{width:14px;height:14px;fill:#fff}
+.ints{display:flex;justify-content:center;gap:8.5px;padding:0 8px}
+.icard{width:24%;min-width:0;height:220px;padding:10px;background:#fff;border:1px solid #dddbda;border-radius:4px;box-shadow:0 2px 2px rgba(0,0,0,.1);overflow:hidden}
+@media (min-width:1513px){.icard{height:180px}}
+.icard-top{display:flex;flex-direction:column;gap:5px;min-height:65px}
+@media (min-width:1513px){.icard-top{flex-direction:row;align-items:center;min-height:40px;gap:4px}}
+.icard-top .grp{display:inline-flex;gap:4px;align-items:center}
+.dbadge{background:#e8f3fd;border-radius:4px;height:28px;padding:0 8px;display:inline-flex;align-items:center;font-size:12px;font-weight:400}
+.ichip{background:#e8f3fd;border:1px solid #ccc;border-radius:4px;height:28px;padding:4px;display:inline-flex;align-items:center;cursor:default;color:#706e6b}
+.ichip svg{width:14px;height:14px;fill:currentColor}
+.notebtn{height:26px;line-height:24px;padding:0 10px 2px;font-size:13px;border-color:#ccc;gap:6px;align-self:flex-start}
+.notebtn svg{width:13px;height:13px}
+.icard .subj{display:block;margin-top:8px;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.icard .subj:hover{text-decoration:none}
+.icard p{margin:8px 0 12px;min-height:30px;font-size:12px;line-height:1.25;color:#3e3e3c;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.int-foot{display:flex;justify-content:flex-end;align-items:center;padding:6px 12px 10px}
+.int-foot .ghost{opacity:0;color:rgba(0,0,0,.16);margin-right:8px}
+.int-foot .va{margin-left:17px}
+
+/* contact section */
+.lower-row{display:flex;gap:1rem;flex:1;min-width:0}
+.contact-wrap{width:50%;min-width:0;flex:1;display:flex;flex-direction:column;margin-top:.25rem}
+.deals-wrap{width:50%;min-width:0;flex:1;display:flex;flex-direction:column;margin-top:.25rem}
+.deals-head{height:66px;padding:0 1.25rem}
+.deals-head .ptitle{display:block;line-height:1.1}
+.sortby{font-size:13px;margin-top:4px;display:flex;gap:4px;align-items:center}
+.sort-btn{border:none;background:none;padding:0;color:var(--brand);font-size:13px;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.sort-btn svg{width:12px;height:12px;fill:var(--brand)}
+#sortDd{left:0;right:auto;min-width:120px;top:20px}
+#sortDd a.on{font-weight:700}
+.contact-head{height:66px;padding:0 1rem}
+.contact-head .add{margin-left:auto;border:none;background:none;padding:0;color:var(--brand);display:flex}
+.contact-head .add svg{width:16px;height:16px;fill:currentColor}
+.ct-body{border:1px solid var(--border);border-radius:.25rem;background:#fff;height:632px;overflow-y:auto;flex:1}
+@media (min-width:1513px){.ct-body{height:634px}}
+.ct td .ib{border:none;background:none;padding:0;color:#0070d2;display:flex}
+.ct td .ib svg{width:16px;height:16px;fill:currentColor}
+.ct th svg{fill:#5c5c5c}
+
+/* ---------- Funds (navpeII sdg) ---------- */
+.sdgborder{border:1px solid rgb(221,219,218);border-radius:.25rem;background:#fff;position:relative}
+.sdg-h{display:flex;align-items:center;padding:12px 14px 12px 30px;position:relative}
+.sdg-h .chev{position:absolute;left:6px;top:14px;border:none;background:none;padding:2px;color:#5c5c5c}
+.sdg-h .chev svg{width:12px;height:12px;fill:currentColor;transition:transform .15s}
+.sdgborder.collapsed .sdg-h .chev svg{transform:rotate(-90deg)}
+.sdgborder.collapsed .sdg-body{display:none}
+.sdg-h .ttl{font-size:16px;font-weight:700;color:var(--text)}
+.sdg-h .ttl:hover{text-decoration:underline}
+.bgroup{margin-left:auto;display:flex}
+.bgroup button{width:32px;height:32px;border:1px solid var(--border-strong);background:#fff;color:#747474;margin-left:-1px;display:flex;align-items:center;justify-content:center}
+.bgroup button:first-child{border-radius:4px 0 0 4px;margin-left:0}
+.bgroup button:last-child{border-radius:0 4px 4px 0}
+.bgroup button:hover{background:var(--shade)}
+.bgroup button.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+.bgroup svg{width:14px;height:14px;fill:currentColor}
+.sdg-filters{display:none;flex-wrap:wrap;padding:4px 14px 8px;border-top:1px solid var(--border)}
+.sdg-filters.open{display:flex}
+.sdg-filters .fi{width:33.33%;display:flex;gap:0;padding-bottom:.75rem}
+.sdg-filters .fi>div{flex:1;padding:0 .75rem}
+.sdg-table{width:100%;border-collapse:separate;border-spacing:0}
+.sdg-table th{text-transform:uppercase;font-size:12px;letter-spacing:.0625em;color:#444;text-align:left;padding:8px;background:var(--shade);border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-weight:700;vertical-align:middle}
+.sdg-table th.sort{cursor:pointer}
+.sdg-table th.sort:hover{background:#fff}
+.sdg-table th .arr{width:10px;height:10px;fill:#5c5c5c;margin-left:4px;visibility:hidden}
+.sdg-table th.asc .arr,.sdg-table th.desc .arr{visibility:visible}
+.sdg-table th.desc .arr{transform:rotate(180deg)}
+.sdg-table td{padding:8px;border-bottom:1px solid var(--border);vertical-align:middle}
+.sdg-table td.chk,.sdg-table th.chk{width:3.25rem;padding-left:1.6rem;text-align:right}
+.cls_des{max-height:50px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;position:relative;white-space:normal}
+.pageOptions{display:flex;gap:16px;align-items:center;padding:8px 14px;font-size:12px}
+.pageOptions label{display:flex;gap:6px;align-items:center}
+.pageOptions select{height:28px;border:1px solid var(--border-strong);border-radius:4px;padding:0 6px}
+.spinner{position:absolute;inset:0;background:rgba(255,255,255,.7);display:none;align-items:center;justify-content:center;z-index:5}
+.spinner.on{display:flex}
+.spinner i{width:32px;height:32px;border-radius:50%;border:3px solid #d8e6fe;border-top-color:var(--brand);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* survey (sDG_Information) */
+.card-link{font-size:16px;font-weight:700;color:var(--text);display:inline-block;margin:8px 0 1rem}
+.card-link:hover{text-decoration:underline}
+.svy{width:100%;border-collapse:collapse;table-layout:fixed;min-width:1100px}
+.svy th{background:var(--shade);font-size:12px;font-weight:700;color:#444;text-align:left;height:2rem;padding:0 .5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--border)}
+.svy td{padding:.25rem .5rem;height:32px;border-bottom:1px solid var(--border);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#080707}
+.svy tr:hover td{background:var(--shade)}
+
+/* details */
+.section-title{background:var(--shade);border-radius:4px;padding:6px 10px;font-size:16px;display:flex;align-items:center;gap:8px;cursor:pointer;margin:6px 0}
+.section-title svg{width:14px;height:14px;fill:#5c5c5c;transition:transform .15s}
+.section.collapsed .section-title svg{transform:rotate(-90deg)}
+.section.collapsed .section-body{display:none}
+.fields{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;padding:0 30px 10px}
+.field{border-bottom:1px solid var(--border);padding:6px 4px 4px;min-height:48px;position:relative}
+.field label{display:block;font-size:12px;color:var(--text-weak)}
+.field .v{font-size:14px;padding:3px 30px 2px 0;min-height:20px}
+.field .pen{position:absolute;right:4px;bottom:8px;border:none;background:none;color:#747474;opacity:.8}
+.field .pen svg{width:14px;height:14px;fill:currentColor}
+.empty-card{border:1px solid var(--border);border-radius:var(--radius);padding:14px;min-height:560px;background:#fff}
+.empty-card h3{margin:0 0 14px;font-size:16px}
+.empty-state{text-align:center;color:var(--muted);padding:40px 0}
+.pl-block{padding:10px 0 20px;border-bottom:1px solid var(--border)}
+.pl-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
+
+/* ---------- Utility bar ---------- */
+.utility{position:fixed;left:0;right:0;bottom:0;height:40px;background:#fff;border-top:1px solid var(--border-strong);display:flex;justify-content:flex-end;z-index:60;box-shadow:0 -2px 4px rgba(0,0,0,.05)}
+.u-btn{border:none;background:none;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:13px;border-bottom:3px solid transparent}
+.u-btn:hover{background:var(--hover)}
+.u-btn.on{border-bottom-color:var(--brand);background:var(--shade)}
+.u-btn svg{width:14px;height:14px;fill:currentColor}
+.u-panel{position:fixed;right:16px;bottom:40px;width:340px;height:480px;background:#fff;border-radius:4px 4px 0 0;box-shadow:0 0 6px rgba(0,0,0,.25);display:none;flex-direction:column;z-index:61}
+.u-panel.wide{width:500px}
+.u-panel.open{display:flex}
+.u-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:2px solid var(--brand);font-size:14px}
+.u-head .sp{flex:1}
+.u-head button{border:none;background:none;color:#5c5c5c;padding:2px}
+.u-body{flex:1;overflow:auto}
+.u-list a{display:block;padding:7px 15px;color:#555}
+.u-list a:hover{background:rgba(21,137,238,.1);text-decoration:none}
+.rep-row{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin:1rem;align-items:start}
+.rep-row a{font-size:14px;line-height:1.35}
+.rep-row span{line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.srch-btn{width:32px;height:32px;border:none;border-radius:0 4px 4px 0;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center}
+.srch-btn svg{width:16px;height:16px;fill:#fff}
+
+/* ---------- Modals ---------- */
+.backdrop{position:fixed;inset:0;background:rgba(8,7,7,.46);z-index:100;display:none}
+.backdrop.open{display:block}
+/* SLDS slds-modal__container: flex column, justify-content:center, padding 3rem 0 5rem -> centred in that band.
+   Sizes = SLDS classes used by the org components (measured in the org at 1280px). */
+.modal{position:fixed;left:50%;top:calc(50% - 16px);transform:translate(-50%,-50%);z-index:101;display:none;width:50%;min-width:20rem;max-width:40rem;max-height:calc(100vh - 128px);flex-direction:column}
+.modal.open{display:flex}
+.modal.s-small{width:60%;min-width:40rem;max-width:52.0625rem}          /* slds-modal_small */
+.modal.s-medium{width:70%;min-width:40rem;max-width:75rem}              /* slds-modal_medium */
+.modal.large{width:90%;min-width:40rem;max-width:none}                  /* slds-modal_large (Events expand) */
+.modal.mw50{max-width:50rem}                                            /* container style="max-width: 50rem" */
+/* standard Salesforce record / quick-action modals (not custom code; measured live) */
+.modal.small{width:480px;min-width:0;max-width:calc(100vw - 96px)}
+.modal.medium{width:800px;min-width:0;max-width:calc(100vw - 96px)}
+.modal.wide{width:840px;min-width:0;max-width:calc(100vw - 96px)}
+.modal.xwide{width:calc(100vw - 48px);min-width:0;max-width:calc(100vw - 48px);top:24px;transform:translateX(-50%);max-height:calc(100vh - 76px)}
+/* slds-modal__close: 2rem box, top:-2.5rem, right:0 */
+.m-close{position:absolute;right:0;top:-40px;width:32px;height:32px;border:none;background:#fff;border-radius:.25rem;display:flex;align-items:center;justify-content:center;color:#5c5c5c}
+.m-close svg{width:20px;height:20px;fill:currentColor}
+.m-head{background:#fff;border-radius:4px 4px 0 0;border-bottom:2px solid var(--border);padding:16px;text-align:center;font-size:20px;position:relative}
+.m-head.left{text-align:left;display:flex;align-items:center;gap:10px}
+.m-head .btn{font-size:13px}
+.m-head .exp{position:absolute;right:15px;top:19px;border:none;background:none;color:#5c5c5c;padding:0}
+.m-head .exp svg{width:14px;height:14px;fill:currentColor}
+.m-body{background:#fff;padding:16px 32px;overflow:auto;flex:1}
+.m-foot{background:#f3f2f2;border-top:2px solid var(--border);border-radius:0 0 4px 4px;padding:12px 16px;display:flex;justify-content:flex-end;gap:8px}
+.m-foot .left{margin-right:auto}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}
+.fg{margin-bottom:10px;position:relative}
+.fg>label,.lbl{display:block;font-size:12px;color:var(--text-weak);margin-bottom:3px}
+.lbl.b{font-weight:700}
+.req{color:var(--error);margin-right:2px}
+.inp,.sel{width:100%;height:32px;border:1px solid var(--border-strong);border-radius:4px;padding:0 12px;font:inherit;background:#fff;color:var(--text)}
+textarea.inp{height:auto;min-height:120px;padding:8px 12px;resize:vertical}
+.inp:focus,.sel:focus{outline:none;border-color:var(--brand);box-shadow:0 0 3px var(--brand)}
+.inp-ico{position:relative}
+.inp-ico>svg{position:absolute;right:10px;top:9px;width:14px;height:14px;fill:#747474;pointer-events:none}
+.inp-ico.left>svg{left:10px;right:auto}
+.inp-ico.left .inp{padding-left:32px}
+.m-section{background:var(--shade);padding:6px 12px;font-size:16px;margin:4px -16px 12px;border-radius:4px}
+.duallist{display:flex;gap:8px;align-items:center}
+.duallist .lb{flex:1}
+.duallist .lb>span{font-size:12px;color:var(--text-weak)}
+.duallist ul{list-style:none;margin:3px 0 0;padding:4px 0;border:1px solid var(--border-strong);border-radius:4px;height:150px;overflow:auto}
+.duallist li{padding:8px 12px;cursor:pointer}
+.duallist li.sel{background:#d8edff}
+.duallist .mv{display:flex;flex-direction:column;gap:14px}
+.duallist .mv button{border:none;background:none;color:#5c5c5c;padding:0}
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border-strong);border-radius:4px;padding:2px 6px;margin:0 6px 6px 0;background:#fff;font-size:13px;line-height:20px;cursor:pointer}
+.pill .pi{width:16px;height:16px;border-radius:3px;display:flex;align-items:center;justify-content:center;flex:0 0 16px}
+.pill .pi svg{width:16px;height:16px;fill:#fff}
+.pill .rm{border:none;background:none;padding:0;color:#5c5c5c;display:flex}
+.pill .rm svg{width:10px;height:10px;fill:currentColor}
+.tile{width:24px;height:24px;border-radius:4px;background:var(--tile);border:none;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.tile svg{width:24px;height:24px;fill:#fff}
+.tile.u svg{width:16px;height:16px}
+/* accordion */
+.acc>.acc-h{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-size:12px;padding:8px 0}
+.acc>.acc-h svg{width:11px;height:11px;fill:#5c5c5c;transition:transform .15s}
+.acc.closed>.acc-h svg{transform:rotate(-90deg)}
+.acc.closed>.acc-b{display:none}
+.acc>.acc-b{padding:0 0 0 18px}
+.task-box{background:var(--shade);border:1px solid var(--border);border-radius:.25rem;padding:16px 24px 8px;position:relative;margin-bottom:12px}
+.task-box .x{position:absolute;right:12px;top:10px;border:none;background:none;color:#5c5c5c}
+.task-box .x svg{width:12px;height:12px;fill:currentColor}
+.ev-head{display:flex;align-items:center;justify-content:center;gap:5px}
+.ev-head svg{width:20px;height:20px;fill:#5c5c5c}
+.notes-ta{width:95%;height:200px;border:1px solid #c3c3c3;border-radius:4px;padding:8px 12px;font:inherit;resize:vertical}
+.drop_ul{position:absolute;left:0;top:34px;width:86%;background:#fff;border:1px solid #ddd;border-radius:4px;box-shadow:0 2px 2px rgba(0,0,0,.1);max-height:163px;overflow-y:auto;z-index:6;display:none;list-style:none;margin:0;padding:0}
+.drop_ul.open{display:block}
+.drop_ul li{display:flex;gap:5px;align-items:center;padding:.5rem;cursor:pointer}
+.drop_ul li:hover{background:#ecf4fe}
+.mention{position:absolute;width:180px;max-height:182px;overflow:auto;background:#fff;box-shadow:-2px 5px 11px #ccc;border-radius:4px;z-index:7;display:none}
+.mention.open{display:block}
+.mention div{display:flex;align-items:center;gap:6px;padding:6px 8px;cursor:pointer}
+.mention div:hover{background:#ecf4fe}
+/* viewer (carousel) */
+.v-head{background:#fff;padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;border-radius:4px 4px 0 0}
+.v-ico{width:32px;height:32px;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.v-ico svg{width:32px;height:32px;fill:#fff}
+.v-head .meta b{margin-right:12px}
+.v-head .meta span{font-size:12px}
+.v-head .t{font-size:16px;font-weight:500}
+.v-head .sp{flex:1}
+.attach{width:32px;height:32px;border-radius:4px;background:var(--tile);border:none;display:flex;align-items:center;justify-content:center}
+.attach svg{width:32px;height:32px;fill:#fff}
+.v-body{background:#fff;padding:12px 36px 14px;overflow:auto;max-height:500px;border-radius:0 0 4px 4px}
+.v-body .lbl{font-weight:700;color:var(--text-weak);margin-top:8px}
+.v-body .notes{white-space:pre-line;line-height:1.5}
+.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+/* arrowBtn: absolute in the flex-centred container -> vertical middle, flush with the modal edges, 31px bare button */
+.v-arrows{position:absolute;left:0;right:0;top:50%;height:0}
+.v-arrow{position:absolute;top:-15.5px;border:none;background:none;width:31px;height:31px;padding:0;color:#444;display:flex;align-items:center;justify-content:center}
+.v-arrow:disabled{color:#c9c9c9}
+.v-arrow svg{width:24px;height:24px;fill:currentColor}
+.v-arrow.l{left:0}
+.v-arrow.r{right:0}
+.filecard{width:15rem;border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-top:6px}
+.filecard .ph{height:90px;background:#fafaf9}
+.filecard .cap{background:#f3f3f3;padding:6px 8px;display:flex;gap:8px;align-items:center}
+/* view all */
+.va-head{background:var(--shade);padding:14px 16px;display:flex;align-items:center;gap:12px;border-radius:4px 4px 0 0;border-bottom:1px solid var(--border)}
+.va-head .vi{width:32px;height:32px;border-radius:4px;background:rgb(27,150,255);display:flex;align-items:center;justify-content:center}
+.va-head .vi svg{width:32px;height:32px;fill:#fff}
+.va-head h2{margin:0;font-size:18px}
+.va-tools{background:var(--shade);padding:12px;display:flex;align-items:center;position:relative}
+.va-tools .s{width:25%}
+.va-tools .flt{margin-left:auto;border:none;background:none;color:#5c5c5c}
+.va-tools .flt svg{width:14px;height:14px;fill:currentColor}
+.flt-pop{position:absolute;right:2px;top:46px;width:150px;background:#fff;border:1px solid #dddbda;border-radius:4px;box-shadow:0 2px 3px rgba(0,0,0,.16);z-index:5;display:none}
+.flt-pop.open{display:block}
+.flt-pop::before{content:"";position:absolute;top:-7px;right:14px;width:12px;height:12px;background:#fff;border-left:1px solid #dddbda;border-top:1px solid #dddbda;transform:rotate(45deg)}
+.flt-pop .h{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font-weight:700;font-size:14px}
+.flt-pop .h button{border:none;background:none;color:#747474;padding:0}
+.flt-pop .b{border-top:1px solid var(--border);padding:8px 10px}
+.flt-pop label{display:flex;gap:8px;align-items:center;padding:3px 0}
+.va-body{background:#fff;overflow:auto;flex:1;border-radius:0 0 4px 4px;border-top:1px solid var(--border)}
+.va-t{width:100%;border-collapse:collapse;table-layout:fixed}
+.va-t td .lnkbtn{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.va-t th{position:sticky;top:0;background:var(--shade);text-align:left;padding:0 8px;height:32px;font-size:12px;border-bottom:1px solid var(--border);z-index:1;color:#3e3e3c}
+.va-t th:hover{background:var(--shade)}
+.va-t td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top;height:41px;white-space:normal;overflow-wrap:anywhere}
+.va-t td.det{white-space:pre-line;line-height:1.45;color:#000;width:450px}
+.va-t td .lnkbtn{line-height:18px;display:block}
+.va-t td.ty svg{width:15px;height:15px;fill:#706e6b}
+/* connections */
+.conn-head{background:var(--shade);border:1px solid var(--border);border-radius:4px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:.75rem}
+.conn-toggle{display:flex;justify-content:center;padding:12px}
+.conn-toggle .radioBtns button{width:120px}
+/* app launcher */
+.al-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:12px 0 20px}
+.al-tile{display:flex;border:1px solid var(--border);border-radius:4px;background:var(--shade);min-height:80px}
+.al-tile .lg{width:72px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;color:#666;font-family:Georgia,serif;text-align:center;padding:4px;border-right:1px solid var(--border)}
+.al-tile .tx{padding:12px;flex:1}
+.al-tile .tx a{font-size:16px}
+.al-tile .tx p{margin:4px 0 0;font-size:13px}
+.collapser{display:flex;align-items:center;gap:8px;margin:12px 0 10px;cursor:pointer;user-select:none}
+.collapser svg{width:12px;height:12px;fill:#5c5c5c}
+/* manage fields */
+.cls_box{background:#fff;box-shadow:0 0 4px #dcdcdc;border-radius:5px;padding:12px}
+.cls_Listbox{list-style:none;margin:0;padding:0;height:244px;overflow:auto;background:#fff;box-shadow:0 0 4px #dcdcdc;border-radius:5px}
+.cls_Listbox li{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;cursor:pointer}
+.cls_Listbox li:hover{background:#f3f2f2}
+.cls_Listbox li.sel{background:#1b5297;color:#fff}
+.cls_Listbox li button{border:none;background:none;color:inherit;padding:0}
+/* toast */
+.toast{position:fixed;top:96px;left:50%;transform:translateX(-50%);background:var(--success);color:#fff;border-radius:4px;padding:12px 20px;z-index:300;display:none;align-items:center;gap:12px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.25);min-width:360px}
+.toast.err{background:var(--error)}
+.toast.open{display:flex}
+.toast button{margin-left:auto;border:none;background:none;color:#fff}
+@media (max-width:900px){.acuity{grid-template-columns:1fr}.left-col{padding-right:0;margin-bottom:12px}.ints{flex-wrap:wrap}.icard{width:48%}.lower-row{flex-direction:column}.contact-wrap,.deals-wrap{width:100%}}
+.ibtn{width:32px;height:32px;padding:0;border-radius:4px;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ibtn svg{width:32px;height:32px;fill:#fff}
+.ibtn.blue{background:#0176d3}.ibtn.blue:hover{background:#014486}
+.ibtn.red{background:#c23934}.ibtn.red:hover{background:#a61a14}
+#vDelNoti[disabled]{opacity:.45;cursor:default}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite (SLDS-like glyphs) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- SLDS icons extracted from the org's /_slds/icons/*-sprite/svg/symbols.svg -->
+    <symbol id="i-search" viewBox="0 0 520 520"><path d="M496 453L362 320a189 189 0 10-340-92 190 190 0 00298 135l133 133a14 14 0 0021 0l21-21a17 17 0 001-22M210 338a129 129 0 11130-130 129 129 0 01-130 130"/></symbol>
+    <symbol id="i-star" viewBox="0 0 520 520"><path d="M274 31l46 150c2 6 8 9 14 9h150c15 0 21 20 9 29l-122 90c-5 4-7 11-5 17l58 154c4 14-11 26-23 17l-131-98c-5-4-12-4-18 0l-132 98c-12 9-28-3-23-17l56-154c2-6 0-13-5-17L26 219c-12-9-5-29 9-29h150c7 0 12-2 14-9l47-151c4-14 24-13 28 1"/></symbol>
+    <symbol id="i-down" viewBox="0 0 520 520"><path d="M83 140h354c10 0 17 13 9 22L273 374c-6 8-19 8-25 0L73 162c-7-9-1-22 10-22"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 520 520"><path d="M476 178L271 385c-6 6-16 6-22 0L44 178c-6-6-6-16 0-22l22-22c6-6 16-6 22 0l161 163c6 6 16 6 22 0l161-162c6-6 16-6 22 0l22 22c5 6 5 15 0 21"/></symbol>
+    <symbol id="i-up" viewBox="0 0 520 520"><path d="M414 210c8-8 8-19 0-27L264 36a20 20 0 00-28 0L86 183c-8 8-8 19 0 27l28 27c8 8 20 8 28 0l47-46c8-8 22-2 22 9v270c0 10 9 20 20 20h40c11 0 20-11 20-20V200c0-12 14-17 22-9l47 46c8 8 20 8 28 0z"/></symbol>
+    <symbol id="i-plus-sq" viewBox="0 0 520 520"><path d="M300 290h165c8 0 15-7 15-15v-30c0-8-7-15-15-15H300c-6 0-10-4-10-10V55c0-8-7-15-15-15h-30c-8 0-15 7-15 15v165c0 6-4 10-10 10H55c-8 0-15 7-15 15v30c0 8 7 15 15 15h165c6 0 10 4 10 10v165c0 8 7 15 15 15h30c8 0 15-7 15-15V300c0-6 4-10 10-10"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 520 520"><path d="M222 362a27 27 0 01-1 3 69 69 0 0024 78c16 13 20 18 18 30a76 76 0 01-11 27 449 449 0 01-232-74v-36l1-27h201zm277 0l1 28v37a450 450 0 01-203 72 100 100 0 005-20c6-37-18-55-32-66a28 28 0 01-11-33 82 82 0 019-17h231zM225 196l44 65-42 60h-87zm35-176a393 393 0 01235 302h-59l-88-130a20 20 0 00-33 0l-22 33-51-76a20 20 0 00-34 0L91 322H25A393 393 0 01260 20m72 220l55 82H277z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 520 520"><path d="M284 380h-50c-8 0-14-6-14-14v-15c0-42 27-80 67-94a80 80 0 00-24-155c-22-1-43 7-59 22a70.4 70.4 0 00-23 44c-1 6-7 11-15 11h-50c-9 0-16-7-15-16 4-38 21-72 48-99 32-30 73-46 117-45 83 3 151 71 154 154 3 70-40 133-105 157-9 4-15 11-15 20v15c0 9-8 15-16 15m16 105c0 8-7 15-15 15h-50c-8 0-15-7-15-15v-50c0-8 7-15 15-15h50c8 0 15 7 15 15z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 520 520"><path d="M468 324l-37-31a195 195 0 000-68l37-31c12-10 16-28 8-42l-16-29a34 34 0 00-40-14l-45 17a173 173 0 00-58-34l-8-47c-3-16-17-25-33-25h-32c-16 0-30 9-33 25l-8 46c-22 7-41 19-59 34l-44-17-11-2c-12 0-23 6-29 16l-16 28c-8 14-5 32 8 42l37 31a195 195 0 000 68l-37 31a34 34 0 00-8 42l16 30a34 34 0 0040 14l45-17c18 16 38 27 58 34l8 48a33 33 0 0033 27h32c16 0 30-12 33-28l8-48c23-8 43-20 61-37l42 17 12 2c12 0 23-6 29-16l15-26c8-12 4-30-8-40m-207 47a110 110 0 01-109-110 109 109 0 11218 0 110 110 0 01-109 110m29-191h-46c-7 0-13 4-15 10l-28 72c-2 5 2 11 8 11h47l-17 60c-2 6 5 9 9 5l71-83c5-5 1-13-6-13h-35l31-49c3-5-1-12-7-12h-12z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 520 520"><path d="M460 330h-5a35 35 0 01-35-35V180A160 160 0 00252 20c-86 4-152 78-152 165v111c0 19-16 34-35 34h-5c-22 0-40 19-40 41v15c0 7 7 14 15 14h450c8 0 15-7 15-15v-15a40 40 0 00-40-40M309 440h-98a10 10 0 00-10 12c5 28 30 48 59 48s54-21 59-48a10 10 0 00-10-12"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 520 520"><path d="M95 334l89 89c4 4 10 4 14 0l222-223c4-4 4-10 0-14l-88-88a10 10 0 00-14 0L95 321c-4 4-4 10 0 13M361 57a10 10 0 000 14l88 88c4 4 10 4 14 0l25-25a38 38 0 000-55l-47-47a40 40 0 00-57 0zM21 482c-2 10 7 19 17 17l109-26c4-1 7-3 9-5l2-2c2-2 3-9-1-13l-90-90c-4-4-11-3-13-1l-2 2a20 20 0 00-5 9z"/></symbol>
+    <symbol id="i-building" viewBox="0 0 100 100"><path d="M79 51.1c.1-2.1-1.4-2.7-2-2.7H55.2c-1.9 0-2.2 2-2.2 2.2V74h26zM64 67.9a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm10 10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zM59 40.3V28.7c.1-2.1-1.4-2.7-2-2.7H23.2c-1.9 0-2.2 2-2.2 2.2V74h26V44.7s0-2.4 2.2-2.4h7.9c1.1 0 1.9-1.2 1.9-2M32 66.9a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.3a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm11 30.7a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.3a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm11 0a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2z"/></symbol>
+    <symbol id="i-hier" viewBox="0 0 520 520"><path d="M231 230H108c-7 0-14 6-14 13v105H53c-7 0-14 7-14 14v100c0 7 7 14 14 14h137c7 0 14-7 14-14V362c0-7-7-14-14-14h-41v-64h219v64h-41c-7 0-14 7-14 14v100c0 7 7 14 14 14h137c7 0 13-7 13-14V362c0-7-6-14-13-14h-42V243c0-7-7-13-14-13H286v-64h41c7 0 13-7 13-14V52c0-7-6-14-13-14H190c-7 0-14 7-14 14v100c0 7 7 14 14 14h42v64z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 520 520"><path d="M260 20a240 240 0 100 480 240 240 0 100-480m0 121c17 0 30 13 30 30s-13 30-30 30-30-13-30-30 13-30 30-30m50 210c0 5-4 9-10 9h-80c-5 0-10-3-10-9v-20c0-5 4-11 10-11 5 0 10-3 10-9v-40c0-5-4-11-10-11-5 0-10-3-10-9v-20c0-5 4-11 10-11h60c5 0 10 5 10 11v80c0 5 4 9 10 9 5 0 10 5 10 11z"/></symbol>
+    <symbol id="i-date" viewBox="0 0 520 520"><path d="M463 197H57c-9 0-16 7-16 16v235c0 26 21 47 47 47h344c26 0 47-21 47-47V213c0-9-7-16-16-16M182 416c0 9-7 16-16 16h-31c-9 0-16-7-16-16v-31c0-9 7-16 16-16h31c9 0 16 7 16 16zm109 0c0 9-7 16-16 16h-31c-9 0-16-7-16-16v-31c0-9 7-16 16-16h31c9 0 16 7 16 16zm0-109c0 9-7 16-16 16h-31c-9 0-16-7-16-16v-31c0-9 7-16 16-16h31c9 0 16 7 16 16zm110 0c0 9-7 16-16 16h-31c-9 0-16-7-16-16v-31c0-9 7-16 16-16h31c9 0 16 7 16 16zm31-235h-39V56c0-17-14-31-31-31a31 31 0 00-31 31v16H190V56c0-17-14-31-31-31s-31 14-31 31v16H88a47 47 0 00-47 47v16c0 9 7 16 16 16h407c9 0 16-7 16-16v-16a48 48 0 00-48-47"/></symbol>
+    <symbol id="i-event" viewBox="0 0 52 52"><path d="M46.5 20h-41c-.8 0-1.5.7-1.5 1.5V46a4 4 0 004 4h36a4 4 0 004-4V21.5c0-.8-.7-1.5-1.5-1.5M19 42c0 .6-.4 1-1 1h-4c-.6 0-1-.4-1-1v-4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1zm0-10c0 .6-.4 1-1 1h-4c-.6 0-1-.4-1-1v-4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1zm10 10c0 .6-.4 1-1 1h-4c-.6 0-1-.4-1-1v-4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1zm0-10c0 .6-.4 1-1 1h-4c-.6 0-1-.4-1-1v-4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1zm10 10c0 .6-.4 1-1 1h-4c-.6 0-1-.4-1-1v-4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1zm0-10c0 .6-.4 1-1 1h-4c-.6 0-1-.4-1-1v-4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1zm5-25h-5V5a3 3 0 00-3-3 3 3 0 00-3 3v2H19V5a3 3 0 00-3-3 3 3 0 00-3 3v2H8a4 4 0 00-4 4v2.5c0 .8.7 1.5 1.5 1.5h41c.8 0 1.5-.7 1.5-1.5V11a4 4 0 00-4-4"/></symbol>
+    <symbol id="i-survey" viewBox="0 0 520 520"><path d="M52 30h356a33 33 0 0132 33v34a33 33 0 01-32 33H52a33 33 0 01-32-33V63a33 33 0 0132-33m0 150h196a33 33 0 0132 33v34a33 33 0 01-31 33H50a33 33 0 01-30-33v-34a33 33 0 0132-33m338 100a110 110 0 11-110 110 110 110 0 01110-110m70 80a8 8 0 000-10l-11-10a8 8 0 00-11 0l-60 66-28-26a8 8 0 00-10 0l-12 10a7 7 0 000 10l38 38a16 16 0 0012 5 14 14 0 0010-5zM52 330h186a161 161 0 00-10 50 171 171 0 004 50H52a33 33 0 01-32-33v-34a33 33 0 0132-33"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 520 520"><path d="M300 290h165c8 0 15-7 15-15v-30c0-8-7-15-15-15H300c-6 0-10-4-10-10V55c0-8-7-15-15-15h-30c-8 0-15 7-15 15v165c0 6-4 10-10 10H55c-8 0-15 7-15 15v30c0 8 7 15 15 15h165c6 0 10 4 10 10v165c0 8 7 15 15 15h30c8 0 15-7 15-15V300c0-6 4-10 10-10"/></symbol>
+    <symbol id="i-new" viewBox="0 0 52 52"><path d="M43 9A24.2 24.2 0 009 9a24.2 24.2 0 000 34 23.9 23.9 0 0033.9 0c9.4-9.4 9.4-24.6.1-34m-1 19c0 .6-.4 1-1 1H30a1 1 0 00-1 1v11c0 .5-.5 1-1 1h-4c-.6 0-1-.4-1-1V30c0-.6-.4-1-1-1H11c-.6 0-1-.4-1-1v-4c0-.5.5-1 1-1h11c.6 0 1-.4 1-1V11c0-.5.5-1 1-1h4c.5 0 1 .4 1 1v11c0 .6.4 1 1 1h11c.5 0 1 .5 1 1z"/></symbol>
+    <symbol id="i-ndm" viewBox="0 0 520 520"><path d="M455 170l-34 35q-9 9-9 21v174c0 8-7 15-15 15H127c-8 0-15-7-15-15V130c0-8 7-15 15-15h175c8 0 16-3 21-9l34-34c6-6 2-17-7-17H92a40 40 0 00-40 40v340a40 40 0 0040 40h340a40 40 0 0040-40V177c0-9-11-13-17-7M189 307l37 37q3 3 6 0l194-199q3-3 0-6l-36-36q-3-3-6 0L189 301q-3 3 0 6M401 86q-3 3 0 6l36 36q3 3 6 0l25-25c7-6 7-16 0-23l-18-18c-7-7-17-7-24 0zM156 369c-1 4 3 8 7 7l19-5 15-4 14-4c2-1 6-5 3-8l-38-38c-3-3-6 0-7 2-3 4-4 10-5 14l-4 15z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 520 520"><path d="M500 430v22c0 26-22 48-48 48H68a49 49 0 01-48-48v-22c0-58 68-94 132-122l6-3c5-2 10-2 15 1a155 155 0 00172 0c5-3 10-3 15-1l6 3c66 28 134 63 134 122M260 20c66 0 119 59 119 132s-53 132-119 132-119-59-119-132S194 20 260 20"/></symbol>
+    <symbol id="i-groups" viewBox="0 0 1000 1000"><path d="M367 524c-17-27-27-59-27-94 0-59 25-109 65-139a83 83 0 00-75-41c-58 0-90 46-90 100 0 29 10 53 29 71 11 10 20 23 20 37s-5 26-38 40c-47 21-90 48-91 92 0 29 19 50 46 50h43c7 0 14-4 17-10 21-38 60-62 93-78 11-5 15-18 8-28m382-26c-33-14-38-27-38-40 0-14 9-27 20-37 19-18 29-42 29-71 0-54-32-100-90-100-35 0-60 16-75 41 40 30 65 79 65 139 0 35-9 67-27 94-7 10-3 23 8 29 33 16 72 40 93 78 3 6 10 10 17 10h43c27 0 46-21 46-50-1-44-44-72-91-93m-162 96c-36-15-41-29-41-44s10-30 22-41c21-19 33-47 33-79 0-59-36-110-100-110s-100 51-100 110c0 32 12 59 33 79 12 11 22 26 22 41s-6 29-41 44c-54 22-104 48-105 96 0 32 23 60 53 60h274c30 0 53-28 53-60-1-48-51-74-103-96"/></symbol>
+    <symbol id="i-people" viewBox="0 0 520 520"><path d="M420 223c-28-11-32-22-32-33s8-22 18-30a74 74 0 0026-58c0-44-29-82-80-82a76 76 0 00-79 71c0 4 2 7 5 9 38 24 61 66 61 117 0 38-15 72-42 96-2 2-2 6 0 8 7 5 23 12 33 17l8 2h121c23 0 41-19 41-40v-6c0-35-38-54-80-71M286 362c-34-14-39-26-39-39s10-26 21-36c20-17 31-41 31-69 0-52-34-97-96-97-61 0-96 45-96 97 0 28 11 52 31 69 11 10 21 23 21 36s-5 26-40 39c-50 20-99 43-99 85v13a40 40 0 0041 40h277c23 0 42-18 42-40v-14c0-41-44-64-94-84"/></symbol>
+    <symbol id="i-user-role" viewBox="0 0 520 520"><path d="M383 272a114 114 0 10114 114 115 115 0 00-114-114m20 124a24 24 0 01-9-2l-43 43a14 14 0 01-9 4 10 10 0 01-9-4 14 14 0 010-19l43-43a29 29 0 01-2-9 35 35 0 0134-38 24 24 0 019 2c2 0 2 2 1 3l-20 19a3 3 0 000 5l13 13a4 4 0 006 0l19-19c1-1 4-1 4 1a37 37 0 012 9 36 36 0 01-39 35M252 498c22 0 10-15 10-15a154 154 0 01-34-97 150 150 0 0114-64 8 8 0 012-3c7-14-7-15-7-15a121 121 0 00-19-1A197 197 0 0024 471c0 10 3 28 34 28h191z"/><circle cx="217" cy="149" r="129"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 520 520"><path d="M249 301c6 6 15 6 21 0L496 91c4-8 3-21-13-21L36 71c-12 0-22 11-13 21zm251-128c0-10-12-16-20-9L303 327c-12 11-27 17-43 17s-31-6-43-16L41 164c-8-7-20-2-20 9-1-3-1 227-1 227a40 40 0 0040 40h400a40 40 0 0040-40z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 520 520"><path d="M485 379l-61-49a40 40 0 00-48-1l-52 38c-6 5-15 4-21-2l-78-70-70-78c-6-6-6-14-2-21l38-52a40 40 0 00-1-48l-49-61a40 40 0 00-59-3L30 84c-8 8-12 19-12 30 5 102 51 199 119 267s165 114 267 119c11 1 22-4 30-12l52-52a36 36 0 00-1-57"/></symbol>
+    <symbol id="i-task" viewBox="0 0 520 520"><path d="M240 70l-17-17c-5-5-12-5-17 0L100 158l-43-42c-5-5-12-5-17 0l-17 17c-5 5-5 12 0 17l59 59c5 5 11 7 17 7s12-2 17-7L240 87c4-4 4-12 0-17m244 114H275c-9 0-16-7-16-16v-32c0-9 7-16 16-16h209c9 0 16 7 16 16v32c0 9-7 16-16 16m0 143H227c-9 0-16-7-16-16v-32c0-9 7-16 16-16h257c9 0 16 7 16 16v32c0 9-7 16-16 16m-354 0H98c-9 0-16-7-16-16v-32c0-9 7-16 16-16h32c9 0 16 7 16 16v32c1 9-7 16-16 16m0 143H98c-9 0-16-7-16-16v-32c0-9 7-16 16-16h32c9 0 16 7 16 16v32c1 9-7 16-16 16m354 0H227c-9 0-16-7-16-16v-32c0-9 7-16 16-16h257c9 0 16 7 16 16v32c0 9-7 16-16 16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 520 520"><path d="M310 254l130-131c6-6 6-15 0-21l-20-21c-6-6-15-6-21 0L268 212a10 10 0 01-14 0L123 80c-6-6-15-6-21 0l-21 21c-6 6-6 15 0 21l131 131c4 4 4 10 0 14L80 399c-6 6-6 15 0 21l21 21c6 6 15 6 21 0l131-131a10 10 0 0114 0l131 131c6 6 15 6 21 0l21-21c6-6 6-15 0-21L310 268a10 10 0 010-14"/></symbol>
+    <symbol id="i-clear" viewBox="0 0 520 520"><path d="M260 20a240 240 0 100 480 240 240 0 100-480m49 248l78 78c4 4 4 10 0 14l-28 28a10 10 0 01-14 0l-78-78a10 10 0 00-14 0l-78 78a10 10 0 01-14 0l-28-28a10 10 0 010-14l78-78c4-4 4-10 0-14l-79-79a10 10 0 010-14l28-28a10 10 0 0114 0l79 79c4 4 10 4 14 0l78-78a10 10 0 0114 0l28 28c4 4 4 10 0 14l-78 78c-3 4-3 10 0 14"/></symbol>
+    <symbol id="i-mega" viewBox="0 0 520 520"><path d="M227 454l-13-10c-14-10-14-30-14-40v-29c0-8-7-15-15-15h-60c-8 0-15 7-15 15v77c0 27 16 48 41 48h49c29 0 31-20 31-20s5-18-4-26m223-274V43c0-24-30-31-46-15l-89 84a76 76 0 01-50 17H113a97 97 0 00-93 98v2a90 90 0 0093 91h152a80 80 0 0151 20l88 86c16 16 46 10 46-14V276c30 0 48-21 48-48s-18-48-48-48"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 520 520"><path d="M174 116h173c9 0 16-7 16-16V68c0-26-21-48-47-48H206a48 48 0 00-47 48v32c-1 9 6 16 15 16m259-56h-16c-5 0-8 3-8 8v32c0 35-28 64-63 64H174a64 64 0 01-63-64V68c0-5-3-8-8-8H87a48 48 0 00-47 48v344c0 26 21 48 47 48h346c26 0 47-22 47-48V108c0-26-21-48-47-48"/></symbol>
+    <symbol id="i-report" viewBox="0 0 520 520"><path d="M172 116h176c9 0 16-7 16-16V68c0-26-22-48-48-48H204a49 49 0 00-48 48v32c0 9 7 16 16 16m264-56h-16c-5 0-8 3-8 8v32c0 35-29 64-64 64H172a64 64 0 01-64-64V68c0-5-3-8-8-8H84a49 49 0 00-48 48v344c0 26 22 48 48 48h352c26 0 48-22 48-48V108c0-26-22-48-48-48m-61 381l-10 10c-3 3-7 3-10 0l-65-65a93 93 0 01-146-67 92 92 0 01101-101 92 92 0 0167 146l65 65c1 4 1 8-2 12M235 248a63 63 0 00-63 63c0 35 28 63 63 63s63-28 63-63-28-63-63-63"/></symbol>
+    <symbol id="i-qmark" viewBox="0 0 520 520"><path d="M267 428c8 0 15 7 15 15v32c0 8-7 15-15 15h-32c-8 0-15-7-15-15v-32c0-8 7-15 15-15zm15-77c0-21 13-40 31-48h1a142.5 142.5 0 00-54-274c-72 0-132 53-142 122v1c-1 9 6 16 15 16h32c8 0 14-5 15-11v-2c7-37 40-65 79-65 45 0 81 36 81 81 0 21-8 40-21 55l-1 1c-9 10-21 16-33 20-40 14-67 52-67 94v15c0 8 6 14 14 14h32c8 0 16-6 16-15z"/></symbol>
+    <symbol id="i-min" viewBox="0 0 520 520"><path d="M500 485c0 8-7 15-15 15H35c-8 0-15-7-15-15v-30c0-8 7-15 15-15h450c8 0 15 7 15 15z"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 520 520"><path d="M487 20H296c-8 0-16 5-16 13v30c0 8 7 17 16 17h79c9 0 14 10 7 16L212 266c-6 6-6 15 0 21l21 21c6 6 15 6 21 0l170-170c6-6 16-2 16 7v79c0 8 8 17 16 17h29c8 0 15-9 15-17V34c0-9-5-14-13-14M363 255l-34 35q-9 9-9 21v114c0 8-7 15-15 15H95c-8 0-15-7-15-15V215c0-8 7-15 15-15h115c8 0 16-3 21-9l34-34c6-6 2-17-7-17H60a40 40 0 00-40 40v280a40 40 0 0040 40h280a40 40 0 0040-40V262c0-9-11-13-17-7"/></symbol>
+    <symbol id="i-apps" viewBox="0 0 520 520"><path d="M494 122c-2-6-9-7-14-3l-81 81c-6 6-16 6-22 0l-57-57c-6-6-6-16 0-22l82-81c4-4 2-11-3-14a160 160 0 00-43-6 143 143 0 00-133 198L36 404a55 55 0 000 79c11 11 26 17 40 17s29-6 40-17l186-186a143 143 0 00198-133q0-22.5-6-42"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 520 520"><path d="M483 40H39c-15 0-22 17-13 28l194 227c6 7 9 17 9 26v144c0 8 8 15 16 15h30c8 0 14-7 14-15V321c0-10 4-19 11-26L496 68c9-11 2-28-13-28"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 520 520"><path d="M465 40h-30c-8 0-15 7-15 15v70c0 9-5 13-12 7l-10-10a210 210 0 10-12 309c7-6 7-16 1-22l-21-21c-5-5-14-6-20-1a152 152 0 01-172 14 152 152 0 0177-281 150 150 0 01118 58c3 8-4 12-13 12h-70c-8 0-15 7-15 15v31c0 8 6 14 14 14h183c7 0 13-6 13-13V55c-1-8-8-15-16-15"/></symbol>
+    <symbol id="i-quotes" viewBox="0 0 1000 1000"><path d="M720 220H501c-14-1-26 6-36 16L197 505a61 61 0 000 85l212 212c23 23 61 23 85 0l271-272c10-10 16-26 15-40V280c0-33-27-60-60-60M504 660l-14 14c-8 8-20 8-28 0L326 538c-8-8-8-20 0-28l14-14c8-8 20-8 28 0l136 136c8 8 8 20 0 28m80-80l-14 14c-8 8-20 8-28 0L406 458c-8-8-8-20 0-28l14-14c8-8 20-8 28 0l136 136c8 8 8 20 0 28m56-170c-28 0-50-22-50-50s22-50 50-50 50 22 50 50-22 50-50 50"/></symbol>
+    <symbol id="i-docedit" viewBox="-260 -260 1040 1040"><path fill-rule="evenodd" d="M100 20h230l110 110v140L300 410v70H100a20 20 0 01-20-20V40a20 20 0 0120-20zM330 45v85h85zM150 200h220v35H150zM150 270h190v35H150zM150 340h120v35H150z"/><path d="M462 288l45 45-160 160-67 19 19-66z"/></symbol>
+    <symbol id="i-trash" viewBox="-260 -260 1040 1040"><path fill-rule="evenodd" d="M190 30h140c11 0 20 9 20 20v30h110c11 0 20 9 20 20v25c0 6-4 10-10 10H70c-6 0-10-4-10-10v-25c0-11 9-20 20-20h90V50c0-11 9-20 20-20zM210 55v25h100V55zM90 165h340l-20 295c-1 22-19 40-41 40H151c-22 0-40-18-41-40zM190 225h45v215h-45zM285 225h45v215h-45z"/></symbol>
+    <symbol id="i-attach" viewBox="0 0 1000 1000"><path d="M395 634a18.7 18.7 0 0026 0l125-125a26.1 26.1 0 0135 0 26.6 26.6 0 011 37l-1 1-154 151a88.1 88.1 0 01-124 0l-1-1a88.1 88.1 0 010-124l272-272a88.1 88.1 0 01124 0l1 1a88.1 88.1 0 010 124l-1 1a18.2 18.2 0 00-3 22 213.8 213.8 0 0118 44 12.2 12.2 0 0015 9l6-3c10-10 19-20 19-20a163 163 0 000-231h-3a163 163 0 00-231 0L248 518a163 163 0 000 231l3 3a161.5 161.5 0 00229 1l1-1 154-154a101.8 101.8 0 10-142-146l-4 4-123 124a21.3 21.3 0 000 28z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 520 520"><path d="M380 83v354c0 10-13 17-22 9L146 273c-8-6-8-19 0-25L358 73c9-7 22-1 22 10"/></symbol>
+    <symbol id="i-right" viewBox="0 0 520 520"><path d="M140 437V83c0-10 13-17 22-9l212 173c8 6 8 19 0 25L162 447c-9 7-22 1-22-10"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 520 520"><path d="M488 20H333c-10 0-13 9-5 17l49 49-90 90c-5 5-5 13 0 19l37 37c5 5 13 5 19 0l91-91 49 49c8 8 17 5 17-5V31c0-6-6-11-12-11M35 500h154c10 0 13-11 5-19l-49-50 90-91c5-5 5-14 0-19l-37-37c-5-5-13-5-19 0l-90 90-50-49c-9-8-19-5-19 5v154c0 7 8 16 15 16m465-12V333c0-10-9-13-17-5l-49 49-90-90c-5-5-13-5-19 0l-37 37c-5 5-5 13 0 19l91 91-49 49c-8 8-5 17 5 17h154c6 0 11-6 11-12M20 35v154c0 10 11 13 19 5l50-49 91 90c5 5 14 5 19 0l37-37c5-5 5-13 0-19l-90-90 49-50c8-9 5-19-5-19H36c-7 0-16 8-16 15"/></symbol>
+    <symbol id="i-contract" viewBox="0 0 520 520"><path d="M296 239h154c10 0 13-11 5-19l-49-50 90-91c5-5 5-14 0-19l-37-37c-5-4-13-4-19 1l-90 90-51-49c-8-8-19-5-19 5v154c0 7 9 15 16 15m-72 41H70c-10 0-13 11-5 19l49 50-90 91c-5 5-5 14 0 19l37 37c5 5 13 5 19 0l91-91 51 49c7 9 18 6 18-4V297c0-7-9-17-16-17"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 520 520"><path d="M448 495H72a47 47 0 01-47-47V72c0-26 21-47 47-47h376c26 0 47 21 47 47v376c0 26-21 47-47 47M88 103v313c0 9 7 16 16 16h313c9 0 16-7 16-16V103c0-9-7-16-16-16H104c-9 1-16 8-16 16m274 100h-29l12-48v-1c0-2-1-4-4-4h-23c-2 0-3 1-4 3l-12 49h-58l12-48v-1c0-2-1-4-4-4h-23c-2 0-3 1-4 3l-13 49h-32c-2 0-3 1-4 3l-6 22v1c0 2 1 4 4 4h30l-14 56h-31c-2 0-3 1-4 3l-6 22v1c0 2 1 4 4 4h29l-12 48v1c0 2 1 4 4 4h23c2 0 3-1 4-3l13-50h57l-11 47v1c0 2 1 4 4 4h23c2 0 3-1 4-3l13-50h32c2 0 3-1 4-3l6-22v-1c0-2-1-4-4-4h-30l14-56h31c2 0 3-1 4-3l6-22v-1c-1 1-3-1-5-1m-81 85h-58l14-56h57z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 520 520"><path d="M485 310h-30c-8 0-15 7-15 15v100c0 8-7 15-15 15H95c-8 0-15-7-15-15V325c0-8-7-15-15-15H35c-8 0-15 7-15 15v135a40 40 0 0040 40h400a40 40 0 0040-40V325c0-8-7-15-15-15m-235 66c6 6 15 6 21 0l135-135c6-6 6-15 0-21l-21-21c-6-6-15-6-21 0l-56 56c-6 6-17 2-17-7V35c-1-8-9-15-16-15h-30c-8 0-15 7-15 15v212c0 9-11 13-17 7l-56-56c-6-6-15-6-21 0l-21 22c-6 6-6 15 0 21z"/></symbol>
+    <symbol id="i-switch" viewBox="0 0 520 520"><path d="M200 375c0-8-7-15-15-15H35c-8 0-15 7-15 15v110c0 8 7 15 15 15h150c8 0 15-7 15-15zM81 220H32c-10 0-15 9-9 14l80 83c4 3 10 3 14 0l80-83c6-6 1-14-9-14h-47c0-50 49-100 99-100V60c-90 0-159 70-159 160m337-17c-4-3-10-3-14 0l-80 83c-6 6-1 14 9 14h48c0 60-41 100-101 100v60c90 0 161-70 161-160h49c10 0 15-9 9-14zm82-168c0-8-7-15-15-15H335c-8 0-15 7-15 15v110c0 8 7 15 15 15h150c8 0 15-7 15-15z"/></symbol>
+    <symbol id="i-owner" viewBox="0 0 520 520"><path d="M273 376c-30-12-35-23-35-35s8-23 18-32a82 82 0 0026-64c0-47-29-85-83-85s-83 38-83 85c0 25 8 49 26 64 10 9 18 20 18 32s-5 23-35 35c-44 18-86 38-87 76 2 26 22 48 47 48h230c25 0 45-22 45-47-1-38-43-59-87-77m172-186c0-74-61-135-135-135V20l-68 55c-3 3-2 8 1 11l67 54v-35c47 0 85 38 85 85h-35l55 68c3 3 8 3 11 0l54-68z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 520 520"><path d="M465 174H55a40 40 0 00-40 40v140a40 40 0 0040 40h59v58a40 40 0 0040 40h213a40 40 0 0040-40v-58h59a40 40 0 0040-40V214c-1-22-19-40-41-40M83 277a30 30 0 01-30-30c0-17 13-30 30-30s30 13 30 30a30 30 0 01-30 30m276 154c0 8-7 15-15 15H174c-8 0-15-7-15-15v-98c0-8 7-15 15-15h170c8 0 15 7 15 15zm46-320c0 8-7 15-15 15H128c-8 0-15-7-15-15V43c0-8 7-15 15-15h262c8 0 15 7 15 15z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 5600 6400"><path fill="#ff5d2d" d="M511 0A507 507 0 004 507v5384c0 280 227 508 507 508h4578c280 0 507-228 507-508V2031L3706 0z"/><path fill="#d83a00" d="M5598 2035v100H4318s-631-126-613-671c0 1 21 571 600 571z"/><path fill="#feb9a5" d="M3707 0v1456c0 166 111 579 611 579h1280z"/><path fill="#281202" d="M1496 4901h-333v414c0 42-32 74-75 74-42 0-74-32-74-74V4285c0-59 49-108 108-108h374c242 0 377 166 377 362s-139 362-377 362m-18-590h-315v457h315c143 0 240-94 240-229s-97-228-240-228m1120 590h-333v414c0 42-33 74-76 74-41 0-74-32-74-74V4285c0-59 49-108 108-108h375c241 0 376 166 376 362s-138 362-376 362m-18-590h-315v457h315c142 0 240-94 240-229-1-135-98-228-240-228m1411 0h-328l1 1004c0 42-33 74-76 74-41 0-74-32-74-74V4310l-326 1c-36 0-65-29-65-69 1-36 29-65 65-65h803c36 0 65 29 65 69 0 36-29 65-65 65"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 1000 1000"><path d="M380 477c0-8-10-13-16-8L224 577a60 60 0 00-24 48v41c0 7 7 12 13 9l154-58c8-3 13-10 13-19zm221 280l-41-27V276c0-27-29-57-48-72-7-6-18-6-25 0-18 15-48 45-48 72v454l-46 30c-8 6-14 15-14 25v6c0 5 4 9 9 9h221c5 0 11-4 11-9 0-14-8-26-19-34m175-180L636 469c-7-5-16 0-16 8v122c0 8 5 16 13 19l154 58c7 2 13-2 13-9v-41c0-20-9-38-24-49"/></symbol>
+    <symbol id="i-link" viewBox="0 0 520 520"><path d="M272 417l-21-3-21-6c-4-1-9 0-12 3l-5 5a79 79 0 01-106 6 77 77 0 01-4-112l76-76c10-10 22-16 34-20a79 79 0 0174 20l10 13c4 7 13 8 18 2l28-28c4-4 4-10 1-15l-14-16a128 128 0 00-71-37 143 143 0 00-124 37l-73 73a139 139 0 00-6 193 137 137 0 00198 4l25-25c7-5 2-17-7-18M456 58a139 139 0 00-193 6l-23 22c-7 7-2 19 7 20 14 1 28 4 42 8 4 1 9 0 12-3l5-5a79 79 0 01106-6 77 77 0 014 112l-76 76a85 85 0 01-34 20 79 79 0 01-74-20l-10-13c-4-7-13-8-18-2l-28 28c-4 4-4 10-1 15l14 16a130 130 0 0070 37 143 143 0 00124-37l76-76a137 137 0 00-3-198"/></symbol>
+    <symbol id="s-contact" viewBox="0 0 1000 1000"><path d="M740 290H260c-33 0-60 27-60 60v290c0 33 27 60 60 60h480c33 0 60-27 60-60V350c0-33-27-60-60-60M486 630H314c-19 0-34-21-34-41 1-30 32-48 65-63 23-10 26-19 26-29s-6-19-14-26a68 68 0 01-21-50c0-38 23-70 63-70s63 32 63 70c0 20-7 38-21 50-8 7-14 16-14 26s3 19 26 28c33 14 64 34 65 64 2 20-13 41-32 41m234-70c0 11-9 20-20 20h-90c-11 0-20-9-20-20v-30c0-11 9-20 20-20h90c11 0 20 9 20 20zm0-110c0 11-9 20-20 20H550c-11 0-20-9-20-20v-30c0-11 9-20 20-20h150c11 0 20 9 20 20z"/></symbol>
+    <symbol id="s-account" viewBox="0 0 100 100"><path d="M79 51.1c.1-2.1-1.4-2.7-2-2.7H55.2c-1.9 0-2.2 2-2.2 2.2V74h26zM64 67.9a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm10 10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zM59 40.3V28.7c.1-2.1-1.4-2.7-2-2.7H23.2c-1.9 0-2.2 2-2.2 2.2V74h26V44.7s0-2.4 2.2-2.4h7.9c1.1 0 1.9-1.2 1.9-2M32 66.9a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.3a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm11 30.7a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.3a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm11 0a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2z"/></symbol>
+    <symbol id="s-user" viewBox="0 0 1000 1000"><path d="M800 712v28c0 33-27 60-60 60H260c-33 0-60-27-60-60v-28c0-73 85-117 165-152l8-4c6-3 13-3 19 1a196 196 0 00216 1c6-4 13-4 19-1l8 4c80 34 165 78 165 151"/><ellipse cx="500" cy="365" rx="149" ry="165"/></symbol>
+    <symbol id="s-c20" viewBox="0 0 1000 1000"><path d="M380 477c0-8-10-13-16-8L224 577a60 60 0 00-24 48v41c0 7 7 12 13 9l154-58c8-3 13-10 13-19zm221 280l-41-27V276c0-27-29-57-48-72-7-6-18-6-25 0-18 15-48 45-48 72v454l-46 30c-8 6-14 15-14 25v6c0 5 4 9 9 9h221c5 0 11-4 11-9 0-14-8-26-19-34m175-180L636 469c-7-5-16 0-16 8v122c0 8 5 16 13 19l154 58c7 2 13-2 13-9v-41c0-20-9-38-24-49"/></symbol>
+    <symbol id="s-c34" viewBox="0 0 1000 1000"><path d="M420 300h160c11 0 20-11 18-22-10-45-50-78-98-78s-88 34-98 78c-2 11 7 22 18 22m350 260c17 0 31-14 30-32-1-16-15-28-32-28h-88v-50c58-23 99-85 100-159 0-15-10-28-25-31-19-3-35 11-35 30 0 43-20 80-49 98a61 61 0 00-51-28H380c-21 0-40 11-51 28-29-18-49-54-49-96 0-16-12-31-28-32-18-1-32 13-32 30 0 74 42 137 100 160v50h-88c-16 0-31 12-32 28-1 17 13 32 30 32h90v50c-58 23-99 85-100 159 0 15 10 28 25 31 19 3 35-11 35-30 0-42 19-79 48-97 17 56 61 100 116 118 13 4 26-6 26-19V532c0-16 12-31 28-32 17-1 32 13 32 30v242c0 14 13 23 26 19 55-18 99-62 116-118 28 18 47 54 48 95 0 16 12 31 28 32 18 1 32-13 32-30 0-74-42-137-100-160v-50z"/></symbol>
+    <symbol id="s-c47" viewBox="0 0 1000 1000"><path d="M640 720H300c-33 0-60 27-60 60v1c0 10 9 19 19 19h422c10 0 19-9 19-19v-1c0-33-27-60-60-60m134-316L615 256l26-39c4-6 1-14-6-15-49-10-79 24-79 24-308 0-258 339-243 418 2 9 10 16 20 16h271c8 0 13-10 8-16-55-67-84-142-102-190-3-8 5-17 13-13 73 37 103-3 152 28 24 15 54 11 74-9l27-27c6-8 6-21-2-29m-204-34c-17 0-30-13-30-30s13-30 30-30 30 13 30 30-13 30-30 30"/></symbol>
+    <symbol id="s-date_input" viewBox="0 0 100 100"><path d="M76 42H24a2 2 0 00-2 2v30a6 6 0 006 6h44a6 6 0 006-6V44a2 2 0 00-2-2M40 70a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm14 0a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm0-14a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm14 0a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm4-30h-5v-2c0-2.2-1.8-4-4-4s-4 1.8-4 4v2H41v-2c0-2.2-1.8-4-4-4s-4 1.8-4 4v2h-5a6 6 0 00-6 6v2c0 1.1.9 2 2 2h52a2 2 0 002-2v-2a6 6 0 00-6-6"/></symbol>
+    <symbol id="s-call" viewBox="0 0 1000 1000"><path d="M777 639l-62-50a60 60 0 00-73-2l-59 43c-8 6-19 5-26-2l-97-88-89-98c-7-7-8-18-2-26l43-59c16-22 15-52-2-73l-50-62c-22-28-64-30-89-5l-54 54c-12 12-18 29-18 45 7 127 65 248 150 333s205 143 333 150c17 1 33-6 45-18l54-54c27-24 24-66-4-88"/></symbol>
+    <symbol id="s-email" viewBox="0 0 1000 1000"><path d="M487 550c8 7 19 7 27 0l283-262c5-10 4-26-16-26l-560 1c-15 0-27 14-16 26zm313-150c0-13-16-20-25-11L555 593c-15 14-34 21-54 21s-39-7-54-21L226 389a15 15 0 00-25 11v260c0 33 27 60 60 60h480c33 0 60-27 60-60z"/></symbol>
+    <symbol id="s-event" viewBox="0 0 100 100"><path d="M76 42H24a2 2 0 00-2 2v30a6 6 0 006 6h44a6 6 0 006-6V44a2 2 0 00-2-2M40 70a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm0-14a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm14 14a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm0-14a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm14 14a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm0-14a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm4-30h-5v-2c0-2.2-1.8-4-4-4s-4 1.8-4 4v2H41v-2c0-2.2-1.8-4-4-4s-4 1.8-4 4v2h-5a6 6 0 00-6 6v2c0 1.1.9 2 2 2h52a2 2 0 002-2v-2a6 6 0 00-6-6"/></symbol>
+    <symbol id="s-task" viewBox="0 0 1000 1000"><path d="M466 237l-21-21c-6-6-15-6-21 0L292 348l-53-53c-6-6-15-6-21 0l-21 21c-6 6-6 15 0 21l74 74a29 29 0 0042 0l153-153c5-5 5-15 0-21m304 143H510c-11 0-20-9-20-20v-40c0-11 9-20 20-20h260c11 0 20 9 20 20v40c0 11-9 20-20 20m0 180H450c-11 0-20-9-20-20v-40c0-11 9-20 20-20h320c11 0 20 9 20 20v40c0 11-9 20-20 20m-440 0h-40c-11 0-20-9-20-20v-40c0-11 9-20 20-20h40c11 0 20 9 20 20v40c0 11-9 20-20 20m0 180h-40c-11 0-20-9-20-20v-40c0-11 9-20 20-20h40c11 0 20 9 20 20v40c0 11-9 20-20 20m440 0H450c-11 0-20-9-20-20v-40c0-11 9-20 20-20h320c11 0 20 9 20 20v40c0 11-9 20-20 20"/></symbol>
+    <symbol id="s-groups" viewBox="0 0 1000 1000"><path d="M367 524c-17-27-27-59-27-94 0-59 25-109 65-139a83 83 0 00-75-41c-58 0-90 46-90 100 0 29 10 53 29 71 11 10 20 23 20 37s-5 26-38 40c-47 21-90 48-91 92 0 29 19 50 46 50h43c7 0 14-4 17-10 21-38 60-62 93-78 11-5 15-18 8-28m382-26c-33-14-38-27-38-40 0-14 9-27 20-37 19-18 29-42 29-71 0-54-32-100-90-100-35 0-60 16-75 41 40 30 65 79 65 139 0 35-9 67-27 94-7 10-3 23 8 29 33 16 72 40 93 78 3 6 10 10 17 10h43c27 0 46-21 46-50-1-44-44-72-91-93m-162 96c-36-15-41-29-41-44s10-30 22-41c21-19 33-47 33-79 0-59-36-110-100-110s-100 51-100 110c0 32 12 59 33 79 12 11 22 26 22 41s-6 29-41 44c-54 22-104 48-105 96 0 32 23 60 53 60h274c30 0 53-28 53-60-1-48-51-74-103-96"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ GLOBAL HEADER ============ -->
+<header class="g-header">
+  <div class="g-top">
+    <div class="logo">CIRRUS LP</div>
+    <div class="g-search"><svg class="ico"><use href="#i-search"/></svg>Search...</div>
+    <div class="g-icons">
+      <div class="fav"><button title="Remove favorite"><svg class="ico"><use href="#i-star"/></svg></button><button title="Favorites list"><svg class="ico"><use href="#i-down"/></svg></button></div>
+      <button class="gi" title="Global Actions"><svg style="background:rgb(145,145,145);fill:#fff;border-radius:4px;padding:3px;width:22px;height:22px"><use href="#i-plus-sq"/></svg></button>
+      <button class="gi" title="Guidance Center"><svg><use href="#i-cloud"/></svg></button>
+      <button class="gi" title="Salesforce Help"><svg><use href="#i-help"/></svg></button>
+      <button class="gi" title="Setup"><svg><use href="#i-gear"/></svg></button>
+      <button class="gi" title="Notifications"><svg><use href="#i-bell"/></svg></button>
+      <button class="avatar" title="View profile"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="#fff"/><circle cx="9" cy="12" r="1.3" fill="#1e3a5f"/><circle cx="15" cy="12" r="1.3" fill="#1e3a5f"/><circle cx="6" cy="5" r="2.5" fill="#fff"/><circle cx="18" cy="5" r="2.5" fill="#fff"/></svg></button>
+    </div>
+  </div>
+  <div class="g-nav">
+    <button class="launcher" title="App Launcher" data-open="m-launcher"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+    <span class="app-name">Cirrus LP</span>
+    <nav class="nav-items">
+      <a class="nav-item" href="javascript:void(0)">Home</a>
+      <a class="nav-item active" href="javascript:void(0)">Firms<svg class="chev"><use href="#i-chev"/></svg></a>
+      <a class="nav-item" href="javascript:void(0)">Contacts<svg class="chev"><use href="#i-chev"/></svg></a>
+      <a class="nav-item" href="javascript:void(0)">Investments</a>
+      <a class="nav-item" href="javascript:void(0)">Themes</a>
+      <a class="nav-item" href="javascript:void(0)">Interactions</a>
+      <a class="nav-item" href="javascript:void(0)">Clips</a>
+      <a class="nav-item" href="javascript:void(0)">Reports<svg class="chev"><use href="#i-chev"/></svg></a>
+      <a class="nav-item" href="javascript:void(0)">Dashboards<svg class="chev"><use href="#i-chev"/></svg></a>
+    </nav>
+    <button class="nav-edit" title="Edit nav items"><svg class="ico"><use href="#i-pencil"/></svg></button>
+  </div>
+</header>
+
+<!-- ============ PAGE ============ -->
+<main class="page" id="recordBody" hidden>
+  <div class="banner"></div>
+
+  <section class="rec-header">
+    <div class="rec-icon"><svg><use href="#s-account"/></svg></div>
+    <div class="rec-title"><small>Firm</small><h1>Citadel</h1></div>
+    <div class="rec-actions">
+      <button class="btn icon" title="View Account Hierarchy"><svg class="ico"><use href="#i-hier"/></svg></button>
+      <div class="btn-group dd-wrap">
+        <button class="btn" data-open="m-addtheme">Add to Theme</button>
+        <button class="btn" data-open="m-export">Export</button>
+        <button class="btn" data-open="m-edit" data-mode="edit">Edit</button>
+        <button class="btn icon" id="moreBtn" title="Show more actions"><svg class="ico"><use href="#i-down"/></svg></button>
+        <div class="dropdown" id="moreDd">
+          <a href="javascript:void(0)" data-open="m-contact">New Contact</a>
+          <a href="javascript:void(0)" data-open="m-edit" data-mode="clone">Clone</a>
+          <a href="javascript:void(0)" data-open="m-delete">Delete</a>
+          <a href="javascript:void(0)" data-close-dd>Authenticate Shared Resource</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card tabs-card">
+    <div class="tabbar" role="tablist">
+      <button class="tab active" data-tab="acuity">Acuity</button>
+      <button class="tab" data-tab="funds">Funds</button>
+      <button class="tab" data-tab="pitchbook">Pitchbook</button>
+      <button class="tab" data-tab="details">Details</button>
+      <button class="tab" data-tab="files">Files</button>
+      <button class="tab" data-tab="linkedin">LinkedIn</button>
+      <button class="tab" data-tab="survey">Survey</button>
+    </div>
+
+    <!-- ===== ACUITY (account_insightCLP) ===== -->
+    <div class="panel active" id="p-acuity">
+      <div class="notify-row">
+        <button class="megaphone" id="megaBtn" title="Notifications"><svg><use href="#i-mega"/></svg><span class="countDot" id="megaCount">1</span></button>
+        <section class="notif-pop" id="notifPop">
+          <div class="notif-head">
+            <div style="display:flex;gap:10px;align-items:center"><span class="t">Notifications</span><button title="Refresh"><svg class="ico" style="width:12px;height:12px"><use href="#i-refresh"/></svg></button></div>
+            <button title="Close" id="notifClose" style="position:relative;right:10px"><svg class="ico" style="width:12px;height:12px"><use href="#i-close"/></svg></button>
+          </div>
+          <div class="notif-body" id="notifBody">
+            <div class="notif-row" id="notifRow">
+              <div style="text-align:center"><button class="x" title="Dismiss Notification" id="notifDismiss"><svg class="ico" style="width:12px;height:12px"><use href="#i-clear"/></svg></button></div>
+              <p class="trunc" style="margin:0"><b><a class="noti" href="javascript:void(0)">Discuss BPO Opportunities</a></b></p>
+              <div style="text-align:center"><button class="btn brand" data-open="m-events" data-ev="notify">Add Note</button></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="acuity">
+        <!-- Tagged -->
+        <div class="left-col">
+          <div class="shade-box"><span class="ptitle">Tagged</span><span class="help"><svg><use href="#i-info"/></svg><span class="tip">Lorem ipsum dolor sit amet, consectetur ullamcorper aliquam</span></span></div>
+          <div class="radioBtns" id="tagSeg">
+            <button class="on" data-k="firms" title="Firms">Firms</button><button data-k="people" title="People">People</button><button data-k="products" title="Products">Products</button><button data-k="themes" title="Themes">Themes</button><button data-k="clips" title="Clips">Clips</button>
+          </div>
+          <div class="tag-box"><table class="dt" id="tagTable"><colgroup id="tagCols"></colgroup><thead id="tagHead"></thead><tbody id="tagBody"></tbody></table></div>
+        </div>
+
+        <div class="right-col">
+          <!-- Interactions (interactionCardCLP) -->
+          <div class="int-box">
+            <div class="int-head"><span class="ptitle">Interactions</span><span class="help"><svg><use href="#i-info"/></svg><span class="tip">Lorem ipsum dolor sit amet, consectetur ullamcorper aliquam</span></span>
+              <button class="lac" title="Log a Call"><svg><use href="#i-ndm"/></svg></button></div>
+            <div class="ints" id="intCards"></div>
+            <div class="int-foot"><a class="ghost" href="javascript:void(0)" data-open="m-notify">Notification</a><a class="va" href="javascript:void(0)" data-open="m-viewall">View All</a></div>
+          </div>
+
+          <div class="lower-row">
+          <!-- Contact -->
+          <div class="contact-wrap">
+            <div class="shade-box contact-head"><span class="ptitle" title="Contacts">Contact</span><span class="help"><svg><use href="#i-info"/></svg><span class="tip">
+              <p>View details of people at this firm, who at our firm they have interacted with, all interactions (emails or meetings) as well as deals they have been associated with. View contacts at this firm discovered in Outlook by Navatar who your users may have emailed but not added to Navatar, with the option of downloading them into Navatar. Click on a contact to view or edit details.</p>
+              <p>Click to see who they have interacted with at our firm as well as other firms<br>Plus Icon: Click to add new contact.<br>Download Icon: This contact does not exist within Navatar but was flagged from Outlook email. Click to download this contact into Navatar.<br>Deals Icon: The number of deals that this person is a part of. Click for details.<br>Calendar Icon: Click the number in this column to view all meetings with this contact.<br>Email Icon: Click the number in this column to view all emails exchanged with this contact.</p></span></span>
+              <button class="add" title="Add Contact" data-open="m-contact"><svg><use href="#i-new"/></svg></button></div>
+            <div class="ct-body">
+              <table class="dt ct">
+                <colgroup><col style="width:32px"><col style="width:32px"><col><col><col><col style="width:60px"><col style="width:60px"><col style="width:62px"></colgroup>
+                <thead><tr><th></th><th></th><th title="Name">Name</th><th title="Title">Title</th><th title="Last Interaction Date">Last Interaction Date</th>
+                  <th class="c" title="Deals"><svg><use href="#i-user-role"/></svg></th><th class="c" title="Meetings and Calls"><svg><use href="#i-event"/></svg></th><th class="c" title="Emails"><svg><use href="#i-mail"/></svg></th></tr></thead>
+                <tbody id="ctBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <!-- Deals (account_insightCLP: "Sorted by" combobox, optionsforsorting) -->
+          <div class="deals-wrap">
+            <div class="shade-box deals-head"><div><span class="ptitle">Deals</span>
+              <div class="sortby">Sorted by <span class="dd-wrap" style="position:relative"><button class="sort-btn" id="sortBtn">Date<svg><use href="#i-down"/></svg></button>
+                <div class="dropdown" id="sortDd"><a href="javascript:void(0)" data-sort="Date" class="on">Date</a><a href="javascript:void(0)" data-sort="Stage">Stage</a></div></span></div></div></div>
+            <div class="ct-body">
+              <table class="dt ct">
+                <colgroup><col style="width:27%"><col style="width:27%"><col style="width:27%"><col></colgroup>
+                <thead><tr><th title="Deal">Deal</th><th title="Stage">Stage</th><th title="Highest Stage">Highest Stage</th><th title="Date">Date</th></tr></thead>
+                <tbody id="dealsTbl"></tbody>
+              </table>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FUNDS (navpeII sdg) ===== -->
+    <div class="panel" id="p-funds">
+      <div class="sdgborder" id="sdg">
+        <div class="spinner" id="sdgSpin"><i></i></div>
+        <div class="sdg-h">
+          <button class="chev" id="sdgChev" title="Collapse"><svg><use href="#i-chev"/></svg></button>
+          <a class="ttl" href="javascript:void(0)">Funds</a>
+          <div class="bgroup">
+            <button title="Manage fields." data-open="m-fields"><svg><use href="#i-apps"/></svg></button>
+            <button title="Open SDG record."><svg><use href="#i-gear"/></svg></button>
+            <button title="Toggle Filters." id="sdgFltBtn"><svg><use href="#i-filter"/></svg></button>
+            <button title="Reload." id="sdgReload"><svg><use href="#i-refresh"/></svg></button>
+          </div>
+        </div>
+        <div class="sdg-body">
+          <div class="sdg-filters" id="sdgFilters"></div>
+          <table class="sdg-table">
+            <thead><tr id="fundHead"></tr></thead>
+            <tbody id="fundBody"></tbody>
+          </table>
+          <div class="pageOptions"><label>Page <select id="pgSel"><option>1</option><option>2</option></select></label><label>Page Size <select id="pgSize"><option>10</option><option>20</option><option>50</option><option>100</option></select></label></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-pitchbook">
+      <div class="empty-card"><h3>Pitchbook</h3><div class="empty-state">PitchBook company profile is not available in this demo.</div></div>
+    </div>
+
+    <!-- ===== DETAILS ===== -->
+    <div class="panel" id="p-details">
+      <div class="section"><div class="section-title"><svg><use href="#i-chev"/></svg>Firm Information</div>
+        <div class="section-body"><div class="fields" id="detailFields"></div></div></div>
+      <div class="section"><div class="section-title"><svg><use href="#i-chev"/></svg>Description</div>
+        <div class="section-body"><div class="fields" style="grid-template-columns:1fr"><div class="field"><label>Description</label><div class="v">Citadel is an international hedge fund and asset management firm, having a profound presence across North America, Europe, and Asia.</div><button class="pen" data-open="m-edit" data-mode="edit"><svg><use href="#i-pencil"/></svg></button></div></div></div></div>
+      <div class="section"><div class="section-title"><svg><use href="#i-chev"/></svg>Address</div>
+        <div class="section-body"><div class="fields"><div class="field" style="min-height:90px"><label>Address</label><div class="v"><a href="javascript:void(0)">131 S Dearborn St<br>Chicago, IL 60603<br>USA</a></div><button class="pen" data-open="m-edit" data-mode="edit"><svg><use href="#i-pencil"/></svg></button></div><div></div></div></div></div>
+    </div>
+
+    <div class="panel" id="p-files">
+      <div class="empty-card"><h3>Files</h3><div class="empty-state">No files are attached to this firm.</div></div>
+    </div>
+
+    <div class="panel" id="p-linkedin" style="padding:0 4px"><div id="plBlocks"></div></div>
+
+    <!-- ===== SURVEY (sDG_Information) ===== -->
+    <div class="panel" id="p-survey">
+      <a class="card-link" href="javascript:void(0)">Survey Information</a>
+      <div style="overflow:auto">
+      <table class="svy">
+        <thead><tr><th title="Survey Name">Survey Name</th><th title="Date Completed">Date Completed</th><th title="1-Year ROI">1-Year ROI</th><th title="ESG Score">ESG Score</th><th title="Sharpe Ratio">Sharpe Ratio</th><th title="Sector Focus">Sector Focus</th><th title="AUM ($B)">AUM ($B)</th><th title="Management Fee (%)">Management Fee (%)</th><th title="Performance Fee (%)">Performance Fee (%)</th><th title="Geographic Focus">Geographic Focus</th></tr></thead>
+        <tbody id="surveyBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+</main>
+
+<!-- All Interactions page (Lightning page All_Interactions?c__recordId=Citadel) — same markup as viewAllPopupScreenCLP -->
+<main class="page">
+  <div class="banner"></div>
+  <section class="card" style="position:relative;z-index:1;display:flex;flex-direction:column;padding:0">
+    <div class="va-head"><div class="vi"><svg><use href="#s-groups"/></svg></div><h2 id="ipTitle">All Interactions With Citadel</h2></div>
+    <div class="va-tools"><div class="s"><input class="inp" type="search" aria-label="Search" id="ipSearch"></div>
+      <div id="ipFilterTxt" style="margin-left:16px;font-size:13px;color:var(--text-weak);display:none"></div>
+      <button class="flt" title="Filter" id="ipFltBtn"><svg><use href="#i-filter"/></svg></button></div>
+    <div class="va-body" style="overflow:visible">
+      <table class="va-t"><thead><tr><th style="width:50px;text-align:center">Type</th><th style="width:110px">Date</th><th>Subject</th><th style="width:450px">Details</th><th>Participants</th><th>Tags</th></tr></thead><tbody id="ipBody"></tbody></table>
+    </div>
+  </section>
+</main>
+
+
+<!-- ============ UTILITY BAR ============ -->
+<footer class="utility">
+  <button class="u-btn" data-u="create"><svg><use href="#i-plus"/></svg>Create</button>
+  <button class="u-btn" data-u="help"><svg><use href="#i-qmark"/></svg>Help</button>
+  <button class="u-btn" data-u="research"><svg><use href="#i-search"/></svg>Research</button>
+  <button class="u-btn" data-u="reports"><svg><use href="#i-report"/></svg>Reports</button>
+  <button class="u-btn" data-u="clip"><svg><use href="#i-clip"/></svg>Clip</button>
+</footer>
+
+<div class="u-panel" id="u-create">
+  <div class="u-head"><svg class="ico"><use href="#i-plus"/></svg>Create<span class="sp"></span><button data-umin title="Minimize"><svg class="ico"><use href="#i-min"/></svg></button></div>
+  <div class="u-body u-list" style="padding:8px 0">
+    <a href="javascript:void(0)" data-open="m-events" data-ev="call">Call</a>
+    <a href="javascript:void(0)" data-open="m-events" data-ev="task">Task</a>
+    <a href="javascript:void(0)" data-open="m-ucontact">Contact</a>
+    <a href="javascript:void(0)" data-open="m-newfirm">Firm</a>
+    <a href="javascript:void(0)" data-open="m-deal">Deal</a>
+    <a href="javascript:void(0)">Bulk Email</a>
+    <a href="javascript:void(0)">Bulk Fundraising</a>
+    <a href="javascript:void(0)">Bulk Commitments</a>
+  </div>
+</div>
+<div class="u-panel" id="u-help">
+  <div class="u-head"><svg class="ico"><use href="#i-qmark"/></svg>Help<span class="sp"></span><button data-umin title="Minimize"><svg class="ico"><use href="#i-min"/></svg></button><button title="Pop-out"><svg class="ico"><use href="#i-pop"/></svg></button></div>
+  <div class="u-body" style="padding:2rem 1rem;text-align:center">
+    <div style="display:flex;justify-content:center"><input class="inp" placeholder="Enter Question or Topic... " style="width:180px;border-radius:4px 0 0 4px;border:2px solid var(--brand)"><button class="srch-btn" title="Search"><svg><use href="#i-search"/></svg></button></div>
+    <p style="margin-top:14px">Browse <a href="javascript:void(0)">Help Topics</a></p>
+  </div>
+</div>
+<div class="u-panel" id="u-research">
+  <div class="u-head"><svg class="ico"><use href="#i-search"/></svg>Research<span class="sp"></span><button data-umin title="Minimize"><svg class="ico"><use href="#i-min"/></svg></button><button title="Pop-out"><svg class="ico"><use href="#i-pop"/></svg></button></div>
+  <div class="u-body" style="padding:0 1rem">
+    <div style="display:grid;grid-template-columns:3fr 1fr;gap:4px;margin-top:3rem;align-items:center">
+      <div class="inp-ico"><input class="inp" placeholder="Search..." style="border:2px solid var(--brand)"><svg><use href="#i-search"/></svg></div>
+      <button class="btn brand" style="padding:0 12px">Research</button>
+      <span></span><a href="javascript:void(0)" style="padding:4px 13.5px">Advanced</a>
+    </div>
+  </div>
+</div>
+<div class="u-panel wide" id="u-reports">
+  <div class="u-head"><svg class="ico"><use href="#i-report"/></svg>Reports<span class="sp"></span><button data-umin title="Minimize"><svg class="ico"><use href="#i-min"/></svg></button><button title="Pop-out"><svg class="ico"><use href="#i-pop"/></svg></button></div>
+  <div class="u-body" id="repList"></div>
+</div>
+<div class="u-panel" id="u-clip">
+  <div class="u-head"><svg class="ico"><use href="#i-clip"/></svg>Clip<span class="sp"></span><button data-umin title="Minimize"><svg class="ico"><use href="#i-min"/></svg></button><button title="Pop-out"><svg class="ico"><use href="#i-pop"/></svg></button></div>
+  <div class="u-body" style="padding:8px 1rem">
+    <div class="fg"><label>Notes</label><textarea class="inp" id="clipNotes" style="min-height:200px"></textarea></div>
+    <div style="display:flex;justify-content:flex-end;padding-right:4px"><span class="help"><svg><use href="#i-info"/></svg><span class="tip" style="left:auto;right:-10px;top:auto;bottom:22px">A clip is a useful tool that allows you to take snippets of information that you find relevant, when researching the system for a particular initiative or a meeting, and easily paste it on a clipboard. You can highlight important pieces of information from any company, deal, meeting, call, or any other record and drag and drop these into the clip notes. You can also add your own anecdotes, questions, or thoughts to round out the clip. Other information from outside Navatar can also be pasted here. As you tag each person on your team, they will be notified and can add comments and their anecdotes and intelligence to the notes. You can tag companies, people, deals and other records so that the clip can be easily discoverable by others.</span></span></div>
+    <div style="display:flex;gap:8px;align-items:center;margin:6px 0"><button class="tile" title="Tag" id="clipTagBtn"><svg><use href="#i-quotes"/></svg></button>
+      <div class="fg" id="clipTagWrap" style="flex:1;margin:0;display:none"><input class="inp" placeholder="Search" data-tagsearch="clipPills" autocomplete="off"><ul class="drop_ul"></ul></div></div>
+    <div id="clipPills"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn" id="clipClear">Clear</button><button class="btn brand" id="clipSave">Save</button></div>
+  </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="backdrop" id="backdrop"></div>
+
+<!-- Add to Theme (live: quick action "Add to Theme") -->
+<div class="modal center small" id="m-addtheme">
+  <button class="m-close" data-close title="Cancel and close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Add to Theme</div>
+  <div class="m-body" style="padding:26px 32px 60px;overflow:visible">
+    <div class="fg"><div class="inp-ico left"><svg><use href="#i-search"/></svg><input class="inp" id="themeSearch" placeholder="Search Theme" autocomplete="off"></div><ul class="drop_ul" id="themeList" style="width:100%"></ul></div>
+    <div id="themePick"></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" id="themeAdd">Add</button></div>
+</div>
+
+<!-- Export -->
+<div class="modal" id="m-export" style="width:32rem;min-width:0">
+  <button class="m-close" data-close title="Cancel and close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Export</div>
+  <div class="m-body" style="padding:16px"></div>
+  <div class="m-foot"><button class="btn" data-close>Close</button></div>
+</div>
+
+<!-- Edit / Clone -->
+<div class="modal wide" id="m-edit">
+  <button class="m-close" data-close title="Cancel and close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head" id="editTitle">Edit Citadel</div>
+  <div class="m-body">
+    <div style="text-align:right;font-size:13px;margin-bottom:10px"><span class="req">*</span> = Required Information</div>
+    <div class="m-section">Firm Information</div>
+    <div class="form-row">
+      <div class="fg"><label><span class="req">*</span>Company Name</label><input class="inp" data-f="name" value="Citadel"></div>
+      <div class="fg"><label>Record Type</label><div style="font-size:14px;padding-top:4px">LP Hedge Fund</div></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Tier</label><select class="sel"><option>--None--</option><option selected>1</option><option>2</option><option>3</option></select></div>
+      <div class="fg"><label>Year Founded</label><div class="inp-ico"><input class="inp" value="11/1/1990"><svg><use href="#i-date"/></svg></div></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label style="font-weight:700;color:#181818">Asset Focus</label><div class="duallist" data-avail="Venture|Real Estate|Infrastructure|FoF|Secondaries" data-chosen="Buyout|Growth|Debt"></div></div>
+      <div class="fg"><label>AUM (mn)</label><input class="inp" value="320,000"></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Website</label><input class="inp" value="http://www.citadel.com/"></div>
+      <div class="fg"><label style="font-weight:700;color:#181818">Geographic Focus</label><div class="duallist" data-avail="Japan|LATAM|Africa|Middle East|Oceania" data-chosen="Asia ex Japan|Europe|North America"></div></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Parent Company</label><div class="inp-ico"><input class="inp" placeholder="Search Firms..."><svg><use href="#i-search"/></svg></div></div>
+      <div class="fg"><label style="font-weight:700;color:#181818">Industry Focus</label><div class="duallist" data-avail="Consumer &amp; Retail|Healthcare|Industrials|Natural Resources|Real Estate|Technology" data-chosen="Financial Services|Media &amp; Telecom"></div></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Relationship Owner</label><div style="padding-top:4px" class="pillrow" data-pills="Alice Jonas:user"></div></div>
+      <div class="fg"><label>Total Investments</label><input class="inp"></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Last Touchpoint</label><div class="inp-ico"><input class="inp"><svg><use href="#i-date"/></svg></div></div>
+      <div class="fg"><label>Next Touchpoint Date</label><div class="inp-ico"><input class="inp"><svg><use href="#i-date"/></svg></div></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Icon Color</label><select class="sel"><option>--None--</option><option selected>Blue</option><option>Green</option><option>Red</option></select></div>
+      <div class="fg"><label>Touchpoint Overdue</label><div style="padding-top:4px">False</div><div style="font-size:12px;color:#706e6b">This field is calculated upon save</div></div>
+    </div>
+    <div class="m-section">Description</div>
+    <div class="fg"><label>Description</label><textarea class="inp" style="min-height:80px">Citadel is an international hedge fund and asset management firm, having a profound presence across North America, Europe, and Asia.</textarea></div>
+    <div class="m-section">Address</div>
+    <div class="form-row"><div>
+      <div class="fg"><label>Street</label><textarea class="inp" style="min-height:56px">131 S Dearborn St</textarea></div>
+      <div class="form-row" style="margin:0"><div class="fg"><label>City</label><input class="inp" value="Chicago"></div><div class="fg"><label>State</label><input class="inp" value="IL"></div></div>
+      <div class="form-row" style="margin:0"><div class="fg"><label>Postal Code</label><input class="inp" value="60603"></div><div class="fg"><label>Country</label><input class="inp" value="USA"></div></div>
+    </div><div></div></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn" data-save="Firm &quot;Citadel&quot; was saved.">Save &amp; New</button><button class="btn brand" data-save="Firm &quot;Citadel&quot; was saved.">Save</button></div>
+</div>
+
+<div class="modal center small" id="m-delete">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Delete Firm</div>
+  <div class="m-body" style="text-align:center;padding:24px">Are you sure you want to delete this Firm?</div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" data-close>Delete</button></div>
+</div>
+
+<!-- New Contact (quick action Account.New_Contact — from header menu, Contact + and download icon) -->
+<div class="modal wide" id="m-contact">
+  <button class="m-close" data-close title="Cancel and close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">New Contact</div>
+  <div class="m-body">
+    <div style="text-align:right;font-size:13px"><span class="req">*</span>= Required Information</div>
+    <div class="fg" style="margin-top:22px"><label>Company Name</label><div style="font-size:14px">Citadel</div></div>
+    <div class="fg"><label style="font-size:13px;color:#181818"><span class="req">*</span>Full Name</label></div>
+    <div class="fg"><label>Salutation</label><select class="sel"><option>--None--</option><option>Mr.</option><option>Ms.</option><option>Mrs.</option><option>Dr.</option><option>Prof.</option></select></div>
+    <div class="fg"><label>First Name</label><input class="inp" style="height:36px"></div>
+    <div class="fg"><label><span class="req">*</span>Last Name</label><input class="inp" style="height:36px"></div>
+    <div class="fg" style="margin-top:22px"><label>Title</label><input class="inp" style="height:36px"></div>
+    <div class="fg"><label>Email</label><input class="inp" style="height:36px"></div>
+    <div class="fg"><label>Phone Number</label><input class="inp" style="height:36px"></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" data-save="Contact was created.">Save</button></div>
+</div>
+
+<!-- Utility › Create › Contact (navatarCreateMenuContactLwc) -->
+<div class="modal" id="m-ucontact">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">New Contact</div>
+  <div class="m-body">
+    <div class="form-row"><div class="fg"><label>First Name</label><input class="inp"></div><div class="fg"><label><span class="req">*</span>Last Name</label><input class="inp"></div></div>
+    <div class="form-row"><div class="fg"><label>Firm Name</label><div class="pillrow" data-pills="Citadel:account"></div></div><div class="fg"><label>Email</label><input class="inp"></div></div>
+    <div class="form-row"><div class="fg"><label>Phone</label><input class="inp"></div><div></div></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" data-save="Contact was created.">Save</button></div>
+</div>
+
+<!-- Utility › Create › Firm (navatarCreateMenuFirmLwc) -->
+<div class="modal small" id="m-newfirm">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">New Firm</div>
+  <div class="m-body">
+    <div class="fg"><label><span class="req">*</span>Firm Name</label><input class="inp" id="nfName"></div>
+    <div class="fg"><label>Record Type</label><select class="sel"><option>LP Hedge Fund</option><option>Institution</option><option>Company</option><option>Intermediary</option></select></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" id="nfSave">Save</button></div>
+</div>
+
+<!-- Utility › Create › Deal (navatarCreateMenuDealForm1-5) -->
+<div class="modal" id="m-deal">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">New Deal</div>
+  <div class="m-body" id="dealBody"></div>
+  <div class="m-foot" id="dealFoot"></div>
+</div>
+
+<!-- Events (addNoteMeetingCallEmailPop) — also Call Notes / Task from Create menu -->
+<div class="modal" id="m-events">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head"><div class="ev-head"><svg id="evIcon"><use href="#i-event"/></svg><span id="evTitle">Events</span></div><button class="exp" title="expand" data-expand="m-events"><svg><use href="#i-expand"/></svg></button></div>
+  <div class="m-body">
+    <div class="fg"><label>Subject</label><div class="inp-ico"><input class="inp" id="evSubject"><svg><use href="#i-search"/></svg></div></div>
+    <div class="fg" style="position:relative"><label>Notes</label><textarea class="notes-ta" id="evNotes" placeholder=""></textarea><div class="mention" id="evMention"></div></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:13px"><button class="tile" title="Tag" data-tagtoggle="evTagWrap"><svg><use href="#i-quotes"/></svg></button>
+      <div class="fg" id="evTagWrap" style="flex:1;margin:0;display:none"><input class="inp" type="search" placeholder="Search" data-tagsearch="evTags" autocomplete="off"><ul class="drop_ul"></ul></div></div>
+    <div id="evTags" style="margin-top:8px"></div>
+    <div class="acc" id="evAdv"><div class="acc-h"><svg><use href="#i-chev"/></svg>Advanced</div>
+      <div class="acc-b">
+        <div class="form-row" style="margin-bottom:4px">
+          <div class="fg"><label>User</label><input class="inp" value="Robert Lozano"></div>
+          <div class="fg"><label>Date</label><div class="inp-ico"><input class="inp" value="Jan 4, 2023"><svg><use href="#i-date"/></svg></div></div>
+        </div>
+        <div class="form-row" style="margin-bottom:4px"><div class="fg"><label>Interaction Type</label><select class="sel" id="evType"><option value="">Select Progress</option><option>Business Development</option><option>Mandate-Client</option><option>Mandate-Buyer</option><option>Other</option></select></div><div></div></div>
+        <div class="fg"><label>Summary</label><textarea class="inp" style="min-height:200px"></textarea></div>
+        <div class="acc" id="evTasksAcc"><div class="acc-h"><svg><use href="#i-chev"/></svg>Tasks</div>
+          <div class="acc-b" style="padding-left:0">
+            <div id="taskList"></div>
+            <button class="btn" id="addTask"><svg class="ico"><use href="#i-plus"/></svg>Add More</button>
+          </div></div>
+      </div></div>
+  </div>
+  <div class="m-foot"><button class="btn brand2 left" id="importNotes">Import Notes</button><button class="btn" data-close>Cancel</button><button class="btn brand2" data-close>Save</button></div>
+</div>
+
+<!-- Import (from Import Notes) -->
+<div class="modal center" id="m-import">
+  <button class="m-close" id="importClose2" title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head" style="line-height:38px;padding:8px">Import</div>
+  <div class="m-body" style="text-align:center;padding:24px">
+    <p style="margin:0 0 16px">Choose to upload the content of the file as notes using the given upload button.</p>
+    <label class="btn" style="cursor:pointer"><svg class="ico"><use href="#i-download"/></svg>Upload Files<input type="file" id="importFile" style="display:none"></label>
+    <div style="font-size:12px;color:#706e6b;margin-top:6px">Or drop files</div>
+  </div>
+  <div class="m-foot"><button class="btn" id="importClose">Close</button></div>
+</div>
+
+<!-- Task (addNotesPopup — Edit from card viewer) -->
+<div class="modal" id="m-task">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head"><div class="ev-head"><svg><use href="#i-task"/></svg><span>Task</span></div><button class="exp" title="expand" data-expand="m-task"><svg><use href="#i-expand"/></svg></button></div>
+  <div class="m-body">
+    <div class="fg"><label>Subject</label><div class="inp-ico"><input class="inp" value="Add Meeting notes with Chris"><svg><use href="#i-search"/></svg></div></div>
+    <div class="fg"><label>Notes</label><div class="inp" contenteditable="true" style="height:auto;min-height:180px;padding:8px 12px;line-height:1.5;white-space:pre-line" id="taskNotes"></div></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><button class="tile" title="Tag" data-tagtoggle="taskTagWrap"><svg><use href="#i-quotes"/></svg></button>
+      <div class="fg" id="taskTagWrap" style="flex:1;margin:0;display:none"><input class="inp" placeholder="Search Firm, People or Deals" data-tagsearch="taskTags" data-src="TASK_TAGS" autocomplete="off"><ul class="drop_ul"></ul></div></div>
+    <div id="taskTags" style="margin:8px 0"></div>
+    <div class="form-row"><div class="fg"><label>User</label><div class="inp-ico"><input class="inp" type="search"><svg><use href="#i-search"/></svg></div></div><div class="fg"><label>Status</label><select class="sel"><option>Not Started</option><option>In Progress</option><option selected>Completed</option></select></div></div>
+    <div class="form-row"><div class="fg"><label>Due Date</label><div class="inp-ico"><input class="inp"><svg><use href="#i-date"/></svg></div></div><div class="fg"><label>Priority</label><select class="sel"><option>High</option><option selected>Normal</option><option>Low</option></select></div></div>
+    <div class="form-row"><div class="fg"><label>Classification</label><select class="sel"><option>High</option><option selected>Normal</option><option>Low</option></select></div><div class="fg"><label>Interaction Type</label><select class="sel"><option value="">Select Progress</option><option>Business Development</option><option>Mandate-Client</option><option>Mandate-Buyer</option><option>Other</option></select></div></div>
+    <div class="fg"><label>Summary</label><textarea class="inp"></textarea></div>
+  </div>
+  <div class="m-foot"><button class="btn brand2 left">Import Notes</button><button class="btn" data-close>Cancel</button><button class="btn brand2" id="taskSave">Save</button></div>
+</div>
+
+<!-- Create Records (after Task Save) -->
+<div class="modal" id="m-createrec">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Create Records</div>
+  <div class="m-body" style="padding:16px">
+    <div style="display:grid;grid-template-columns:1fr 3fr 2fr 2fr 4fr;background:var(--shade);border:1px solid var(--border);padding:6px 0"><span></span><span></span><b>Firm</b><b>Contact</b><span></span></div>
+    <div id="crRows"></div>
+  </div>
+  <div class="m-foot"><button class="btn" id="crIgnore">Ignore</button><button class="btn brand" id="crCreate">Create</button></div>
+</div>
+
+<!-- Suggested Tags -->
+<div class="modal" id="m-suggested">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head" style="line-height:38px;padding:8px">Suggested Tags</div>
+  <div class="m-body" style="padding:12px 28px">
+    <table class="dt" style="border:1px solid var(--border)"><colgroup><col style="width:40px"><col><col></colgroup>
+      <thead><tr><th><input type="checkbox" checked id="sgAll"></th><th>Name</th><th>Type</th></tr></thead><tbody id="sgBody"></tbody></table>
+    <p style="margin-top:10px"><span id="sgCount">5</span> Items Selected</p>
+    <div class="acc closed"><div class="acc-h"><svg><use href="#i-chev"/></svg>Details</div>
+      <div class="acc-b">
+        <div class="lbl b">Subject</div><p class="trunc" style="margin:0 0 8px">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolo</p>
+        <div class="lbl b">Notes</div><p style="margin:0 0 8px">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.</p>
+        <div class="v-grid"><div><div class="lbl b">User</div>Tim Lemont</div><div><div class="lbl b">Date</div>10/2/22</div></div>
+      </div></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" data-close>Tag</button></div>
+</div>
+
+<!-- Interaction viewer (card: viewMeetingCallEmailPopCarousalCLP · View All: allInteractionViewPopCLP) -->
+<div class="modal viewer s-small mw50" id="m-viewer">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="v-head">
+    <div class="v-ico" id="vIco"></div>
+    <div style="min-width:0"><div class="meta"><b id="vType">Meeting</b><span>Normal</span></div><div class="t trunc" id="vSubject"></div></div>
+    <span class="sp"></span>
+    <button class="attach" title="Attachment" id="vAttach"><svg><use href="#i-attach"/></svg></button>
+    <button class="ibtn blue" id="vEdit" title="Edit"><svg><use href="#i-docedit"/></svg></button>
+    <button class="ibtn red" id="vDelNoti" title="Delete Notification"><svg><use href="#i-trash"/></svg></button>
+  </div>
+  <div class="v-body">
+    <div class="lbl">Notes</div><div class="notes" id="vNotes"></div>
+    <div class="v-grid" style="margin-top:8px"><div><div class="lbl" id="vUserLbl">User</div><div id="vUser"></div></div><div><div class="lbl">Date</div><div id="vDate"></div></div></div>
+    <div class="lbl" style="margin-top:8px">Tags</div><div id="vTags" style="margin-top:6px"></div>
+    <div id="vFiles" style="display:none"><div class="lbl" style="margin-top:8px">Files</div>
+      <div class="filecard"><div class="ph"></div><div class="cap"><svg class="ico" style="width:24px;height:24px;fill:#ff7b36"><use href="#i-doc"/></svg><div><div class="trunc" style="min-height:16px"></div><div style="font-size:12px;color:#706e6b">2 MB</div></div></div></div></div>
+  </div>
+  <div class="v-arrows"><button class="v-arrow l" id="vPrev" title="Previous"><svg><use href="#i-left"/></svg></button><button class="v-arrow r" id="vNext" title="Next"><svg><use href="#i-right"/></svg></button></div>
+</div>
+
+<!-- View All interactions (viewAllPopupScreenCLP) -->
+<div class="modal xwide" id="m-viewall">
+  <button class="m-close" data-close title="Close" style="right:8px;top:12px;z-index:3;color:#5c5c5c"><svg><use href="#i-close"/></svg></button>
+  <div class="va-head"><div class="vi"><svg><use href="#s-groups"/></svg></div><h2>All Interactions With Citadel</h2></div>
+  <div class="va-tools"><div class="s"><input class="inp" type="search" aria-label="Search"></div><button class="flt" title="Filter" id="vaFltBtn"><svg><use href="#i-filter"/></svg></button>
+    <div class="flt-pop" id="vaFlt"><div class="h">Filters<button title="Close" id="vaFltClose"><svg class="ico" style="width:12px;height:12px"><use href="#i-close"/></svg></button></div>
+      <div class="b" id="vaFltBody"></div></div></div>
+  <div class="va-body">
+    <table class="va-t"><thead><tr><th style="width:50px;text-align:center">Type</th><th style="width:110px">Date</th><th>Subject</th><th style="width:450px">Details</th><th>Participants</th><th>Tags</th></tr></thead><tbody id="vaBody"></tbody></table>
+  </div>
+</div>
+
+<!-- Connections of Citadel (connectionsPopupCLP) -->
+<div class="modal xwide" id="m-conn">
+  <button class="m-close" data-close title="Close" style="right:8px;top:12px;z-index:3;color:#5c5c5c"><svg><use href="#i-close"/></svg></button>
+  <div class="m-body" style="padding:12px;border-radius:4px;background:var(--shade)">
+    <div class="conn-head"><div class="va-head" style="padding:0;border:0;background:none"><div class="vi"><svg><use href="#s-groups"/></svg></div><h2 style="font-size:18px">Connections of Citadel</h2></div></div>
+    <div class="shade-box conn-toggle" style="justify-content:center"><div class="radioBtns" id="connSeg"><button class="on" data-k="internal">Internal</button><button data-k="external">External</button></div></div>
+    <div style="border:1px solid var(--border);border-radius:4px;background:#fff;margin-top:.75rem"><table class="dt" id="connTable"></table></div>
+  </div>
+</div>
+
+<!-- Clip (clipViewPopCLP) -->
+<div class="modal s-small" id="m-clip">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head left">
+    <div class="v-ico" style="background:rgb(203,101,255)"><svg><use href="#s-event"/></svg></div>
+    <div style="flex:1;min-width:0"><div style="font-size:12px">Clips</div><div style="font-size:16px;font-weight:500" class="trunc">Survey Highlights: Citadel 2024 Performance</div></div>
+    <button class="tile u" style="width:32px;height:32px;background:var(--brand)" title="Print"><svg><use href="#i-print"/></svg></button>
+    <button class="tile u" style="width:32px;height:32px;background:var(--brand)" title="Email" data-open="m-email"><svg><use href="#i-mail"/></svg></button>
+    <button class="btn brand" data-open="m-editclip">Edit</button>
+  </div>
+  <div class="m-body" style="padding:12px 24px 24px">
+    <div class="lbl b">Summary</div><p style="margin:0 0 10px">Overview of Citadel’s 2024 performance metrics and key focus areas derived from survey data.</p>
+    <div class="lbl b">Notes</div><p style="margin:0 0 10px">1. Citadel achieved a 12% ROI in 2024, outperforming its peer group average.2. Investments in AI-driven projects and renewables were key contributors.3. Plans for 2025 include increased allocations in healthcare AI and European expansion.</p>
+    <div class="lbl b">Date</div><p style="margin:0 0 10px">01/24/2025</p>
+    <div class="lbl b">Tags</div><div class="pillrow" data-pills="Survey Results:account|AI Investments:account|Renewable Energy:account|Citadel:account" data-noremove="1"></div>
+  </div>
+</div>
+
+<!-- Send email (sendEmailPopup) -->
+<div class="modal" id="m-email" style="width:30rem;min-width:0">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Send Email</div>
+  <div class="m-body">
+    <div class="fg"><label>To</label><input class="inp"></div>
+    <div class="fg"><label>Subject</label><input class="inp" value="Survey Highlights: Citadel 2024 Performance"></div>
+    <div class="fg"><label>Body</label><textarea class="inp"></textarea></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" data-save="Email was sent.">Send</button></div>
+</div>
+
+<!-- Edit clip (editClipPopup) -->
+<div class="modal" id="m-editclip">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Edit Clip</div>
+  <div class="m-body">
+    <div class="fg"><label><span class="req">*</span>Name</label><input class="inp" value="Survey Highlights: Citadel 2024 Performance"></div>
+    <div class="fg"><label>Summary</label><textarea class="inp" style="min-height:70px">Overview of Citadel’s 2024 performance metrics and key focus areas derived from survey data.</textarea></div>
+    <div class="fg"><label>Notes</label><textarea class="inp">1. Citadel achieved a 12% ROI in 2024, outperforming its peer group average.2. Investments in AI-driven projects and renewables were key contributors.3. Plans for 2025 include increased allocations in healthcare AI and European expansion.</textarea></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" data-save="Clip was saved.">Save</button></div>
+</div>
+
+<!-- Clip save (navatarClipsSavePopupLwc) -->
+<div class="modal small" id="m-clipsave">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Clip</div>
+  <div class="m-body">
+    <div class="fg"><label><span class="req">*</span>Name</label><input class="inp" id="csName"></div>
+    <div class="fg"><label>Summary</label><textarea class="inp" style="min-height:80px"></textarea></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" id="csSave">Save</button></div>
+</div>
+
+<!-- Meeting reminder (interaction card's hidden "Notification" link) -->
+<div class="modal center" id="m-notify">
+  <div class="m-body" style="text-align:center;font-size:15px;padding:0 40px;height:206px;display:flex;align-items:center;justify-content:center;border-radius:4px 4px 0 0">Meeting: "Discuss BPO opportunities" is about to start. Would you like to take notes?</div>
+  <div class="m-foot"><button class="btn" data-close>No</button><button class="btn brand" data-close>Yes</button></div>
+</div>
+
+<!-- Manage fields (SdgManageField) -->
+<div class="modal medium" id="m-fields">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Select Fields to Display</div>
+  <div class="m-body">
+    <div style="display:grid;grid-template-columns:5fr 6fr 1fr;gap:16px">
+      <div><div class="lbl">Field Finder</div><div class="cls_box">
+        <div style="font-size:12px;margin-bottom:8px">Fund <span class="pill" style="margin:0 0 0 6px">Fund <button class="rm" title="Remove"><svg><use href="#i-close"/></svg></button></span></div>
+        <select class="sel" id="ffSel"><option>Fund Name</option><option>Description</option><option>AUM ($B)</option><option>Strategy</option><option>Region Focus</option><option>Performance (YTD%)</option><option>Inception Date</option><option>Vintage Year</option><option>Fund Manager</option><option>Status</option></select>
+        <button class="btn brand" id="ffAdd" style="margin:1.5rem 0">Add</button></div></div>
+      <div><div class="lbl">Visible Fields</div><ul class="cls_Listbox" id="visFields"></ul></div>
+      <div style="display:flex;flex-direction:column;gap:8px;padding-top:75px"><button class="btn icon" title="Move up" id="mfUp"><svg class="ico"><use href="#i-up"/></svg></button><button class="btn icon" title="Move down" id="mfDown"><svg class="ico" style="transform:rotate(180deg)"><use href="#i-up"/></svg></button></div>
+    </div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" id="mfSave">Save</button></div>
+</div>
+
+<!-- App Launcher -->
+<div class="modal xwide" id="m-launcher" style="top:86px;max-height:calc(100vh - 140px);width:min(1440px,calc(100vw - 48px))">
+  <button class="m-close" data-close title="Close" style="right:0;top:-40px"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head" style="text-align:left;display:flex;align-items:center;padding:24px 36px;border-bottom:1px solid var(--border)">App Launcher
+    <div class="inp-ico left" style="width:400px;margin:0 auto"><svg><use href="#i-search"/></svg><input class="inp" placeholder="Search apps or items..." style="height:36px;border:2px solid var(--brand)"></div></div>
+  <div class="m-body" style="padding:16px 36px">
+    <div class="collapser"><svg><use href="#i-chev"/></svg><span style="font-size:15px">All Apps</span></div>
+    <div class="al-grid" id="alGrid"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg class="ico" style="width:18px;height:18px"><use href="#i-info"/></svg><span id="toastMsg"></span><button data-toast-close><svg class="ico"><use href="#i-close"/></svg></button></div>
+
+<!-- allInteractionPop — View All › Participants / Tags (row action "participanttag"): hard-coded "Tagged" list, max-width 20rem -->
+<div class="modal" id="m-tagged" style="width:20rem;min-width:0;max-width:20rem">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Tagged</div>
+  <div class="m-body" id="tgBody" style="padding:16px;max-height:500px;overflow:auto"></div>
+  <div class="m-foot"><button class="btn brand" data-close>OK</button></div>
+</div>
+
+<script>
+/* ================= DATA (from the org component source + live org) ================= */
+const TAGGED = {
+  firms:{cols:[{h:'Firms'},{h:'Times Referenced',icon:true,w:100}],rows:[["ExodusPoint Capital Management","4"],["Cambridge Associates","2"],["Two Sigma","2"],["Marshall Wace","2"],["CalPERS","1"],["D. E. Shaw & Co.","1"],["Bridgewater Associates","1"],["Viking Global Investors","1"],["Millennium Management","1"]]},
+  people:{cols:[{h:'People'},{h:'Times Referenced',icon:true,w:100}],rows:[["Sophia Bennett",9],["Jonathan Carter",2],["Elena Brooks",2],["Michael Sanderson",2],["Anna Müller",1],["David Chen",1],["Mark Ellison",1],["Priya Raman",1],["Oliver Brandt",1],["Karen Doyle",1],["Jacob Henderson",1],["Hannah Pierce",1],["Thomas Hale",1]]},
+  products:{cols:[{h:'Product/Investment'},{h:'Times Mentioned in Interactions',w:100}],rows:[["Citadel Tactical Trading Fund",14],["Citadel Global Equities Fund",7]]},
+  themes:{cols:[{h:'Themes'}],rows:[['ESG - Energy'],['Technology and Healthcare'],['AI-driven Investment'],['Energy Transition and Renewables'],['Equity Long-Short Strategies'],['Reduced Focus on High-Yield Debt']]},
+  clips:{cols:[{h:'Clips',w:200},{h:'Summary'}],rows:[['Survey Highlights: Citadel 2024 Performance','Overview of Citadel’s 2024 performance metrics and key focus areas derived from survey data.'],['Meeting Summary: Technology Sector Insights','Recap of key takeaways from the strategy call with Michael Sanderson and Anna Müller.'],['Collaboration Opportunities with Bridgewater Associates','Summary of private equity collaboration discussions between Citadel and Bridgewater Associates.'],['Renewable Energy Strategy Meeting','Discussion focused on Citadel’s renewable energy pipeline and opportunities in Asian markets.'],['Quarterly Performance Call with Citadel','Summary of quarterly performance discussions with Citadel’s HR and investments team.'],['AI Investment Workshop Highlights','Insights from a collaborative workshop on AI-driven healthcare innovations hosted by Citadel.'],['European Expansion Planning Session','Planning session for Citadel’s Paris office expansion and talent acquisition strategy.'],['Hedge Fund Roundtable Discussion','Key takeaways from Citadel’s participation in an industry-wide hedge fund roundtable.']]}
+};
+
+const Q4 = `The following questions and Citadel's responses were logged from JPM’s Q4 2024 Hedge Fund Benchmarking Survey:
+
+Survey Questions and Responses:
+1. What was the 1-year ROI for 2024?
+- Response: 12%
+2. What is the ESG impact metric for your portfolio (e.g., carbon reduction)?
+- Response: 30% reduction in carbon emissions since 2022
+3. What are the primary sectors of focus?
+- Response: AI, Renewable Energy, and Healthcare
+4. What is the Sharpe Ratio for the fund?
+- Response: 1.8
+5. What percentage of the portfolio is allocated to renewable energy projects?
+- Response: 40%
+6. What is the AUM of the fund?
+- Response: $45 billion
+7. What is the management fee (%)?
+- Response: 1.5%
+8. What is the performance fee (%)?
+- Response: 20%
+9. What is the geographic focus of the fund?
+- Response: North America and Asia
+10. How does the fund rank on JPM’s ESG scale?
+- Response: 85 (out of 100)`;
+const N1 = 'JPM met with Jonathan Carter to discuss Citadel’s positioning within JPM’s recommended hedge fund list. Topics included Citadel’s 21% ROI, risk-adjusted returns, and co-investment opportunities in AI and renewable energy sectors.';
+
+/* interactionCardCLP — 4 cards (button label/variant hard-coded in source; card 1 has a "varient" typo → neutral) */
+const CARDS = [
+  {date:"10/28/2026", icon:"i-phone", btn:'edit', subject:"CalPERS – Interest in Citadel Tactical Trading Fund", notes:"Caller: Jacob Henderson, Senior Portfolio Manager, CalPERS.\nDiscussion\n- CalPERS looking to add global macro exposure in 2027\n- Heard from its consultant, Cambridge Associates, that Citadel Tactical Trading Fund is under review on the JPM platform\n- Asked about access, minimums and timing\nOur position\n- IC met on 27 Oct; formal vote in progress\n- Capacity is limited — any allocation depends on the capacity reservation in the side letter\nNext steps\n- Confirm IC outcome and platform availability to Jacob — Robert Lozano\n- Share fund summary once approved — Lauren Murphy"},
+  {date:"10/28/2026", icon:"i-mail", btn:'edit', subject:"Cambridge Associates – Research View on Citadel Tactical Trading Fund", notes:"From: Hannah Pierce\nTo: Lauren Murphy\nSubject: Citadel Tactical Trading Fund – our research view\nHi Lauren,\nAs discussed, a summary of our current view on Citadel Tactical Trading Fund:\n- Research rating: Buy, held since 2023\n- Strengths: risk framework, team depth, consistent macro returns\n- Watch points: capacity and pass-through costs\n- Several of our clients, including CalPERS, are asking about access\nHappy to compare notes once your IC has voted.\nBest regards,\nHannah"},
+  {date:"10/27/2026", icon:"i-date", btn:'edit', subject:"IC Meeting – Project Screens", notes:"Proposal: USD 150m allocation to Citadel Tactical Trading Fund.\nDiscussion\n- Capacity risk — committee wants capacity reserved in writing\n- Fee pass-through versus peers — ExodusPoint benchmark noted\n- Key-person cover — satisfied with deputy CIO arrangement\n- ODD and risk findings accepted\nOutcome: Proceed to formal vote in Navatar.\nCondition: Side letter to confirm capacity reservation.\nNext steps\n- Submit for IC approval — Lauren Murphy"},
+  {date:"10/14/2026", icon:"i-task", btn:'edit', subject:"Pre-IC Review – Consolidated Findings", notes:"Summary: Recommend proceeding to IC with a USD 150m allocation.\n- Investment (Lauren Murphy) — Complete: Sharpe above peer median; compared with Two Sigma and D. E. Shaw macro books\n- Operational DD (Robert Jones) — Complete: No material findings\n- Risk — Complete: Drawdown controls robust\n- Legal — Open: Side letter capacity clause\n- Compliance — Open: KYC refresh\nKey risks\n- Capacity — fund has soft-closed twice\n- Fee pass-through above modelled levels\nNext steps\n- Close Legal and Compliance items before IC — Robert Lozano"}
+];
+
+/* pill icon types → SLDS standard icon tile colour + glyph */
+const PILL = {contact:['rgb(150,2,199)','s-contact'], account:['rgb(88,103,232)','s-account'], user:['rgb(16,124,173)','s-user'], c20:['rgb(72,199,200)','s-c20'], c34:['#d8c760','s-c34'], c47:['#5a95dd','s-c47']};
+const T_DATE = ['rgb(147,147,147)','s-date_input'], T_CALL = ['rgb(255,93,45)','s-call'], T_EMAIL = ['rgb(147,147,147)','s-email'], T_EVENT = ['rgb(203,101,255)','s-event'];
+
+/* viewMeetingCallEmailPopCarousalCLP — 4 fixed slides, opens on slide 2 */
+const CARD_SLIDES = [
+  {tile:T_CALL, type:"Call", subject:"CalPERS – Interest in Citadel Tactical Trading Fund", notes:"Caller: Jacob Henderson, Senior Portfolio Manager, CalPERS.\n\nDiscussion\n- CalPERS looking to add global macro exposure in 2027\n- Heard from its consultant, Cambridge Associates, that Citadel Tactical Trading Fund is under review on the JPM platform\n- Asked about access, minimums and timing\n\nOur position\n- IC met on 27 Oct; formal vote in progress\n- Capacity is limited — any allocation depends on the capacity reservation in the side letter\n\nNext steps\n- Confirm IC outcome and platform availability to Jacob — Robert Lozano\n- Share fund summary once approved — Lauren Murphy", user:"Robert Lozano", date:"10/28/2026",
+   tags:[["Jacob Henderson", "contact"], ["Robert Lozano", "user"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Citadel Tactical Trading Fund", "account"], ["CalPERS", "account"], ["Cambridge Associates", "account"], ["Capacity", "c20"]]},
+  {tile:T_EMAIL, type:"Email", subject:"Cambridge Associates – Research View on Citadel Tactical Trading Fund", notes:"From: Hannah Pierce\nTo: Lauren Murphy\nSubject: Citadel Tactical Trading Fund – our research view\n\nHi Lauren,\n\nAs discussed, a summary of our current view on Citadel Tactical Trading Fund:\n\n- Research rating: Buy, held since 2023\n- Strengths: risk framework, team depth, consistent macro returns\n- Watch points: capacity and pass-through costs\n- Several of our clients, including CalPERS, are asking about access\n\nHappy to compare notes once your IC has voted.\n\nBest regards,\nHannah", user:"Lauren Murphy", date:"10/28/2026",
+   tags:[["Hannah Pierce", "contact"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["Cambridge Associates", "account"], ["Consultant Research", "c20"]]},
+  {tile:T_DATE, type:"Meeting", subject:"IC Meeting – Project Screens", notes:"Proposal: USD 150m allocation to Citadel Tactical Trading Fund.\n\nDiscussion\n- Capacity risk — committee wants capacity reserved in writing\n- Fee pass-through versus peers — ExodusPoint benchmark noted\n- Key-person cover — satisfied with deputy CIO arrangement\n- ODD and risk findings accepted\n\nOutcome: Proceed to formal vote in Navatar.\n\nCondition: Side letter to confirm capacity reservation.\n\nNext steps\n- Submit for IC approval — Lauren Murphy", user:"Lauren Murphy", date:"10/27/2026",
+   tags:[["Christine Wilkinson", "user"], ["Alice Jonas", "user"], ["Daniel Mathers", "user"], ["Robert Lozano", "user"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["IC Meeting", "c20"], ["ExodusPoint Capital Management", "account"]]},
+  {tile:T_DATE, type:"Task", subject:"Pre-IC Review – Consolidated Findings", notes:"Summary: Recommend proceeding to IC with a USD 150m allocation.\n\n- Investment (Lauren Murphy) — Complete: Sharpe above peer median; compared with Two Sigma and D. E. Shaw macro books\n- Operational DD (Robert Jones) — Complete: No material findings\n- Risk — Complete: Drawdown controls robust\n- Legal — Open: Side letter capacity clause\n- Compliance — Open: KYC refresh\n\nKey risks\n- Capacity — fund has soft-closed twice\n- Fee pass-through above modelled levels\n\nNext steps\n- Close Legal and Compliance items before IC — Robert Lozano", user:"Lauren Murphy", date:"10/14/2026",
+   tags:[["Lauren Murphy", "user"], ["Robert Lozano", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["Pre-IC", "c20"], ["Two Sigma", "account"], ["D. E. Shaw & Co.", "account"]]}
+];
+/* allInteractionViewPopCLP — viewer from View All (opens on slide 2, "Assigned To") */
+const LOREM = 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus.';
+const VA_SLIDES = [
+  {tile:T_CALL, type:"Call", subject:"CalPERS – Interest in Citadel Tactical Trading Fund", notes:"Caller: Jacob Henderson, Senior Portfolio Manager, CalPERS.\n\nDiscussion\n- CalPERS looking to add global macro exposure in 2027\n- Heard from its consultant, Cambridge Associates, that Citadel Tactical Trading Fund is under review on the JPM platform\n- Asked about access, minimums and timing\n\nOur position\n- IC met on 27 Oct; formal vote in progress\n- Capacity is limited — any allocation depends on the capacity reservation in the side letter\n\nNext steps\n- Confirm IC outcome and platform availability to Jacob — Robert Lozano\n- Share fund summary once approved — Lauren Murphy", user:"Robert Lozano", date:"10/28/2026", tags:CARD_SLIDES[0].tags},
+  {tile:T_EMAIL, type:"Email", subject:"Cambridge Associates – Research View on Citadel Tactical Trading Fund", notes:"From: Hannah Pierce\nTo: Lauren Murphy\nSubject: Citadel Tactical Trading Fund – our research view\n\nHi Lauren,\n\nAs discussed, a summary of our current view on Citadel Tactical Trading Fund:\n\n- Research rating: Buy, held since 2023\n- Strengths: risk framework, team depth, consistent macro returns\n- Watch points: capacity and pass-through costs\n- Several of our clients, including CalPERS, are asking about access\n\nHappy to compare notes once your IC has voted.\n\nBest regards,\nHannah", user:"Lauren Murphy", date:"10/28/2026", tags:CARD_SLIDES[1].tags},
+  {tile:T_DATE, type:"Meeting", subject:"IC Meeting – Project Screens", notes:"Proposal: USD 150m allocation to Citadel Tactical Trading Fund.\n\nDiscussion\n- Capacity risk — committee wants capacity reserved in writing\n- Fee pass-through versus peers — ExodusPoint benchmark noted\n- Key-person cover — satisfied with deputy CIO arrangement\n- ODD and risk findings accepted\n\nOutcome: Proceed to formal vote in Navatar.\n\nCondition: Side letter to confirm capacity reservation.\n\nNext steps\n- Submit for IC approval — Lauren Murphy", user:"Lauren Murphy", date:"10/27/2026", tags:CARD_SLIDES[2].tags},
+  {tile:T_DATE, type:"Task", subject:"Pre-IC Review – Consolidated Findings", notes:"Summary: Recommend proceeding to IC with a USD 150m allocation.\n\n- Investment (Lauren Murphy) — Complete: Sharpe above peer median; compared with Two Sigma and D. E. Shaw macro books\n- Operational DD (Robert Jones) — Complete: No material findings\n- Risk — Complete: Drawdown controls robust\n- Legal — Open: Side letter capacity clause\n- Compliance — Open: KYC refresh\n\nKey risks\n- Capacity — fund has soft-closed twice\n- Fee pass-through above modelled levels\n\nNext steps\n- Close Legal and Compliance items before IC — Robert Lozano", user:"Lauren Murphy", date:"10/14/2026", tags:CARD_SLIDES[3].tags}
+];
+
+/* viewAllPopupScreenCLP rows */
+const INTERACTIONS = [
+  {icon:"i-phone", date:"10/29/2026", subject:"Reference Call – Thomas Hale (Millennium) re: Citadel", notes:"REFERENCE CHECK\nManager / Fund: Citadel / Citadel Tactical Trading Fund\nReferee: Thomas Hale\nReferee firm and role: Millennium Management, Portfolio Manager (Global Macro)\nRelationship to manager: Former PM on the Citadel Tactical Trading team; reported to Michael Sanderson\nPeriod of overlap: 2015-2022\nReference type: Manager-provided\nReference provided by: Sophia Bennett, Head of Investor Relations, Citadel\n\n1. Investment process and discipline\n- Repeatable process: macro views expressed through rates, FX and commodity options\n- Every new idea goes through the weekly risk committee before sizing; no exceptions for senior PMs\n2. Risk management\n- Drawdown limits per book (5% soft, 7.5% hard); central risk can cut positions without PM sign-off\n- Saw it enforced in March 2020 - books cut within a day, fund recovered by Q3\n3. Team and key person\n- Michael Sanderson runs the book day to day; deputy CIO cover since 2024 is credible\n- Junior PM turnover is high, senior team stable\n4. Culture and governance\n- Demanding and performance-driven; compliance strong and independent of the investment team\n5. Capacity and scalability\n- Main concern: fund has soft-closed twice; strategy works best below current size\n- Recommends securing capacity in writing before allocating\n6. Would you invest with or work with them again?\n- Yes - would allocate; rates the risk culture above most multi-strategy peers\n\nRed flags:\n- None on integrity or operations. Watch capacity and pass-through expenses\nOther managers mentioned:\n- ExodusPoint Capital Management - two former Tactical Trading PMs moved there in 2023\nOverall view: Positive\n\nFollow-ups:\n- Confirm capacity reservation wording in the side letter - Robert Lozano\n- Share reference summary with IC members before the final vote - Lauren Murphy", people:"Thomas Hale, Robert Lozano", tags:"Citadel, Project Screens, Citadel Tactical Trading Fund, Reference Call, Sophia Bennett, Michael Sanderson, Millennium Management, ExodusPoint Capital Management", vtype:"Call", user:"Robert Lozano", tagp:[["Thomas Hale", "contact"], ["Robert Lozano", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["Reference Call", "c20"], ["Sophia Bennett", "contact"], ["Michael Sanderson", "contact"], ["Millennium Management", "account"], ["ExodusPoint Capital Management", "account"]]},
+  {icon:"i-phone", date:"10/28/2026", subject:"CalPERS – Interest in Citadel Tactical Trading Fund", notes:"Caller: Jacob Henderson, Senior Portfolio Manager, CalPERS.\n\nDiscussion\n- CalPERS looking to add global macro exposure in 2027\n- Heard from its consultant, Cambridge Associates, that Citadel Tactical Trading Fund is under review on the JPM platform\n- Asked about access, minimums and timing\n\nOur position\n- IC met on 27 Oct; formal vote in progress\n- Capacity is limited — any allocation depends on the capacity reservation in the side letter\n\nNext steps\n- Confirm IC outcome and platform availability to Jacob — Robert Lozano\n- Share fund summary once approved — Lauren Murphy", people:"Jacob Henderson, Robert Lozano, Lauren Murphy", tags:"Citadel, Citadel Tactical Trading Fund, CalPERS, Cambridge Associates, Capacity", vtype:"Call", user:"Robert Lozano", tagp:[["Jacob Henderson", "contact"], ["Robert Lozano", "user"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Citadel Tactical Trading Fund", "account"], ["CalPERS", "account"], ["Cambridge Associates", "account"], ["Capacity", "c20"]]},
+  {icon:"i-mail", date:"10/28/2026", subject:"Cambridge Associates – Research View on Citadel Tactical Trading Fund", notes:"From: Hannah Pierce\nTo: Lauren Murphy\nSubject: Citadel Tactical Trading Fund – our research view\n\nHi Lauren,\n\nAs discussed, a summary of our current view on Citadel Tactical Trading Fund:\n\n- Research rating: Buy, held since 2023\n- Strengths: risk framework, team depth, consistent macro returns\n- Watch points: capacity and pass-through costs\n- Several of our clients, including CalPERS, are asking about access\n\nHappy to compare notes once your IC has voted.\n\nBest regards,\nHannah", people:"Hannah Pierce, Lauren Murphy", tags:"Citadel, Project Screens, Citadel Tactical Trading Fund, Cambridge Associates, Consultant Research", vtype:"Email", user:"Lauren Murphy", tagp:[["Hannah Pierce", "contact"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["Cambridge Associates", "account"], ["Consultant Research", "c20"]]},
+  {icon:"i-date", date:"10/27/2026", subject:"IC Meeting – Project Screens", notes:"Proposal: USD 150m allocation to Citadel Tactical Trading Fund.\n\nDiscussion\n- Capacity risk — committee wants capacity reserved in writing\n- Fee pass-through versus peers — ExodusPoint benchmark noted\n- Key-person cover — satisfied with deputy CIO arrangement\n- ODD and risk findings accepted\n\nOutcome: Proceed to formal vote in Navatar.\n\nCondition: Side letter to confirm capacity reservation.\n\nNext steps\n- Submit for IC approval — Lauren Murphy", people:"Christine Wilkinson, Alice Jonas, Daniel Mathers, Robert Lozano, Lauren Murphy", tags:"Citadel, Project Screens, Citadel Tactical Trading Fund, IC Meeting, ExodusPoint Capital Management", vtype:"Meeting", user:"Lauren Murphy", tagp:[["Christine Wilkinson", "user"], ["Alice Jonas", "user"], ["Daniel Mathers", "user"], ["Robert Lozano", "user"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["IC Meeting", "c20"], ["ExodusPoint Capital Management", "account"]]},
+  {icon:"i-task", date:"10/14/2026", subject:"Pre-IC Review – Consolidated Findings", notes:"Summary: Recommend proceeding to IC with a USD 150m allocation.\n\n- Investment (Lauren Murphy) — Complete: Sharpe above peer median; compared with Two Sigma and D. E. Shaw macro books\n- Operational DD (Robert Jones) — Complete: No material findings\n- Risk — Complete: Drawdown controls robust\n- Legal — Open: Side letter capacity clause\n- Compliance — Open: KYC refresh\n\nKey risks\n- Capacity — fund has soft-closed twice\n- Fee pass-through above modelled levels\n\nNext steps\n- Close Legal and Compliance items before IC — Robert Lozano", people:"Lauren Murphy, Robert Lozano", tags:"Citadel, Project Screens, Citadel Tactical Trading Fund, Pre-IC, Two Sigma, D. E. Shaw & Co.", vtype:"Task", user:"Lauren Murphy", tagp:[["Lauren Murphy", "user"], ["Robert Lozano", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["Pre-IC", "c20"], ["Two Sigma", "account"], ["D. E. Shaw & Co.", "account"]]},
+  {icon:"i-date", date:"09/30/2026", subject:"Operational Due Diligence Onsite – Miami", notes:"Location: Citadel, Miami office\n\nAreas reviewed\n- Trade lifecycle and reconciliation\n- Cash controls — dual authorisation, call-back verification\n- Cybersecurity and business continuity\n- Valuation policy — independent of the investment team\n\nFindings\n- No material findings\n- Minor: latest BCP test results not yet shared\n\nNext steps\n- Obtain BCP test results from David Chen — Robert Jones", people:"Anna Müller, David Chen, Robert Jones", tags:"Citadel, Project Screens, Citadel Tactical Trading Fund, Operational Due Diligence, Onsite Visit", vtype:"Meeting", user:"Robert Jones", tagp:[["Anna Müller", "contact"], ["David Chen", "contact"], ["Robert Jones", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["Operational Due Diligence", "c20"], ["Onsite Visit", "c20"]]},
+  {icon:"i-date", date:"09/09/2026", subject:"Initial DD – Portfolio Construction and Risk", notes:"Agenda\n1. Portfolio construction\n2. Risk management\n3. Terms\n\n1. Portfolio construction\n- Macro-driven: rates, FX and commodities, expressed through derivatives and options\n- Tactical positioning with typical holding periods of weeks to months\n\n2. Risk management\n- Drawdown limits per book, central risk oversight (consistent with R1)\n- Key-person cover: deputy CIO in place since 2024\n\n3. Terms\n\n- Liquidity: Quarterly\n- Notice period: 60 days\n- Lock-up: 1-year soft\n- Management fee: 1.5%\n- Performance fee: 20%\n\nNext steps\n- Schedule ODD onsite — Robert Jones\n- Performance attribution analysis — Lauren Murphy", people:"Michael Sanderson, Sophia Bennett, Lauren Murphy, Robert Lozano", tags:"Citadel, Project Screens, Citadel Tactical Trading Fund, Initial Due Diligence, DDQ", vtype:"Meeting", user:"Lauren Murphy", tagp:[["Michael Sanderson", "contact"], ["Sophia Bennett", "contact"], ["Lauren Murphy", "user"], ["Robert Lozano", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["Initial Due Diligence", "c20"], ["DDQ", "c20"]]},
+  {icon:"i-mail", date:"09/02/2026", subject:"DDQ and Materials – Citadel Tactical Trading Fund", notes:"From: Sophia Bennett\nTo: Lauren Murphy\nSubject: Citadel Tactical Trading Fund – DDQ and supporting materials\n\nHi Lauren,\n\nPlease find attached the materials requested following our meeting in July:\n\n- AIMA DDQ (2026)\n- Monthly track record since inception\n- Offering memorandum and draft side letter\n- Latest audited financial statements\n\nHappy to set up the portfolio construction session with Michael. Would 9 September work?\n\nBest regards,\nSophia", people:"Sophia Bennett, Lauren Murphy", tags:"Citadel, Project Screens, Citadel Tactical Trading Fund, DDQ", vtype:"Email", user:"Lauren Murphy", tagp:[["Sophia Bennett", "contact"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["DDQ", "c20"]]},
+  {icon:"i-phone", date:"08/28/2026", subject:"Reference Call – Marshall Wace", notes:"Reference: Oliver Brandt, Partner at Marshall Wace. Worked with the Tactical Trading CIO at Citadel. Sourced through our own network.\n\nKey points\n- CIO is disciplined on sizing and cuts losing positions early\n- Team stable; deputy CIO well regarded\n- Demanding culture, but senior turnover low\n\nOutcome: Positive. No concerns.", people:"Oliver Brandt, Lauren Murphy", tags:"Citadel, Project Screens, Citadel Tactical Trading Fund, Reference Call, Marshall Wace", vtype:"Call", user:"Lauren Murphy", tagp:[["Oliver Brandt", "contact"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["Reference Call", "c20"], ["Marshall Wace", "account"]]},
+  {icon:"i-phone", date:"08/26/2026", subject:"Reference Call – Fund Administrator", notes:"Reference: Karen Doyle, Relationship Manager, Northgate Fund Services.\n\nKey points\n- Independent daily NAV; monthly reconciliation with two prime brokers\n- No NAV restatements in the last five years\n- SOC 1 Type II report current — copy requested\n\nOutcome: No concerns. Feeds into ODD.", people:"Karen Doyle, Lauren Murphy", tags:"Citadel, Project Screens, Citadel Tactical Trading Fund, Reference Call, Operational Due Diligence", vtype:"Call", user:"Lauren Murphy", tagp:[["Karen Doyle", "contact"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["Reference Call", "c20"], ["Operational Due Diligence", "c20"]]},
+  {icon:"i-phone", date:"08/19/2026", subject:"Reference Call – Two Sigma", notes:"Reference: Priya Raman, Portfolio Manager at Two Sigma. Former Citadel macro PM. Provided by Citadel IR.\n\nPositives\n- Consistent risk discipline through 2022 volatility\n- Responsive IR — questions answered within 48 hours\n- Transparent position-level reporting\n\nConcerns\n- Capacity: fund soft-closed twice in three years — secure capacity early\n- Fee pass-through can add 3–5% in a strong year\n\nPeer comparison\n- Suggested ExodusPoint Capital Management as a benchmark for pass-through costs\n\nNext steps\n- Raise capacity reservation in term discussions — Robert Lozano", people:"Priya Raman, Lauren Murphy", tags:"Citadel, Project Screens, Citadel Tactical Trading Fund, Reference Call, Two Sigma, ExodusPoint Capital Management, Capacity", vtype:"Call", user:"Lauren Murphy", tagp:[["Priya Raman", "contact"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["Reference Call", "c20"], ["Two Sigma", "account"], ["ExodusPoint Capital Management", "account"], ["Capacity", "c20"]]},
+  {icon:"i-phone", date:"08/12/2026", subject:"Reference Call – ExodusPoint", notes:"Reference: Mark Ellison, Head of Risk at ExodusPoint Capital Management. Citadel risk PM 2017–2024. Sourced through our own network.\n\nRisk framework\n- Hard drawdown limits per book — 5% triggers a capital cut, 7.5% a stop-out\n- Daily risk review with the central risk team; factor exposures hedged centrally\n- Risk team can cut positions without PM sign-off — confirmed this happened in practice\n\nCulture\n- High turnover at junior PM level is by design; senior leadership stable\n\nWatch points\n- Ask about key-person cover for the Tactical Trading CIO\n\nNext steps\n- Add key-person question to Initial DD agenda — Lauren Murphy", people:"Mark Ellison, Lauren Murphy, Robert Lozano", tags:"Citadel, Project Screens, Citadel Tactical Trading Fund, Reference Call, ExodusPoint Capital Management, Risk Management", vtype:"Call", user:"Lauren Murphy", tagp:[["Mark Ellison", "contact"], ["Lauren Murphy", "user"], ["Robert Lozano", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["Reference Call", "c20"], ["ExodusPoint Capital Management", "account"], ["Risk Management", "c20"]]},
+  {icon:"i-date", date:"07/22/2026", subject:"Introduction – Citadel Tactical Trading Fund", notes:"Purpose: Screening meeting — Tactical Trading Fund as a candidate for the recommended hedge fund list.\n\nDiscussion\n- Strategy: global macro, derivatives and options for tactical positioning\n- AUM USD 25bn; North America and Europe focus\n- Track record: positive returns in 8 of the last 10 years\n\nFit\n- Fills the global macro gap from the 2026 platform review — current macro exposure is Bridgewater Associates only\n- Complements Citadel Global Equities Fund already on the platform\n\nNext steps\n- Request DDQ and track record — Lauren Murphy\n- Schedule portfolio team meeting — Sophia Bennett", people:"Sophia Bennett, Jonathan Carter, Lauren Murphy", tags:"Citadel, Project Screens, Citadel Tactical Trading Fund, Screening, Manager Introduction, Bridgewater Associates", vtype:"Meeting", user:"Lauren Murphy", tagp:[["Sophia Bennett", "contact"], ["Jonathan Carter", "contact"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Project Screens", "c47"], ["Citadel Tactical Trading Fund", "account"], ["Screening", "c20"], ["Manager Introduction", "c20"], ["Bridgewater Associates", "account"]]},
+  {icon:"i-phone", date:"07/15/2026", subject:"Q2 2026 Quarterly Monitoring – Global Equities Fund", notes:"Performance\n- In line with expectations; volatility below target\n- Ahead of Viking Global Investors, the platform's other long/short equity manager, for the quarter\n\nTeam changes\n- Two senior PM departures in the equities book — replaced internally\n\nOutcome: No change to risk rating.\n\nNext steps\n- Next touchpoint — October 2026 — Lauren Murphy", people:"Sophia Bennett, Lauren Murphy", tags:"Citadel, Citadel Global Equities Fund, Quarterly Monitoring, Viking Global Investors", vtype:"Call", user:"Lauren Murphy", tagp:[["Sophia Bennett", "contact"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Citadel Global Equities Fund", "account"], ["Quarterly Monitoring", "c20"], ["Viking Global Investors", "account"]]},
+  {icon:"i-date", date:"03/11/2026", subject:"Annual Review 2025 – Global Equities Fund", notes:"Purpose: Annual review against the original IC thesis.\n\nIC thesis check\n- Diversified long/short equity book — intact\n- Strong risk discipline — intact\n\nFinancial statements\n- 2025 audited statements reviewed with Elena Brooks — unqualified opinion, no issues\n\nFlags\n- Fee pass-through higher than modelled at IC; Marshall Wace charges less for a comparable book — raise at next fee discussion\n\nOutcome: Risk rating held at Medium. Next annual review March 2027.", people:"Sophia Bennett, Elena Brooks, Jonathan Carter, Lauren Murphy, Robert Lozano", tags:"Citadel, Citadel Global Equities Fund, Annual Review, Financial Statements, Marshall Wace", vtype:"Meeting", user:"Lauren Murphy", tagp:[["Sophia Bennett", "contact"], ["Elena Brooks", "contact"], ["Jonathan Carter", "contact"], ["Lauren Murphy", "user"], ["Robert Lozano", "user"], ["Citadel", "account"], ["Citadel Global Equities Fund", "account"], ["Annual Review", "c20"], ["Financial Statements", "c20"], ["Marshall Wace", "account"]]},
+  {icon:"i-mail", date:"02/20/2026", subject:"Audited Financial Statements 2025", notes:"From: Elena Brooks\nTo: Lauren Murphy\nSubject: Citadel Global Equities Fund – 2025 audited financial statements\n\nHi Lauren,\n\nAttached are the 2025 audited financial statements for Citadel Global Equities Fund, with an unqualified audit opinion.\n\nHappy to walk through them at the annual review on 11 March.\n\nBest regards,\nElena", people:"Elena Brooks, Lauren Murphy", tags:"Citadel, Citadel Global Equities Fund, Financial Statements", vtype:"Email", user:"Lauren Murphy", tagp:[["Elena Brooks", "contact"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Citadel Global Equities Fund", "account"], ["Financial Statements", "c20"]]},
+  {icon:"i-date", date:"06/18/2025", subject:"Q2 2025 Quarterly Monitoring – Global Equities Fund", notes:"First quarterly review after onboarding.\n\nPerformance and positioning\n- Exposure and positioning in line with DD\n- Reporting feeds working as expected\n\nOther\n- Citadel interested in presenting Citadel Tactical Trading Fund to the platform in 2026\n\nRisk rating: Medium — no change", people:"Sophia Bennett, Lauren Murphy", tags:"Citadel, Citadel Global Equities Fund, Quarterly Monitoring, Citadel Tactical Trading Fund", vtype:"Meeting", user:"Lauren Murphy", tagp:[["Sophia Bennett", "contact"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Citadel Global Equities Fund", "account"], ["Quarterly Monitoring", "c20"], ["Citadel Tactical Trading Fund", "account"]]},
+  {icon:"i-task", date:"03/14/2025", subject:"Onboarding Complete – Citadel Global Equities Fund", notes:"Status: Onboarding complete.\n\nChecklist\n- Subscription executed\n- KYC / AML complete\n- Administrator reporting feeds live\n- Platform approval — available to wealth clients from 1 April 2025\n\nMonitoring set up\n- Review frequency: Quarterly, with annual review\n- Monitoring analyst: Lauren Murphy", people:"Robert Jones, Lauren Murphy", tags:"Citadel, Citadel Global Equities Fund, Onboarding, Platform Approval", vtype:"Task", user:"Robert Jones", tagp:[["Robert Jones", "user"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Citadel Global Equities Fund", "account"], ["Onboarding", "c20"], ["Platform Approval", "c20"]]},
+  {icon:"i-mail", date:"02/26/2025", subject:"Operational Setup Confirmed", notes:"From: Sophia Bennett\nTo: Robert Jones\nCc: Richard Hamilton\nSubject: Citadel Global Equities Fund – operational setup confirmed\n\nHi Robert,\n\nConfirming the following is now in place:\n\n- Monthly NAV and position-level reporting via the administrator, starting February\n- Wire instructions verified by call-back with Richard in Treasury\n- Investor portal access issued to your monitoring team\n\nLet me know if anything else is needed ahead of 10 March.\n\nBest regards,\nSophia", people:"Sophia Bennett, Robert Jones", tags:"Citadel, Citadel Global Equities Fund, Onboarding, Operational Setup", vtype:"Email", user:"Robert Jones", tagp:[["Sophia Bennett", "contact"], ["Robert Jones", "user"], ["Citadel", "account"], ["Citadel Global Equities Fund", "account"], ["Onboarding", "c20"], ["Operational Setup", "c20"]]},
+  {icon:"i-phone", date:"02/05/2025", subject:"Onboarding Kick-off – Citadel Global Equities Fund", notes:"Purpose: Kick-off following IC approval.\n\nTimeline agreed\n\n- Subscription documents: 20 Feb\n- KYC / AML: 28 Feb\n- Operational setup: 10 Mar\n\nPoints of contact\n- Citadel: Sophia Bennett\n- JPM: Robert Jones\n\nNotes\n- Side letter terms confirmed as approved by IC", people:"Sophia Bennett, Robert Jones, Lauren Murphy", tags:"Citadel, Citadel Global Equities Fund, Onboarding", vtype:"Call", user:"Robert Jones", tagp:[["Sophia Bennett", "contact"], ["Robert Jones", "user"], ["Lauren Murphy", "user"], ["Citadel", "account"], ["Citadel Global Equities Fund", "account"], ["Onboarding", "c20"]]}
+];
+
+/* account_insightCLP deals (ported from KKR replica) */
+const DEALS = [
+  ["Project Screens","IC Approval","IC Approval","10/27/2026"],
+  ["Project Keel","Approved","Approved","01/22/2025"]
+];
+const CONTACTS = [
+  ["Sophia Bennett","Head of Investor Relations","09/09/2026",2,6,2,false],
+  ["Anna Müller","Chief Operating Officer","09/30/2026",1,1,0,false],
+  ["David Chen","Chief Compliance Officer","09/30/2026",1,1,0,false],
+  ["Michael Sanderson","Portfolio Manager, Tactical Trading","09/09/2026",1,1,0,false],
+  ["Jonathan Carter","Senior Partner","07/22/2026",2,2,0,false],
+  ["Elena Brooks","Chief Financial Officer","03/11/2026",0,1,1,false],
+  ["Richard Hamilton","Treasury Manager","02/26/2025",0,0,2,true]
+];
+const CONN = {
+  internal:{cols:['Team Members','Title','Last Interaction Date','Interaction  Notes','Funds','Meetings and Calls','Emails'],
+    rows:[["Lauren Murphy","Analyst","10/28/2026","Lead analyst on Project Screens and monitoring analyst for Citadel Global Equities Fund.",2,12,3],
+          ["Robert Lozano","Director","10/28/2026","Deal lead on Project Screens; presented to IC on 27 Oct; CalPERS contact for the fund.",2,5,0],
+          ["Robert Jones","Vice President","09/30/2026","Led ODD onsite in Miami and the Global Equities Fund onboarding.",2,2,1],
+          ["Christine Wilkinson","Partner","10/27/2026","Chaired the Project Screens IC meeting.",1,1,0]]},
+  external:{cols:['','People','Legal Name','Title','Last Interaction Date','Interaction  Notes','Funds','Meetings and Calls','Emails'],
+    rows:[['',"Mark Ellison","ExodusPoint Capital Management","Head of Risk","08/12/2026","Former Citadel risk PM (2017–2024); reference on the risk framework.",1,1,0],
+          ['',"Priya Raman","Two Sigma","Portfolio Manager","08/19/2026","Former Citadel macro PM; reference on Tactical Trading team and capacity.",1,1,0],
+          ['',"Karen Doyle","Northgate Fund Services","Relationship Manager","08/26/2026","Fund administrator reference on NAV and controls.",1,1,0],
+          ['',"Oliver Brandt","Marshall Wace","Partner","08/28/2026","Former Citadel colleague of the Tactical Trading CIO; reference on culture and team.",1,1,0],
+          ['',"Jacob Henderson","CalPERS","Senior Portfolio Manager","10/28/2026","Asked about access to Citadel Tactical Trading Fund through the JPM platform.",1,1,0],
+          ['',"Hannah Pierce","Cambridge Associates","Senior Investment Director, Hedge Fund Research","10/28/2026","Shared Cambridge Associates' research view on Citadel Tactical Trading Fund.",1,0,1]]}
+};
+
+const FUND_COLS = [{h:'Fund Name',t:'s'},{h:'Description',t:'l'},{h:'AUM ($B)',t:'n'},{h:'Strategy',t:'s'},{h:'Region Focus',t:'s'},{h:'Performance (YTD%)',t:'n'}];
+const FUNDS = [
+  ['Citadel Global Equities Fund','Offshore Test Vehicle A is a credit relative value fund that invests across corporate capital structures with an emphasis on credit and relative value strategies. The fund combines deep fundamental research with sophisticated, proprietary technology to source investment opportunities. Invests primarily in high yield, convertibles, preferred, and equity relative value.','$30','Long/Short Equity','Global','12.5%'],
+  ['Citadel Tactical Trading Fund','Macro-driven hedge fund utilizing derivatives and options for tactical positioning.','$25','Global Macro','North America, Europe','9.8%'],
+  ['Citadel Structured Credit Fund','Specializes in structured credit products, including CLOs and mortgage-backed securities.','$18','Credit Arbitrage','U.S., Europe','10.2%'],
+  ['Citadel Fixed Income Fund','Focuses on government and corporate bonds, interest rate derivatives, and sovereign debt.','$22','Fixed Income','Global','8.7%'],
+  ['Citadel Commodities Fund','Invests in energy, metals, and agricultural commodities through futures and options.','$15','Commodity Trading','Global','14.3%'],
+  ['Citadel Event-Driven Fund','Targets special situations, including mergers, acquisitions, and distressed assets.','$20','Event-Driven','Global','13.1%'],
+  ['Citadel Quantitative Strategies','Uses advanced machine learning and AI-driven models for systematic trading.','$28','Quantitative Trading','Global','11.5%'],
+  ['Citadel Private Markets Fund','Invests in private equity, venture capital, and direct investments in high-growth companies.','$26','Private Equity','North America, Asia','15.6%'],
+  ['Citadel Real Estate Fund','Focuses on commercial real estate investments, REITs, and private equity in real estate.','$12','Real Estate Investments','North America, Europe','7.9%'],
+  ['Citadel Volatility Arbitrage','Engages in options and derivatives trading to exploit volatility mispricing.','$17','Volatility Arbitrage','Global','10.8%']
+];
+const SURVEYS = [
+  ['Q4 2024 Hedge Fund Benchmarking','10/01/2025','12%','85','2','AI, Renewable Energy, Healthcare','45','2%','20%','North America, Asia'],
+  ['ESG Compliance & Impact Report','12/15/2024','11%','90','1.9','Renewable Energy, Green Bonds','40','1.30%','18%','Europe, Asia'],
+  ['Alternative Investments Assessment','11/20/2024','13%','80','2','Private Equity, Credit','50','1.60%','22%','Global'],
+  ['Institutional Investor Sentiment','10/30/2024','10%','75','1.7','Fixed Income, Commodities','38','1.40%','19%','North America'],
+  ['Volatility & Risk Management Review','09/25/2024','9%','78','1.6','Derivatives, Macro Strategies','35','1.20%','17%','Europe, North America'],
+  ['Q3 2024 Hedge Fund Performance','08/15/2024','14%','82','2.1','AI, Healthcare, Infrastructure','48','1.70%','21%','Global'],
+  ['Sustainable Investment Trends','10/07/2024','10.50%','88','1.85','ESG, Green Energy Funds','42','1.30%','18.50%','Asia, North America'],
+  ['Fund Liquidity & Redemption Policies','06/20/2024','12.30%','79','1.75','Multi-Strategy','39','1.50%','19.50%','Europe, Asia'],
+  ['LP Due Diligence Report','05/05/2024','11.70%','81','1.95','Credit, Fixed Income','47','1.40%','20%','Global'],
+  ['Q2 2024 Market Positioning Survey','04/18/2024','13.50%','83','2','AI, Commodities, Emerging Markets','49','1.60%','22.50%','North America, Asia']
+];
+const DETAILS = [
+  ['Company Name','Citadel'],['Record Type','LP Hedge Fund','switch'],
+  ['Tier','1'],['Year Founded','11/1/1990'],
+  ['Asset Focus','Buyout;Growth;Debt'],['AUM (mn)','320,000'],
+  ['Website','<a href="javascript:void(0)">http://www.citadel.com/</a>'],['Geographic Focus','Asia ex Japan;Europe;North America'],
+  ['Parent Company',''],['Industry Focus','Financial Services;Media &amp; Telecom'],
+  ['Relationship Owner','<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:20px;height:20px;border-radius:4px;background:#1e3a5f;display:inline-block"></span><a href="javascript:void(0)" style="text-decoration:underline dotted">Alice Jonas</a></span>','owner'],['Total Investments',''],
+  ['Last Touchpoint',''],null,['Next Touchpoint Date',''],null,['Icon Color','Blue'],null,['','1'],null,
+  ['Next Touchpoint Date','','none'],null,['Touchpoint Overdue','False','none'],null
+];
+const REPORTS = [
+  ['Deal Pipeline','Active deal pipline report with information about each deal. Intedend to be used during Monday Morning Meeting.'],
+  ['Fundraising Pipeline','Active Fundriaisng pipeline showing the acitve fundraising opportunities for the IR team.'],
+  ['Deals by Bank','Displays the deals done within a certain timeframe by bank. Allows the firm to understand who their best sources are compared to other sources.'],
+  ['Banker List','Report showing the list of bankers and the deals and activity that have been logged. Shows the strongest bankers.'],
+  ['Activity Summary','Summary of activites within the last month.'],
+  ['Last Week Activities by User','Report showing all of last week’s activities logged into Navatar by User.'],
+  ['Closed Won Deals','Report of all deals closed and wona dn the invetment amounts of those deals.'],
+  ['Deals by Industry','Report showing the deals by industry and/or region.']
+];
+const APPS = [
+  ['NAVATAR','PE Cloud','Navatar Private Equity - Cloud App'],['CIRRUS CAPITAL','CRM','Cirrus Capital Lightning App'],['S&P Global','Market Intelligence','Gain insight into the companies and markets you cover.'],
+  ['CIRRUS CORP','Cirrus Corp','Cirrus Corp Dev Lightning App'],['SPS · BAIN','SPS','Manage SPS Functionality for Account, Contact, Deal & Opportunity and more'],['CIRRUS LP','Cirrus LP','Cirrus LP Lightning App'],
+  ['SurveyVista','SurveyVista','Survey management application'],['Survey','Survey',''],['CloudFiles','CloudFiles','Document Automation & Sharing Platform'],
+  ['CIRRUS CAPITAL','Private Wealth','Mutual Fund Lightning App'],['CIRRUS CAPITAL','Credit','Cirrus Credit Lightning App']
+];
+/* addNoteMeetingCallEmailPop tag / @mention list */
+const TAG_LIST = [['Polyzen','account'],['Disruptel','account'],['Talkdesk','account'],['Senture','account'],['Spinitar','account'],['Houlihan Lokey','account'],['Piper Sandler','account'],['William Blair & Company','account'],['D. A. Davidson','account'],['Deutche Bank','account'],
+  ['Peter Walter','contact'],['Mark Fisher','contact'],['David Kindred','contact'],['Darryl Santos','contact'],['Erin Gruber','contact'],['Steven Malone','contact'],
+  ['Project Screens','c47'],['Project Morada','c47'],['Project Cue','c47'],['Project Pearl','c47'],['Project Radial','c47'],
+  ['BPO Services','c20'],['Customer Experience (AI)','c20'],['Legal Process Outsourcing (LPO)','c20'],['Procurement/Group Purchasing Organizations (GPO)','c20']];
+const TASK_TAGS = ['Account','Business','Counters','Development','Industry','Agency'].map(n=>[n,'account']);
+const TASK_NOTES = 'Good call with Chris Powers. \n\nKnows a company called ResultsCX well, believes it’s an actionable Customer Support/Experience player. ResultsCX has a gap with TLK Group can full, as it focuses on front end BPO. \n\nAlso mentioned USA 800 as a Healthcare BPO specialist and will connect us with a couple of Houlihan Lokey guys in Europe, re: Senture \n\n  Best, \n  Christine Wilkinson';
+const SUGGESTED = [['Chris Powers','Contact','contact'],['ResultsCX','Company','account'],['TLK Group','Company','user'],['USA 800','Company','account'],['Senture','Company','account']];
+const THEMES = ['ESG - Energy','Technology and Healthcare','AI-driven Investment','Energy Transition and Renewables','Equity Long-Short Strategies','Reduced Focus on High-Yield Debt','BPO Services','Customer Experience (AI)'];
+
+/* ================= HELPERS ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const icon = (id, cls='ico') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+function pill(name, type, removable=true){
+  const [bg,gl] = PILL[type] || PILL.account;
+  return `<span class="pill" title="${esc(name)}"><span class="pi" style="background:${bg}">${icon(gl)}</span>${esc(name)}${removable?`<button class="rm" title="Remove ${esc(name)}" onclick="event.stopPropagation();this.parentElement.remove()">${icon('i-close')}</button>`:''}</span>`;
+}
+function spin(ms=600){ $('#sdgSpin').classList.add('on'); setTimeout(()=>$('#sdgSpin').classList.remove('on'), ms); }
+
+/* never navigate */
+document.addEventListener('click', e => { const a = e.target.closest('a'); if (a && !a.hasAttribute('data-nav')) e.preventDefault(); }, true);
+document.addEventListener('submit', e => e.preventDefault(), true);
+
+/* ================= TABS ================= */
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.classList.toggle('active', x === t));
+  $$('.panel').forEach(p => p.classList.toggle('active', p.id === 'p-' + t.dataset.tab));
+}));
+
+/* ================= NOTIFICATION POPOVER ================= */
+$('#megaBtn').addEventListener('click', e => { e.stopPropagation(); $('#notifPop').classList.toggle('open'); });
+$('#notifClose').addEventListener('click', () => $('#notifPop').classList.remove('open'));
+$('#notifDismiss').addEventListener('click', () => $('#notifRow').style.display = 'none');
+document.addEventListener('click', e => { if (!e.target.closest('#notifPop') && !e.target.closest('#megaBtn')) $('#notifPop').classList.remove('open'); });
+
+/* ================= TAGGED ================= */
+function renderTagged(k){
+  const d = TAGGED[k];
+  $('#tagCols').innerHTML = d.cols.map(c => `<col${c.w?` style="width:${c.w}px"`:''}>`).join('');
+  $('#tagHead').innerHTML = '<tr>' + d.cols.map((c,i) => c.icon ? `<th class="c" title="${c.h}">${icon('i-hash')}</th>` : `<th title="${c.h}">${c.h}</th>`).join('') + '</tr>';
+  $('#tagBody').innerHTML = d.rows.map((r,ri) => '<tr>' + r.map((c,i) => {
+    if (i === 0) return k === 'clips'
+      ? `<td title="${esc(c)}"><button class="lnkbtn" data-clip="${ri}">${esc(c)}</button></td>`
+      : `<td title="${esc(c)}"><a href="javascript:void(0)">${esc(c)}</a></td>`;
+    if (k === 'clips') return `<td title="${esc(c)}"><button class="lnkbtn txt-black" ${ri===0?'data-clip="0"':''}>${esc(c)}</button></td>`;
+    return `<td class="c" title="${esc(c)}"><button class="lnkbtn ${k==='products'?'txt-black':''}">${esc(c)}</button></td>`;
+  }).join('') + '</tr>').join('');
+}
+$$('#tagSeg button').forEach(b => b.addEventListener('click', () => { $$('#tagSeg button').forEach(x => x.classList.toggle('on', x === b)); renderTagged(b.dataset.k); }));
+renderTagged('firms');
+$('#tagBody').addEventListener('click', e => { if (e.target.closest('[data-clip]')) openModal('m-clip'); });
+
+/* ================= INTERACTION CARDS ================= */
+$('#intCards').innerHTML = CARDS.map((c,i) => `
+  <article class="icard">
+    <div class="icard-top"><span class="grp"><span class="dbadge">${c.date}</span><span class="ichip">${icon(c.icon)}</span></span>
+      ${c.btn==='add'
+        ? `<button class="btn brand notebtn" data-open="m-events" data-ev="card">${icon('i-plus')} Add Note</button>`
+        : `<button class="btn notebtn" data-open="m-events" data-ev="card">${icon('i-pencil')} Edit Note</button>`}</div>
+    <a class="subj" href="javascript:void(0)" data-view="card" title="${esc(c.subject)}">${esc(c.subject)}</a>
+    <p>${esc(c.notes)}</p>
+  </article>`).join('');
+
+/* ================= CONTACTS ================= */
+$('#ctBody').innerHTML = CONTACTS.map(c => `<tr>
+  <td>${c[6]?`<button class="ib" title="Add Contact" data-open="m-contact">${icon('i-download')}</button>`:''}</td>
+  <td><button class="ib" title="Connections" data-open="m-conn">${icon('i-people')}</button></td>
+  <td title="${esc(c[0])}"><a href="javascript:void(0)">${esc(c[0])}</a></td>
+  <td title="${esc(c[1])}"><button class="lnkbtn txt-black">${esc(c[1])}</button></td>
+  <td title="${c[2]}">${c[2]}</td>
+  <td class="c" title="${c[3]}"><button class="lnkbtn">${c[3]}</button></td><td class="c" title="${c[4]}"><button class="lnkbtn">${c[4]}</button></td><td class="c" title="${c[5]}"><button class="lnkbtn">${c[5]}</button></td></tr>`).join('');
+
+$('#dealsTbl').innerHTML = DEALS.map(d => `<tr><td title="${esc(d[0])}"><a href="javascript:void(0)">${esc(d[0])}</a></td><td>${esc(d[1])}</td><td>${esc(d[2])}</td><td>${esc(d[3])}</td></tr>`).join('');
+$('#sortBtn').addEventListener('click', e => { e.stopPropagation(); $('#sortDd').classList.toggle('open'); });
+$('#sortDd').addEventListener('click', e => { const a = e.target.closest('[data-sort]'); if (!a) return;
+  $$('#sortDd a').forEach(x => x.classList.toggle('on', x === a)); $('#sortBtn').firstChild.textContent = a.dataset.sort; closeDropdowns(); });
+
+/* ================= CONNECTIONS ================= */
+function renderConn(k){
+  const d = CONN[k], n = d.cols.length;
+  const widths = k==='internal' ? ['','','160px','','60px','60px','60px'] : ['32px','','','','160px','','60px','60px','61px'];
+  $('#connTable').innerHTML = `<colgroup>${widths.map(w=>`<col${w?` style="width:${w}"`:''}>`).join('')}</colgroup>
+    <thead><tr>${d.cols.map((h,i)=> i>=n-3 ? `<th class="c" title="${h}">${icon(['i-user-role','i-event','i-mail'][i-(n-3)])}</th>` : `<th title="${h}">${h}</th>`).join('')}</tr></thead>
+    <tbody>${d.rows.map(r=>`<tr>${r.map((c,i)=>{
+      const h = d.cols[i];
+      if (i>=n-3) return `<td class="c"><button class="lnkbtn">${c}</button></td>`;
+      if (h==='Team Members'||h==='People'||h==='Legal Name') return `<td title="${esc(c)}"><a href="javascript:void(0)">${esc(c)}</a></td>`;
+      if (h==='Title') return `<td title="${esc(c)}" style="color:#000">${esc(c)}</td>`;
+      if (h==='Interaction  Notes') return `<td title="${esc(c)}"><button class="lnkbtn" data-connnote="${esc(c)}">${esc(c)}</button></td>`;
+      if (h==='Last Interaction Date') return `<td><button class="lnkbtn">${c}</button></td>`;
+      return `<td>${esc(c)}</td>`;}).join('')}</tr>`).join('')}</tbody>`;
+}
+$$('#connSeg button').forEach(b => b.addEventListener('click', () => { $$('#connSeg button').forEach(x=>x.classList.toggle('on',x===b)); renderConn(b.dataset.k); }));
+renderConn('internal');
+$('#connTable').addEventListener('click', e => { const b = e.target.closest('[data-connnote]'); if (b) openViewer('single', 0, {tile:T_DATE, type:'Meeting', subject:'Interaction Notes', notes:b.dataset.connnote, user:'Robert Lozano', date:'', tags:[['Citadel','account']]}); });
+
+/* ================= FUNDS (sdg) ================= */
+let sortCol = -1, sortDir = 1, fundRows = FUNDS.slice();
+function renderFundHead(){
+  $('#fundHead').innerHTML = `<th class="chk"><input type="checkbox" id="fundAll"></th>` + FUND_COLS.map((c,i) => c.t==='l'
+    ? `<th style="width:38%">${c.h}</th>`
+    : `<th class="sort ${sortCol===i?(sortDir>0?'asc':'desc'):''}" data-sort="${i}"><span style="white-space:normal">${c.h}</span><svg class="arr"><use href="#i-up"/></svg></th>`).join('');
+  $('#fundAll').addEventListener('change', e => { $$('.fundChk').forEach(c => c.checked = e.target.checked); });
+}
+function renderFunds(){
+  $('#fundBody').innerHTML = fundRows.map(f => `<tr><td class="chk"><input type="checkbox" class="fundChk"></td>
+    <td title="${esc(f[0])}"><a href="javascript:void(0)">${esc(f[0])}</a></td>
+    <td><div class="cls_des" title="${esc(f[1])}">${esc(f[1])}</div></td>${f.slice(2).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+  if ($('#fundAll')) $('#fundAll').checked = false;
+}
+$('#fundHead').addEventListener('click', e => {
+  const th = e.target.closest('[data-sort]'); if (!th) return;
+  const i = +th.dataset.sort; sortDir = sortCol === i ? -sortDir : 1; sortCol = i;
+  const num = v => parseFloat(String(v).replace(/[^0-9.\-]/g,''));
+  fundRows.sort((a,b) => { const x = a[i], y = b[i]; const r = FUND_COLS[i].t==='n' ? num(x)-num(y) : String(x).localeCompare(String(y)); return r*sortDir; });
+  spin(400); renderFundHead(); renderFunds();
+});
+$('#fundBody').addEventListener('change', e => { if (!e.target.classList.contains('fundChk')) return; const all = $$('.fundChk'); $('#fundAll').checked = all.every(c=>c.checked); });
+$('#sdgChev').addEventListener('click', () => { const s = $('#sdg'); s.classList.toggle('collapsed'); $('#sdgChev').title = s.classList.contains('collapsed') ? 'Expand' : 'Collapse'; });
+$('#sdgReload').addEventListener('click', () => { spin(); fundRows = FUNDS.slice(); sortCol = -1; renderFundHead(); renderFunds(); });
+$('#sdgFltBtn').addEventListener('click', () => $('#sdgFilters').classList.toggle('open'));
+$('#sdgFilters').innerHTML = FUND_COLS.filter(c=>c.t!=='l').map(c => {
+  const ops = c.t==='n' ? ['Equals','Greater than','Less than'] : ['Equals','Not Equals','Starts with','Ends with','Contains','Does not contain'];
+  return `<div class="fi"><div><label class="lbl">${c.h}</label><select class="sel">${ops.map(o=>`<option${o==='Starts with'?' selected':''}>${o}</option>`).join('')}</select></div>
+    <div><label class="lbl">&nbsp;</label><input class="inp" type="${c.t==='n'?'number':'text'}" data-fcol="${FUND_COLS.indexOf(c)}"></div></div>`; }).join('');
+$('#sdgFilters').addEventListener('input', () => {
+  const f = $$('#sdgFilters [data-fcol]').map(i => [+i.dataset.fcol, i.value.trim().toLowerCase(), i.closest('.fi').querySelector('select').value]).filter(x=>x[1]);
+  const num = v => parseFloat(String(v).replace(/[^0-9.\-]/g,''));
+  fundRows = FUNDS.filter(r => f.every(([i,v,op]) => { const s = String(r[i]).toLowerCase();
+    if (FUND_COLS[i].t==='n') { const a = num(r[i]), b = parseFloat(v); return op==='Greater than'?a>b:op==='Less than'?a<b:a===b; }
+    return op==='Equals'?s===v:op==='Not Equals'?s!==v:op==='Starts with'?s.startsWith(v):op==='Ends with'?s.endsWith(v):op==='Contains'?s.includes(v):!s.includes(v); }));
+  $('#sdgFltBtn').classList.toggle('sel', f.length>0); spin(300); renderFunds();
+});
+['#pgSel','#pgSize'].forEach(s => $(s).addEventListener('change', () => { spin(); renderFunds(); }));
+renderFundHead(); renderFunds();
+
+/* manage fields */
+let visFields = FUND_COLS.map(c=>c.h), visSel = -1;
+function renderVis(){ $('#visFields').innerHTML = visFields.map((f,i)=>`<li class="${i===visSel?'sel':''}" data-vi="${i}">${esc(f)}<button title="Remove" data-vrm="${i}">${icon('i-clear')}</button></li>`).join(''); }
+$('#visFields').addEventListener('click', e => { const rm = e.target.closest('[data-vrm]'); if (rm) { visFields.splice(+rm.dataset.vrm,1); visSel=-1; renderVis(); return; } const li = e.target.closest('[data-vi]'); if (li) { visSel = +li.dataset.vi; renderVis(); } });
+$('#ffAdd').addEventListener('click', () => { const v = $('#ffSel').value; if (!visFields.includes(v)) { visFields.push(v); renderVis(); } });
+$('#mfUp').addEventListener('click', () => { if (visSel>0) { [visFields[visSel-1],visFields[visSel]]=[visFields[visSel],visFields[visSel-1]]; visSel--; renderVis(); } });
+$('#mfDown').addEventListener('click', () => { if (visSel>=0 && visSel<visFields.length-1) { [visFields[visSel+1],visFields[visSel]]=[visFields[visSel],visFields[visSel+1]]; visSel++; renderVis(); } });
+$('#mfSave').addEventListener('click', () => { closeTop(); spin(); });
+renderVis();
+
+/* ================= SURVEY / DETAILS / LINKEDIN / REPORTS / APPS ================= */
+$('#surveyBody').innerHTML = SURVEYS.map(s => `<tr><td title="${esc(s[0])}"><a href="javascript:void(0)">${esc(s[0])}</a></td>${s.slice(1).map(c=>`<td title="${esc(c)}">${esc(c)}</td>`).join('')}</tr>`).join('');
+$('#detailFields').innerHTML = DETAILS.map(d => {
+  if (!d) return '<div></div>';
+  const pen = d[2]==='none' ? '' : `<button class="pen" data-open="m-edit" data-mode="edit" title="Edit ${esc(d[0])}">${icon(d[2]==='switch'?'i-switch':d[2]==='owner'?'i-owner':'i-pencil')}</button>`;
+  return `<div class="field"><label>${d[0]}</label><div class="v">${d[1]}</div>${pen}</div>`;
+}).join('');
+$$('.section-title').forEach(t => t.addEventListener('click', () => t.parentElement.classList.toggle('collapsed')));
+$('#plBlocks').innerHTML = ['Company Insights','Company News','Ideal Customer Profile','Company Press Releases'].map((t,i) => `
+  <div class="pl-block"><div class="pl-title"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 4h10a6 6 0 0 1 0 12H9v4H4z" fill="#1b96ff"/><path d="M2 10h7v6H2z" fill="#0b5cab"/></svg>${t}
+    ${i%2 ? `<button class="btn icon" style="margin-left:auto">${icon('i-down')}</button>` : ''}</div>
+    <div class="empty-state">No ${t.toLowerCase()} available for Citadel.</div></div>`).join('');
+$('#repList').innerHTML = REPORTS.map(r => `<div class="rep-row"><a href="javascript:void(0)" title="${esc(r[0])}">${esc(r[0])}</a><span title="${esc(r[1])}">${esc(r[1])}</span></div>`).join('');
+$('#alGrid').innerHTML = APPS.map(a => `<div class="al-tile"><div class="lg">${esc(a[0])}</div><div class="tx"><a href="javascript:void(0)">${esc(a[1])}</a><p>${esc(a[2])}</p></div></div>`).join('');
+$$('.pillrow').forEach(r => r.innerHTML = r.dataset.pills.split('|').map(p => { const [n,t] = p.split(':'); return pill(n, t, !r.dataset.noremove); }).join(''));
+
+/* dual listboxes */
+$$('.duallist').forEach(dl => {
+  const mk = items => items.split('|').map(x => `<li>${x}</li>`).join('');
+  dl.innerHTML = `<div class="lb"><span>Available</span><ul class="av">${mk(dl.dataset.avail)}</ul></div>
+    <div class="mv"><button title="Move selection to Chosen">${icon('i-right')}</button><button title="Move selection to Available">${icon('i-left')}</button></div>
+    <div class="lb"><span>Chosen</span><ul class="ch">${mk(dl.dataset.chosen)}</ul></div>`;
+  dl.addEventListener('click', e => {
+    const li = e.target.closest('li'); if (li) { li.classList.toggle('sel'); return; }
+    const b = e.target.closest('.mv button'); if (!b) return;
+    const toChosen = b === dl.querySelectorAll('.mv button')[0];
+    const from = dl.querySelector(toChosen ? '.av' : '.ch'), to = dl.querySelector(toChosen ? '.ch' : '.av');
+    from.querySelectorAll('li.sel').forEach(li => { li.classList.remove('sel'); to.appendChild(li); });
+  });
+});
+
+/* ================= MODAL ENGINE ================= */
+let stack = [];
+function openModal(id, trigger){
+  const m = document.getElementById(id); if (!m) return;
+  closeDropdowns(); $('#notifPop').classList.remove('open');
+  if (id === 'm-events') prepEvents(trigger);
+  if (id === 'm-edit') prepEdit(trigger);
+  if (id === 'm-viewall') renderViewAll();
+  if (id === 'm-task') prepTask();
+  if (id === 'm-deal') dealStep(1);
+  if (id === 'm-addtheme') { $('#themeSearch').value=''; $('#themePick').innerHTML=''; $('#themeSearch').parentElement.style.display=''; }
+  if (m.classList.contains('open')) return;
+  m.style.zIndex = 102 + stack.length * 2;
+  $('#backdrop').style.zIndex = 101 + stack.length * 2;
+  m.classList.add('open'); $('#backdrop').classList.add('open');
+  stack.push(m);
+}
+function closeTop(){
+  const m = stack.pop(); if (m) { m.classList.remove('open'); m.classList.remove('large'); const ex = m.querySelector('[data-expand] use'); if (ex) ex.setAttribute('href','#i-expand'); }
+  if (!stack.length) $('#backdrop').classList.remove('open'); else $('#backdrop').style.zIndex = 99 + stack.length * 2;
+}
+function toast(msg, err){ $('#toastMsg').textContent = msg; $('#toast').classList.toggle('err', !!err); $('#toast').classList.add('open'); clearTimeout(toast.t); toast.t = setTimeout(()=>$('#toast').classList.remove('open'), 3500); }
+function closeUtil(){ $$('.u-panel').forEach(p=>p.classList.remove('open')); $$('.u-btn').forEach(b=>b.classList.remove('on')); }
+
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) { if (o.closest('.u-panel')) closeUtil(); openModal(o.dataset.open, o); return; }
+  const v = e.target.closest('[data-view]'); if (v) { openViewer('card'); return; }
+  if (e.target.closest('[data-close]')) { closeTop(); return; }
+  const s = e.target.closest('[data-save]'); if (s) { closeTop(); toast(s.dataset.save); return; }
+  if (e.target.closest('[data-toast-close]')) { $('#toast').classList.remove('open'); return; }
+  if (e.target.closest('[data-close-dd]')) { closeDropdowns(); return; }
+  const ex = e.target.closest('[data-expand]'); if (ex) { const m = document.getElementById(ex.dataset.expand); const big = m.classList.toggle('large'); ex.querySelector('use').setAttribute('href', big ? '#i-contract' : '#i-expand'); ex.title = big ? 'contract' : 'expand'; return; }
+  const tt = e.target.closest('[data-tagtoggle]'); if (tt) { const w = document.getElementById(tt.dataset.tagtoggle); w.style.display = w.style.display === 'none' ? '' : 'none'; if (w.style.display === '') w.querySelector('input').focus(); return; }
+});
+$('#backdrop').addEventListener('click', closeTop);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (stack.length) closeTop(); else { closeDropdowns(); closeUtil(); $('#notifPop').classList.remove('open'); } } });
+function closeDropdowns(){ $$('.dropdown').forEach(d => d.classList.remove('open')); }
+$('#moreBtn').addEventListener('click', e => { e.stopPropagation(); $('#moreDd').classList.toggle('open'); });
+document.addEventListener('click', e => { if (!e.target.closest('.dd-wrap')) closeDropdowns(); });
+$$('.acc>.acc-h').forEach(h => h.addEventListener('click', () => h.parentElement.classList.toggle('closed')));
+
+/* tag search dropdowns (standard:quotes Tag button) */
+$$('[data-tagsearch]').forEach(inp => {
+  const ul = inp.parentElement.querySelector('.drop_ul');
+  const src = inp.dataset.src === 'TASK_TAGS' ? TASK_TAGS : TAG_LIST;
+  const show = () => { const q = inp.value.trim().toLowerCase(); const l = src.filter(([n]) => q.length < 2 || n.toLowerCase().includes(q));
+    ul.innerHTML = l.map(([n,t]) => `<li data-pick="${esc(n)}" data-type="${t}"><span class="pi" style="width:18px;height:18px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;background:${(PILL[t]||PILL.account)[0]}">${icon((PILL[t]||PILL.account)[1])}</span>${esc(n)}</li>`).join('') || '<li>No record found</li>';
+    ul.querySelectorAll('svg').forEach(s=>{s.style.fill='#fff';s.style.width='18px';s.style.height='18px'}); ul.classList.add('open'); };
+  inp.addEventListener('focus', show); inp.addEventListener('input', show);
+  inp.addEventListener('blur', () => setTimeout(() => ul.classList.remove('open'), 200));
+  ul.addEventListener('mousedown', e => { const li = e.target.closest('[data-pick]'); if (!li) return; const target = document.getElementById(inp.dataset.tagsearch);
+    const ex = [...target.querySelectorAll('.pill')].find(p => p.title === li.dataset.pick); if (ex) ex.remove(); else target.insertAdjacentHTML('beforeend', pill(li.dataset.pick, li.dataset.type)); });
+});
+
+/* edit / clone */
+function prepEdit(t){ const mode = t && t.dataset.mode || 'edit'; $('#editTitle').textContent = mode === 'clone' ? 'Clone Firm' : 'Edit Citadel'; }
+
+/* ================= EVENTS MODAL ================= */
+function taskBox(){ const d=document.createElement('div'); d.className='task-box'; d.innerHTML=`<button class="x" title="Close" onclick="this.parentElement.remove()">${icon('i-close')}</button>
+  <div class="form-row" style="margin-bottom:4px"><div class="fg"><label>User</label><input class="inp" value="Robert Lozano"></div><div class="fg"><label>Subject</label><input class="inp"></div></div>
+  <div class="form-row" style="margin:0"><div class="fg"><label>Date</label><div class="inp-ico"><input class="inp" value="${new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}"><svg><use href="#i-date"/></svg></div></div><div class="fg"><label>Priority</label><select class="sel"><option>High</option><option selected>Normal</option><option>Low</option></select></div></div>`; return d; }
+$('#addTask').addEventListener('click', () => { if ($$('#taskList .task-box').length < 2) $('#taskList').appendChild(taskBox()); });
+function prepEvents(t){
+  const mode = t && t.dataset.ev || 'card';
+  const head = {card:['Events','i-event'], notify:['Events','i-event'], call:['Call Notes','i-phone'], task:['Task','i-task']}[mode] || ['Events','i-event'];
+  $('#evTitle').textContent = head[0]; $('#evIcon').querySelector('use').setAttribute('href', '#' + head[1]);
+  $('#evSubject').value = mode === 'notify' ? 'Discuss BPO Opportunities' : mode === 'card' ? 'Discuss BPO Opportunities test' : '';
+  $('#evNotes').value = ''; $('#evType').value = '';
+  $('#evTags').innerHTML = (mode === 'call' || mode === 'task') ? '' : ['Eric Siegert','Chris Powers','Todd Carter'].map(n => pill(n,'contact')).join('');
+  $('#evTagWrap').style.display = 'none';
+  $('#evAdv').classList.remove('closed'); $('#evTasksAcc').classList.remove('closed');
+  $('#taskList').innerHTML = ''; $('#taskList').appendChild(taskBox());
+}
+/* @mention in notes */
+$('#evNotes').addEventListener('input', e => {
+  const ta = e.target, before = ta.value.slice(0, ta.selectionStart), m = before.match(/@([\w .&()\/-]{2,})$/);
+  const box = $('#evMention');
+  if (!m) { box.classList.remove('open'); return; }
+  const q = m[1].toLowerCase(), l = TAG_LIST.filter(([n]) => n.toLowerCase().includes(q));
+  box.innerHTML = l.length ? l.map(([n,t]) => `<div data-mn="${esc(n)}" data-type="${t}"><span class="pi" style="width:16px;height:16px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;background:${(PILL[t]||PILL.account)[0]}"><svg style="width:16px;height:16px;fill:#fff"><use href="#${(PILL[t]||PILL.account)[1]}"/></svg></span>${esc(n)}</div>`).join('') : '<div>No record found</div>';
+  box.style.left = '12px'; box.style.top = '60px'; box.classList.add('open');
+});
+$('#evMention').addEventListener('mousedown', e => {
+  const d = e.target.closest('[data-mn]'); if (!d) return; e.preventDefault();
+  const ta = $('#evNotes'), pos = ta.selectionStart, before = ta.value.slice(0,pos).replace(/@[^@]*$/, d.dataset.mn + ' ');
+  ta.value = before + ta.value.slice(pos); $('#evMention').classList.remove('open');
+  if (![...$$('#evTags .pill')].some(p => p.title === d.dataset.mn)) $('#evTags').insertAdjacentHTML('beforeend', pill(d.dataset.mn, d.dataset.type));
+});
+$('#importNotes').addEventListener('click', () => { closeTop(); openModal('m-import'); });
+const backToEvents = () => { closeTop(); openModal('m-events', {dataset:{ev:'card'}}); };
+$('#importClose').addEventListener('click', backToEvents); $('#importClose2').addEventListener('click', backToEvents);
+$('#importFile').addEventListener('change', () => { backToEvents(); $('#evNotes').value = 'Imported notes from ' + ($('#importFile').files[0] || {name:'file'}).name; });
+
+/* ================= TASK → CREATE RECORDS → SUGGESTED TAGS ================= */
+function prepTask(){ $('#taskNotes').textContent = TASK_NOTES; $('#taskTags').innerHTML = ''; $('#taskTagWrap').style.display = 'none'; }
+$('#taskSave').addEventListener('click', () => { closeTop(); openModal('m-createrec'); });
+$('#crRows').innerHTML = ['Adam Smith','Insightly','Shutterfly'].map((n,i) => `<div style="display:grid;grid-template-columns:1fr 3fr 2fr 2fr 4fr;align-items:center;margin-top:1rem">
+  <span><input type="checkbox"></span><span style="padding-right:1rem"><input class="inp" value="${n}"></span>
+  <span><input type="radio" name="cr${i}"></span><span><input type="radio" name="cr${i}"></span>
+  <span><select class="sel"><option value="">Select Record Type</option><option>Company</option><option>Institution</option><option>Intermediary</option></select></span></div>`).join('');
+const toSuggested = () => { closeTop(); openModal('m-suggested'); };
+$('#crIgnore').addEventListener('click', toSuggested); $('#crCreate').addEventListener('click', toSuggested);
+$('#sgBody').innerHTML = SUGGESTED.map(([n,t,ic]) => `<tr><td><input type="checkbox" class="sgChk" checked></td><td>${pill(n, ic, false)}</td><td>${t}</td></tr>`).join('');
+const sgCount = () => { $('#sgCount').textContent = $$('.sgChk').filter(c=>c.checked).length; $('#sgAll').checked = $$('.sgChk').every(c=>c.checked); };
+$('#sgBody').addEventListener('change', sgCount); $('#sgAll').addEventListener('change', e => { $$('.sgChk').forEach(c=>c.checked=e.target.checked); sgCount(); });
+
+/* ================= VIEWER (carousel) ================= */
+let vMode = 'card', vIdx = 1, vList = CARD_SLIDES;
+function openViewer(mode, idx, single){
+  vMode = mode; vList = mode === 'va' ? VA_SLIDES : mode === 'single' ? [single] : CARD_SLIDES;
+  $('#m-viewer').classList.toggle('s-medium', mode === 'va'); $('#m-viewer').classList.toggle('s-small', mode !== 'va');
+  vIdx = mode === 'single' ? 0 : 1;           /* source: always opens on slide 2 */
+  $('#vUserLbl').textContent = mode === 'va' ? 'Assigned To' : 'User';
+  $('#vFiles').style.display = 'none';
+  renderViewer(); openModal('m-viewer');
+}
+function renderViewer(){
+  const s = vList[vIdx];
+  $('#vIco').style.background = s.tile[0]; $('#vIco').innerHTML = icon(s.tile[1]);
+  $('#vType').textContent = s.type; $('#vSubject').textContent = s.subject; $('#vSubject').title = s.subject;
+  $('#vNotes').textContent = s.notes; $('#vNotes').style.cssText = s.scroll ? 'max-height:150px;overflow:auto' : '';
+  $('#vUser').textContent = s.user; $('#vDate').textContent = s.date;
+  $('#vTags').innerHTML = s.tags.map(([n,t]) => pill(n,t,false)).join('');
+  $('#vPrev').disabled = vIdx === 0; $('#vNext').disabled = vIdx === vList.length - 1;
+  $('#vPrev').style.display = $('#vNext').style.display = vList.length > 1 ? '' : 'none';
+  syncDelNoti();
+}
+/* Delete Notification (top right of the viewer) – per interaction, demo only */
+const DEL_NOTI = new Set();
+function syncDelNoti(){ const s = vList[vIdx], k = s && s.subject, done = DEL_NOTI.has(k);
+  $('#vDelNoti').disabled = done; $('#vDelNoti').title = done ? 'Notification Deleted' : 'Delete Notification'; }
+$('#vDelNoti').addEventListener('click', () => { const s = vList[vIdx]; if (!s) return; DEL_NOTI.add(s.subject); syncDelNoti(); toast('Notification was deleted.'); });
+$('#vPrev').addEventListener('click', () => { if (vIdx > 0) { vIdx--; renderViewer(); } });
+$('#vNext').addEventListener('click', () => { if (vIdx < vList.length - 1) { vIdx++; renderViewer(); } });
+$('#vAttach').addEventListener('click', () => { const f = $('#vFiles'); f.style.display = f.style.display === 'none' ? '' : 'none'; });
+$('#vEdit').addEventListener('click', () => { const m = vMode; closeTop(); if (m === 'card') openModal('m-task'); else openModal('m-events', {dataset:{ev:'card'}}); });
+
+/* ================= VIEW ALL ================= */
+function renderViewAll(){
+  $('#vaBody').innerHTML = INTERACTIONS.map(it => `<tr>
+    <td class="ty" style="text-align:center">${icon(it.icon)}</td><td>${it.date}</td>
+    <td title="${esc(it.subject)}"><button class="lnkbtn" data-vasub>${esc(it.subject)}</button></td>
+    <td class="det">${esc(it.notes)}</td>
+    <td title="${esc(it.people)}" style="max-width:260px"><button class="lnkbtn">${esc(it.people)}</button></td>
+    <td title="${esc(it.tags)}" style="max-width:300px"><button class="lnkbtn">${esc(it.tags)}</button></td></tr>`).join('');
+}
+$('#vaBody').addEventListener('click', e => { if (e.target.closest('[data-vasub]')) openViewer('va'); });
+$('#vaFltBody').innerHTML = ['All Type','Emails','Meetings','Calls','Tasks','Events'].map((t,i) => `<label><input type="checkbox" checked ${i===0?'id="vaAll"':'class="vaChk"'}>${t}</label>`).join('');
+$('#vaFltBtn').addEventListener('click', e => { e.stopPropagation(); $('#vaFlt').classList.toggle('open'); });
+$('#vaFltClose').addEventListener('click', () => $('#vaFlt').classList.remove('open'));
+$('#vaFltBody').addEventListener('change', e => { if (e.target.id === 'vaAll') $$('.vaChk').forEach(c => c.checked = e.target.checked); else $('#vaAll').checked = $$('.vaChk').every(c=>c.checked); });
+document.addEventListener('click', e => { if (!e.target.closest('#vaFlt') && !e.target.closest('#vaFltBtn')) $('#vaFlt').classList.remove('open'); });
+
+/* ================= ADD TO THEME ================= */
+const themeList = $('#themeList');
+function showThemes(){ const q = $('#themeSearch').value.toLowerCase(); const l = THEMES.filter(t => t.toLowerCase().includes(q));
+  themeList.innerHTML = l.map(t => `<li data-theme="${esc(t)}"><span class="pi" style="width:18px;height:18px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;background:rgb(72,199,200)"><svg style="width:18px;height:18px;fill:#fff"><use href="#s-c20"/></svg></span>${esc(t)}</li>`).join('') || '<li>No results</li>'; themeList.classList.add('open'); }
+$('#themeSearch').addEventListener('focus', showThemes); $('#themeSearch').addEventListener('input', showThemes);
+$('#themeSearch').addEventListener('blur', () => setTimeout(() => themeList.classList.remove('open'), 200));
+themeList.addEventListener('mousedown', e => { const li = e.target.closest('[data-theme]'); if (!li) return;
+  $('#themePick').innerHTML = pill(li.dataset.theme, 'c20'); $('#themeSearch').parentElement.style.display = 'none';
+  $('#themePick .rm').addEventListener('click', () => { $('#themeSearch').parentElement.style.display = ''; $('#themeSearch').value=''; }); });
+$('#themeAdd').addEventListener('click', () => { if (!$('#themePick .pill')) { toast('These required fields must be completed: Theme Name', true); return; } closeTop(); toast('Record(s) was associated with the Theme.'); });
+
+/* ================= UTILITY BAR ================= */
+$$('.u-btn').forEach(b => b.addEventListener('click', () => {
+  const p = document.getElementById('u-' + b.dataset.u), was = p.classList.contains('open');
+  closeUtil(); if (!was) { p.classList.add('open'); b.classList.add('on'); }
+}));
+$$('[data-umin]').forEach(b => b.addEventListener('click', closeUtil));
+$('#clipTagBtn').addEventListener('click', () => { const w = $('#clipTagWrap'); w.style.display = w.style.display === 'none' ? '' : 'none'; });
+$('#clipPills').innerHTML = pill('Robert Lozano','user');
+$('#clipClear').addEventListener('click', () => $('#clipNotes').value = '');
+$('#clipSave').addEventListener('click', () => { closeUtil(); $('#csName').value=''; openModal('m-clipsave'); });
+$('#csSave').addEventListener('click', () => { const n = $('#csName').value.trim(); if (!n) { $('#csName').focus(); $('#csName').style.borderColor='var(--error)'; return; } closeTop(); toast(`Clip "${n}" was created.`); });
+$('#nfSave').addEventListener('click', () => { const n = $('#nfName').value.trim(); if (!n) { $('#nfName').style.borderColor='var(--error)'; return; } closeTop(); toast(`Firm ${n} was created.`); });
+
+/* New Deal wizard */
+function dealStep(n){
+  const B = $('#dealBody'), F = $('#dealFoot');
+  if (n === 1) { B.innerHTML = `<div class="fg"><label><span class="req">*</span>Deal Name</label><input class="inp" maxlength="80" id="dlName"></div><div class="fg"><label>Record Type</label><select class="sel"><option>Deal</option><option>Fund</option></select></div>`;
+    F.innerHTML = `<button class="btn" data-close>Cancel</button><button class="btn brand" id="dl1">Next</button>`;
+    $('#dl1').onclick = () => { if (!$('#dlName').value.trim()) { $('#dlName').style.borderColor='var(--error)'; return; } dealStep(2); }; }
+  if (n === 2) { B.innerHTML = `<p style="text-align:center;font-size:15px;padding:24px 0">Do you want to associate a Company with this Deal?</p>`;
+    F.innerHTML = `<button class="btn" id="dlNo">No</button><button class="btn brand" id="dlYes">Yes</button>`;
+    $('#dlNo').onclick = () => { closeTop(); toast('Deal was created.'); }; $('#dlYes').onclick = () => dealStep(3); }
+  if (n === 3) { B.innerHTML = `<h3 style="margin:0 0 12px;font-size:15px">Search Company</h3><div class="fg"><label><span class="req">*</span>Company Name</label><div class="inp-ico"><input class="inp" placeholder="Search"><svg><use href="#i-search"/></svg></div></div>`;
+    F.innerHTML = `<button class="btn" id="dlBack">Back</button><button class="btn brand" id="dl3">Save</button>`;
+    $('#dlBack').onclick = () => dealStep(2); $('#dl3').onclick = () => dealStep(4); }
+  if (n === 4) { B.innerHTML = `<h3 style="margin:0 0 12px;font-size:15px">Select Information From Company To Copy To The Deal</h3><table class="dt" style="border:1px solid var(--border)"><colgroup><col style="width:40px"><col></colgroup><thead><tr><th><input type="checkbox" checked></th><th>Select All</th></tr></thead><tbody>${['Industry','Description','Website','Address'].map(x=>`<tr><td><input type="checkbox" checked></td><td>${x}</td></tr>`).join('')}</tbody></table>`;
+    F.innerHTML = `<button class="btn" data-close>Cancel</button><button class="btn brand" id="dl4">Save</button>`; $('#dl4').onclick = () => dealStep(5); }
+  if (n === 5) { B.innerHTML = `<h3 style="margin:0 0 12px;font-size:15px">Select Contacts To Add To The Deal</h3><table class="dt" style="border:1px solid var(--border)"><colgroup><col style="width:40px"><col><col></colgroup><thead><tr><th></th><th>Name</th><th>Role</th></tr></thead><tbody>${CONTACTS.slice(0,3).map(c=>`<tr><td><input type="checkbox"></td><td>${c[0]}</td><td><select class="sel" style="height:28px"><option value="">Select Progress</option><option>Advisor</option><option>Management</option><option>Board</option></select></td></tr>`).join('')}</tbody></table>`;
+    F.innerHTML = `<button class="btn" data-close>Cancel</button><button class="btn brand" data-save="Deal was created.">Save</button>`; }
+}
+/* View All › Participants / Tags → allInteractionPop "Tagged" (same 8 hard-coded names for every record; links inert) */
+$('#tgBody').innerHTML = [['Davis Bergson','account'],['Alfonos Vaccaro','user']].concat(Array(6).fill(['Davis Bergson','account'])).map(([n,t]) =>
+  `<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="width:24px;height:24px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;background:${PILL[t][0]}"><svg style="width:24px;height:24px;fill:#fff"><use href="#${PILL[t][1]}"/></svg></span><a href="javascript:void(0)" title="${n}" style="text-decoration:none;font-size:14px">${n}</a></div>`).join('');
+$('#vaBody').addEventListener('click', e => { const b = e.target.closest('button.lnkbtn'); if (b && !b.hasAttribute('data-vasub')) openModal('m-tagged'); });
+</script>
+<script>
+/* All Interactions page: renders INTERACTIONS; ?tag= filters to interactions tagged with / involving that name */
+(function(){
+  const tag = 'ExodusPoint Capital Management'; /* fixed filter – dedicated page */
+  const has = (list, n) => list.split(',').map(x => x.trim()).includes(n);
+  let rows = INTERACTIONS.map((it, i) => ({it, i}));
+  if (tag) rows = rows.filter(({it}) => has(it.tags, tag) || has(it.people, tag));
+  const TILE = {'i-date':T_DATE, 'i-phone':T_CALL, 'i-mail':T_EMAIL, 'i-task':T_DATE};
+  const ALL = INTERACTIONS.map(it => ({tile:TILE[it.icon]||T_DATE, type:it.vtype, subject:it.subject, notes:it.notes, user:it.user, date:it.date, tags:it.tagp}));
+  function draw(q){
+    q = (q||'').toLowerCase();
+    const vis = rows.map((r, k) => ({...r, k})).filter(({it}) => !q || [it.subject, it.notes, it.people, it.tags, it.date].join(' ').toLowerCase().includes(q));
+    $('#ipBody').innerHTML = vis.map(({it, k}) => `<tr>
+      <td class="ty" style="text-align:center">${icon(it.icon)}</td><td>${it.date}</td>
+      <td title="${esc(it.subject)}"><button class="lnkbtn" data-ip="${k}">${esc(it.subject)}</button></td>
+      <td class="det">${esc(it.notes)}</td>
+      <td title="${esc(it.people)}" style="max-width:260px"><button class="lnkbtn">${esc(it.people)}</button></td>
+      <td title="${esc(it.tags)}" style="max-width:300px"><button class="lnkbtn">${esc(it.tags)}</button></td></tr>`).join('');
+  }
+  if (tag) {
+    $('#ipTitle').textContent = 'Interactions With Citadel – ' + tag;
+    const n = rows.length;
+    $('#ipFilterTxt').style.display = '';
+    $('#ipFilterTxt').innerHTML = `Tagged: ${esc(tag)} · ${n} interaction${n===1?'':'s'} · <a href="Interactions_Page_Citadel_v1d.html" data-nav>Clear filter</a>`;
+    document.title = 'Interactions With Citadel – ' + tag + ' | Salesforce';
+  }
+  draw('');
+  $('#ipSearch').addEventListener('input', e => draw(e.target.value));
+  $('#ipBody').addEventListener('click', e => { const b = e.target.closest('[data-ip]'); if (!b) return;
+    vMode = 'va'; vList = rows.map(({i}) => ALL[i]); vIdx = +b.dataset.ip;
+    $('#m-viewer').classList.add('s-medium'); $('#m-viewer').classList.remove('s-small');
+    $('#vUserLbl').textContent = 'Assigned To'; $('#vFiles').style.display = 'none';
+    renderViewer(); openModal('m-viewer'); });
+})();
+</script>
+</body>
+</html>

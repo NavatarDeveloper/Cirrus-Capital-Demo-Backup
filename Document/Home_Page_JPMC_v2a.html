@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Salesforce</title>
+<!-- JPMC demo – Home page v2a (Notifications card: Add Note buttons on one line). v2 (release for team implementation; same as v1e: rich text Notes with formatted Note Templates, Import Notes and paste). v1e (Events › Notes is a rich text editor (toolbar: font, size, bold, italic, underline, strike, bullets, numbering, indent, align, link, clear). Note templates and Import Notes load as formatted rich text; pasting keeps formatting (Word / Outlook / browser HTML cleaned to Salesforce-style rich text; plain text auto-formatted). v1d (reference firm renamed to ExodusPoint): v1c: Upcoming Meetings shows the upcoming meeting "Citadel – Q3 2026 Quarterly Review: Global Equities Fund" (Tue 3 Nov 2026 10–11 AM ET, Sophia Bennett; no description – body stripped on sync); click opens the event; Edit Note opens the standard Events note screen. v1a: new first notification "Reference Call – Thomas Hale (Millennium) re: Citadel" (manager-provided reference, introduced by Sophia Bennett); Note Template picklist above Notes with 4 plain-text templates (selection replaces Notes); Save opens Suggested Tags (Citadel, Sophia Bennett, Michael Sanderson, Citadel Tactical Trading Fund, Project Screens, Millennium Management, ExodusPoint Capital Management). Import Notes on this note loads the filled reference check. -->
+<!-- Static replica of CirrusCapital · Cirrus LP · Home page (/lightning/page/home), user dmatthews — Jira CD-226.
+     Built from the org LWC source (notification_popup, notification_Home, addNoteMeetingCallEmail*Pop*, clipViewPop) + live captures.
+     No link navigates; every button opens the same pop-ups as the org. Edit the notifications in the EDITABLE DATA block of the script. -->
+<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=PEJyqY5HucMJbYHdyzgaa4GyBGjpdINsIrJbXEjjvhYB-iTejI29NCZfWLnFfMj8f99uahDZUJHaSTac87CAhbgsxNJ69uKo0Nje_iiyJ7B1mikZK_6SEBkZQR0tEOVpNHhCWQfj8B4lirtRJm8ftqMrelGFJ7-DJILlg4zqcrLVNE8nmoS_KZlRphxwjJ7OTD6CgfFdOBPJaM9WG_mR_vnBIAfrcyoOkWvnAo5k7F51qQtjrnr1_NfA_0csUB0Z4E5vf9EQGonete89ojwvrOZ3xLRo8nZm3b05SrwkC-8UEUY0OGCumFWFWZeWrfy-6zqkNmlEyjcDR8KO6rQtW12O5bbaJ-BijIVPUoTYuO7qjlzOinQOA2nMWYPA5ZmY2YGJiHeJ2HFrqDdDGns3yrmKp1V3vm1mjk9GtDmiw5QLGJP7oIwu6IrcxgwvGZkzHQa7jd7AkEKE-66kkMOXcXOTN2EDd5myaVDoL6bJmiqQyfRARAZRUhc3JBlUaf7bu1LuXxTk_SyXnxsVN4u_LsT6e7aowbr9Z7cuwalq_o-4aXzF6DsYfh83P7Hxhff-RfogzaJkYYEMTzn7nN6w-JO1yWHrVIEBFXUDM2zMCUBYh6ff9tL5JcKjqNfk8Rb-qUGPxCPB16VR8cP5CpY8aRcx0ik3xzySd8Q1PPcdC_2clPiqb4mC6zrMFu6pDlaeluhYBmSMZAWwWLfiJfaQ60LdLv9n6xaSynIPwetX1EuCIrkbb2j69hwLxGUnFjKse9LSk_NDp3gtVz6fFcDmEX0NJzp2PipiiX4IPuKOE4Pj9kMNDgN39Zg4l4xEgBpAGeeTQar26AWIRsxfoelE4wowYDvn1XsyMgJQ2S4bTh5LGQuk4gB61iGbHJdJmVDe3lKOW9aaAC1EWLgpnFnSB8g5JADZRg_l18aYl3plzkFz34UA8ts9a_Dh4SDx_NmhbJO0Cb7EsGnQxvTpX1FZPo5P0fSIObYZdU7f8YwsjNqQXD41YbT6Qoombm4x9legeB9i3iZE1RCZyIMVphP2XIO9eAfjBuvLiCwQh2qDzkGv0rqsJAiLIzG1SQpPhFNfWtoXkR0CaCZnNTn5K7LE4EcYMnm5HmhH_6R-Hz_9rH4FWBJC23AVmB19lNqveZZrifsxkFlOl_pqpaE6RZQR8V6rgej97NZPcK9lqx9O03guT8BPUj8xrGB3vB5uMxCIsR2Ft0IDtscOdMDWoTalLFamxzWrwW8xdrXV6gfbjBQLTEDRhathH28HnXaJueamzt-vIwJwvOdLVvmjnjJnhjw_WktTFpW9HTBAt2yVv8WO0NelDdqwrwrSAzQXNMqpSqwp-kxKtE_iXfrDTykaWrkg_PD7Ea7CO0Zid_JtgazHbjFNlTgVRyJWwpV7adZmzpasnHQWzh2s-iNxi82539gIHfntycahKuaZm3lhDacrb9zcJ_Tk7G-A3hPxl8CytIAafXELi0VXnQf3VRHNdxD_m5khSiIBLocReRRWxB0T1rKzA8nLrD6LdwoWUa56z6HyfvjeTC6Ar5MMCSE2qf7NPemWr1nRtSWar4r3OpQwLBeutYdlrd_KQmxMyIhCUwM0eRuAv-3ipy8G-tJ1e6ttFjX76ZMlDMC8o_cQzVfTxSl6aCAeYwdZSzDSJXx_VTfu5dPqodR-o7PeSL0v3pN_hMUj9nRMWVBvRSO9l47PvdqXmnH__uNRhsKTV92oy2iHsTpjWNE3cfQRi71BoDfW4c2joMH0kcTifvZ7rIbOxOgRSVmHnSFHMT2wVMBadOcH8E_-4lUsCGWt7ufpI1peOWx24oZV4i53sDHrSVfXkPHKF8O0beAryUGq1pc-XENt55OSpG12w3UeZ65nHqTW_dl7DEb6ggui-KuQkfuCzNzHZii33a47xdmYiAdKNByWRQb3qnzKrwH-hq9MNUB6A-Y6CPKDWZ6Ks594oHOet8F98KVV1IoqqPLmxs51niB5TblNeuYmkJuTT15z_tXZhVbUpabTafP96QwDFpdE0LTXkzXMcEHfx_YQ1N2acX94URvxgq-L8A-n5OeE3hwT8qWPwwbzf29p6R0EHdK7iBxuV1wwLcNu8TRUYbDpa9zVt8ok3Pav1sA6LoD0D3r0iSKHOtiVeV2gsjJGeWw0D5pTfpm4bYJqYh6wcvsD1h_e4YQEhZN0cZEayUzwyfQBPW-xKRRMofDwVJqAxWV26NWwVj09rm-PqlYYEdtH1p6Eip2XKChMI-WOBNbiJWBVT0z2zzgO20kzeExio6MCGizgifJAOIa0Ur47g7WQD7CjUFvEN_8uoeVE1LPfCDWP3k-pMcEks0VFgfdIyq_I-UuJaPT9MNTY6pBHD_nNwgzoRI_11B-zX3gAm3M73bdWXSs_3-yoSyiqiaPM9rF5pcHRaX2x1RmJ5VT1j2tjiwWBjUkT5ennJeAftBGOHy7Qe0rpSbaxorN6X6W8SeHDYax1-abEF3TeKlRX_AUeqgz-ddXkxGKfEnRVuTCV5mdagddiIR9HaD_gCier6Ru4kjUhXFXyLbuMAL9hCtmGwEg9Muxo8OSvOVZwATCdf-VvRO3yDTV9qAgnKDcLyPVxBnmMf42RB9F11CE0hHHUZ8eRbmPQPRyuf0Z-WxDKtbF3gNl6eWddt15JP2Az0oidpybEXkPAggdxpkHPi3yHMpRMXOK85fg425ZXoFZDznNXAy3LtRuRYBRNaN3wwlD5j4ed-w7R7pbS43BrkpOHw4Zy81df9r4daoinLHM0aw" charset="UTF-8"></script><style>
+:root{
+  --brand:#0176d3; --brand2:#0070d2; --brand-dark:#014486; --link:#0176d3; --text:#181818; --text-weak:#444; --muted:#706e6b;
+  --border:#e5e5e5; --border-strong:#c9c9c9; --shade:#f3f3f3; --hover:#f3f3f3; --tip:#16325c; --tile:#006dcc;
+  --banner-top:#1b5297; --banner-mid:#2f6fb8; --page-bg:#b0c4df; --error:#ba0517; --success:#2e844a;
+  --radius:4px; --shadow:0 2px 2px 0 rgba(0,0,0,.1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Salesforce Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:13px;color:var(--text);background:var(--page-bg)}
+a{color:var(--link);text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.35}
+svg{display:inline-block;vertical-align:middle}
+.ico{width:14px;height:14px;fill:currentColor}
+.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Global header ---------- */
+.g-header{position:fixed;top:0;left:0;right:0;z-index:50;background:#fff}
+.g-top{height:50px;display:flex;align-items:center;padding:0 24px 0 20px;gap:12px}
+.logo{border:1px solid #3b6fb6;border-radius:4px;color:#3b6fb6;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:12px;letter-spacing:.5px;padding:8px 12px;background:#fff}
+.g-search{flex:0 1 400px;margin:0 auto;height:32px;border:1px solid var(--border-strong);border-radius:4px;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--muted);background:#fff;cursor:text}
+.g-icons{display:flex;align-items:center;gap:6px}
+.g-icons .gi{width:32px;height:32px;border:none;background:none;display:flex;align-items:center;justify-content:center;color:#747474;border-radius:4px}
+.g-icons .gi:hover{background:var(--hover)}
+.g-icons .gi svg{width:20px;height:20px;fill:currentColor}
+.fav{display:flex;border:1px solid var(--border-strong);border-radius:4px;overflow:hidden}
+.fav button{border:none;background:#fff;height:24px;width:24px;display:flex;align-items:center;justify-content:center;color:#fff}
+.fav button:first-child{background:#fff;color:#747474}
+.fav button:last-child{color:#747474;border-left:1px solid var(--border-strong)}
+.avatar{width:34px;height:34px;border-radius:50%;background:#1e3a5f;display:flex;align-items:center;justify-content:center;border:none;margin-left:4px}
+.g-nav{height:40px;display:flex;align-items:center;padding:0 12px 0 20px;border-bottom:3px solid var(--brand)}
+.launcher{border:none;background:none;width:32px;height:32px;display:grid;grid-template-columns:repeat(3,5px);gap:3px;align-content:center;justify-content:center;border-radius:4px}
+.launcher i{width:5px;height:5px;border-radius:50%;background:#5c5c5c}
+.launcher:hover{background:var(--hover)}
+.app-name{font-size:18px;margin:0 22px 0 12px;font-weight:400;white-space:nowrap}
+.nav-items{display:flex;height:100%;align-items:stretch;flex:1;min-width:0;overflow:hidden}
+.nav-item{display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--text);position:relative;border-top:3px solid transparent;white-space:nowrap}
+.nav-item:hover{background:var(--hover);text-decoration:none}
+.nav-item.active{background:rgba(1,118,211,.08);border-top-color:var(--brand)}
+.nav-item .chev{margin-left:14px;width:14px;height:14px;fill:#5c5c5c}
+.nav-edit{border:none;background:none;color:#5c5c5c}
+
+/* ---------- Page ---------- */
+.page{position:relative;padding:100px 12px 60px;min-height:100vh}
+.banner{position:absolute;left:0;right:0;top:90px;height:200px;z-index:0;
+  background:
+   repeating-radial-gradient(circle at 20% 40%,rgba(255,255,255,.07) 0 2px,transparent 2px 22px),
+   repeating-radial-gradient(circle at 70% 10%,rgba(255,255,255,.06) 0 2px,transparent 2px 26px),
+   linear-gradient(180deg,var(--banner-top) 0%,var(--banner-mid) 45%,var(--page-bg) 100%)}
+.page>*:not(.banner){position:relative;z-index:1}
+.page>.rec-header{z-index:5;position:sticky;top:90px}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+.rec-header{display:flex;align-items:center;padding:14px 16px;background:var(--shade);border:1px solid var(--border);border-radius:var(--radius)}
+.rec-icon{width:32px;height:32px;border-radius:4px;background:#5867e8;display:flex;align-items:center;justify-content:center;margin-right:12px}
+.rec-icon svg{width:32px;height:32px;fill:#fff}
+.rec-title small{display:block;font-size:12px;color:var(--text)}
+.rec-title h1{margin:0;font-size:18px;font-weight:700}
+.rec-actions{margin-left:auto;display:flex;align-items:center;gap:20px}
+/* highlights strip (KKR layout: compact fields under the header) */
+.page>.rec-header{border-radius:var(--radius) var(--radius) 0 0}
+.hl{display:flex;flex-wrap:wrap;gap:6px 64px;padding:14px 16px 18px;background:#fff;border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);min-height:72px}
+.hl .f label{display:block;font-size:12px;color:var(--text);margin-bottom:3px}
+.hl .f .v{font-size:14px;display:flex;align-items:center;gap:6px;min-height:20px}
+.owner-av{width:20px;height:20px;border-radius:4px;background:#1e3a5f;display:inline-flex;align-items:center;justify-content:center}
+.owner-av svg{width:18px;height:18px}
+.u-link{text-decoration:underline;color:var(--brand)}
+.chg-own{border:none;background:none;padding:0;color:#5c5c5c;display:inline-flex}
+.chg-own svg{width:13px;height:13px;fill:currentColor}
+.btn.follow svg{width:14px;height:14px;fill:currentColor}
+.btn.follow.on{color:var(--text)}
+.chkbox{display:inline-block;width:14px;height:14px;border:1px solid #c9c9c9;border-radius:2px;background:#fff;vertical-align:middle}
+.rt-list{margin:6px 0 0 212px}
+.rt-opt{display:grid;grid-template-columns:40px 1fr;align-items:start;margin-bottom:14px;cursor:pointer}
+.rt-opt input{margin:3px 0 0 6px;width:16px;height:16px}
+.rt-opt b{font-weight:400;font-size:14px}
+.rt-opt p{margin:4px 0 0 24px;color:var(--text-weak);font-size:14px}
+.own-list{margin:0;padding-left:24px;list-style:circle}
+.own-list li{margin:0 0 14px}
+.chkline{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:14px;cursor:pointer}
+.chkline input{width:16px;height:16px;margin:0}
+.fmt{font-size:12px;color:var(--text-weak);margin-top:4px}
+.share-srch{display:flex;align-items:center;border:2px solid #032d60;border-radius:4px;height:42px;padding:0 10px;gap:6px}
+.share-srch .pi{width:24px;height:24px;border-radius:4px;background:rgb(16,124,173);display:inline-flex;align-items:center;justify-content:center}
+.share-srch .pi svg{width:20px;height:20px;fill:#fff}
+.share-srch input{border:none;outline:none;flex:1;min-width:0;font-size:14px}
+.share-srch>svg{width:14px;height:14px;fill:#747474;flex:none}
+@media (max-width:900px){.rt-list{margin-left:0}}
+.btn{height:32px;padding:0 16px;border:1px solid var(--border-strong);background:#fff;color:var(--brand);border-radius:4px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--shade)}
+.btn.brand{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.brand:hover{background:var(--brand-dark)}
+.btn.brand2{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.btn.icon{width:32px;padding:0;justify-content:center;color:#5c5c5c}
+.btn-group{display:flex}
+.btn-group .btn{border-radius:0;margin-left:-1px}
+.btn-group .btn:first-child{border-radius:4px 0 0 4px;margin-left:0}
+.btn-group .btn:last-child{border-radius:0 4px 4px 0}
+.dd-wrap{position:relative}
+.dropdown{position:absolute;right:0;top:36px;background:#fff;border:1px solid var(--border);border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.16);min-width:220px;padding:4px 0;display:none;z-index:40}
+.dropdown.open{display:block}
+.dropdown a{display:block;padding:8px 14px;color:var(--text)}
+.dropdown a:hover{background:var(--hover);text-decoration:none}
+
+.tabs-card{margin-top:14px;padding:12px 16px 20px;min-height:400px}
+.tabbar{display:flex;border-bottom:1px solid var(--border-strong);margin-bottom:12px;overflow:hidden}
+.tab{background:none;border:none;padding:10px 12px;margin-right:24px;font-size:16px;color:var(--text);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{border-bottom-color:var(--border-strong)}
+.tab.active{font-weight:700;border-bottom-color:var(--brand)}
+.panel{display:none}
+.panel.active{display:block}
+
+/* help text tooltip (lightning-helptext) */
+.help{position:relative;display:inline-flex;align-items:center;margin-left:6px;top:-2px;cursor:default}
+.help svg{width:13px;height:13px;fill:#747474}
+.help:hover svg{fill:#355d96}
+.help .tip{display:none;position:absolute;left:-14px;top:22px;z-index:30;background:var(--tip);color:#fff;font-size:13px;font-weight:400;line-height:1.4;padding:8px 12px;border-radius:4px;width:max-content;max-width:20rem;white-space:normal;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.help .tip::before{content:"";position:absolute;top:-6px;left:16px;border:6px solid transparent;border-top:0;border-bottom-color:var(--tip)}
+.help:hover .tip{display:block}
+.help .tip p{margin:0 0 6px}
+
+/* ---------- Acuity layout (account_insightCLP) ---------- */
+.notify-row{display:flex;justify-content:flex-end;margin-bottom:8px;position:relative}
+.megaphone{position:relative;border:none;background:none;padding:4px;margin-left:8px}
+.megaphone svg{width:24px;height:24px;fill:#0070d2}
+.countDot{position:absolute;top:11px;right:-8px;background:rgb(209,19,19);border:1px solid #fff;border-radius:1.5rem;color:#fff;min-width:1rem;height:1rem;line-height:1rem;font-size:.625rem;font-weight:700;padding:0 .25rem;text-align:center}
+.notif-pop{position:absolute;top:46px;right:-9px;z-index:20;width:32rem;max-width:calc(100vw - 40px);background:#fff;border:1px solid #dddbda;border-radius:4px;box-shadow:0 2px 3px 0 rgba(0,0,0,.16);display:none}
+.notif-pop.open{display:block}
+.notif-pop::before{content:"";position:absolute;top:-8px;right:18px;width:14px;height:14px;background:#fff;border-left:1px solid #dddbda;border-top:1px solid #dddbda;transform:rotate(45deg)}
+.notif-head{display:flex;align-items:center;justify-content:space-between;padding:12px}
+.notif-head .t{font-size:18px;font-weight:700;margin-left:4px}
+.notif-head button{border:none;background:none;color:#747474;padding:2px}
+.notif-row{display:grid;grid-template-columns:8.33% 58.33% 33.33%;align-items:center;border-top:1px solid var(--border);padding:10px 0}
+.notif-row .x{border:none;background:none;color:#747474}
+.notif-row a.noti{font-weight:700;color:var(--text)}
+.notif-row a.noti:hover{color:rgb(1,118,211)}
+
+.acuity{display:grid;grid-template-columns:minmax(0,25%) minmax(0,75%);align-items:stretch}
+.left-col{padding-right:.75rem;min-width:0;align-self:start}
+.right-col{display:flex;flex-direction:column;min-width:0}
+.shade-box{background:var(--shade);border:1px solid var(--border);border-radius:.25rem;padding:1rem;display:flex;align-items:center}
+.ptitle{font-size:1.125rem;font-weight:700;margin-left:2px}
+
+.radioBtns{display:flex}
+.radioBtns button{width:20%;min-width:0;border:none;border-right:1px solid #9a9a9a;background:#787878;color:#fff;height:2rem;line-height:1.875rem;padding:0 7px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radioBtns button:first-child{border-radius:.25rem 0 0 .25rem}
+.radioBtns button:last-child{border-right:none;border-radius:0 .25rem .25rem 0}
+.radioBtns button.on{background:var(--brand)}
+.tag-box{border:1px solid var(--border);border-radius:.25rem;background:#fff;height:933px;overflow-y:auto}
+@media (min-width:1513px){.tag-box{height:903px}}
+
+.dt{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}
+.dt th{background:var(--shade);font-size:12px;color:#3e3e3c;font-weight:700;text-align:left;padding:0 8px;height:32px;border-bottom:1px solid var(--border);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt th.c{text-align:center}
+.dt th+th{border-left:1px solid var(--border)}
+.dt th:hover{box-shadow:inset 0 1px 0 #dddbda,inset 0 -1px 0 #dddbda;background:#fff}
+.dt td{height:40px;padding:0 8px;border-bottom:1px solid var(--border);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.dt td.c{text-align:center}
+.dt th svg{width:16px;height:16px;fill:#5c5c5c}
+.lnkbtn{border:none;background:none;padding:0;color:var(--brand);font:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:inherit}
+.lnkbtn:hover{text-decoration:underline}
+.txt-black{color:#000;cursor:text}
+.txt-black:hover{text-decoration:none}
+
+/* interactions (interactionCardCLP) */
+.int-box{border:1px solid var(--border);border-radius:.25rem;background:var(--shade);margin-bottom:.75rem}
+.int-head{display:flex;align-items:center;padding:16px 12px}
+.lac{margin-left:auto;width:20px;height:20px;background:var(--brand);border:none;border-radius:3px;display:flex;align-items:center;justify-content:center;padding:1px .5px}
+.lac svg{width:14px;height:14px;fill:#fff}
+.ints{display:flex;justify-content:center;gap:8.5px;padding:0 8px}
+.icard{width:24%;min-width:0;height:220px;padding:10px;background:#fff;border:1px solid #dddbda;border-radius:4px;box-shadow:0 2px 2px rgba(0,0,0,.1);overflow:hidden}
+@media (min-width:1513px){.icard{height:180px}}
+.icard-top{display:flex;flex-direction:column;gap:5px;min-height:65px}
+@media (min-width:1513px){.icard-top{flex-direction:row;align-items:center;min-height:40px;gap:4px}}
+.icard-top .grp{display:inline-flex;gap:4px;align-items:center}
+.dbadge{background:#e8f3fd;border-radius:4px;height:28px;padding:0 8px;display:inline-flex;align-items:center;font-size:12px;font-weight:400}
+.ichip{background:#e8f3fd;border:1px solid #ccc;border-radius:4px;height:28px;padding:4px;display:inline-flex;align-items:center;cursor:default;color:#706e6b}
+.ichip svg{width:14px;height:14px;fill:currentColor}
+.notebtn{height:26px;line-height:24px;padding:0 10px 2px;font-size:13px;border-color:#ccc;gap:6px;align-self:flex-start}
+.notebtn svg{width:13px;height:13px}
+.icard .subj{display:block;margin-top:8px;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.icard .subj:hover{text-decoration:none}
+.icard p{margin:8px 0 12px;min-height:30px;font-size:12px;line-height:1.25;color:#3e3e3c;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.int-foot{display:flex;justify-content:flex-end;align-items:center;padding:6px 12px 10px}
+.int-foot .ghost{opacity:0;color:rgba(0,0,0,.16);margin-right:8px}
+.int-foot .va{margin-left:17px}
+
+/* contact section */
+.lower-row{display:flex;gap:1rem;flex:1;min-width:0}
+.contact-wrap{width:50%;min-width:0;flex:1;display:flex;flex-direction:column;margin-top:.25rem}
+.deals-wrap{width:50%;min-width:0;flex:1;display:flex;flex-direction:column;margin-top:.25rem}
+.deals-head{height:66px;padding:0 1.25rem}
+.deals-head .ptitle{display:block;line-height:1.1}
+.sortby{font-size:13px;margin-top:4px;display:flex;gap:4px;align-items:center}
+.sort-btn{border:none;background:none;padding:0;color:var(--brand);font-size:13px;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.sort-btn svg{width:12px;height:12px;fill:var(--brand)}
+#sortDd{left:0;right:auto;min-width:120px;top:20px}
+#sortDd a.on{font-weight:700}
+.contact-head{height:66px;padding:0 1rem}
+.contact-head .add{margin-left:auto;border:none;background:none;padding:0;color:var(--brand);display:flex}
+.contact-head .add svg{width:16px;height:16px;fill:currentColor}
+.ct-body{border:1px solid var(--border);border-radius:.25rem;background:#fff;height:632px;overflow-y:auto;flex:1}
+@media (min-width:1513px){.ct-body{height:634px}}
+.ct td .ib{border:none;background:none;padding:0;color:#0070d2;display:flex}
+.ct td .ib svg{width:16px;height:16px;fill:currentColor}
+.ct th svg{fill:#5c5c5c}
+
+/* details */
+.section-title{background:var(--shade);border-radius:4px;padding:6px 10px;font-size:16px;display:flex;align-items:center;gap:8px;cursor:pointer;margin:6px 0}
+.section-title svg{width:14px;height:14px;fill:#5c5c5c;transition:transform .15s}
+.section.collapsed .section-title svg{transform:rotate(-90deg)}
+.section.collapsed .section-body{display:none}
+.fields{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;padding:0 30px 10px}
+.field{border-bottom:1px solid var(--border);padding:6px 4px 4px;min-height:48px;position:relative}
+.field label{display:block;font-size:12px;color:var(--text-weak)}
+.field .v{font-size:14px;padding:3px 30px 2px 0;min-height:20px}
+.field .pen{position:absolute;right:4px;bottom:8px;border:none;background:none;color:#747474;opacity:.8}
+.field .pen svg{width:14px;height:14px;fill:currentColor}
+.empty-card{border:1px solid var(--border);border-radius:var(--radius);padding:14px;min-height:560px;background:#fff}
+.empty-card h3{margin:0 0 14px;font-size:16px}
+.empty-state{text-align:center;color:var(--muted);padding:40px 0}
+.pl-block{padding:10px 0 20px;border-bottom:1px solid var(--border)}
+.pl-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
+
+/* ---------- Utility bar ---------- */
+.utility{position:fixed;left:0;right:0;bottom:0;height:40px;background:#fff;border-top:1px solid var(--border-strong);display:flex;justify-content:flex-end;z-index:60;box-shadow:0 -2px 4px rgba(0,0,0,.05)}
+.u-btn{border:none;background:none;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:13px;border-bottom:3px solid transparent}
+.u-btn:hover{background:var(--hover)}
+.u-btn.on{border-bottom-color:var(--brand);background:var(--shade)}
+.u-btn svg{width:14px;height:14px;fill:currentColor}
+.u-panel{position:fixed;right:16px;bottom:40px;width:340px;height:480px;background:#fff;border-radius:4px 4px 0 0;box-shadow:0 0 6px rgba(0,0,0,.25);display:none;flex-direction:column;z-index:61}
+.u-panel.wide{width:500px}
+.u-panel.open{display:flex}
+.u-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:2px solid var(--brand);font-size:14px}
+.u-head .sp{flex:1}
+.u-head button{border:none;background:none;color:#5c5c5c;padding:2px}
+.u-body{flex:1;overflow:auto}
+.u-list a{display:block;padding:7px 15px;color:#555}
+.u-list a:hover{background:rgba(21,137,238,.1);text-decoration:none}
+.rep-row{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin:1rem;align-items:start}
+.rep-row a{font-size:14px;line-height:1.35}
+.rep-row span{line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.srch-btn{width:32px;height:32px;border:none;border-radius:0 4px 4px 0;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center}
+.srch-btn svg{width:16px;height:16px;fill:#fff}
+
+/* ---------- Modals ---------- */
+.backdrop{position:fixed;inset:0;background:rgba(8,7,7,.46);z-index:100;display:none}
+.backdrop.open{display:block}
+/* SLDS slds-modal__container: flex column, justify-content:center, padding 3rem 0 5rem -> centred in that band.
+   Sizes = SLDS classes used by the org components (measured in the org at 1280px). */
+.modal{position:fixed;left:50%;top:calc(50% - 16px);transform:translate(-50%,-50%);z-index:101;display:none;width:50%;min-width:20rem;max-width:40rem;max-height:calc(100vh - 128px);flex-direction:column}
+.modal.open{display:flex}
+.modal.s-small{width:60%;min-width:40rem;max-width:52.0625rem}          /* slds-modal_small */
+.modal.s-medium{width:70%;min-width:40rem;max-width:75rem}              /* slds-modal_medium */
+.modal.large{width:90%;min-width:40rem;max-width:none}                  /* slds-modal_large (Events expand) */
+.modal.mw50{max-width:50rem}                                            /* container style="max-width: 50rem" */
+/* standard Salesforce record / quick-action modals (not custom code; measured live) */
+.modal.small{width:480px;min-width:0;max-width:calc(100vw - 96px)}
+.modal.medium{width:800px;min-width:0;max-width:calc(100vw - 96px)}
+.modal.wide{width:840px;min-width:0;max-width:calc(100vw - 96px)}
+.modal.xwide{width:calc(100vw - 48px);min-width:0;max-width:calc(100vw - 48px);top:24px;transform:translateX(-50%);max-height:calc(100vh - 76px)}
+/* slds-modal__close: 2rem box, top:-2.5rem, right:0 */
+.m-close{position:absolute;right:0;top:-40px;width:32px;height:32px;border:none;background:#fff;border-radius:.25rem;display:flex;align-items:center;justify-content:center;color:#5c5c5c}
+.m-close svg{width:20px;height:20px;fill:currentColor}
+.m-head{background:#fff;border-radius:4px 4px 0 0;border-bottom:2px solid var(--border);padding:16px;text-align:center;font-size:20px;position:relative}
+.m-head.left{text-align:left;display:flex;align-items:center;gap:10px}
+.m-head .btn{font-size:13px}
+.m-head .exp{position:absolute;right:15px;top:19px;border:none;background:none;color:#5c5c5c;padding:0}
+.m-head .exp svg{width:14px;height:14px;fill:currentColor}
+.m-body{background:#fff;padding:16px 32px;overflow:auto;flex:1}
+.m-foot{background:#f3f2f2;border-top:2px solid var(--border);border-radius:0 0 4px 4px;padding:12px 16px;display:flex;justify-content:flex-end;gap:8px}
+.m-foot .left{margin-right:auto}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}
+.fg{margin-bottom:10px;position:relative}
+.fg>label,.lbl{display:block;font-size:12px;color:var(--text-weak);margin-bottom:3px}
+.lbl.b{font-weight:700}
+.req{color:var(--error);margin-right:2px}
+.inp,.sel{width:100%;height:32px;border:1px solid var(--border-strong);border-radius:4px;padding:0 12px;font:inherit;background:#fff;color:var(--text)}
+textarea.inp{height:auto;min-height:120px;padding:8px 12px;resize:vertical}
+.inp:focus,.sel:focus{outline:none;border-color:var(--brand);box-shadow:0 0 3px var(--brand)}
+.inp-ico{position:relative}
+.inp-ico>svg{position:absolute;right:10px;top:9px;width:14px;height:14px;fill:#747474;pointer-events:none}
+.inp-ico.left>svg{left:10px;right:auto}
+.inp-ico.left .inp{padding-left:32px}
+.m-section{background:var(--shade);padding:6px 12px;font-size:16px;margin:4px -16px 12px;border-radius:4px}
+.duallist{display:flex;gap:8px;align-items:center}
+.duallist .lb{flex:1}
+.duallist .lb>span{font-size:12px;color:var(--text-weak)}
+.duallist ul{list-style:none;margin:3px 0 0;padding:4px 0;border:1px solid var(--border-strong);border-radius:4px;height:150px;overflow:auto}
+.duallist li{padding:8px 12px;cursor:pointer}
+.duallist li.sel{background:#d8edff}
+.duallist .mv{display:flex;flex-direction:column;gap:14px}
+.duallist .mv button{border:none;background:none;color:#5c5c5c;padding:0}
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border-strong);border-radius:4px;padding:2px 6px;margin:0 6px 6px 0;background:#fff;font-size:13px;line-height:20px;cursor:pointer}
+.pill .pi{width:16px;height:16px;border-radius:3px;display:flex;align-items:center;justify-content:center;flex:0 0 16px}
+.pill .pi svg{width:16px;height:16px;fill:#fff}
+.pill .rm{border:none;background:none;padding:0;color:#5c5c5c;display:flex}
+.pill .rm svg{width:10px;height:10px;fill:currentColor}
+.tile{width:24px;height:24px;border-radius:4px;background:var(--tile);border:none;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.tile svg{width:24px;height:24px;fill:#fff}
+.tile.u svg{width:16px;height:16px}
+/* accordion */
+.acc>.acc-h{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-size:12px;padding:8px 0}
+.acc>.acc-h svg{width:11px;height:11px;fill:#5c5c5c;transition:transform .15s}
+.acc.closed>.acc-h svg{transform:rotate(-90deg)}
+.acc.closed>.acc-b{display:none}
+.acc>.acc-b{padding:0 0 0 18px}
+.task-box{background:var(--shade);border:1px solid var(--border);border-radius:.25rem;padding:16px 24px 8px;position:relative;margin-bottom:12px}
+.task-box .x{position:absolute;right:12px;top:10px;border:none;background:none;color:#5c5c5c}
+.task-box .x svg{width:12px;height:12px;fill:currentColor}
+.ev-head{display:flex;align-items:center;justify-content:center;gap:5px}
+.ev-head svg{width:20px;height:20px;fill:#5c5c5c}
+
+/* ===== Rich text notes (lightning-input-rich-text look) ===== */
+.rte{width:95%;border:1px solid #c9c9c9;border-radius:4px;background:#fff}
+.rte:focus-within{border-color:#1b96ff;box-shadow:0 0 3px #0176d3}
+.rte-tb{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 8px;background:#f3f3f3;border-bottom:1px solid #c9c9c9;border-radius:4px 4px 0 0}
+.rte-tb .grp{display:inline-flex;border:1px solid #c9c9c9;border-radius:4px;background:#fff;overflow:hidden}
+.rte-tb .grp button{width:30px;height:28px;border:0;border-left:1px solid #e5e5e5;background:#fff;color:#444;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font:600 13px/1 "Salesforce Sans",Arial,sans-serif;padding:0}
+.rte-tb .grp button:first-child{border-left:0}
+.rte-tb .grp button:hover{background:#f3f3f3;color:#0176d3}
+.rte-tb .grp button.on{background:#e5f1fb;color:#0176d3}
+.rte-tb .grp svg{width:14px;height:14px;fill:currentColor}
+.rte-tb select{height:28px;border:1px solid #c9c9c9;border-radius:4px;background:#fff;font-size:12px;padding:0 6px;color:#444}
+.rte-ed{min-height:220px;max-height:340px;overflow:auto;padding:10px 12px;outline:none;line-height:1.45;font-size:13px;color:#181818}
+.rte-ed:empty:before{content:attr(data-ph);color:#939393}
+.rte-ed p{margin:0 0 4px}
+.rte-ed ul,.rte-ed ol,.v-rich ul,.v-rich ol{margin:0 0 6px;padding-left:22px}
+.rte-ed li,.v-rich li{margin:0 0 2px}
+.rte-ed h1,.rte-ed h2,.rte-ed h3,.v-rich h1,.v-rich h2,.v-rich h3,.rte-ed .rt-h,.v-rich .rt-h{font-size:14px;font-weight:700;color:#032d60;margin:0 0 6px}
+.rte-ed .rt-s,.v-rich .rt-s{font-weight:700;margin:8px 0 2px}
+.v-rich p{margin:0 0 4px}
+.notes-ta{width:95%;height:200px;border:1px solid #c3c3c3;border-radius:4px;padding:8px 12px;font:inherit;resize:vertical}
+.drop_ul{position:absolute;left:0;top:34px;width:86%;background:#fff;border:1px solid #ddd;border-radius:4px;box-shadow:0 2px 2px rgba(0,0,0,.1);max-height:163px;overflow-y:auto;z-index:6;display:none;list-style:none;margin:0;padding:0}
+.drop_ul.open{display:block}
+.drop_ul li{display:flex;gap:5px;align-items:center;padding:.5rem;cursor:pointer}
+.drop_ul li:hover{background:#ecf4fe}
+.mention{position:absolute;width:180px;max-height:182px;overflow:auto;background:#fff;box-shadow:-2px 5px 11px #ccc;border-radius:4px;z-index:7;display:none}
+.mention.open{display:block}
+.mention div{display:flex;align-items:center;gap:6px;padding:6px 8px;cursor:pointer}
+.mention div:hover{background:#ecf4fe}
+/* viewer (carousel) */
+.v-head{background:#fff;padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;border-radius:4px 4px 0 0}
+.v-ico{width:32px;height:32px;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.v-ico svg{width:32px;height:32px;fill:#fff}
+.v-head .meta b{margin-right:12px}
+.v-head .meta span{font-size:12px}
+.v-head .t{font-size:16px;font-weight:500}
+.v-head .sp{flex:1}
+.attach{width:32px;height:32px;border-radius:4px;background:var(--tile);border:none;display:flex;align-items:center;justify-content:center}
+.attach svg{width:32px;height:32px;fill:#fff}
+.v-body{background:#fff;padding:12px 36px 14px;overflow:auto;max-height:500px;border-radius:0 0 4px 4px}
+.v-body .lbl{font-weight:700;color:var(--text-weak);margin-top:8px}
+.v-body .notes{white-space:pre-line;line-height:1.5}
+.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+/* arrowBtn: absolute in the flex-centred container -> vertical middle, flush with the modal edges, 31px bare button */
+.v-arrows{position:absolute;left:0;right:0;top:50%;height:0}
+.v-arrow{position:absolute;top:-15.5px;border:none;background:none;width:31px;height:31px;padding:0;color:#444;display:flex;align-items:center;justify-content:center}
+.v-arrow:disabled{color:#c9c9c9}
+.v-arrow svg{width:24px;height:24px;fill:currentColor}
+.v-arrow.l{left:0}
+.v-arrow.r{right:0}
+.filecard{width:15rem;border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-top:6px}
+.filecard .ph{height:90px;background:#fafaf9}
+.filecard .cap{background:#f3f3f3;padding:6px 8px;display:flex;gap:8px;align-items:center}
+/* view all */
+.va-head{background:var(--shade);padding:14px 16px;display:flex;align-items:center;gap:12px;border-radius:4px 4px 0 0;border-bottom:1px solid var(--border)}
+.va-head .vi{width:32px;height:32px;border-radius:4px;background:rgb(27,150,255);display:flex;align-items:center;justify-content:center}
+.va-head .vi svg{width:32px;height:32px;fill:#fff}
+.va-head h2{margin:0;font-size:18px}
+.va-tools{background:var(--shade);padding:12px;display:flex;align-items:center;position:relative}
+.va-tools .s{width:25%}
+.va-tools .flt{margin-left:auto;border:none;background:none;color:#5c5c5c}
+.va-tools .flt svg{width:14px;height:14px;fill:currentColor}
+.flt-pop{position:absolute;right:2px;top:46px;width:150px;background:#fff;border:1px solid #dddbda;border-radius:4px;box-shadow:0 2px 3px rgba(0,0,0,.16);z-index:5;display:none}
+.flt-pop.open{display:block}
+.flt-pop::before{content:"";position:absolute;top:-7px;right:14px;width:12px;height:12px;background:#fff;border-left:1px solid #dddbda;border-top:1px solid #dddbda;transform:rotate(45deg)}
+.flt-pop .h{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font-weight:700;font-size:14px}
+.flt-pop .h button{border:none;background:none;color:#747474;padding:0}
+.flt-pop .b{border-top:1px solid var(--border);padding:8px 10px}
+.flt-pop label{display:flex;gap:8px;align-items:center;padding:3px 0}
+.va-body{background:#fff;overflow:auto;flex:1;border-radius:0 0 4px 4px;border-top:1px solid var(--border)}
+.va-t{width:100%;border-collapse:collapse;table-layout:fixed}
+.va-t td .lnkbtn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.va-t th{position:sticky;top:0;background:var(--shade);text-align:left;padding:0 8px;height:32px;font-size:12px;border-bottom:1px solid var(--border);z-index:1;color:#3e3e3c}
+.va-t th:hover{background:var(--shade)}
+.va-t td{padding:8px;border-bottom:1px solid var(--border);vertical-align:middle;height:41px}
+.va-t td.det{white-space:pre-line;line-height:1.45;color:#000;width:450px}
+.va-t td .lnkbtn{line-height:18px;display:block}
+.va-t td.ty svg{width:15px;height:15px;fill:#706e6b}
+/* connections */
+.conn-head{background:var(--shade);border:1px solid var(--border);border-radius:4px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:.75rem}
+.conn-toggle{display:flex;justify-content:center;padding:12px}
+.conn-toggle .radioBtns button{width:120px}
+/* app launcher */
+.al-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:12px 0 20px}
+.al-tile{display:flex;border:1px solid var(--border);border-radius:4px;background:var(--shade);min-height:80px}
+.al-tile .lg{width:72px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;color:#666;font-family:Georgia,serif;text-align:center;padding:4px;border-right:1px solid var(--border)}
+.al-tile .tx{padding:12px;flex:1}
+.al-tile .tx a{font-size:16px}
+.al-tile .tx p{margin:4px 0 0;font-size:13px}
+.collapser{display:flex;align-items:center;gap:8px;margin:12px 0 10px;cursor:pointer;user-select:none}
+.collapser svg{width:12px;height:12px;fill:#5c5c5c}
+/* manage fields */
+.cls_box{background:#fff;box-shadow:0 0 4px #dcdcdc;border-radius:5px;padding:12px}
+.cls_Listbox{list-style:none;margin:0;padding:0;height:244px;overflow:auto;background:#fff;box-shadow:0 0 4px #dcdcdc;border-radius:5px}
+.cls_Listbox li{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;cursor:pointer}
+.cls_Listbox li:hover{background:#f3f2f2}
+.cls_Listbox li.sel{background:#1b5297;color:#fff}
+.cls_Listbox li button{border:none;background:none;color:inherit;padding:0}
+/* toast */
+.toast{position:fixed;top:96px;left:50%;transform:translateX(-50%);background:var(--success);color:#fff;border-radius:4px;padding:12px 20px;z-index:300;display:none;align-items:center;gap:12px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.25);min-width:360px}
+.toast.err{background:var(--error)}
+.toast.open{display:flex}
+.toast button{margin-left:auto;border:none;background:none;color:#fff}
+@media (max-width:900px){.acuity{grid-template-columns:1fr}.left-col{padding-right:0;margin-bottom:12px}.ints{flex-wrap:wrap}.icard{width:48%}.lower-row{flex-direction:column}.contact-wrap,.deals-wrap{width:100%}}
+/* ---------- Funds (navpeII sdg) ---------- */
+.sdgborder{border:1px solid rgb(221,219,218);border-radius:.25rem;background:#fff;position:relative}
+.sdg-h{display:flex;align-items:center;padding:12px 14px 12px 30px;position:relative}
+.sdg-h .chev{position:absolute;left:6px;top:14px;border:none;background:none;padding:2px;color:#5c5c5c}
+.sdg-h .chev svg{width:12px;height:12px;fill:currentColor;transition:transform .15s}
+.sdgborder.collapsed .sdg-h .chev svg{transform:rotate(-90deg)}
+.sdgborder.collapsed .sdg-body{display:none}
+.sdg-h .ttl{font-size:16px;font-weight:700;color:var(--text)}
+.sdg-h .ttl:hover{text-decoration:underline}
+.bgroup{margin-left:auto;display:flex}
+.bgroup button{width:32px;height:32px;border:1px solid var(--border-strong);background:#fff;color:#747474;margin-left:-1px;display:flex;align-items:center;justify-content:center}
+.bgroup button:first-child{border-radius:4px 0 0 4px;margin-left:0}
+.bgroup button:last-child{border-radius:0 4px 4px 0}
+.bgroup button:hover{background:var(--shade)}
+.bgroup button.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+.bgroup svg{width:14px;height:14px;fill:currentColor}
+.sdg-filters{display:none;flex-wrap:wrap;padding:4px 14px 8px;border-top:1px solid var(--border)}
+.sdg-filters.open{display:flex}
+.sdg-filters .fi{width:33.33%;display:flex;gap:0;padding-bottom:.75rem}
+.sdg-filters .fi>div{flex:1;padding:0 .75rem}
+.sdg-table{width:100%;border-collapse:separate;border-spacing:0}
+.sdg-table th{text-transform:uppercase;font-size:12px;letter-spacing:.0625em;color:#444;text-align:left;padding:8px;background:var(--shade);border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-weight:700;vertical-align:middle}
+.sdg-table th.sort{cursor:pointer}
+.sdg-table th.sort:hover{background:#fff}
+.sdg-table th .arr{width:10px;height:10px;fill:#5c5c5c;margin-left:4px;visibility:hidden}
+.sdg-table th.asc .arr,.sdg-table th.desc .arr{visibility:visible}
+.sdg-table th.desc .arr{transform:rotate(180deg)}
+.sdg-table td{padding:8px;border-bottom:1px solid var(--border);vertical-align:middle}
+.sdg-table td.chk,.sdg-table th.chk{width:3.25rem;padding-left:1.6rem;text-align:right}
+.cls_des{max-height:50px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;position:relative;white-space:normal}
+.pageOptions{display:flex;gap:16px;align-items:center;padding:8px 14px;font-size:12px}
+.pageOptions label{display:flex;gap:6px;align-items:center}
+.pageOptions select{height:28px;border:1px solid var(--border-strong);border-radius:4px;padding:0 6px}
+.spinner{position:absolute;inset:0;background:rgba(255,255,255,.7);display:none;align-items:center;justify-content:center;z-index:5}
+.spinner.on{display:flex}
+.spinner i{width:32px;height:32px;border-radius:50%;border:3px solid #d8e6fe;border-top-color:var(--brand);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.cls_box{background:#fff;box-shadow:0 0 4px #dcdcdc;border-radius:5px;padding:12px}
+.cls_Listbox{list-style:none;margin:0;padding:0;height:244px;overflow:auto;background:#fff;box-shadow:0 0 4px #dcdcdc;border-radius:5px}
+.cls_Listbox li{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;cursor:pointer}
+.cls_Listbox li:hover{background:#f3f2f2}
+.cls_Listbox li.sel{background:#1b5297;color:#fff}
+.cls_Listbox li button{border:none;background:none;color:inherit;padding:0}
+/* ---------- Home (homeDesktopTemplate: 2/3 + 1/3) ---------- */
+.home-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:start}
+.home-main,.home-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.home-main .sdgborder{box-shadow:var(--shadow);border-color:transparent}
+.sdg-table{table-layout:fixed}
+.sdg-table td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;height:40px}
+.sdg-table td.wrap{white-space:normal}
+.sdg-table td.chk,.sdg-table th.chk{padding-left:1.25rem;padding-right:4px;text-overflow:clip;overflow:visible;text-align:left}
+.sdg-table .nodata td{color:var(--text)}
+.sdg-h .ttl{text-decoration:none}
+.callbtn{height:24px;padding:0 15px;font-size:13px}
+.noti-card{overflow:hidden}
+.noti-card-h{padding:16px;font-size:16px;font-weight:700;border-bottom:1px solid var(--border)}
+.nrow{display:grid;grid-template-columns:8.33% minmax(0,1fr) auto;align-items:center;min-height:56px;padding:6px 12px;border-top:1px solid var(--border)}
+.nrow:first-child{border-top:none}
+.nrow.nhl{background:#0176d314;border-bottom:1px solid #ddd}
+.nrow.gone{display:none}
+.nrow .nx{text-align:center}
+.nrow .nx button{border:none;background:none;padding:2px;color:#747474;display:inline-flex}
+.nrow .nx svg{width:14px;height:14px;fill:currentColor}
+.nrow .nt{padding:0 8px;min-width:0}
+.nrow .nt p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:20px}
+.nrow .nt a.noti{font-weight:700;font-size:13px;text-decoration:none}
+.nrow .nt a.noti:hover{color:rgb(1,118,211)}
+.nrow .nt .bd{font-size:13px;color:var(--text)}
+.nrow .nb{text-align:center;padding-left:4px}
+.m-notifs .nrow .nb{width:25%;min-width:120px}
+.m-notifs .nrow{grid-template-columns:8.33% minmax(0,1fr) 25%}
+.noti-card .nrow .nb{text-align:right}
+.noti-card .btn.addnote{white-space:nowrap;width:auto;height:32px;line-height:30px;padding:0 16px;justify-content:center}
+.noti-card .nrow.hidden-ai{opacity:0;min-height:56px;border-top:none}
+.m-notifs .m-head .rf{position:absolute;right:26px;top:22px;border:none;background:none;padding:0;color:#747474}
+.m-notifs .m-head .rf svg{width:14px;height:14px;fill:currentColor}
+.m-notifs .m-body{padding:0;min-height:300px}
+.rt-card{padding:16px;font-size:13px}
+.today h2{margin:0;padding:16px;font-size:16px;font-weight:700;display:flex;align-items:center}
+.today .ill{display:block;margin:12px auto 0;width:257px;max-width:90%}
+.today p{text-align:center;margin:12px 16px 16px;font-size:13px}
+.today .foot{border-top:1px solid var(--border);padding:12px 16px}
+.today .foot .btn{width:100%;justify-content:center}
+.today .ddbtn{margin-left:auto;width:32px;height:32px;padding:0;justify-content:center;color:#747474}
+.today .ddbtn svg{width:14px;height:14px;fill:currentColor}
+#taskDd{right:0;left:auto;top:36px;min-width:230px}
+#taskDd a{padding-left:28px;position:relative}
+#taskDd a.on::before{content:"✓";position:absolute;left:10px;color:var(--brand)}
+.sg-ty{display:inline-flex;align-items:center;gap:6px}
+.sg-ty .pi{width:16px;height:16px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center}
+.sg-ty .pi svg{width:16px;height:16px;fill:#fff}
+@media (max-width:1000px){.home-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite (SLDS-like glyphs) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- SLDS icons extracted from the org's /_slds/icons/*-sprite/svg/symbols.svg -->
+    <symbol id="i-search" viewBox="0 0 520 520"><path d="M496 453L362 320a189 189 0 10-340-92 190 190 0 00298 135l133 133a14 14 0 0021 0l21-21a17 17 0 001-22M210 338a129 129 0 11130-130 129 129 0 01-130 130"/></symbol>
+    <symbol id="i-star" viewBox="0 0 520 520"><path d="M274 31l46 150c2 6 8 9 14 9h150c15 0 21 20 9 29l-122 90c-5 4-7 11-5 17l58 154c4 14-11 26-23 17l-131-98c-5-4-12-4-18 0l-132 98c-12 9-28-3-23-17l56-154c2-6 0-13-5-17L26 219c-12-9-5-29 9-29h150c7 0 12-2 14-9l47-151c4-14 24-13 28 1"/></symbol>
+    <symbol id="i-down" viewBox="0 0 520 520"><path d="M83 140h354c10 0 17 13 9 22L273 374c-6 8-19 8-25 0L73 162c-7-9-1-22 10-22"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 520 520"><path d="M476 178L271 385c-6 6-16 6-22 0L44 178c-6-6-6-16 0-22l22-22c6-6 16-6 22 0l161 163c6 6 16 6 22 0l161-162c6-6 16-6 22 0l22 22c5 6 5 15 0 21"/></symbol>
+    <symbol id="i-up" viewBox="0 0 520 520"><path d="M414 210c8-8 8-19 0-27L264 36a20 20 0 00-28 0L86 183c-8 8-8 19 0 27l28 27c8 8 20 8 28 0l47-46c8-8 22-2 22 9v270c0 10 9 20 20 20h40c11 0 20-11 20-20V200c0-12 14-17 22-9l47 46c8 8 20 8 28 0z"/></symbol>
+    <symbol id="i-plus-sq" viewBox="0 0 520 520"><path d="M300 290h165c8 0 15-7 15-15v-30c0-8-7-15-15-15H300c-6 0-10-4-10-10V55c0-8-7-15-15-15h-30c-8 0-15 7-15 15v165c0 6-4 10-10 10H55c-8 0-15 7-15 15v30c0 8 7 15 15 15h165c6 0 10 4 10 10v165c0 8 7 15 15 15h30c8 0 15-7 15-15V300c0-6 4-10 10-10"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 520 520"><path d="M222 362a27 27 0 01-1 3 69 69 0 0024 78c16 13 20 18 18 30a76 76 0 01-11 27 449 449 0 01-232-74v-36l1-27h201zm277 0l1 28v37a450 450 0 01-203 72 100 100 0 005-20c6-37-18-55-32-66a28 28 0 01-11-33 82 82 0 019-17h231zM225 196l44 65-42 60h-87zm35-176a393 393 0 01235 302h-59l-88-130a20 20 0 00-33 0l-22 33-51-76a20 20 0 00-34 0L91 322H25A393 393 0 01260 20m72 220l55 82H277z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 520 520"><path d="M284 380h-50c-8 0-14-6-14-14v-15c0-42 27-80 67-94a80 80 0 00-24-155c-22-1-43 7-59 22a70.4 70.4 0 00-23 44c-1 6-7 11-15 11h-50c-9 0-16-7-15-16 4-38 21-72 48-99 32-30 73-46 117-45 83 3 151 71 154 154 3 70-40 133-105 157-9 4-15 11-15 20v15c0 9-8 15-16 15m16 105c0 8-7 15-15 15h-50c-8 0-15-7-15-15v-50c0-8 7-15 15-15h50c8 0 15 7 15 15z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 520 520"><path d="M468 324l-37-31a195 195 0 000-68l37-31c12-10 16-28 8-42l-16-29a34 34 0 00-40-14l-45 17a173 173 0 00-58-34l-8-47c-3-16-17-25-33-25h-32c-16 0-30 9-33 25l-8 46c-22 7-41 19-59 34l-44-17-11-2c-12 0-23 6-29 16l-16 28c-8 14-5 32 8 42l37 31a195 195 0 000 68l-37 31a34 34 0 00-8 42l16 30a34 34 0 0040 14l45-17c18 16 38 27 58 34l8 48a33 33 0 0033 27h32c16 0 30-12 33-28l8-48c23-8 43-20 61-37l42 17 12 2c12 0 23-6 29-16l15-26c8-12 4-30-8-40m-207 47a110 110 0 01-109-110 109 109 0 11218 0 110 110 0 01-109 110m29-191h-46c-7 0-13 4-15 10l-28 72c-2 5 2 11 8 11h47l-17 60c-2 6 5 9 9 5l71-83c5-5 1-13-6-13h-35l31-49c3-5-1-12-7-12h-12z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 520 520"><path d="M460 330h-5a35 35 0 01-35-35V180A160 160 0 00252 20c-86 4-152 78-152 165v111c0 19-16 34-35 34h-5c-22 0-40 19-40 41v15c0 7 7 14 15 14h450c8 0 15-7 15-15v-15a40 40 0 00-40-40M309 440h-98a10 10 0 00-10 12c5 28 30 48 59 48s54-21 59-48a10 10 0 00-10-12"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 520 520"><path d="M95 334l89 89c4 4 10 4 14 0l222-223c4-4 4-10 0-14l-88-88a10 10 0 00-14 0L95 321c-4 4-4 10 0 13M361 57a10 10 0 000 14l88 88c4 4 10 4 14 0l25-25a38 38 0 000-55l-47-47a40 40 0 00-57 0zM21 482c-2 10 7 19 17 17l109-26c4-1 7-3 9-5l2-2c2-2 3-9-1-13l-90-90c-4-4-11-3-13-1l-2 2a20 20 0 00-5 9z"/></symbol>
+    <symbol id="i-building" viewBox="0 0 100 100"><path d="M79 51.1c.1-2.1-1.4-2.7-2-2.7H55.2c-1.9 0-2.2 2-2.2 2.2V74h26zM64 67.9a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm10 10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zM59 40.3V28.7c.1-2.1-1.4-2.7-2-2.7H23.2c-1.9 0-2.2 2-2.2 2.2V74h26V44.7s0-2.4 2.2-2.4h7.9c1.1 0 1.9-1.2 1.9-2M32 66.9a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.3a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm11 30.7a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.3a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm11 0a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2z"/></symbol>
+    <symbol id="i-hier" viewBox="0 0 520 520"><path d="M231 230H108c-7 0-14 6-14 13v105H53c-7 0-14 7-14 14v100c0 7 7 14 14 14h137c7 0 14-7 14-14V362c0-7-7-14-14-14h-41v-64h219v64h-41c-7 0-14 7-14 14v100c0 7 7 14 14 14h137c7 0 13-7 13-14V362c0-7-6-14-13-14h-42V243c0-7-7-13-14-13H286v-64h41c7 0 13-7 13-14V52c0-7-6-14-13-14H190c-7 0-14 7-14 14v100c0 7 7 14 14 14h42v64z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 520 520"><path d="M260 20a240 240 0 100 480 240 240 0 100-480m0 121c17 0 30 13 30 30s-13 30-30 30-30-13-30-30 13-30 30-30m50 210c0 5-4 9-10 9h-80c-5 0-10-3-10-9v-20c0-5 4-11 10-11 5 0 10-3 10-9v-40c0-5-4-11-10-11-5 0-10-3-10-9v-20c0-5 4-11 10-11h60c5 0 10 5 10 11v80c0 5 4 9 10 9 5 0 10 5 10 11z"/></symbol>
+    <symbol id="i-date" viewBox="0 0 520 520"><path d="M463 197H57c-9 0-16 7-16 16v235c0 26 21 47 47 47h344c26 0 47-21 47-47V213c0-9-7-16-16-16M182 416c0 9-7 16-16 16h-31c-9 0-16-7-16-16v-31c0-9 7-16 16-16h31c9 0 16 7 16 16zm109 0c0 9-7 16-16 16h-31c-9 0-16-7-16-16v-31c0-9 7-16 16-16h31c9 0 16 7 16 16zm0-109c0 9-7 16-16 16h-31c-9 0-16-7-16-16v-31c0-9 7-16 16-16h31c9 0 16 7 16 16zm110 0c0 9-7 16-16 16h-31c-9 0-16-7-16-16v-31c0-9 7-16 16-16h31c9 0 16 7 16 16zm31-235h-39V56c0-17-14-31-31-31a31 31 0 00-31 31v16H190V56c0-17-14-31-31-31s-31 14-31 31v16H88a47 47 0 00-47 47v16c0 9 7 16 16 16h407c9 0 16-7 16-16v-16a48 48 0 00-48-47"/></symbol>
+    <symbol id="i-event" viewBox="0 0 52 52"><path d="M46.5 20h-41c-.8 0-1.5.7-1.5 1.5V46a4 4 0 004 4h36a4 4 0 004-4V21.5c0-.8-.7-1.5-1.5-1.5M19 42c0 .6-.4 1-1 1h-4c-.6 0-1-.4-1-1v-4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1zm0-10c0 .6-.4 1-1 1h-4c-.6 0-1-.4-1-1v-4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1zm10 10c0 .6-.4 1-1 1h-4c-.6 0-1-.4-1-1v-4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1zm0-10c0 .6-.4 1-1 1h-4c-.6 0-1-.4-1-1v-4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1zm10 10c0 .6-.4 1-1 1h-4c-.6 0-1-.4-1-1v-4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1zm0-10c0 .6-.4 1-1 1h-4c-.6 0-1-.4-1-1v-4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1zm5-25h-5V5a3 3 0 00-3-3 3 3 0 00-3 3v2H19V5a3 3 0 00-3-3 3 3 0 00-3 3v2H8a4 4 0 00-4 4v2.5c0 .8.7 1.5 1.5 1.5h41c.8 0 1.5-.7 1.5-1.5V11a4 4 0 00-4-4"/></symbol>
+    <symbol id="i-survey" viewBox="0 0 520 520"><path d="M52 30h356a33 33 0 0132 33v34a33 33 0 01-32 33H52a33 33 0 01-32-33V63a33 33 0 0132-33m0 150h196a33 33 0 0132 33v34a33 33 0 01-31 33H50a33 33 0 01-30-33v-34a33 33 0 0132-33m338 100a110 110 0 11-110 110 110 110 0 01110-110m70 80a8 8 0 000-10l-11-10a8 8 0 00-11 0l-60 66-28-26a8 8 0 00-10 0l-12 10a7 7 0 000 10l38 38a16 16 0 0012 5 14 14 0 0010-5zM52 330h186a161 161 0 00-10 50 171 171 0 004 50H52a33 33 0 01-32-33v-34a33 33 0 0132-33"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 520 520"><path d="M300 290h165c8 0 15-7 15-15v-30c0-8-7-15-15-15H300c-6 0-10-4-10-10V55c0-8-7-15-15-15h-30c-8 0-15 7-15 15v165c0 6-4 10-10 10H55c-8 0-15 7-15 15v30c0 8 7 15 15 15h165c6 0 10 4 10 10v165c0 8 7 15 15 15h30c8 0 15-7 15-15V300c0-6 4-10 10-10"/></symbol>
+    <symbol id="i-new" viewBox="0 0 52 52"><path d="M43 9A24.2 24.2 0 009 9a24.2 24.2 0 000 34 23.9 23.9 0 0033.9 0c9.4-9.4 9.4-24.6.1-34m-1 19c0 .6-.4 1-1 1H30a1 1 0 00-1 1v11c0 .5-.5 1-1 1h-4c-.6 0-1-.4-1-1V30c0-.6-.4-1-1-1H11c-.6 0-1-.4-1-1v-4c0-.5.5-1 1-1h11c.6 0 1-.4 1-1V11c0-.5.5-1 1-1h4c.5 0 1 .4 1 1v11c0 .6.4 1 1 1h11c.5 0 1 .5 1 1z"/></symbol>
+    <symbol id="i-ndm" viewBox="0 0 520 520"><path d="M455 170l-34 35q-9 9-9 21v174c0 8-7 15-15 15H127c-8 0-15-7-15-15V130c0-8 7-15 15-15h175c8 0 16-3 21-9l34-34c6-6 2-17-7-17H92a40 40 0 00-40 40v340a40 40 0 0040 40h340a40 40 0 0040-40V177c0-9-11-13-17-7M189 307l37 37q3 3 6 0l194-199q3-3 0-6l-36-36q-3-3-6 0L189 301q-3 3 0 6M401 86q-3 3 0 6l36 36q3 3 6 0l25-25c7-6 7-16 0-23l-18-18c-7-7-17-7-24 0zM156 369c-1 4 3 8 7 7l19-5 15-4 14-4c2-1 6-5 3-8l-38-38c-3-3-6 0-7 2-3 4-4 10-5 14l-4 15z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 520 520"><path d="M500 430v22c0 26-22 48-48 48H68a49 49 0 01-48-48v-22c0-58 68-94 132-122l6-3c5-2 10-2 15 1a155 155 0 00172 0c5-3 10-3 15-1l6 3c66 28 134 63 134 122M260 20c66 0 119 59 119 132s-53 132-119 132-119-59-119-132S194 20 260 20"/></symbol>
+    <symbol id="i-groups" viewBox="0 0 1000 1000"><path d="M367 524c-17-27-27-59-27-94 0-59 25-109 65-139a83 83 0 00-75-41c-58 0-90 46-90 100 0 29 10 53 29 71 11 10 20 23 20 37s-5 26-38 40c-47 21-90 48-91 92 0 29 19 50 46 50h43c7 0 14-4 17-10 21-38 60-62 93-78 11-5 15-18 8-28m382-26c-33-14-38-27-38-40 0-14 9-27 20-37 19-18 29-42 29-71 0-54-32-100-90-100-35 0-60 16-75 41 40 30 65 79 65 139 0 35-9 67-27 94-7 10-3 23 8 29 33 16 72 40 93 78 3 6 10 10 17 10h43c27 0 46-21 46-50-1-44-44-72-91-93m-162 96c-36-15-41-29-41-44s10-30 22-41c21-19 33-47 33-79 0-59-36-110-100-110s-100 51-100 110c0 32 12 59 33 79 12 11 22 26 22 41s-6 29-41 44c-54 22-104 48-105 96 0 32 23 60 53 60h274c30 0 53-28 53-60-1-48-51-74-103-96"/></symbol>
+    <symbol id="i-people" viewBox="0 0 520 520"><path d="M420 223c-28-11-32-22-32-33s8-22 18-30a74 74 0 0026-58c0-44-29-82-80-82a76 76 0 00-79 71c0 4 2 7 5 9 38 24 61 66 61 117 0 38-15 72-42 96-2 2-2 6 0 8 7 5 23 12 33 17l8 2h121c23 0 41-19 41-40v-6c0-35-38-54-80-71M286 362c-34-14-39-26-39-39s10-26 21-36c20-17 31-41 31-69 0-52-34-97-96-97-61 0-96 45-96 97 0 28 11 52 31 69 11 10 21 23 21 36s-5 26-40 39c-50 20-99 43-99 85v13a40 40 0 0041 40h277c23 0 42-18 42-40v-14c0-41-44-64-94-84"/></symbol>
+    <symbol id="i-user-role" viewBox="0 0 520 520"><path d="M383 272a114 114 0 10114 114 115 115 0 00-114-114m20 124a24 24 0 01-9-2l-43 43a14 14 0 01-9 4 10 10 0 01-9-4 14 14 0 010-19l43-43a29 29 0 01-2-9 35 35 0 0134-38 24 24 0 019 2c2 0 2 2 1 3l-20 19a3 3 0 000 5l13 13a4 4 0 006 0l19-19c1-1 4-1 4 1a37 37 0 012 9 36 36 0 01-39 35M252 498c22 0 10-15 10-15a154 154 0 01-34-97 150 150 0 0114-64 8 8 0 012-3c7-14-7-15-7-15a121 121 0 00-19-1A197 197 0 0024 471c0 10 3 28 34 28h191z"/><circle cx="217" cy="149" r="129"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 520 520"><path d="M249 301c6 6 15 6 21 0L496 91c4-8 3-21-13-21L36 71c-12 0-22 11-13 21zm251-128c0-10-12-16-20-9L303 327c-12 11-27 17-43 17s-31-6-43-16L41 164c-8-7-20-2-20 9-1-3-1 227-1 227a40 40 0 0040 40h400a40 40 0 0040-40z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 520 520"><path d="M485 379l-61-49a40 40 0 00-48-1l-52 38c-6 5-15 4-21-2l-78-70-70-78c-6-6-6-14-2-21l38-52a40 40 0 00-1-48l-49-61a40 40 0 00-59-3L30 84c-8 8-12 19-12 30 5 102 51 199 119 267s165 114 267 119c11 1 22-4 30-12l52-52a36 36 0 00-1-57"/></symbol>
+    <symbol id="i-task" viewBox="0 0 520 520"><path d="M240 70l-17-17c-5-5-12-5-17 0L100 158l-43-42c-5-5-12-5-17 0l-17 17c-5 5-5 12 0 17l59 59c5 5 11 7 17 7s12-2 17-7L240 87c4-4 4-12 0-17m244 114H275c-9 0-16-7-16-16v-32c0-9 7-16 16-16h209c9 0 16 7 16 16v32c0 9-7 16-16 16m0 143H227c-9 0-16-7-16-16v-32c0-9 7-16 16-16h257c9 0 16 7 16 16v32c0 9-7 16-16 16m-354 0H98c-9 0-16-7-16-16v-32c0-9 7-16 16-16h32c9 0 16 7 16 16v32c1 9-7 16-16 16m0 143H98c-9 0-16-7-16-16v-32c0-9 7-16 16-16h32c9 0 16 7 16 16v32c1 9-7 16-16 16m354 0H227c-9 0-16-7-16-16v-32c0-9 7-16 16-16h257c9 0 16 7 16 16v32c0 9-7 16-16 16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 520 520"><path d="M310 254l130-131c6-6 6-15 0-21l-20-21c-6-6-15-6-21 0L268 212a10 10 0 01-14 0L123 80c-6-6-15-6-21 0l-21 21c-6 6-6 15 0 21l131 131c4 4 4 10 0 14L80 399c-6 6-6 15 0 21l21 21c6 6 15 6 21 0l131-131a10 10 0 0114 0l131 131c6 6 15 6 21 0l21-21c6-6 6-15 0-21L310 268a10 10 0 010-14"/></symbol>
+    <symbol id="i-clear" viewBox="0 0 520 520"><path d="M260 20a240 240 0 100 480 240 240 0 100-480m49 248l78 78c4 4 4 10 0 14l-28 28a10 10 0 01-14 0l-78-78a10 10 0 00-14 0l-78 78a10 10 0 01-14 0l-28-28a10 10 0 010-14l78-78c4-4 4-10 0-14l-79-79a10 10 0 010-14l28-28a10 10 0 0114 0l79 79c4 4 10 4 14 0l78-78a10 10 0 0114 0l28 28c4 4 4 10 0 14l-78 78c-3 4-3 10 0 14"/></symbol>
+    <symbol id="i-mega" viewBox="0 0 520 520"><path d="M227 454l-13-10c-14-10-14-30-14-40v-29c0-8-7-15-15-15h-60c-8 0-15 7-15 15v77c0 27 16 48 41 48h49c29 0 31-20 31-20s5-18-4-26m223-274V43c0-24-30-31-46-15l-89 84a76 76 0 01-50 17H113a97 97 0 00-93 98v2a90 90 0 0093 91h152a80 80 0 0151 20l88 86c16 16 46 10 46-14V276c30 0 48-21 48-48s-18-48-48-48"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 520 520"><path d="M174 116h173c9 0 16-7 16-16V68c0-26-21-48-47-48H206a48 48 0 00-47 48v32c-1 9 6 16 15 16m259-56h-16c-5 0-8 3-8 8v32c0 35-28 64-63 64H174a64 64 0 01-63-64V68c0-5-3-8-8-8H87a48 48 0 00-47 48v344c0 26 21 48 47 48h346c26 0 47-22 47-48V108c0-26-21-48-47-48"/></symbol>
+    <symbol id="i-report" viewBox="0 0 520 520"><path d="M172 116h176c9 0 16-7 16-16V68c0-26-22-48-48-48H204a49 49 0 00-48 48v32c0 9 7 16 16 16m264-56h-16c-5 0-8 3-8 8v32c0 35-29 64-64 64H172a64 64 0 01-64-64V68c0-5-3-8-8-8H84a49 49 0 00-48 48v344c0 26 22 48 48 48h352c26 0 48-22 48-48V108c0-26-22-48-48-48m-61 381l-10 10c-3 3-7 3-10 0l-65-65a93 93 0 01-146-67 92 92 0 01101-101 92 92 0 0167 146l65 65c1 4 1 8-2 12M235 248a63 63 0 00-63 63c0 35 28 63 63 63s63-28 63-63-28-63-63-63"/></symbol>
+    <symbol id="i-qmark" viewBox="0 0 520 520"><path d="M267 428c8 0 15 7 15 15v32c0 8-7 15-15 15h-32c-8 0-15-7-15-15v-32c0-8 7-15 15-15zm15-77c0-21 13-40 31-48h1a142.5 142.5 0 00-54-274c-72 0-132 53-142 122v1c-1 9 6 16 15 16h32c8 0 14-5 15-11v-2c7-37 40-65 79-65 45 0 81 36 81 81 0 21-8 40-21 55l-1 1c-9 10-21 16-33 20-40 14-67 52-67 94v15c0 8 6 14 14 14h32c8 0 16-6 16-15z"/></symbol>
+    <symbol id="i-min" viewBox="0 0 520 520"><path d="M500 485c0 8-7 15-15 15H35c-8 0-15-7-15-15v-30c0-8 7-15 15-15h450c8 0 15 7 15 15z"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 520 520"><path d="M487 20H296c-8 0-16 5-16 13v30c0 8 7 17 16 17h79c9 0 14 10 7 16L212 266c-6 6-6 15 0 21l21 21c6 6 15 6 21 0l170-170c6-6 16-2 16 7v79c0 8 8 17 16 17h29c8 0 15-9 15-17V34c0-9-5-14-13-14M363 255l-34 35q-9 9-9 21v114c0 8-7 15-15 15H95c-8 0-15-7-15-15V215c0-8 7-15 15-15h115c8 0 16-3 21-9l34-34c6-6 2-17-7-17H60a40 40 0 00-40 40v280a40 40 0 0040 40h280a40 40 0 0040-40V262c0-9-11-13-17-7"/></symbol>
+    <symbol id="i-apps" viewBox="0 0 520 520"><path d="M494 122c-2-6-9-7-14-3l-81 81c-6 6-16 6-22 0l-57-57c-6-6-6-16 0-22l82-81c4-4 2-11-3-14a160 160 0 00-43-6 143 143 0 00-133 198L36 404a55 55 0 000 79c11 11 26 17 40 17s29-6 40-17l186-186a143 143 0 00198-133q0-22.5-6-42"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 520 520"><path d="M483 40H39c-15 0-22 17-13 28l194 227c6 7 9 17 9 26v144c0 8 8 15 16 15h30c8 0 14-7 14-15V321c0-10 4-19 11-26L496 68c9-11 2-28-13-28"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 520 520"><path d="M465 40h-30c-8 0-15 7-15 15v70c0 9-5 13-12 7l-10-10a210 210 0 10-12 309c7-6 7-16 1-22l-21-21c-5-5-14-6-20-1a152 152 0 01-172 14 152 152 0 0177-281 150 150 0 01118 58c3 8-4 12-13 12h-70c-8 0-15 7-15 15v31c0 8 6 14 14 14h183c7 0 13-6 13-13V55c-1-8-8-15-16-15"/></symbol>
+    <symbol id="i-quotes" viewBox="0 0 1000 1000"><path d="M720 220H501c-14-1-26 6-36 16L197 505a61 61 0 000 85l212 212c23 23 61 23 85 0l271-272c10-10 16-26 15-40V280c0-33-27-60-60-60M504 660l-14 14c-8 8-20 8-28 0L326 538c-8-8-8-20 0-28l14-14c8-8 20-8 28 0l136 136c8 8 8 20 0 28m80-80l-14 14c-8 8-20 8-28 0L406 458c-8-8-8-20 0-28l14-14c8-8 20-8 28 0l136 136c8 8 8 20 0 28m56-170c-28 0-50-22-50-50s22-50 50-50 50 22 50 50-22 50-50 50"/></symbol>
+    <symbol id="i-attach" viewBox="0 0 1000 1000"><path d="M395 634a18.7 18.7 0 0026 0l125-125a26.1 26.1 0 0135 0 26.6 26.6 0 011 37l-1 1-154 151a88.1 88.1 0 01-124 0l-1-1a88.1 88.1 0 010-124l272-272a88.1 88.1 0 01124 0l1 1a88.1 88.1 0 010 124l-1 1a18.2 18.2 0 00-3 22 213.8 213.8 0 0118 44 12.2 12.2 0 0015 9l6-3c10-10 19-20 19-20a163 163 0 000-231h-3a163 163 0 00-231 0L248 518a163 163 0 000 231l3 3a161.5 161.5 0 00229 1l1-1 154-154a101.8 101.8 0 10-142-146l-4 4-123 124a21.3 21.3 0 000 28z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 520 520"><path d="M380 83v354c0 10-13 17-22 9L146 273c-8-6-8-19 0-25L358 73c9-7 22-1 22 10"/></symbol>
+    <symbol id="i-right" viewBox="0 0 520 520"><path d="M140 437V83c0-10 13-17 22-9l212 173c8 6 8 19 0 25L162 447c-9 7-22 1-22-10"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 520 520"><path d="M488 20H333c-10 0-13 9-5 17l49 49-90 90c-5 5-5 13 0 19l37 37c5 5 13 5 19 0l91-91 49 49c8 8 17 5 17-5V31c0-6-6-11-12-11M35 500h154c10 0 13-11 5-19l-49-50 90-91c5-5 5-14 0-19l-37-37c-5-5-13-5-19 0l-90 90-50-49c-9-8-19-5-19 5v154c0 7 8 16 15 16m465-12V333c0-10-9-13-17-5l-49 49-90-90c-5-5-13-5-19 0l-37 37c-5 5-5 13 0 19l91 91-49 49c-8 8-5 17 5 17h154c6 0 11-6 11-12M20 35v154c0 10 11 13 19 5l50-49 91 90c5 5 14 5 19 0l37-37c5-5 5-13 0-19l-90-90 49-50c8-9 5-19-5-19H36c-7 0-16 8-16 15"/></symbol>
+    <symbol id="i-contract" viewBox="0 0 520 520"><path d="M296 239h154c10 0 13-11 5-19l-49-50 90-91c5-5 5-14 0-19l-37-37c-5-4-13-4-19 1l-90 90-51-49c-8-8-19-5-19 5v154c0 7 9 15 16 15m-72 41H70c-10 0-13 11-5 19l49 50-90 91c-5 5-5 14 0 19l37 37c5 5 13 5 19 0l91-91 51 49c7 9 18 6 18-4V297c0-7-9-17-16-17"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 520 520"><path d="M448 495H72a47 47 0 01-47-47V72c0-26 21-47 47-47h376c26 0 47 21 47 47v376c0 26-21 47-47 47M88 103v313c0 9 7 16 16 16h313c9 0 16-7 16-16V103c0-9-7-16-16-16H104c-9 1-16 8-16 16m274 100h-29l12-48v-1c0-2-1-4-4-4h-23c-2 0-3 1-4 3l-12 49h-58l12-48v-1c0-2-1-4-4-4h-23c-2 0-3 1-4 3l-13 49h-32c-2 0-3 1-4 3l-6 22v1c0 2 1 4 4 4h30l-14 56h-31c-2 0-3 1-4 3l-6 22v1c0 2 1 4 4 4h29l-12 48v1c0 2 1 4 4 4h23c2 0 3-1 4-3l13-50h57l-11 47v1c0 2 1 4 4 4h23c2 0 3-1 4-3l13-50h32c2 0 3-1 4-3l6-22v-1c0-2-1-4-4-4h-30l14-56h31c2 0 3-1 4-3l6-22v-1c-1 1-3-1-5-1m-81 85h-58l14-56h57z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 520 520"><path d="M485 310h-30c-8 0-15 7-15 15v100c0 8-7 15-15 15H95c-8 0-15-7-15-15V325c0-8-7-15-15-15H35c-8 0-15 7-15 15v135a40 40 0 0040 40h400a40 40 0 0040-40V325c0-8-7-15-15-15m-235 66c6 6 15 6 21 0l135-135c6-6 6-15 0-21l-21-21c-6-6-15-6-21 0l-56 56c-6 6-17 2-17-7V35c-1-8-9-15-16-15h-30c-8 0-15 7-15 15v212c0 9-11 13-17 7l-56-56c-6-6-15-6-21 0l-21 22c-6 6-6 15 0 21z"/></symbol>
+    <symbol id="i-switch" viewBox="0 0 520 520"><path d="M200 375c0-8-7-15-15-15H35c-8 0-15 7-15 15v110c0 8 7 15 15 15h150c8 0 15-7 15-15zM81 220H32c-10 0-15 9-9 14l80 83c4 3 10 3 14 0l80-83c6-6 1-14-9-14h-47c0-50 49-100 99-100V60c-90 0-159 70-159 160m337-17c-4-3-10-3-14 0l-80 83c-6 6-1 14 9 14h48c0 60-41 100-101 100v60c90 0 161-70 161-160h49c10 0 15-9 9-14zm82-168c0-8-7-15-15-15H335c-8 0-15 7-15 15v110c0 8 7 15 15 15h150c8 0 15-7 15-15z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 520 520"><path d="M191 425L26 259c-6-6-6-16 0-22l22-22c6-6 16-6 22 0l124 125a10 10 0 0015 0L452 95c6-6 16-6 22 0l22 22c6 6 6 16 0 22L213 425c-6 7-16 7-22 0"/></symbol>
+    <symbol id="i-owner" viewBox="0 0 520 520"><path d="M273 376c-30-12-35-23-35-35s8-23 18-32a82 82 0 0026-64c0-47-29-85-83-85s-83 38-83 85c0 25 8 49 26 64 10 9 18 20 18 32s-5 23-35 35c-44 18-86 38-87 76 2 26 22 48 47 48h230c25 0 45-22 45-47-1-38-43-59-87-77m172-186c0-74-61-135-135-135V20l-68 55c-3 3-2 8 1 11l67 54v-35c47 0 85 38 85 85h-35l55 68c3 3 8 3 11 0l54-68z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 520 520"><path d="M465 174H55a40 40 0 00-40 40v140a40 40 0 0040 40h59v58a40 40 0 0040 40h213a40 40 0 0040-40v-58h59a40 40 0 0040-40V214c-1-22-19-40-41-40M83 277a30 30 0 01-30-30c0-17 13-30 30-30s30 13 30 30a30 30 0 01-30 30m276 154c0 8-7 15-15 15H174c-8 0-15-7-15-15v-98c0-8 7-15 15-15h170c8 0 15 7 15 15zm46-320c0 8-7 15-15 15H128c-8 0-15-7-15-15V43c0-8 7-15 15-15h262c8 0 15 7 15 15z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 5600 6400"><path fill="#ff5d2d" d="M511 0A507 507 0 004 507v5384c0 280 227 508 507 508h4578c280 0 507-228 507-508V2031L3706 0z"/><path fill="#d83a00" d="M5598 2035v100H4318s-631-126-613-671c0 1 21 571 600 571z"/><path fill="#feb9a5" d="M3707 0v1456c0 166 111 579 611 579h1280z"/><path fill="#281202" d="M1496 4901h-333v414c0 42-32 74-75 74-42 0-74-32-74-74V4285c0-59 49-108 108-108h374c242 0 377 166 377 362s-139 362-377 362m-18-590h-315v457h315c143 0 240-94 240-229s-97-228-240-228m1120 590h-333v414c0 42-33 74-76 74-41 0-74-32-74-74V4285c0-59 49-108 108-108h375c241 0 376 166 376 362s-138 362-376 362m-18-590h-315v457h315c142 0 240-94 240-229-1-135-98-228-240-228m1411 0h-328l1 1004c0 42-33 74-76 74-41 0-74-32-74-74V4310l-326 1c-36 0-65-29-65-69 1-36 29-65 65-65h803c36 0 65 29 65 69 0 36-29 65-65 65"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 1000 1000"><path d="M380 477c0-8-10-13-16-8L224 577a60 60 0 00-24 48v41c0 7 7 12 13 9l154-58c8-3 13-10 13-19zm221 280l-41-27V276c0-27-29-57-48-72-7-6-18-6-25 0-18 15-48 45-48 72v454l-46 30c-8 6-14 15-14 25v6c0 5 4 9 9 9h221c5 0 11-4 11-9 0-14-8-26-19-34m175-180L636 469c-7-5-16 0-16 8v122c0 8 5 16 13 19l154 58c7 2 13-2 13-9v-41c0-20-9-38-24-49"/></symbol>
+    <symbol id="i-link" viewBox="0 0 520 520"><path d="M272 417l-21-3-21-6c-4-1-9 0-12 3l-5 5a79 79 0 01-106 6 77 77 0 01-4-112l76-76c10-10 22-16 34-20a79 79 0 0174 20l10 13c4 7 13 8 18 2l28-28c4-4 4-10 1-15l-14-16a128 128 0 00-71-37 143 143 0 00-124 37l-73 73a139 139 0 00-6 193 137 137 0 00198 4l25-25c7-5 2-17-7-18M456 58a139 139 0 00-193 6l-23 22c-7 7-2 19 7 20 14 1 28 4 42 8 4 1 9 0 12-3l5-5a79 79 0 01106-6 77 77 0 014 112l-76 76a85 85 0 01-34 20 79 79 0 01-74-20l-10-13c-4-7-13-8-18-2l-28 28c-4 4-4 10-1 15l14 16a130 130 0 0070 37 143 143 0 00124-37l76-76a137 137 0 00-3-198"/></symbol>
+    <symbol id="s-contact" viewBox="0 0 1000 1000"><path d="M740 290H260c-33 0-60 27-60 60v290c0 33 27 60 60 60h480c33 0 60-27 60-60V350c0-33-27-60-60-60M486 630H314c-19 0-34-21-34-41 1-30 32-48 65-63 23-10 26-19 26-29s-6-19-14-26a68 68 0 01-21-50c0-38 23-70 63-70s63 32 63 70c0 20-7 38-21 50-8 7-14 16-14 26s3 19 26 28c33 14 64 34 65 64 2 20-13 41-32 41m234-70c0 11-9 20-20 20h-90c-11 0-20-9-20-20v-30c0-11 9-20 20-20h90c11 0 20 9 20 20zm0-110c0 11-9 20-20 20H550c-11 0-20-9-20-20v-30c0-11 9-20 20-20h150c11 0 20 9 20 20z"/></symbol>
+    <symbol id="s-account" viewBox="0 0 100 100"><path d="M79 51.1c.1-2.1-1.4-2.7-2-2.7H55.2c-1.9 0-2.2 2-2.2 2.2V74h26zM64 67.9a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm10 10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zM59 40.3V28.7c.1-2.1-1.4-2.7-2-2.7H23.2c-1.9 0-2.2 2-2.2 2.2V74h26V44.7s0-2.4 2.2-2.4h7.9c1.1 0 1.9-1.2 1.9-2M32 66.9a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.3a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm11 30.7a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.3a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm0-10.2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2zm11 0a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2c0-1.1.9-2 2-2h2a2 2 0 012 2z"/></symbol>
+    <symbol id="s-user" viewBox="0 0 1000 1000"><path d="M800 712v28c0 33-27 60-60 60H260c-33 0-60-27-60-60v-28c0-73 85-117 165-152l8-4c6-3 13-3 19 1a196 196 0 00216 1c6-4 13-4 19-1l8 4c80 34 165 78 165 151"/><ellipse cx="500" cy="365" rx="149" ry="165"/></symbol>
+    <symbol id="s-c20" viewBox="0 0 1000 1000"><path d="M380 477c0-8-10-13-16-8L224 577a60 60 0 00-24 48v41c0 7 7 12 13 9l154-58c8-3 13-10 13-19zm221 280l-41-27V276c0-27-29-57-48-72-7-6-18-6-25 0-18 15-48 45-48 72v454l-46 30c-8 6-14 15-14 25v6c0 5 4 9 9 9h221c5 0 11-4 11-9 0-14-8-26-19-34m175-180L636 469c-7-5-16 0-16 8v122c0 8 5 16 13 19l154 58c7 2 13-2 13-9v-41c0-20-9-38-24-49"/></symbol>
+    <symbol id="s-c34" viewBox="0 0 1000 1000"><path d="M420 300h160c11 0 20-11 18-22-10-45-50-78-98-78s-88 34-98 78c-2 11 7 22 18 22m350 260c17 0 31-14 30-32-1-16-15-28-32-28h-88v-50c58-23 99-85 100-159 0-15-10-28-25-31-19-3-35 11-35 30 0 43-20 80-49 98a61 61 0 00-51-28H380c-21 0-40 11-51 28-29-18-49-54-49-96 0-16-12-31-28-32-18-1-32 13-32 30 0 74 42 137 100 160v50h-88c-16 0-31 12-32 28-1 17 13 32 30 32h90v50c-58 23-99 85-100 159 0 15 10 28 25 31 19 3 35-11 35-30 0-42 19-79 48-97 17 56 61 100 116 118 13 4 26-6 26-19V532c0-16 12-31 28-32 17-1 32 13 32 30v242c0 14 13 23 26 19 55-18 99-62 116-118 28 18 47 54 48 95 0 16 12 31 28 32 18 1 32-13 32-30 0-74-42-137-100-160v-50z"/></symbol>
+    <symbol id="s-c47" viewBox="0 0 1000 1000"><path d="M640 720H300c-33 0-60 27-60 60v1c0 10 9 19 19 19h422c10 0 19-9 19-19v-1c0-33-27-60-60-60m134-316L615 256l26-39c4-6 1-14-6-15-49-10-79 24-79 24-308 0-258 339-243 418 2 9 10 16 20 16h271c8 0 13-10 8-16-55-67-84-142-102-190-3-8 5-17 13-13 73 37 103-3 152 28 24 15 54 11 74-9l27-27c6-8 6-21-2-29m-204-34c-17 0-30-13-30-30s13-30 30-30 30 13 30 30-13 30-30 30"/></symbol>
+    <symbol id="s-date_input" viewBox="0 0 100 100"><path d="M76 42H24a2 2 0 00-2 2v30a6 6 0 006 6h44a6 6 0 006-6V44a2 2 0 00-2-2M40 70a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm14 0a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm0-14a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm14 0a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm4-30h-5v-2c0-2.2-1.8-4-4-4s-4 1.8-4 4v2H41v-2c0-2.2-1.8-4-4-4s-4 1.8-4 4v2h-5a6 6 0 00-6 6v2c0 1.1.9 2 2 2h52a2 2 0 002-2v-2a6 6 0 00-6-6"/></symbol>
+    <symbol id="s-call" viewBox="0 0 1000 1000"><path d="M777 639l-62-50a60 60 0 00-73-2l-59 43c-8 6-19 5-26-2l-97-88-89-98c-7-7-8-18-2-26l43-59c16-22 15-52-2-73l-50-62c-22-28-64-30-89-5l-54 54c-12 12-18 29-18 45 7 127 65 248 150 333s205 143 333 150c17 1 33-6 45-18l54-54c27-24 24-66-4-88"/></symbol>
+    <symbol id="s-email" viewBox="0 0 1000 1000"><path d="M487 550c8 7 19 7 27 0l283-262c5-10 4-26-16-26l-560 1c-15 0-27 14-16 26zm313-150c0-13-16-20-25-11L555 593c-15 14-34 21-54 21s-39-7-54-21L226 389a15 15 0 00-25 11v260c0 33 27 60 60 60h480c33 0 60-27 60-60z"/></symbol>
+    <symbol id="s-event" viewBox="0 0 100 100"><path d="M76 42H24a2 2 0 00-2 2v30a6 6 0 006 6h44a6 6 0 006-6V44a2 2 0 00-2-2M40 70a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm0-14a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm14 14a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm0-14a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm14 14a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm0-14a2 2 0 01-2 2h-4a2 2 0 01-2-2v-4c0-1.1.9-2 2-2h4a2 2 0 012 2zm4-30h-5v-2c0-2.2-1.8-4-4-4s-4 1.8-4 4v2H41v-2c0-2.2-1.8-4-4-4s-4 1.8-4 4v2h-5a6 6 0 00-6 6v2c0 1.1.9 2 2 2h52a2 2 0 002-2v-2a6 6 0 00-6-6"/></symbol>
+    <symbol id="s-task" viewBox="0 0 1000 1000"><path d="M466 237l-21-21c-6-6-15-6-21 0L292 348l-53-53c-6-6-15-6-21 0l-21 21c-6 6-6 15 0 21l74 74a29 29 0 0042 0l153-153c5-5 5-15 0-21m304 143H510c-11 0-20-9-20-20v-40c0-11 9-20 20-20h260c11 0 20 9 20 20v40c0 11-9 20-20 20m0 180H450c-11 0-20-9-20-20v-40c0-11 9-20 20-20h320c11 0 20 9 20 20v40c0 11-9 20-20 20m-440 0h-40c-11 0-20-9-20-20v-40c0-11 9-20 20-20h40c11 0 20 9 20 20v40c0 11-9 20-20 20m0 180h-40c-11 0-20-9-20-20v-40c0-11 9-20 20-20h40c11 0 20 9 20 20v40c0 11-9 20-20 20m440 0H450c-11 0-20-9-20-20v-40c0-11 9-20 20-20h320c11 0 20 9 20 20v40c0 11-9 20-20 20"/></symbol>
+    <symbol id="s-groups" viewBox="0 0 1000 1000"><path d="M367 524c-17-27-27-59-27-94 0-59 25-109 65-139a83 83 0 00-75-41c-58 0-90 46-90 100 0 29 10 53 29 71 11 10 20 23 20 37s-5 26-38 40c-47 21-90 48-91 92 0 29 19 50 46 50h43c7 0 14-4 17-10 21-38 60-62 93-78 11-5 15-18 8-28m382-26c-33-14-38-27-38-40 0-14 9-27 20-37 19-18 29-42 29-71 0-54-32-100-90-100-35 0-60 16-75 41 40 30 65 79 65 139 0 35-9 67-27 94-7 10-3 23 8 29 33 16 72 40 93 78 3 6 10 10 17 10h43c27 0 46-21 46-50-1-44-44-72-91-93m-162 96c-36-15-41-29-41-44s10-30 22-41c21-19 33-47 33-79 0-59-36-110-100-110s-100 51-100 110c0 32 12 59 33 79 12 11 22 26 22 41s-6 29-41 44c-54 22-104 48-105 96 0 32 23 60 53 60h274c30 0 53-28 53-60-1-48-51-74-103-96"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ GLOBAL HEADER ============ -->
+<header class="g-header">
+  <div class="g-top">
+    <div class="logo">CIRRUS LP</div>
+    <div class="g-search"><svg class="ico"><use href="#i-search"/></svg>Search...</div>
+    <div class="g-icons">
+      <div class="fav"><button title="Add to favorites"><svg class="ico"><use href="#i-star"/></svg></button><button title="Favorites list"><svg class="ico"><use href="#i-down"/></svg></button></div>
+      <button class="gi" title="Global Actions"><svg style="background:rgb(145,145,145);fill:#fff;border-radius:4px;padding:3px;width:22px;height:22px"><use href="#i-plus-sq"/></svg></button>
+      <button class="gi" title="Guidance Center"><svg><use href="#i-cloud"/></svg></button>
+      <button class="gi" title="Salesforce Help"><svg><use href="#i-help"/></svg></button>
+      <button class="gi" title="Setup"><svg><use href="#i-gear"/></svg></button>
+      <button class="gi" title="Notifications"><svg><use href="#i-bell"/></svg></button>
+      <button class="avatar" title="View profile"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="#fff"/><circle cx="9" cy="12" r="1.3" fill="#1e3a5f"/><circle cx="15" cy="12" r="1.3" fill="#1e3a5f"/><circle cx="6" cy="5" r="2.5" fill="#fff"/><circle cx="18" cy="5" r="2.5" fill="#fff"/></svg></button>
+    </div>
+  </div>
+  <div class="g-nav">
+    <button class="launcher" title="App Launcher" data-open="m-launcher"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+    <span class="app-name">Cirrus LP</span>
+    <nav class="nav-items">
+      <a class="nav-item active" href="javascript:void(0)">Home</a>
+      <a class="nav-item" href="javascript:void(0)">Firms<svg class="chev"><use href="#i-chev"/></svg></a>
+      <a class="nav-item" href="javascript:void(0)">Contacts<svg class="chev"><use href="#i-chev"/></svg></a>
+      <a class="nav-item" href="javascript:void(0)">Investments</a>
+      <a class="nav-item" href="javascript:void(0)">Themes</a>
+      <a class="nav-item" href="javascript:void(0)">Interactions</a>
+      <a class="nav-item" href="javascript:void(0)">Clips</a>
+      <a class="nav-item" href="javascript:void(0)">Reports<svg class="chev"><use href="#i-chev"/></svg></a>
+      <a class="nav-item" href="javascript:void(0)">Dashboards<svg class="chev"><use href="#i-chev"/></svg></a>
+    </nav>
+    <button class="nav-edit" title="Edit nav items"><svg class="ico"><use href="#i-pencil"/></svg></button>
+  </div>
+</header>
+
+<!-- ============ PAGE ============ -->
+<main class="page">
+  <div class="banner"></div>
+  <div class="home-grid">
+    <div class="home-main" id="grids"></div>
+
+    <div class="home-side">
+      <!-- notification_Home -->
+      <section class="card noti-card">
+        <div class="noti-card-h">Notifications</div>
+        <div id="notiCard"></div>
+      </section>
+      <!-- Rich text component -->
+      <section class="card rt-card"><a href="javascript:void(0)">Deal Pipeline</a></section>
+      <!-- Today's Events (standard) -->
+      <section class="card today">
+        <h2>Today's Events</h2>
+        <img class="ill" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTciIGhlaWdodD0iMTA4IiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgMjU3MCAxMDgwIj48c3R5bGU+Lmd7c3Ryb2tlLXdpZHRoOjMwfS5oe3N0cm9rZS1saW5lY2FwOnJvdW5kfS5pe3N0cm9rZS1saW5lam9pbjpyb3VuZH0uantmaWxsOiNjMmU4ZmZ9Lmt7c3Ryb2tlOiM4Y2QzZjh9Lmx7c3Ryb2tlOiNjMmU4ZmZ9PC9zdHlsZT48cGF0aCBkPSJNMzM2IDEwNTBsNDg1LTQ4NSAyODAgMjc1bS00MC00NWwxMDAtODUgMzgwIDM1ME03MDYgNjg1aDcybDcyIDcxIDQ2LTQ3IDQ0IDQ0IDI1LTI2IiBjbGFzcz0iZyBoIGkgbCIvPjxnIGNsYXNzPSJqIj48cGF0aCBkPSJNMzYwIDkxN2wtMzUgMTI3IDcwLTYzLTE1LTYzYTEwIDEwIDAgMCAwLTIwIDB6Ii8+PHBhdGggZD0iTTI5OSA4NzVsLTQyIDE3M2g5M2wtMzMtMTcyYTEwIDEwIDAgMCAwLTIwIDB6bTExNTMgMzBsMTYgNTgtNDQtMjYgOC0zMmExMCAxMCAwIDAgMSAyMCAwem0tNjk1IDg2YzMgMyA0IDYgMiA5LTIgNC0xMSA2LTIyIDB2MTVjMCAzLTMgMTEtMSAxMyA1IDUgNiAxMCA1IDE0IDAgMy00IDUtOSA2YTMwIDMwIDAgMCAxLTEzIDJjLTEyLTEtMTctNC0xNy0xMHYtMmMyLTMgMy03IDMtMTBhOCA4IDAgMCAwIDAtMyAxMCAxMCAwIDAgMC00LTRjLTIgMC00IDAtNSAzbC0xIDJ2M2wyIDJhOCA4IDAgMCAxIDAgM2MwIDQtMiAxMC0xMCAxMWE2MCA2MCAwIDAgMS03IDFjLTggMC0xNCAwLTE4LTQtMi0yIDAtMTIgMi0yMC0xNi03LTIwLTIwLTIwLTIwIDUgMyA5IDcgMTAgNXMtMjUtMjAtOS00OGMwIDE3IDcgMjAgOSAyMHMwLTIgMC02YzUgMiAxMCA2IDEyIDEwdi0xbDItMTBjMi02IDUtMTIgMTAtMTdhMjcgMjcgMCAwIDEtMy0yYy0xNi0xMC00MC0zOC0xMy03NmE0NiA0NiAwIDAgMSA1LTVjLTMtMzQgMTYtMjAgMjUtMTNhNzAgNzAgMCAwIDEgNDIgNGMxMC03IDI4LTE2IDIyIDE3IDAgMCAxMSA0My0xNyA2NmE2MyA2MyAwIDAgMS0xNiA5IDcgNyAwIDAgMSAxIDFjOSAzIDEwIDEwIDEwIDEwdjVsMyAzIDIgMyA5IDNoMmMyIDAgNyAwIDcgNWwtMSAzdjN6TTYxMyA4NTdjMTAgNyAyMCAxOCAxNiAyNi0yIDUtMjAgMTctMzcgNWwtMy0zIDMgMTBjMTAgMzMgNCA5NCA4IDExMyA1IDIzIDE5IDEwIDIwIDM1IDAgMTAtNDYgMjMtNjUgMTQtMTMtNiA1LTMwLTMzLTQ4LTgtNC0xNSAxLTEzIDExIDAgMCAxNSA3IDEwIDE5cy01MyAyMC02MyA3Yy02LTgtMS0xOC0yLTQzIDAtNC01LTI3LTQtNDkgMy00MiAxMC04NSAxNS0xMTdhNDYgNDYgMCAwIDEtOC01Yy00LTMtMTAtMjYgMi00M2ExNTggMTU4IDAgMCAxIDIzLTI3IDEwNCAxMDQgMCAwIDEgNC0xMGM2LTExIDEwLTM5IDExLTQ2YTgwIDgwIDAgMCAxIDgtMjFjMC0yLTMtOSAwLTEyIDUtMyA4IDEgOSAzIDktNiAyMC02IDI2LTIgMi0yIDQtNiA5LTMgMyAzIDIgOCAwIDExYTU1IDU1IDAgMCAxIDIgM2wyIDEgNCAzYzcgMCA5IDUgNiAxMHY3YTIwIDIwIDAgMCAxLTcgMTAgNjUgNjUgMCAwIDEtMiA5Yy0zIDcgNiAzMCAxMyA0MiAxNCAxOSAyNSA0OCAzMCA2NmE1MCA1MCAwIDAgMCAxNiAyNHptMTcyMCAxOTNoLTgzMHYtMTJjMC02OSA1NC0xMjUgMTIwLTEyNWExMTcgMTE3IDAgMCAxIDUyIDEyYzI2LTUzIDgwLTkwIDE0Mi05MGExNjAgMTYwIDAgMCAxIDE0OCAxMDUgNjIgNjIgMCAwIDEgMjktN2MxMiAwIDIzIDMgMzIgOWExMjkgMTI5IDAgMCAxIDIzNCA1NGgxMGMzMSAwIDU4IDIzIDYzIDU0eiIvPjxwYXRoIGQ9Ik0xNzQ3IDEwNTBhOTAgOTAgMCAwIDAtODItNTcgODYgODYgMCAwIDAtMjkgNSA5NSA5NSAwIDAgMC04MC00NWMtMzIgMC02MCAxNy03OCA0Mi03LTQtMTUtNy0yNC03YTQ2IDQ2IDAgMCAwLTIxIDUgMTIwIDEyMCAwIDAgMC0xMTAtNzggMTIwIDEyMCAwIDAgMC0xMDUgNjcgODYgODYgMCAwIDAtMzgtOCA5MCA5MCAwIDAgMC04NyA3NWg2NTR6Ii8+PHBhdGggZD0iTTg1MiAxMDQ0aDgyN3YtMTFhMTIxIDEyMSAwIDAgMC0xNzItMTEwIDE1OSAxNTkgMCAwIDAtMjg5IDE0IDYzIDYzIDAgMCAwLTYwIDIgMTMwIDEzMCAwIDAgMC0yMzMgNTMgNjQgNjQgMCAwIDAtMTAtMSA2NCA2NCAwIDAgMC02MyA1M3oiLz48cGF0aCBkPSJNMTQxNyA3MTdoMzI5bDE3MCAzMzRoLTY2NXoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTQzMCA3MzBoMzMwdjMwaC0zMzB6Ii8+PC9nPjxnIGNsYXNzPSJrIGciPjxnIGNsYXNzPSJpIj48cGF0aCBkPSJNMTQxNSA3MTVsLTE3MCAzNDAgMTcwLTM0MHptMCAwaDMyNGExMCAxMCAwIDAgMSA5IDVsMTY1IDMyMGExMCAxMCAwIDAgMS0xMCAxNWgtMzA3YTEwIDEwIDAgMCAxLTktNWwtMTcyLTMzNXoiLz48cGF0aCBkPSJNMTU5NSA5ODV2NjBtLTM2MC02MHY2MCIgY2xhc3M9ImgiLz48L2c+PHBhdGggZD0iTTE0MTUgNzQ1djMxMCIvPjwvZz48ZyBjbGFzcz0iZyBoIGkgbCI+PGVsbGlwc2UgY3g9IjMxOCIgY3k9IjMxOCIgc3Ryb2tlLWRhc2hhcnJheT0iNjc1IDUgNSA5MCIgcng9IjIyNSIgcnk9IjIyNiIgdHJhbnNmb3JtPSJyb3RhdGUoMjMwIDQ2NyAyMDYpIi8+PGVsbGlwc2UgY3g9IjMxNiIgY3k9IjMxNiIgc3Ryb2tlLWRhc2hhcnJheT0iNTM1IDUwIiByeD0iMTY1IiByeT0iMTY2IiB0cmFuc2Zvcm09InJvdGF0ZSgxNTAgNDkwIDMyNSkiLz48L2c+PGVsbGlwc2UgY3g9IjY0NSIgY3k9IjI0NiIgY2xhc3M9ImoiIHJ4PSIxMjUiIHJ5PSIxMjYiLz48ZyBjbGFzcz0iZyI+PGVsbGlwc2UgY3g9IjY0NSIgY3k9IjI0NiIgY2xhc3M9ImsiIHJ4PSIxMTAiIHJ5PSIxMTEiLz48cGF0aCBkPSJNMTY1NiA0OTNzNDMtMjYgNjUgMjBtNDktNTBzLTUwLTEtNDYgNTBtLTIyMS0xNjVzNDkgOSAzNiA1OG03MC0xMnMtMzctMzMtNjggNyIgY2xhc3M9ImggbCIvPjwvZz48cGF0aCBkPSJNMjE3NCA3NDhsNTkgMjAxYTIwIDIwIDAgMCAxLTIwIDI2aC0xMTZhMjAgMjAgMCAwIDEtMjAtMjZsNTktMjAxYTIwIDIwIDAgMCAxIDM4IDB6IiBjbGFzcz0iaiIvPjxnIGNsYXNzPSJrIGciPjxnIGNsYXNzPSJpIj48cGF0aCBkPSJNMjE1NSA3MDdsODUgMjY4aC0xNzB6Ii8+PHBhdGggZD0iTTIxOTUgODcybC00MCA1MGMwLTEgMTMtMTggNDAtNTB6Ii8+PC9nPjxwYXRoIGQ9Ik0yMTU1IDczN3YzMTMtMzEzeiIvPjwvZz48cGF0aCBkPSJNMTk3MyA1MzBsMTIzIDQyMGEyMCAyMCAwIDAgMS0yMCAyNWgtMjA2YTIwIDIwIDAgMCAxLTIwLTI2bDEyNC00MTl6IiBjbGFzcz0iaiIvPjxnIGNsYXNzPSJrIGciPjxnIGNsYXNzPSJpIj48cGF0aCBkPSJNMTk3NSA1NDBsMTMwIDQzNWgtMjYweiIvPjxwYXRoIGQ9Ik0xOTE4IDc2MGw1NSA1NWMwLTEtMTgtMjAtNTUtNTV6bTYwIDEyMGw3MC04MC03MCA4MHoiLz48L2c+PHBhdGggZD0iTTE5NzUgNTcwdjQ4MC00ODB6Ii8+PHBhdGggZD0iTTE2MCAxMDU1aDIzOTBtLTI1MzAgMGg4MCIgY2xhc3M9ImgiLz48L2c+PC9zdmc+">
+        <p>Looks like you're free and clear the rest of the day.</p>
+        <div class="foot"><a class="btn" href="javascript:void(0)">View Calendar</a></div>
+      </section>
+      <!-- Today's Tasks (standard) -->
+      <section class="card today">
+        <h2>Today’s Tasks<span class="dd-wrap" style="margin-left:auto;position:relative"><button class="btn ddbtn" id="taskDdBtn" title="Select task view"><svg><use href="#i-down"/></svg></button>
+          <div class="dropdown" id="taskDd"><a href="javascript:void(0)" class="on">Today</a><a href="javascript:void(0)">My Tasks</a><a href="javascript:void(0)">All Overdue</a><a href="javascript:void(0)">Completed Within Last 7 Days</a><a href="javascript:void(0)">Delegated Tasks</a></div></span></h2>
+        <img class="ill" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iOTAiIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCAyNTYwIDkwMCI+PHN0eWxlPi5ne3N0cm9rZS13aWR0aDozMH0uaHtzdHJva2UtbGluZWpvaW46cm91bmR9Lml7c3Ryb2tlLWxpbmVjYXA6cm91bmR9Lmp7c3Ryb2tlOiNjMmU4ZmZ9Lmt7ZmlsbDojYzJlOGZmfS5se3N0cm9rZTojOGNkM2Y4fTwvc3R5bGU+PGxpbmVhckdyYWRpZW50IGlkPSJBIiB4MT0iNTAlIiB4Mj0iNTAlIiB5MT0iMCUiIHkyPSI3OCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNjMmU4ZmYiLz48L2xpbmVhckdyYWRpZW50PjxnIHN0cm9rZT0iI2UzZjdmZiIgY2xhc3M9ImcgaCBpIj48ZWxsaXBzZSBjeD0iMTk1OCIgY3k9IjQxMiIgc3Ryb2tlLWRhc2hhcnJheT0iMTE0NSA1IDUgOTAiIHJ4PSIyMjUiIHJ5PSIyMjYiLz48ZWxsaXBzZSBjeD0iMTk1OCIgY3k9IjQxMiIgc3Ryb2tlLWRhc2hhcnJheT0iOTkwIDUwIiByeD0iMTY1IiByeT0iMTY2IiB0cmFuc2Zvcm09InJvdGF0ZSgyNSAxOTUwIDQxMCkiLz48L2c+PGNpcmNsZSBjeD0iMTk1NSIgY3k9IjQyMCIgcj0iMTI1IiBmaWxsPSIjZTNmN2ZmIi8+PGNpcmNsZSBjeD0iMTk1NSIgY3k9IjQxNSIgcj0iMTEwIiBjbGFzcz0iZyBqIi8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIzODEgODYzbC00MDItNDAzLTIzMyAyMjhNMzU3IDM5MEwyMzQgODAwYTIwIDIwIDAgMCAwIDIwIDI1aDIwNmEyMCAyMCAwIDAgMCAyMC0yNkwzNTYgMzkweiIvPjxwYXRoIGQ9Ik0yMzgxIDg2M2wtNDAyLTQwMy0yMzMgMjI4bTMzLTM3bC04My03MS0zMTUgMjkxIiBjbGFzcz0iZyBoIGkgaiIvPjxwYXRoIGQ9Ik0yMDI1IDgwNmMtNCAzLTUgNi0zIDEwIDIgMyAxMiA2IDI0IDB2MTRjMCAzIDMgMTAgMSAxMy01IDUtNyA5LTYgMTQgMSAzIDUgNSAxMCA2IDQgMSAxMCAyIDE0IDEgMTMgMCAxOC0zIDE4LTh2LTNsLTItMTBhNyA3IDAgMCAxIDAtMyAxMCAxMCAwIDAgMSAzLTRoMmMxLTEgMyAwIDUgMnYzYTQgNCAwIDAgMSAwIDNsLTIgNGMwIDUgMyAxMCAxMCAxMmE5MiA5MiAwIDAgMCA5IDFjOCAwIDE0IDAgMTktNCAyLTIgMC0xMi0yLTIxIDE3LTYgMjAtMTkgMjAtMTktNCAyLTggNy05IDRzMjYtMTkgOS00OGMwIDE4LTggMjAtMTAgMjBzMC0yIDAtNmMtNSAyLTEwIDctMTMgMTB2LTFjMC0zIDAtNi0yLTEwLTItNi02LTEyLTEwLTE3YTMwIDMwIDAgMCAwIDMtMmMxNy0xMCA0NC0zOSAxMy03N2E0OSA0OSAwIDAgMC01LTVjMy0zNC0xNy0yMC0yNy0xM2E4MSA4MSAwIDAgMC00NSA0Yy0xMC03LTMwLTE2LTI0IDE3IDAgMC0xMiA0NCAxOSA2N2E3MCA3MCAwIDAgMCAxNiAxMGMtMTAgMy0xMSAxMC0xMSAxMHY1bC0zIDRhNDEgNDEgMCAwIDEtMyAzYy00IDItMTAgMi0xMCAyYTggOCAwIDAgMC0xIDBjLTMgMC04IDAtOSA1bDIgNHYyem0yNDQtMzEwYy0xMC02LTMyLTQtMzktMi0yLTItNy02LTEyLTItNSA2IDQgMTYgNCAxNmwtMyAyNWExNTAgMTUwIDAgMCAxLTEwIDM1cy00NSAzMi01NCA1MGMtOCAxMy0zIDIwIDMgMzEgNiA5LTIgNy01IDktNiAyLTEwIDI2IDEyIDMwIDEwIDMgMjAtMiAyOC0xMGwtMyAxMmMtOCAyOC0xNCA3NC0yNCAxMTAtNiAyMC0xOCAzMS0xOCA0NCAwIDE3IDIwIDI1IDQ3IDIyIDE2LTIgMjItOSAyNC0yOCAzLTIyIDM1LTI4IDUwLTI4IDI2LTEgNTkgMTQgNjAgMzAgMSAxMiAwIDI2IDI0IDMwIDMwIDUgNDYtNyA0Ni0xOSAwLTctOC0yOC0yMC01NC0xNy00Mi00My05Ni01My0xMTgtOS0xOC0xNS0zOS0yMC01NyAxMC03IDIyLTE3IDMyLTMzIDUtNyAxMi0zMSAxNC01MyA0LTIwIDEtNDMtMjAtNDUtMTQgMC0xNSAxMy0xMiAzMiAwIDE4IDAgMzAtMiAzMS00IDgtMTMgMTMtMjAgMTdsLTYgMWMtNi0xNS0xMC00NS0xNC02MiAyLTMgNy0xMCAzLTE0LTQtNS0xMC0yLTEyIDB6IiBjbGFzcz0iayIvPjxnIGNsYXNzPSJnIGoiPjxwYXRoIGQ9Ik0zNTUgNDA4djQ2NS00NjV6Ii8+PHBhdGggZD0iTTM1NSAzOTBMMjE3IDgxOGgyNzB6IiBjbGFzcz0iaCIvPjwvZz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTk2IDU5M2wtNTkgMjAxYTIwIDIwIDAgMCAwIDIwIDI2aDExNmEyMCAyMCAwIDAgMCAyMC0yNmwtNTktMjAxYTIwIDIwIDAgMCAwLTM4IDB6Ii8+PGcgY2xhc3M9ImcgaCBqIj48cGF0aCBkPSJNNDEyIDYwMGwtNTUgNTVjMC0xIDE4LTIwIDU1LTU1em0tNjAgMTMwbC03MC04MCA3MCA4MHpNMjEyIDU1MmwtOTAgMjYxaDE4MHoiLz48cGF0aCBkPSJNMTY1IDY5N2w0MCA1MGMwLTEtMTMtMTgtNDAtNTB6bTQ4LTEyNHYyOTUtMjk1eiIvPjwvZz48cGF0aCBkPSJNMjQxNSA4NzVIMTVtMjUzMCAwaC04MG0tNDcwIDBsLTkxMC00ODBtNDg4IDIyN2wtNjAgNjBtLTggMTg1VjU3MCIgY2xhc3M9ImcgaSBsIi8+PGcgY2xhc3M9ImsiPjxwYXRoIGQ9Ik0xNzQwIDg3MGMwLTM2IDMwLTcwIDY2LTcwczY1IDM0IDY1IDcwaC0xMzF6Ii8+PHBhdGggZD0iTTE4NDAgODc1YzAtNTQgNDQtMTA1IDk4LTEwNXM5OCA1MCA5OCAxMDVoLTE5NnoiLz48L2c+PGcgY2xhc3M9ImcgaCBsIj48cGF0aCBkPSJNMTc0MCA4NzBjMC0zNiAzMC03MCA2Ni03MCAxOCAwIDM1IDkgNDcgMjNhMTQwIDE0MCAwIDAgMC0xMyA0N2gtMTAweiIvPjxwYXRoIGQ9Ik0xODQwIDg3NWMwLTU0IDQ0LTEwNSA5OC0xMDVzOTggNTAgOTggMTA1aC0xOTZ6Ii8+PC9nPjxnIGNsYXNzPSJrIj48cGF0aCBkPSJNMTE3OCA2MjBhMTA3IDEwNyAwIDAgMCAyOCA0M2MyMCAxOSAyMyAzOCAyMiA1MHMtMiAxNy0xMiAyOGMtOCAxMC0yNiAxMC0yNiAxMHM4LTcgNy0xOGMwLTEwLTUtMTctNS0xN3MtMiAxNC0xNCAyNS0xMiAxOS0xMiAxOS0yNS0zLTM5LTI2YTU0IDU0IDAgMCAxLTctMjljMC0yNiAxMy00MCAxNC00MGw4IDE2YzMgNiAxMCAxMCAxMCAxMHMtMy01LTEtMjVjMi0yNyAyNy00NiAyNy00NnoiLz48cGF0aCBkPSJNMTIyNCA0OTVoLTkzbC02IDE0MGgxMDV6bS01MjQgMjVINDgwbDEwMCAyNjBoMjIweiIvPjwvZz48cGF0aCBzdHJva2U9InVybCgjQSkiIGQ9Ik0xMTc3IDMzNHMxMS0zNC0zNy0zNGgtNjhjLTM5IDAtMzYtNTAgMC01MGgzMTBjNDMgMCA0My02MyAwLTYzSDk1OWMtNjcgMC02Ni03OC0yLTc4aDI3M2MxOSAwIDUyLTIgNTItNDNWMjMiIGNsYXNzPSJnIGkiLz48ZyBjbGFzcz0iayI+PGNpcmNsZSBjeD0iMTA5MCIgY3k9IjgyMCIgcj0iMzUiLz48Y2lyY2xlIGN4PSIxMTcwIiBjeT0iODIwIiByPSIzNSIvPjxjaXJjbGUgY3g9IjEyNzAiIGN5PSI4MjAiIHI9IjM1Ii8+PC9nPjxnIGNsYXNzPSJnIGwiPjxjaXJjbGUgY3g9IjEwOTAiIGN5PSI4MjAiIHI9IjM1Ii8+PGNpcmNsZSBjeD0iMTE3NSIgY3k9IjgyMCIgcj0iMzUiLz48Y2lyY2xlIGN4PSIxMjY1IiBjeT0iODIwIiByPSIzNSIvPjwvZz48cGF0aCBmaWxsPSIjOGNkM2Y4IiBkPSJNMTIzMCA1MjBoMjRhMTAgMTAgMCAwIDEgOCAxNGwtMjIgNDYtMTAtNjB6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTcwMCA1MDBINDgwbDMwIDYwaDIyMHoiLz48ZyBjbGFzcz0iZyBoIGwiPjxwYXRoIGQ9Ik0xMTEwIDU4MGEzMCAzMCAwIDEgMSAxOS01M2wtMSA0N2EzMCAzMCAwIDAgMS0xOCA2em0xMTQtODVoLTkzbC02IDE0MGgxMDV6bS00OS04NWEzMCAzMCAwIDAgMC0zMCAzMHY1NWg2MHYtNTVhMzAgMzAgMCAwIDAtMzAtMzB6TTcwMCA1MTVINDgwbDEwMCAyNjBoMjIweiIvPjxwYXRoIGQ9Ik03MjAgNjc1SDUyMG00MDAgMEg3ODBtMjAwIDEwMEg1ODBtMjk4LTk1bDYwIDE1NGEzMCAzMCAwIDAgMS0yOCA0MUg3OTVhNjAgNjAgMCAwIDEtNTYtMzhsLTYwLTE1Nm0tMTI5LTFsLTYwIDE1NGEzMCAzMCAwIDAgMCAyOCA0MWgxMTVhNjAgNjAgMCAwIDAgNTYtMzhsMjEtNTciIGNsYXNzPSJpIi8+PC9nPjwvc3ZnPg==" style="width:256px">
+        <p>Nothing due today. Be a go-getter, and check back soon.</p>
+        <div class="foot"><a class="btn" href="javascript:void(0)">View All</a></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ============ UTILITY BAR ============ -->
+<footer class="utility">
+  <button class="u-btn" data-u="create"><svg><use href="#i-plus"/></svg>Create</button>
+  <button class="u-btn" data-u="help"><svg><use href="#i-qmark"/></svg>Help</button>
+  <button class="u-btn" data-u="research"><svg><use href="#i-search"/></svg>Research</button>
+  <button class="u-btn" data-u="reports"><svg><use href="#i-report"/></svg>Reports</button>
+  <button class="u-btn" data-u="clip"><svg><use href="#i-clip"/></svg>Clip</button>
+</footer>
+
+<div class="u-panel" id="u-create">
+  <div class="u-head"><svg class="ico"><use href="#i-plus"/></svg>Create<span class="sp"></span><button data-umin title="Minimize"><svg class="ico"><use href="#i-min"/></svg></button></div>
+  <div class="u-body u-list" style="padding:8px 0">
+    <a href="javascript:void(0)" data-open="m-events" data-ev="call">Call</a>
+    <a href="javascript:void(0)" data-open="m-events" data-ev="task">Task</a>
+    <a href="javascript:void(0)" data-open="m-ucontact">Contact</a>
+    <a href="javascript:void(0)" data-open="m-newfirm">Firm</a>
+    <a href="javascript:void(0)" data-open="m-deal">Deal</a>
+    <a href="javascript:void(0)">Bulk Email</a>
+    <a href="javascript:void(0)">Bulk Fundraising</a>
+    <a href="javascript:void(0)">Bulk Commitments</a>
+  </div>
+</div>
+<div class="u-panel" id="u-help">
+  <div class="u-head"><svg class="ico"><use href="#i-qmark"/></svg>Help<span class="sp"></span><button data-umin title="Minimize"><svg class="ico"><use href="#i-min"/></svg></button><button title="Pop-out"><svg class="ico"><use href="#i-pop"/></svg></button></div>
+  <div class="u-body" style="padding:2rem 1rem;text-align:center">
+    <div style="display:flex;justify-content:center"><input class="inp" placeholder="Enter Question or Topic... " style="width:180px;border-radius:4px 0 0 4px;border:2px solid var(--brand)"><button class="srch-btn" title="Search"><svg><use href="#i-search"/></svg></button></div>
+    <p style="margin-top:14px">Browse <a href="javascript:void(0)">Help Topics</a></p>
+  </div>
+</div>
+<div class="u-panel" id="u-research">
+  <div class="u-head"><svg class="ico"><use href="#i-search"/></svg>Research<span class="sp"></span><button data-umin title="Minimize"><svg class="ico"><use href="#i-min"/></svg></button><button title="Pop-out"><svg class="ico"><use href="#i-pop"/></svg></button></div>
+  <div class="u-body" style="padding:0 1rem">
+    <div style="display:grid;grid-template-columns:3fr 1fr;gap:4px;margin-top:3rem;align-items:center">
+      <div class="inp-ico"><input class="inp" placeholder="Search..." style="border:2px solid var(--brand)"><svg><use href="#i-search"/></svg></div>
+      <button class="btn brand" style="padding:0 12px">Research</button>
+      <span></span><a href="javascript:void(0)" style="padding:4px 13.5px">Advanced</a>
+    </div>
+  </div>
+</div>
+<div class="u-panel wide" id="u-reports">
+  <div class="u-head"><svg class="ico"><use href="#i-report"/></svg>Reports<span class="sp"></span><button data-umin title="Minimize"><svg class="ico"><use href="#i-min"/></svg></button><button title="Pop-out"><svg class="ico"><use href="#i-pop"/></svg></button></div>
+  <div class="u-body" id="repList"></div>
+</div>
+<div class="u-panel" id="u-clip">
+  <div class="u-head"><svg class="ico"><use href="#i-clip"/></svg>Clip<span class="sp"></span><button data-umin title="Minimize"><svg class="ico"><use href="#i-min"/></svg></button><button title="Pop-out"><svg class="ico"><use href="#i-pop"/></svg></button></div>
+  <div class="u-body" style="padding:8px 1rem">
+    <div class="fg"><label>Notes</label><textarea class="inp" id="clipNotes" style="min-height:200px"></textarea></div>
+    <div style="display:flex;justify-content:flex-end;padding-right:4px"><span class="help"><svg><use href="#i-info"/></svg><span class="tip" style="left:auto;right:-10px;top:auto;bottom:22px">A clip is a useful tool that allows you to take snippets of information that you find relevant, when researching the system for a particular initiative or a meeting, and easily paste it on a clipboard. You can highlight important pieces of information from any company, deal, meeting, call, or any other record and drag and drop these into the clip notes. You can also add your own anecdotes, questions, or thoughts to round out the clip. Other information from outside Navatar can also be pasted here. As you tag each person on your team, they will be notified and can add comments and their anecdotes and intelligence to the notes. You can tag companies, people, deals and other records so that the clip can be easily discoverable by others.</span></span></div>
+    <div style="display:flex;gap:8px;align-items:center;margin:6px 0"><button class="tile" title="Tag" id="clipTagBtn"><svg><use href="#i-quotes"/></svg></button>
+      <div class="fg" id="clipTagWrap" style="flex:1;margin:0;display:none"><input class="inp" placeholder="Search" data-tagsearch="clipPills" autocomplete="off"><ul class="drop_ul"></ul></div></div>
+    <div id="clipPills"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn" id="clipClear">Clear</button><button class="btn brand" id="clipSave">Save</button></div>
+  </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="backdrop" id="backdrop"></div>
+
+<div class="modal" id="m-ucontact">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">New Contact</div>
+  <div class="m-body">
+    <div class="form-row"><div class="fg"><label>First Name</label><input class="inp"></div><div class="fg"><label><span class="req">*</span>Last Name</label><input class="inp"></div></div>
+    <div class="form-row"><div class="fg"><label>Firm Name</label><div class="pillrow" data-pills="KKR:account"></div></div><div class="fg"><label>Email</label><input class="inp"></div></div>
+    <div class="form-row"><div class="fg"><label>Phone</label><input class="inp"></div><div></div></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" data-save="Contact was created.">Save</button></div>
+</div>
+
+<div class="modal small" id="m-newfirm">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">New Firm</div>
+  <div class="m-body">
+    <div class="fg"><label><span class="req">*</span>Firm Name</label><input class="inp" id="nfName"></div>
+    <div class="fg"><label>Record Type</label><select class="sel"><option>LP Hedge Fund</option><option>Institution</option><option>Company</option><option>Intermediary</option></select></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" id="nfSave">Save</button></div>
+</div>
+
+<div class="modal" id="m-deal">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">New Deal</div>
+  <div class="m-body" id="dealBody"></div>
+  <div class="m-foot" id="dealFoot"></div>
+</div>
+
+<div class="modal center" id="m-import">
+  <button class="m-close" id="importClose2" title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head" style="line-height:38px;padding:8px">Import</div>
+  <div class="m-body" style="text-align:center;padding:24px">
+    <p style="margin:0 0 16px">Choose to upload the content of the file as notes using the given upload button.</p>
+    <label class="btn" style="cursor:pointer"><svg class="ico"><use href="#i-download"/></svg>Upload Files<input type="file" id="importFile" style="display:none"></label>
+    <div style="font-size:12px;color:#706e6b;margin-top:6px">Or drop files</div>
+  </div>
+  <div class="m-foot"><button class="btn" id="importClose">Close</button></div>
+</div>
+
+<div class="modal" id="m-task">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head"><div class="ev-head"><svg><use href="#i-task"/></svg><span>Task</span></div><button class="exp" title="expand" data-expand="m-task"><svg><use href="#i-expand"/></svg></button></div>
+  <div class="m-body">
+    <div class="fg"><label>Subject</label><div class="inp-ico"><input class="inp" value="Add Meeting notes with Chris"><svg><use href="#i-search"/></svg></div></div>
+    <div class="fg"><label>Notes</label><div class="inp" contenteditable="true" style="height:auto;min-height:180px;padding:8px 12px;line-height:1.5;white-space:pre-line" id="taskNotes"></div></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><button class="tile" title="Tag" data-tagtoggle="taskTagWrap"><svg><use href="#i-quotes"/></svg></button>
+      <div class="fg" id="taskTagWrap" style="flex:1;margin:0;display:none"><input class="inp" placeholder="Search Firm, People or Deals" data-tagsearch="taskTags" data-src="TASK_TAGS" autocomplete="off"><ul class="drop_ul"></ul></div></div>
+    <div id="taskTags" style="margin:8px 0"></div>
+    <div class="form-row"><div class="fg"><label>User</label><div class="inp-ico"><input class="inp" type="search"><svg><use href="#i-search"/></svg></div></div><div class="fg"><label>Status</label><select class="sel"><option>Not Started</option><option>In Progress</option><option selected>Completed</option></select></div></div>
+    <div class="form-row"><div class="fg"><label>Due Date</label><div class="inp-ico"><input class="inp"><svg><use href="#i-date"/></svg></div></div><div class="fg"><label>Priority</label><select class="sel"><option>High</option><option selected>Normal</option><option>Low</option></select></div></div>
+    <div class="form-row"><div class="fg"><label>Classification</label><select class="sel"><option>High</option><option selected>Normal</option><option>Low</option></select></div><div class="fg"><label>Interaction Type</label><select class="sel"><option value="">Select Progress</option><option>Business Development</option><option>Mandate-Client</option><option>Mandate-Buyer</option><option>Other</option></select></div></div>
+    <div class="fg"><label>Summary</label><textarea class="inp"></textarea></div>
+  </div>
+  <div class="m-foot"><button class="btn brand2 left">Import Notes</button><button class="btn" data-close>Cancel</button><button class="btn brand2" id="taskSave">Save</button></div>
+</div>
+
+<div class="modal" id="m-email" style="width:30rem;min-width:0">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Send Email</div>
+  <div class="m-body">
+    <div class="fg"><label>To</label><input class="inp"></div>
+    <div class="fg"><label>Subject</label><input class="inp"></div>
+    <div class="fg"><label>Body</label><textarea class="inp"></textarea></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" data-save="Email was sent.">Send</button></div>
+</div>
+
+<div class="modal" id="m-editclip">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Edit Clip</div>
+  <div class="m-body">
+    <div class="fg"><label><span class="req">*</span>Name</label><input class="inp"></div>
+    <div class="fg"><label>Summary</label><textarea class="inp" style="min-height:70px"></textarea></div>
+    <div class="fg"><label>Notes</label><textarea class="inp"></textarea></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" data-save="Clip was saved.">Save</button></div>
+</div>
+
+<div class="modal small" id="m-clipsave">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Clip</div>
+  <div class="m-body">
+    <div class="fg"><label><span class="req">*</span>Name</label><input class="inp" id="csName"></div>
+    <div class="fg"><label>Summary</label><textarea class="inp" style="min-height:80px"></textarea></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" id="csSave">Save</button></div>
+</div>
+
+<div class="modal xwide" id="m-launcher" style="top:86px;max-height:calc(100vh - 140px);width:min(1440px,calc(100vw - 48px))">
+  <button class="m-close" data-close title="Close" style="right:0;top:-40px"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head" style="text-align:left;display:flex;align-items:center;padding:24px 36px;border-bottom:1px solid var(--border)">App Launcher
+    <div class="inp-ico left" style="width:400px;margin:0 auto"><svg><use href="#i-search"/></svg><input class="inp" placeholder="Search apps or items..." style="height:36px;border:2px solid var(--brand)"></div></div>
+  <div class="m-body" style="padding:16px 36px">
+    <div class="collapser"><svg><use href="#i-chev"/></svg><span style="font-size:15px">All Apps</span></div>
+    <div class="al-grid" id="alGrid"></div>
+  </div>
+</div>
+<div class="modal" id="m-events">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head"><div class="ev-head"><svg id="evIcon"><use href="#i-event"/></svg><span id="evTitle">Events</span></div><button class="exp" title="expand" data-expand="m-events"><svg><use href="#i-expand"/></svg></button></div>
+  <div class="m-body">
+    <div class="fg"><label>Subject</label><div class="inp-ico"><input class="inp" id="evSubject"><svg><use href="#i-search"/></svg></div></div>
+    <div class="fg"><label>Note Template</label><select class="sel" id="evTpl"><option value="">--None--</option></select></div>
+    <div class="fg" style="position:relative"><label>Notes</label><div class="rte" id="evRte"><div class="rte-tb" id="evTb"><select title="Font" data-cmd="fontName"><option value="Salesforce Sans">Salesforce Sans</option><option value="Arial">Arial</option><option value="Times New Roman">Times New Roman</option><option value="Courier New">Courier</option></select><select title="Font Size" data-cmd="fontSize"><option value="">Font Size</option><option value="2">10</option><option value="3">12</option><option value="4">14</option><option value="5">18</option><option value="6">24</option></select><span class="grp"><button type="button" title="Bold" data-cmd="bold"><b>B</b></button><button type="button" title="Italic" data-cmd="italic"><i style="font-family:Georgia,serif">I</i></button><button type="button" title="Underline" data-cmd="underline"><u>U</u></button><button type="button" title="Strike Through" data-cmd="strikeThrough"><s>S</s></button></span><span class="grp"><button type="button" title="Bulleted List" data-cmd="insertUnorderedList"><svg viewBox="0 0 24 24"><circle cx="4" cy="6" r="2"/><circle cx="4" cy="12" r="2"/><circle cx="4" cy="18" r="2"/><rect x="9" y="5" width="13" height="2"/><rect x="9" y="11" width="13" height="2"/><rect x="9" y="17" width="13" height="2"/></svg></button><button type="button" title="Numbered List" data-cmd="insertOrderedList"><svg viewBox="0 0 24 24"><text x="0" y="8" font-size="7" font-family="Arial">1</text><text x="0" y="14.5" font-size="7" font-family="Arial">2</text><text x="0" y="21" font-size="7" font-family="Arial">3</text><rect x="9" y="5" width="13" height="2"/><rect x="9" y="11" width="13" height="2"/><rect x="9" y="17" width="13" height="2"/></svg></button><button type="button" title="Indent" data-cmd="indent"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="2"/><rect x="10" y="8" width="12" height="2"/><rect x="10" y="13" width="12" height="2"/><rect x="2" y="18" width="20" height="2"/><path d="M2 8l5 3.5L2 15z"/></svg></button><button type="button" title="Outdent" data-cmd="outdent"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="2"/><rect x="10" y="8" width="12" height="2"/><rect x="10" y="13" width="12" height="2"/><rect x="2" y="18" width="20" height="2"/><path d="M7 8l-5 3.5L7 15z"/></svg></button></span><span class="grp"><button type="button" title="Align Left" data-cmd="justifyLeft"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="2"/><rect x="2" y="9" width="13" height="2"/><rect x="2" y="14" width="20" height="2"/><rect x="2" y="19" width="13" height="2"/></svg></button><button type="button" title="Align Center" data-cmd="justifyCenter"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="2"/><rect x="5.5" y="9" width="13" height="2"/><rect x="2" y="14" width="20" height="2"/><rect x="5.5" y="19" width="13" height="2"/></svg></button><button type="button" title="Align Right" data-cmd="justifyRight"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="2"/><rect x="9" y="9" width="13" height="2"/><rect x="2" y="14" width="20" height="2"/><rect x="9" y="19" width="13" height="2"/></svg></button></span><span class="grp"><button type="button" title="Link" data-cmd="createLink"><svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.8-3.8a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM7 17a3 3 0 0 1-2.1-5.1l2.6-2.6 1.4 1.4-2.6 2.6A1 1 0 0 0 7.7 15l2.6-2.6 1.4 1.4-2.6 2.6A3 3 0 0 1 7 17zm9.9-2.7-1.4-1.4 2.6-2.6A1 1 0 0 0 16.7 9l-2.6 2.6-1.4-1.4 2.6-2.6a3 3 0 0 1 4.2 4.2z"/></svg></button><button type="button" title="Remove Formatting" data-cmd="removeFormat"><svg viewBox="0 0 24 24"><path d="M6 4h13v3h-2V6h-4l-2.2 7.4-1.9-.6L10.9 6H8v1H6zM4.3 19.3 19.3 4.3l1.4 1.4-15 15z"/><path d="M8 18h6v2H8z"/></svg></button></span></div><div class="rte-ed" id="evNotes" contenteditable="true" data-ph="Compose text..." spellcheck="true"></div></div><div class="mention" id="evMention"></div></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:13px"><button class="tile" title="Tag" data-tagtoggle="evTagWrap"><svg><use href="#i-quotes"/></svg></button>
+      <div class="fg" id="evTagWrap" style="flex:1;margin:0;display:none"><input class="inp" type="search" placeholder="Search" data-tagsearch="evTags" autocomplete="off"><ul class="drop_ul"></ul></div></div>
+    <div id="evTags" style="margin-top:8px"></div>
+    <div class="acc" id="evAdv"><div class="acc-h"><svg><use href="#i-chev"/></svg>Advanced</div>
+      <div class="acc-b">
+        <div class="form-row" style="margin-bottom:4px">
+          <div class="fg"><label>User</label><input class="inp" id="evUser" value="Robert Lozano"></div>
+          <div class="fg"><label>Date</label><div class="inp-ico"><input class="inp" id="evDate" value="Jan 4, 2023"><svg><use href="#i-date"/></svg></div></div>
+        </div>
+        <div class="form-row" style="margin-bottom:4px"><div class="fg"><label>Interaction Type</label><select class="sel" id="evType"><option value="">Select Progress</option><option>Business Development</option><option>Mandate-Client</option><option>Mandate-Buyer</option><option>Other</option></select></div><div></div></div>
+        <div class="fg"><label>Summary</label><textarea class="inp" id="evSummary" style="min-height:200px"></textarea></div>
+        <div class="acc" id="evTasksAcc"><div class="acc-h"><svg><use href="#i-chev"/></svg>Tasks</div>
+          <div class="acc-b" style="padding-left:0">
+            <div id="taskList"></div>
+            <button class="btn" id="addTask"><svg class="ico"><use href="#i-plus"/></svg>Add More</button>
+          </div></div>
+      </div></div>
+  </div>
+  <div class="m-foot"><button class="btn brand2 left" id="importNotes">Import Notes</button><button class="btn" data-close>Cancel</button><button class="btn brand2" id="evSave">Save</button></div>
+</div>
+
+<!-- Notifications (notification_popup — opens on page load) -->
+<div class="modal m-notifs" id="m-notifs">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Notifications<button class="rf" title="Refresh"><svg><use href="#i-refresh"/></svg></button></div>
+  <div class="m-body" id="notiModal"></div>
+  <div class="m-foot"><button class="btn" id="snoozeBtn">Snooze</button><button class="btn brand" data-close>Close</button></div>
+</div>
+
+<!-- Synced Outlook meeting (Upcoming Meetings) -->
+<div class="modal" id="m-syncevent">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head" style="text-align:left;display:flex;align-items:center;gap:10px">
+    <span style="width:32px;height:32px;border-radius:4px;background:rgb(203,101,255);display:inline-flex;align-items:center;justify-content:center"><svg style="width:22px;height:22px;fill:#fff"><use href="#i-event"/></svg></span>
+    <div style="min-width:0"><div style="font-size:12px;color:var(--text-weak)">Event</div><div style="font-size:16px;font-weight:700">Citadel – Q3 2026 Quarterly Review: Global Equities Fund</div></div>
+  </div>
+  <div class="m-body" style="padding:16px 24px">
+    <div class="v-grid">
+      <div><div class="lbl b">Start</div>Tue 11/3/2026 10:00 AM ET</div>
+      <div><div class="lbl b">End</div>Tue 11/3/2026 11:00 AM ET</div>
+      <div><div class="lbl b">Location</div>Microsoft Teams Meeting</div>
+      <div><div class="lbl b">Organizer</div><a href="javascript:void(0)">Robert Lozano</a></div>
+      <div><div class="lbl b">Name</div><a href="javascript:void(0)">Sophia Bennett</a> (Citadel)</div>
+      <div><div class="lbl b">Related To</div><a href="javascript:void(0)">Citadel</a></div>
+    </div>
+    <div class="lbl b" style="margin-top:12px">Attendees</div>
+    <table class="dt" style="border:1px solid var(--border);margin-top:4px"><thead><tr><th>Name</th><th>Firm</th><th>Response</th></tr></thead><tbody>
+      <tr><td><a href="javascript:void(0)">Sophia Bennett</a></td><td>Citadel</td><td>Accepted</td></tr>
+      <tr><td><a href="javascript:void(0)">Lauren Murphy</a></td><td>J.P. Morgan</td><td>Accepted</td></tr>
+      <tr><td><a href="javascript:void(0)">Robert Lozano</a></td><td>J.P. Morgan</td><td>Organizer</td></tr>
+    </tbody></table>
+    <div class="lbl b" style="margin-top:12px">Description</div>
+    <p style="margin:4px 0 0;color:var(--text-weak)">&nbsp;</p>
+    <div class="lbl b" style="margin-top:12px">Tags</div><div class="pillrow" data-pills="Citadel:account|Sophia Bennett:contact|Citadel Global Equities Fund:account|Quarterly Monitoring:c20" data-noremove="1"></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Close</button><button class="btn brand" data-open="m-events" data-note="q3Review">Edit Note</button></div>
+</div>
+
+<!-- Suggested Tags (after Save, or Review Tags) -->
+<div class="modal" id="m-suggested">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head" style="line-height:38px;padding:8px">Suggested Tags</div>
+  <div class="m-body" style="padding:12px 24px">
+    <table class="dt" style="border:1px solid var(--border)"><colgroup><col style="width:40px"><col><col></colgroup>
+      <thead><tr><th><input type="checkbox" checked id="sgAll" title="Select all"></th><th>Name</th><th>Type</th></tr></thead><tbody id="sgBody"></tbody></table>
+    <p style="margin-top:10px"><span id="sgCount">0</span> Items Selected</p>
+    <div class="acc closed" id="sgDet"><div class="acc-h"><svg><use href="#i-chev"/></svg>Details</div>
+      <div class="acc-b">
+        <div class="lbl b">Subject</div><p class="trunc" style="margin:0 0 8px" id="sgSubj"></p>
+        <div class="lbl b">Notes</div><div style="margin:0 0 8px;white-space:pre-line" id="sgNotes"></div>
+        <div class="v-grid"><div><div class="lbl b">User</div><span id="sgUser"></span></div><div><div class="lbl b">Date</div><span id="sgDate"></span></div></div>
+        <div class="lbl b" style="margin-top:8px">Tags</div><div id="sgTags" style="margin-top:4px"></div>
+      </div></div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" id="sgTag">Tag</button></div>
+</div>
+
+<!-- Add Contacts To Deal Team (addNoteMeetingCallEmailPops, after Save on Review IOI Draft) -->
+<div class="modal" id="m-dealteam">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Add Contacts To Deal Team</div>
+  <div class="m-body" style="padding:16px 24px">
+    <table class="dt" style="border:1px solid var(--border)"><colgroup><col style="width:40px"><col><col><col style="width:40%"></colgroup>
+      <thead><tr><th><input type="checkbox" id="dtAll" title="Select all"></th><th>Name</th><th>Firm</th><th>Role</th></tr></thead><tbody id="dtBody"></tbody></table>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" id="dtAdd">Add</button></div>
+</div>
+
+<!-- AI notes prompt (hidden card button → openModalAI('invisibleBtnPop')) -->
+<div class="modal center" id="m-aiconfirm">
+  <div class="m-body" style="text-align:center;font-size:15px;padding:0 40px;height:206px;display:flex;align-items:center;justify-content:center;border-radius:4px 4px 0 0" id="aiText"></div>
+  <div class="m-foot"><button class="btn" data-close>No</button><button class="btn brand" id="aiYes">Yes</button></div>
+</div>
+
+<!-- Clip viewer (clipViewPop, slds-modal_medium) -->
+<div class="modal medium" id="m-clip">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head left">
+    <div class="v-ico" style="background:rgb(203,101,255)"><svg><use href="#s-event"/></svg></div>
+    <div style="flex:1;min-width:0"><div style="font-size:12px">Clips</div><div style="font-size:16px;font-weight:500" class="trunc" id="clHead"></div></div>
+    <button class="tile u" style="width:32px;height:32px;background:var(--brand)" title="Print"><svg><use href="#i-print"/></svg></button>
+    <button class="tile u" style="width:32px;height:32px;background:var(--brand)" title="Email" data-open="m-task"><svg><use href="#i-mail"/></svg></button>
+    <button class="btn brand" data-close>Edit</button>
+  </div>
+  <div class="m-body" style="padding:12px 24px 24px">
+    <div class="lbl b">Summary</div><p style="margin:0 0 6px" id="clSum"></p>
+    <div class="lbl b">Notes</div><p style="margin:0 0 6px;white-space:pre-line" id="clNotes"></p>
+    <div class="lbl b">Date</div><p style="margin:0 0 6px" id="clDate"></p>
+    <div class="lbl b">Tags</div><div id="clTags" style="margin-top:4px"></div>
+  </div>
+</div>
+
+<!-- New Task (My Call List › Log Call Notes → standard Task create) -->
+<div class="modal wide" id="m-newtask">
+  <button class="m-close" data-close title="Cancel and close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">New Task</div>
+  <div class="m-body">
+    <div style="text-align:right;font-size:13px;margin-bottom:10px"><span class="req">*</span> = Required Information</div>
+    <div class="m-section">Description Information</div>
+    <div class="fg" style="padding:0 20px"><label>Comments</label><div style="font-size:13px;margin-bottom:4px">Tip: Type Control + period to insert quick text.</div><textarea class="inp" style="min-height:60px"></textarea></div>
+    <div class="m-section">Task Information</div>
+    <div class="form-row" style="padding:0 20px">
+      <div class="fg"><label><span class="req">*</span>Assigned To</label><div class="inp-ico"><input class="inp" id="ntAssigned"><svg><use href="#i-search"/></svg></div><div style="margin-top:36px;font-size:13px">1 Total Task</div></div>
+      <div class="fg"><label><span class="req">*</span>Status</label><select class="sel"><option>Not Started</option><option>In Progress</option><option selected>Completed</option><option>Waiting on someone else</option><option>Deferred</option></select></div>
+    </div>
+    <div class="form-row" style="padding:0 20px">
+      <div class="fg"><label><span class="req">*</span>Priority</label><select class="sel"><option>High</option><option selected>Normal</option><option>Low</option></select></div>
+      <div class="fg"><label>Name</label><div class="inp-ico"><input class="inp" placeholder="Search Contacts..."><svg><use href="#i-search"/></svg></div></div>
+    </div>
+    <div class="form-row" style="padding:0 20px">
+      <div class="fg"><label><span class="req">*</span>Subject</label><div class="inp-ico"><input class="inp" id="ntSubject" value="Call"><svg><use href="#i-search"/></svg></div></div>
+      <div class="fg"><label>Related To</label><div class="inp-ico"><input class="inp" placeholder="Search Advisor Involvements..."><svg><use href="#i-search"/></svg></div></div>
+    </div>
+    <div class="form-row" style="padding:0 20px">
+      <div class="fg"><label>Due Date</label><div class="inp-ico"><input class="inp" id="ntDue"><svg><use href="#i-date"/></svg></div></div><div></div>
+    </div>
+  </div>
+  <div class="m-foot"><button class="btn" id="ntSaveNew">Save &amp; New</button><button class="btn" data-close>Cancel</button><button class="btn brand" id="ntSave">Save</button></div>
+</div>
+
+<!-- Manage fields (navpeII SDG) -->
+<div class="modal medium" id="m-fields">
+  <button class="m-close" data-close title="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="m-head">Select Fields to Display</div>
+  <div class="m-body">
+    <div style="display:grid;grid-template-columns:5fr 6fr 1fr;gap:16px">
+      <div><div class="lbl">Field Finder</div><div class="cls_box">
+        <div style="font-size:12px;margin-bottom:8px" id="ffObj"></div>
+        <select class="sel" id="ffSel"></select>
+        <button class="btn brand" id="ffAdd" style="margin:1.5rem 0">Add</button></div></div>
+      <div><div class="lbl">Visible Fields</div><ul class="cls_Listbox" id="visFields"></ul></div>
+      <div style="display:flex;flex-direction:column;gap:8px;padding-top:75px"><button class="btn icon" title="Move up" id="mfUp"><svg class="ico"><use href="#i-up"/></svg></button><button class="btn icon" title="Move down" id="mfDown"><svg class="ico" style="transform:rotate(180deg)"><use href="#i-up"/></svg></button></div>
+    </div>
+  </div>
+  <div class="m-foot"><button class="btn" data-close>Cancel</button><button class="btn brand" id="mfSave">Save</button></div>
+</div>
+<div class="toast" id="toast"><svg class="ico" style="width:18px;height:18px"><use href="#i-info"/></svg><span id="toastMsg"></span><button data-toast-close><svg class="ico"><use href="#i-close"/></svg></button></div>
+<script>
+/* =====================================================================================
+   EDITABLE DATA — Home page notifications + Add Note / Review Note / Review Tags workflows
+   (source: notification_popup, notification_Home, addNoteMeetingCallEmail*Pop* LWCs in the org)
+
+   NOTIFICATIONS  one entry per row.
+     where      'both' = Notifications pop-up (opens on page load) AND the Notifications card,
+                'card' = card only, 'modal' = pop-up only
+     button     label on the row's button ('' = no button). cardButton overrides it on the card.
+     note       key in NOTES  -> opens the "Events" note modal pre-filled with that entry
+     review     key in REVIEW_TAGS -> opens "Suggested Tags" directly (Email rows)
+     clip       true -> title opens the clip viewer (CLIP)
+     highlighted true -> light-blue row (no button)
+   NOTES          what the Events modal shows for each note + what Save does next:
+     afterSave.tags      -> "Suggested Tags" list ([name, 'Company'|'Contact'|'Theme'|'Deal'])
+     afterSave.toast     -> just shows the toast
+     afterSave.dealTeam  -> "Add Contacts To Deal Team" ([name, firm])
+   ===================================================================================== */
+
+const NOTIFICATIONS = [
+  {"title":"Reference Call – Thomas Hale (Millennium) re: Citadel","body":"","button":"Add Note","note":"refCitadel","highlighted":false,"where":"both"},
+  {"title":"Discuss BPO Opportunities","body":"","button":"Add Note","note":"discussBPO","highlighted":false,"where":"both"},
+  {"title":"Intro Call – Cirrus Capital & Sterling Solutions","body":"","button":"Add Note","note":"introCall","highlighted":false,"where":"both"},
+  {"title":"Introductory Discussion – Sterling Solutions Capital Raise & Market Insights","body":"","button":"Add Note","note":"sterlingIntro","highlighted":false,"where":"both"},
+  {"title":"Cirrus Capital / TalkDesk Introduction","body":"","button":"Add Note","note":"cirrusTalkdesk","highlighted":false,"where":"both"},
+  {"title":"Review IOI Draft - Project Screen","body":"","button":"Add Note","note":"ioiDraft","highlighted":false,"where":"both"},
+  {"title":"AI Market Disruptions and Strategic Technology Investments","body":"","button":"Review Note","note":"aiMarketDisruptions","highlighted":false,"where":"card"},
+  {"title":"Technological Transformation and AI’s Role in Key Sectors","body":"","button":"Review Note","note":"techTransformation","highlighted":false,"where":"card"},
+  {"title":"Email: Re: BPO services","body":"Hi Robert - Appreciate the call last week. I asked my team to research a bit and they came up with a couple of names that may be of interest to you.\n- Alcami\n- MomentumHR\n\nI personally know Eric Evans at Alcami - happy to introduce the two of you when the timing is right\n\nCheers,\nAlex","button":"Review Tags","cardButton":"Review","review":"bpoServices","highlighted":false,"where":"both"},
+  {"title":"Email: Initial Draft of Project Screen IOI","body":"A new interaction was entered for one of your deals","button":"","highlighted":true,"where":"both"},
+  {"title":"Renewables Q&A","body":"You have been added to a new clip","button":"","clip":true,"highlighted":true,"where":"both"},
+  {"title":"Tech Expert","body":"A new interaction was entered for one of your themes","button":"","highlighted":true,"where":"both"}
+];
+
+/* invisible (opacity:0) button at the bottom of the card — presenter trick from the org: opens the AI_CONFIRM prompt */
+const HIDDEN_AI_PROMPT = true;
+
+const NOTES = {
+  q3Review: {"subject": "Citadel – Q3 2026 Quarterly Review: Global Equities Fund", "notes": "", "pills": [["Sophia Bennett", "contact"]], "user": "Robert Lozano", "date": "Nov 3, 2026", "advancedOpen": true, "types": ["Business Development", "Deal", "Relationship", "Other"], "afterSave": {"toast": "Interaction successfully saved"}},
+  refCitadel: {"subject": "Reference Call – Thomas Hale (Millennium) re: Citadel", "notes": "", "pills": [["Thomas Hale", "contact"]], "user": "Robert Lozano", "date": "Oct 29, 2026", "advancedOpen": true, "types": ["Business Development", "Deal", "Relationship", "Other"], "liveDetails": true, "afterSave": {"tags": [["Citadel", "Company"], ["Sophia Bennett", "Contact"], ["Michael Sanderson", "Contact"], ["Citadel Tactical Trading Fund", "Fund"], ["Project Screens", "Deal"], ["Millennium Management", "Company"], ["ExodusPoint Capital Management", "Company"]]}, "importNotes": "REFERENCE CHECK\nManager / Fund: Citadel / Citadel Tactical Trading Fund\nReferee: Thomas Hale\nReferee firm and role: Millennium Management, Portfolio Manager (Global Macro)\nRelationship to manager: Former PM on the Citadel Tactical Trading team; reported to Michael Sanderson\nPeriod of overlap: 2015-2022\nReference type: Manager-provided\nReference provided by: Sophia Bennett, Head of Investor Relations, Citadel\n\n1. Investment process and discipline\n- Repeatable process: macro views expressed through rates, FX and commodity options\n- Every new idea goes through the weekly risk committee before sizing; no exceptions for senior PMs\n2. Risk management\n- Drawdown limits per book (5% soft, 7.5% hard); central risk can cut positions without PM sign-off\n- Saw it enforced in March 2020 - books cut within a day, fund recovered by Q3\n3. Team and key person\n- Michael Sanderson runs the book day to day; deputy CIO cover since 2024 is credible\n- Junior PM turnover is high, senior team stable\n4. Culture and governance\n- Demanding and performance-driven; compliance strong and independent of the investment team\n5. Capacity and scalability\n- Main concern: fund has soft-closed twice; strategy works best below current size\n- Recommends securing capacity in writing before allocating\n6. Would you invest with or work with them again?\n- Yes - would allocate; rates the risk culture above most multi-strategy peers\n\nRed flags:\n- None on integrity or operations. Watch capacity and pass-through expenses\nOther managers mentioned:\n- ExodusPoint Capital Management - two former Tactical Trading PMs moved there in 2023\nOverall view: Positive\n\nFollow-ups:\n- Confirm capacity reservation wording in the side letter - Robert Lozano\n- Share reference summary with IC members before the final vote - Lauren Murphy"},
+  discussBPO: {"subject":"Discuss BPO Opportunities","notes":"","pills":[["Eric Siegert","contact"],["Chris Powers","contact"],["Todd Carter","contact"]],"user":"Robert Lozano","date":"Jan 4, 2023","advancedOpen":true,"types":["Business Development","Deal","Relationship","Other"],"afterSave":{"tags":[["TLK Group","Company"],["ResultsCX","Company"],["Alex Wong","Contact"]]},"importNotes":"Meeting with Tiago Brown Christine and I met with Tiago at their office in New York City. This was out first in-person meeting with Tiago – we have been in touch with him for the past couple of years, mainly through email.Taskdesk is an interesting company. It is trying to be a disrupter in an industry that typically has been very conservative about adopting any new technology. Our takeaway was that, in order to make any headway, they will need to get a flagship customer in 2023. Otherwise, they run the risk of running out of cash.Tiago has done quite well taking the company to its current state. While he gave no indication about raising capital, Christine and I felt that we need to figure out a way to stay close to him. I will try to set up another meeting towards the end of Q1. In addition, we should add Taskdesk to our active watchlist and keep tabs on any news / developments"},
+  introCall: {"subject":"Intro Call – Cirrus Capital & Sterling Solutions","notes":"","pills":[["Christine Wilkinson","contact"],["Ryan Cooper","contact"]],"user":"Robert Lozano","date":"Jan 4, 2023","advancedOpen":true,"types":["Business Development","Deal","Relationship","Other"],"afterSave":{"tags":[["Houlihan Lokey","Company"],["Chris Powers","Contact"]]},"importNotes":"Meeting with Tiago Brown Christine and I met with Tiago at their office in New York City. This was out first in-person meeting with Tiago – we have been in touch with him for the past couple of years, mainly through email.Taskdesk is an interesting company. It is trying to be a disrupter in an industry that typically has been very conservative about adopting any new technology. Our takeaway was that, in order to make any headway, they will need to get a flagship customer in 2023. Otherwise, they run the risk of running out of cash.Tiago has done quite well taking the company to its current state. While he gave no indication about raising capital, Christine and I felt that we need to figure out a way to stay close to him. I will try to set up another meeting towards the end of Q1. In addition, we should add Taskdesk to our active watchlist and keep tabs on any news / developments"},
+  sterlingIntro: {"subject":"Introductory Discussion – Sterling Solutions Capital Raise & Market Insights","notes":"","pills":[["Christine Wilkinson","contact"],["Chris Powers","contact"]],"user":"Robert Lozano","date":"Jan 4, 2023","advancedOpen":true,"types":["Business Development","Deal","Relationship","Other"],"afterSave":{"tags":[["Sterling Solutions","Company"],["Abridge","Company"],["Ryan Cooper","Contact"],["Brittany Jordan","Contact"],["Shiv Rao","Contact"]]},"importNotes":"Meeting with Tiago Brown Christine and I met with Tiago at their office in New York City. This was out first in-person meeting with Tiago – we have been in touch with him for the past couple of years, mainly through email.Taskdesk is an interesting company. It is trying to be a disrupter in an industry that typically has been very conservative about adopting any new technology. Our takeaway was that, in order to make any headway, they will need to get a flagship customer in 2023. Otherwise, they run the risk of running out of cash.Tiago has done quite well taking the company to its current state. While he gave no indication about raising capital, Christine and I felt that we need to figure out a way to stay close to him. I will try to set up another meeting towards the end of Q1. In addition, we should add Taskdesk to our active watchlist and keep tabs on any news / developments"},
+  cirrusTalkdesk: {"subject":"Cirrus Capital / TalkDesk Introduction","notes":"","pills":[["Tiago Brown","contact"]],"user":"Robert Lozano","date":"Jan 4, 2023","advancedOpen":true,"types":["Business Development","Mandate-Client","Mandate-Buyer","Other"],"afterSave":{"toast":"Interaction successfully saved"},"importNotes":"Meeting with Tiago Brown \n\nChristine and I met with Tiago at their office in New York City. This was out first in-person meeting with Tiago – we have been in touch with him for the past couple of years, mainly through email. \n\nTaskdesk is an interesting company. It is trying to be a disrupter in an industry that typically has been very conservative about adopting any new technology. Our takeaway was that, in order to make any headway, they will need to get a flagship customer in 2023. Otherwise, they run the risk of running out of cash. \n\nTiago has done quite well taking the company to its current state. While he gave no indication about raising capital, Christine and I felt that we need to figure out a way to stay close to him. I will try to set up another meeting towards the end of Q1. In addition, we should add Taskdesk to our active watchlist and keep tabs on any news / developments"},
+  ioiDraft: {"subject":"Review IOI Draft – Project Screen","notes":"","pills":[["Erin Gruber","contact"],["Daniel Bitton","contact"]],"user":"Robert Lozano","date":"Jan 4, 2023","advancedOpen":true,"types":["Business Development","Mandate-Client","Mandate-Buyer","Other"],"afterSave":{"dealTeam":[["Erin Gruber","Cravath, Swaine & Moore"],["Daniel Bitton","Axinn"]],"roles":["Legal Counsel","Sell-side Advisor","Buy-side Advisor","Company Working Group","Other Service Provider"],"toast":"Interaction successfully saved"}},
+  aiMarketDisruptions: {"subject":"AI Market Disruptions and Strategic Technology Investments","notes":"Meeting Overview: The meeting, led by Jefferies and attended by their representative David Mitchell, focused on the latest disruptions in the market driven by AI, alongside discussions on strategic investments in the technology and financial services sectors. Key points included AI’s rapid influence on supply chains and operational efficiencies, as well as emerging opportunities for technology-based investments.\n\nKey Points:\n1. Emerging Opportunities in Technology:\no Stripe: As one of the leaders in digital payments, Stripe is making strides by integrating AI-driven fraud detection and streamlining payment processing systems, positioning itself as an essential player in the fintech space.\no QuantumLeap AI: A startup providing AI-based optimization for financial modeling, QuantumLeap is enabling financial institutions to increase profitability through better forecasting.\no Shopify: With AI-driven tools now embedded into its e-commerce platform, Shopify is gaining market traction, especially with small-to-mid-sized businesses looking for automation solutions.\n\n2. AI’s Impact on Market Disruption:\no Competitors: Firms like Twilio are utilizing AI for communication automation and customer service enhancements, creating new competitive benchmarks.\no Suppliers: Companies like AMD are driving AI adoption through innovative hardware solutions, providing the backbone for advanced computing power required by AI.\no Industry Trends: The banking sector is increasingly relying on AI to improve customer engagement, fraud prevention, and operational efficiency. AI-based solutions are expected to continue reshaping the financial landscape.","pills":[["Christine Wilkinson","contact"],["Chris Powers","contact"],["Robert Lozano","user"]],"user":"Robert Lozano","date":"October 25, 2024","advancedOpen":false,"types":["Business Development","Mandate-Client","Mandate-Buyer","Other"],"afterSave":{"tags":[["Stripe","Company"],["QuantumLeap AI","Company"],["Shopify","Company"],["David Mitchell","Contact"],["Twilio","Company"],["AMD","Company"],["Artificial Intelligence (AI)","Theme"],["Fraud Prevention","Theme"]]},"importNotes":"Meeting with Tiago Brown Christine and I met with Tiago at their office in New York City. This was out first in-person meeting with Tiago – we have been in touch with him for the past couple of years, mainly through email.Taskdesk is an interesting company. It is trying to be a disrupter in an industry that typically has been very conservative about adopting any new technology. Our takeaway was that, in order to make any headway, they will need to get a flagship customer in 2023. Otherwise, they run the risk of running out of cash.Tiago has done quite well taking the company to its current state. While he gave no indication about raising capital, Christine and I felt that we need to figure out a way to stay close to him. I will try to set up another meeting towards the end of Q1. In addition, we should add Taskdesk to our active watchlist and keep tabs on any news / developments"},
+  techTransformation: {"subject":"Technological Transformation and AI’s Role in Key Sectors","notes":"Meeting Overview: Lazard, represented by Emily Thompson, hosted a meeting focusing on the technological transformations happening across industries, especially driven by AI. Discussions included how AI is shaping the future of industries such as healthcare, logistics, and manufacturing, alongside new market entrants poised to capitalize on AI-driven innovations.\n\nKey Points:\n1. Technological Advancements Across Industries:\no Medtronic: A leader in healthcare technology, Medtronic is using AI to enhance predictive diagnostics and improve patient outcomes. Their AI-integrated devices are rapidly gaining approval in various regions.\no LogiTech Solutions: A logistics technology company that leverages AI for supply chain optimization, LogiTech Solutions is emerging as a key player in automating inventory management and delivery systems.\no Siemens: With AI-embedded manufacturing solutions, Siemens is streamlining factory automation and predictive maintenance, positioning itself as a leader in industrial innovation.\n\n2. AI’s Influence Across Key Sectors:\no Competitors: Johnson & Johnson is also innovating in healthcare, using AI to develop advanced surgical tools and personalized treatment plans.\no Suppliers: TSMC (Taiwan Semiconductor Manufacturing Company) is investing in AI-driven chip manufacturing, which is boosting efficiency and lowering costs in the semiconductor space.\no Industry Trends: AI-driven automation is transforming sectors like healthcare and manufacturing, leading to increased operational efficiencies and driving significant cost savings.","pills":[["Christine Wilkinson","contact"],["Chris Powers","contact"],["Robert Lozano","user"]],"user":"Robert Lozano","date":"October 25, 2024","advancedOpen":false,"types":["Business Development","Mandate-Client","Mandate-Buyer","Other"],"afterSave":{"tags":[["Medtronic","Company"],["LogiTech Solutions","Company"],["Siemens","Company"],["Emily Thompson","Contact"],["Johnson & Johnson","Company"],["TSMC","Company"],["Artificial Intelligence (AI)","Theme"],["Supply Chain Optimization","Theme"]]},"importNotes":"Meeting with Tiago Brown Christine and I met with Tiago at their office in New York City. This was out first in-person meeting with Tiago – we have been in touch with him for the past couple of years, mainly through email.Taskdesk is an interesting company. It is trying to be a disrupter in an industry that typically has been very conservative about adopting any new technology. Our takeaway was that, in order to make any headway, they will need to get a flagship customer in 2023. Otherwise, they run the risk of running out of cash.Tiago has done quite well taking the company to its current state. While he gave no indication about raising capital, Christine and I felt that we need to figure out a way to stay close to him. I will try to set up another meeting towards the end of Q1. In addition, we should add Taskdesk to our active watchlist and keep tabs on any news / developments"},
+  aiProjectScreens: {"subject":"Project Screens, Market Opportunities, and AI Impact","notes":"Meeting Overview: The meeting, led by Houlihan Lokey and Chris Powers, focused on the ongoing evaluation of Project Screens, with Cirrus Capital having submitted an indication of interest (IOI). Discussions centered around potential market opportunities and the impact of AI on the target company and its broader competitive landscape.\n\nKey Points:\n 1. Project Screens - Deal Status: Cirrus Capital has submitted its IOI and is exploring strategic synergies with Project Screens. Key areas of focus include the company’s market position and operational efficiencies, especially in light of industry changes driven by AI.\n\n2. Potential Companies Coming to Market:\no ServiceTitan: This SaaS provider is gaining interest from private equity due to its scalable model.\no GreenTech Innovations: A leader in renewable energy, rumored to be considering a market exit due to rising demand in sustainable tech.\no FleetCor Technologies: A payments firm attracting interest as the sector consolidates.\n\n3. AI Impact on the Industry:\no Target Company: AI has enhanced operational efficiencies in data analytics and maintenance for Project Screens.\no\tCompetitors: Companies like Datadog are leveraging AI for competitive advantage in monitoring and analytics.\no\tSuppliers: AI innovations from firms like Nvidia are transforming supply chains and manufacturing efficiencies.\n\nAction Items:\n• Cirrus Capital to assess AI-driven efficiencies in Project Screens and competitors' use of AI.\n• Chris Powers to follow up on acquisition candidates, including ServiceTitan and FleetCor.","pills":[["Christine Wilkinson","contact"],["Chris Powers","contact"],["Robert Lozano","user"]],"user":"Robert Lozano","date":"October 25, 2024","advancedOpen":false,"types":["Business Development","Mandate-Client","Mandate-Buyer","Other"],"afterSave":{"tags":[["Project Screens","Deal"],["ServiceTitan","Company"],["GreenTech Innovations","Company"],["FleetCor Technologies","Company"],["Datadog","Company"],["Nvidia","Company"],["Artificial Intelligence (AI)","Theme"],["Predictive Maintenance","Theme"]]},"importNotes":"Meeting with Tiago Brown Christine and I met with Tiago at their office in New York City. This was out first in-person meeting with Tiago – we have been in touch with him for the past couple of years, mainly through email.Taskdesk is an interesting company. It is trying to be a disrupter in an industry that typically has been very conservative about adopting any new technology. Our takeaway was that, in order to make any headway, they will need to get a flagship customer in 2023. Otherwise, they run the risk of running out of cash.Tiago has done quite well taking the company to its current state. While he gave no indication about raising capital, Christine and I felt that we need to figure out a way to stay close to him. I will try to set up another meeting towards the end of Q1. In addition, we should add Taskdesk to our active watchlist and keep tabs on any news / developments"}
+};
+
+/* "Details" section under Suggested Tags after an Events Save (lorem ipsum in the org) */
+const SAVE_TAGS_DETAILS = {"subject":"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolo","notes":"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante,","user":"Tim Lemont","date":"10/2/22","tags":[["Pill Label","account"],["Pill Label","account"]]};
+const SAVE_TAGS_TOAST = "Interaction successfully saved";
+
+const REVIEW_TAGS = {
+  bpoServices: {"tags":[["Alcami","Company"],["MomentumHR","Company"],["Eric Evans","Contact"]],"details":{"subject":"Email: Re: BPO services","notes":"Hi Robert,\nAppreciate the call last week. I asked my team to research a bit and they came up with a couple of names that may be of interest to you.\n- Alcami\n- MomentumHR\nI personally know Eric Evans at Alcami - happy to introduce the two of you when the timing is right\nCheers,\nAlex","user":"Robert Lozano","date":"04/01/23","tags":[["Alex Demont","account"]]},"toast":"Interaction Successfully updated"}
+};
+
+const CLIP = {"heading":"Renewables Q&A","summary":"List of open questions that we need help on","notes":"1. Does anyone have knowledge about the regulation that congress passed last year about privacy in the CX industry? \n2. What are some conferences / events our team should attend? \n3. Besides Peter Walter, are there any other experts we know in this sector? \n4. Is there any application of AI technology (powerful prediction capabilities of AI) in this sector?","date":"01/04/2023","tags":[["ESG – Energy","c20"],["Christine Wilkinson","user"],["Robert Lozano","user"],["Michele Chandler","user"]]};
+
+const AI_CONFIRM = {"text":"Do you want to review the AI Notes for your meeting “Project Screens, Market Opportunities, and AI Impact?\"","note":"aiProjectScreens"};
+
+/* Note Template picklist (above Notes) – plain text; picking one replaces the Notes text */
+const NOTE_TEMPLATES = {
+"Reference Checks": "REFERENCE CHECK\nManager / Fund:\nReferee:\nReferee firm and role:\nRelationship to manager:\nPeriod of overlap:\nReference type: Manager-provided / Back-channel\nReference provided by:\n\n1. Investment process and discipline\n-\n2. Risk management\n-\n3. Team and key person\n-\n4. Culture and governance\n-\n5. Capacity and scalability\n-\n6. Would you invest with or work with them again?\n-\n\nRed flags:\n-\nOther managers mentioned:\n-\nOverall view: Positive / Neutral / Negative\n\nFollow-ups:\n-",
+"Quarterly Review": "QUARTERLY REVIEW\nManager / Fund:\nQuarter:\nAttendees:\n\n1. Performance vs benchmark and peers\n-\n2. Attribution - what worked, what didn't\n-\n3. Exposure and positioning changes\n-\n4. Risk - drawdowns, limit breaches, liquidity\n-\n5. Team and organisation changes\n-\n6. Operations - reporting, service providers, incidents\n-\n7. Capacity and flows\n-\n\nRisk rating: Low / Medium / Medium-High / High\nRating changed: Yes / No\nNext touchpoint:\n\nFollow-ups:\n-",
+"Annual Review": "ANNUAL REVIEW\nManager / Fund:\nReview year:\nAttendees:\n\n1. Annual performance and track record update\n-\n2. Strategy drift - still consistent with the original thesis?\n-\n3. Organisation - ownership, key people, succession, headcount\n-\n4. Operational due diligence refresh - service providers, audit, controls\n-\n5. Audited financial statements - opinion, issues\n-\n6. Terms and fees - changes, pass-through costs vs peers\n-\n7. Compliance and ESG updates\n-\n\nRecommendation: Retain / Watchlist / Redeem\nRisk rating: Low / Medium / Medium-High / High\nNext annual review:\n\nFollow-ups:\n-",
+"Manager Introduction / Initial DD": "MANAGER INTRODUCTION / INITIAL DD\nManager / Fund:\nAttendees:\nSource of introduction:\n\n1. Firm overview - history, ownership, AUM\n-\n2. Strategy and edge\n-\n3. Team and key people\n-\n4. Portfolio construction and risk\n-\n5. Track record\n-\n6. Terms - liquidity, notice, lock-up, fees\n-\n7. Fit with the platform\n-\n\nNext steps: DDQ / Materials / References / Next meeting\n\nFollow-ups:\n-"
+};
+
+const SNOOZE_TOAST = "Your Notification has been Snoozed for a Day";
+
+/* ================= ORG DATA (shared) ================= */
+const PILL = {contact:['rgb(150,2,199)','s-contact'], account:['rgb(88,103,232)','s-account'], user:['rgb(16,124,173)','s-user'], c20:['rgb(72,199,200)','s-c20'], c34:['#d8c760','s-c34'], c47:['#5a95dd','s-c47']};
+const REPORTS = [
+  ['Deal Pipeline','Active deal pipline report with information about each deal. Intedend to be used during Monday Morning Meeting.'],
+  ['Fundraising Pipeline','Active Fundriaisng pipeline showing the acitve fundraising opportunities for the IR team.'],
+  ['Deals by Bank','Displays the deals done within a certain timeframe by bank. Allows the firm to understand who their best sources are compared to other sources.'],
+  ['Banker List','Report showing the list of bankers and the deals and activity that have been logged. Shows the strongest bankers.'],
+  ['Activity Summary','Summary of activites within the last month.'],
+  ['Last Week Activities by User','Report showing all of last week’s activities logged into Navatar by User.'],
+  ['Closed Won Deals','Report of all deals closed and wona dn the invetment amounts of those deals.'],
+  ['Deals by Industry','Report showing the deals by industry and/or region.']
+];
+const APPS = [
+  ['NAVATAR','PE Cloud','Navatar Private Equity - Cloud App'],['CIRRUS CAPITAL','CRM','Cirrus Capital Lightning App'],['S&P Global','Market Intelligence','Gain insight into the companies and markets you cover.'],
+  ['CIRRUS CORP','Cirrus Corp','Cirrus Corp Dev Lightning App'],['SPS · BAIN','SPS','Manage SPS Functionality for Account, Contact, Deal & Opportunity and more'],['CIRRUS LP','Cirrus LP','Cirrus LP Lightning App'],
+  ['SurveyVista','SurveyVista','Survey management application'],['Survey','Survey',''],['CloudFiles','CloudFiles','Document Automation & Sharing Platform'],
+  ['CIRRUS CAPITAL','Private Wealth','Mutual Fund Lightning App'],['CIRRUS CAPITAL','Credit','Cirrus Credit Lightning App']
+];
+const TAG_LIST = [['Polyzen','account'],['Disruptel','account'],['Talkdesk','account'],['Senture','account'],['Spinitar','account'],['Houlihan Lokey','account'],['Piper Sandler','account'],['William Blair & Company','account'],['D. A. Davidson','account'],['Deutche Bank','account'],
+  ['Peter Walter','contact'],['Mark Fisher','contact'],['David Kindred','contact'],['Darryl Santos','contact'],['Erin Gruber','contact'],['Steven Malone','contact'],
+  ['Project Screens','c47'],['Project Morada','c47'],['Project Cue','c47'],['Project Pearl','c47'],['Project Radial','c47'],
+  ['BPO Services','c20'],['Customer Experience (AI)','c20'],['Legal Process Outsourcing (LPO)','c20'],['Procurement/Group Purchasing Organizations (GPO)','c20']];
+const TASK_TAGS = ['Account','Business','Counters','Development','Industry','Agency'].map(n=>[n,'account']);
+const TASK_NOTES = 'Good call with Chris Powers. \n\nKnows a company called ResultsCX well, believes it’s an actionable Customer Support/Experience player. ResultsCX has a gap with TLK Group can full, as it focuses on front end BPO. \n\nAlso mentioned USA 800 as a Healthcare BPO specialist and will connect us with a couple of Houlihan Lokey guys in Europe, re: Senture \n\n  Best, \n  Christine Wilkinson';
+const CONTACTS = [['Peter Walter'],['Chris Powers'],['Erin Gruber']];
+/* ================= HELPERS ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const icon = (id, cls='ico') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+function pill(name, type, removable=true){
+  const [bg,gl] = PILL[type] || PILL.account;
+  return `<span class="pill" title="${esc(name)}"><span class="pi" style="background:${bg}">${icon(gl)}</span>${esc(name)}${removable?`<button class="rm" title="Remove ${esc(name)}" onclick="event.stopPropagation();this.parentElement.remove()">${icon('i-close')}</button>`:''}</span>`;
+}
+
+/* never navigate */
+document.addEventListener('click', e => { const a = e.target.closest('a'); if (a) e.preventDefault(); }, true);
+document.addEventListener('submit', e => e.preventDefault(), true);
+
+$('#repList').innerHTML = REPORTS.map(r => `<div class="rep-row"><a href="javascript:void(0)" title="${esc(r[0])}">${esc(r[0])}</a><span title="${esc(r[1])}">${esc(r[1])}</span></div>`).join('');
+$('#alGrid').innerHTML = APPS.map(a => `<div class="al-tile"><div class="lg">${esc(a[0])}</div><div class="tx"><a href="javascript:void(0)">${esc(a[1])}</a><p>${esc(a[2])}</p></div></div>`).join('');
+$$('.pillrow').forEach(r => r.innerHTML = r.dataset.pills.split('|').map(p => { const [n,t] = p.split(':'); return pill(n, t, !r.dataset.noremove); }).join(''));
+
+/* ================= NAVPEII SDG GRIDS (live Home page data) ================= */
+const L = s => ({link:s});
+const GRIDS = [
+  {title:'Overdue & Upcoming Tasks', obj:'Task', cols:['Subject','Date','Status','Priority',''], w:[25,19,20,20,16], sort:1, rows:[]},
+  {title:'Upcoming Meetings', obj:'Event', cols:['Subject','Start Date','End Date'], w:[30,34,36], rows:[[L('Citadel – Q3 2026 Quarterly Review: Global Equities Fund'), '11/3/2026 10:00 AM', '11/3/2026 11:00 AM']]},
+  {title:'My Call List', obj:'Contact', check:true, cols:['Name','Firm','Phone','Last Touchpoint',''], w:[19,13,11,26,31],
+    rows:[[L('Peter Walter'), L('Citadel'), '', '5/7/2025', {btn:'Log Call Notes'}]]},
+  {title:'Themes', obj:'Theme', check:true, cols:['Name','Description'], w:[24,76], pages:5, wrap:true, rows:[
+    [L('Accounts Receivable Management (ARM)'),'Created to consolidate all our origination efforts for ARM'],
+    [L('Customer Experience Management (CX)'),'CX space is heating up within the Business Service Industry.'],
+    [L('Legal Process Outsourcing (LPO)'),'Legal Process Outsourcing sector is experiencing disruption with new entrances causing existing providers to adapt'],
+    [L('BPO Services'),'BPO space will start to see a lot of activity with market consolidation that will disrupt the BPO space. This space is for the team to collect companies, executives, and experts in one place to maximise our focus and efforts.'],
+    [L('Top 100 Investment Banks holiday greetings list'),'Top 100 investment banks firms for holiday greetings.'],
+    [L('Northeast'),'Mangement overview for all activities in the Northeast US.\n\nHas all the interactions, companies, intermediaries, bankers, experts, deals, and clips needed by the management team when assessing the current state of activities.'],
+    [L('Payroll & Benefits Deals - $25 to $100mn'),'Mangement overview for all activities in the Northeast US.\n\nHas all the interactions, companies, intermediaries, bankers, experts, deals, and clips needed by the management team when assessing the current state of activities.'],
+    [L('Senture - Early Look'),'Early Opportunity - Senture'],
+    [L('ESG – Energy'),'Energy space is seeing huge transformational changes with new technologies, market entrances, changes in regulation, and geopolitical winds. This place is to centralize our business development efforts, find investors, and track experts.'],
+    [L('ESG – Energy'),'Energy space is seeing huge transformational changes with new technologies, market entrances, changes in regulation, and geopolitical winds. This place is to centralize our business development efforts, find investors, and track experts.']]},
+  {title:'Deals', obj:'Deal', check:true, cols:['Deal','Stage','Source Firm','Source Contact','Date Received'], w:[21,13,18,23,25], pages:24,
+    rows:['Project Sentinel','Project Inferno','Project Titan','Project Raptor','Project Comet','Project Tempest','Project Pulse','Project Comet','Project Inferno','Project Odyssey'].map(n => [L(n),'Closing','','',''])}
+];
+const isL = c => c !== null && typeof c === 'object';
+const cellHtml = (c, wrap) => isL(c) && c.link ? `<td${wrap?' class="wrap"':''} title="${esc(c.link)}"><a href="javascript:void(0)">${esc(c.link)}</a></td>`
+  : isL(c) && c.btn ? `<td><button class="btn callbtn" data-open="m-newtask">${c.btn}</button></td>`
+  : wrap ? `<td class="wrap"><div class="cls_des" style="white-space:pre-line" title="${esc(c)}">${esc(c)}</div></td>` : `<td title="${esc(c)}">${esc(c)}</td>`;
+function gridHtml(g, gi){
+  const cols = `<colgroup>${g.check?'<col style="width:3.25rem">':''}${g.w.map(w=>`<col style="width:${w}%">`).join('')}</colgroup>`;
+  const head = `<tr>${g.check?'<th class="chk"><input type="checkbox" data-chkall></th>':''}${g.cols.map((c,i)=>c?`<th class="sort${g.sort===i?' asc':''}" data-sort="${i}">${esc(c)}<svg class="arr"><use href="#i-up"/></svg></th>`:'<th></th>').join('')}</tr>`;
+  const body = g.rows.length ? g.rows.map(r=>`<tr>${g.check?'<td class="chk"><input type="checkbox"></td>':''}${r.map(c=>cellHtml(c,g.wrap)).join('')}</tr>`).join('')
+    : `<tr class="nodata"><td colspan="${g.cols.length+(g.check?1:0)}">No data returned</td></tr>`;
+  const pager = g.pages ? `<div class="pageOptions"><label>Page <select>${Array.from({length:g.pages},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><label>Page Size <select><option>10</option><option>20</option><option>50</option><option>100</option></select></label></div>` : '';
+  return `<div class="sdgborder" data-g="${gi}"><div class="spinner"><i></i></div>
+    <div class="sdg-h"><button class="chev" title="Collapse" data-collapse><svg><use href="#i-chev"/></svg></button><a class="ttl" href="javascript:void(0)">${esc(g.title)}</a>
+      <div class="bgroup"><button title="Manage fields." data-fields="${gi}"><svg><use href="#i-apps"/></svg></button><button title="Open SDG record."><svg><use href="#i-gear"/></svg></button><button title="Toggle Filters." data-flt><svg><use href="#i-filter"/></svg></button><button title="Reload." data-reload><svg><use href="#i-refresh"/></svg></button></div></div>
+    <div class="sdg-body"><div class="sdg-filters">${g.cols.filter(Boolean).map(c=>`<div class="fi"><div><label class="lbl">${esc(c)}</label><input class="inp"></div></div>`).join('')}</div>
+      <table class="sdg-table">${cols}<thead>${head}</thead><tbody>${body}</tbody></table>${pager}</div></div>`;
+}
+$('#grids').innerHTML = GRIDS.map(gridHtml).join('');
+$('#grids').addEventListener('click', e => {
+  const box = e.target.closest('.sdgborder'); if (!box) return; const g = GRIDS[+box.dataset.g];
+  if (e.target.closest('[data-collapse]')) { box.classList.toggle('collapsed'); return; }
+  if (e.target.closest('[data-flt]')) { box.querySelector('.sdg-filters').classList.toggle('open'); e.target.closest('button').classList.toggle('sel'); return; }
+  if (e.target.closest('[data-reload]')) { const sp = box.querySelector('.spinner'); sp.classList.add('on'); setTimeout(() => sp.classList.remove('on'), 600); return; }
+  const f = e.target.closest('[data-fields]'); if (f) { openFields(g); return; }
+  if (g.obj === 'Event' && e.target.closest('td a')) { openModal('m-syncevent'); return; }
+  const th = e.target.closest('th[data-sort]'); if (th && g.rows.length > 1) {
+    const i = +th.dataset.sort, asc = !th.classList.contains('asc');
+    box.querySelectorAll('th').forEach(x => x.classList.remove('asc','desc')); th.classList.add(asc ? 'asc' : 'desc');
+    const v = c => (isL(c) ? c.link : c) || ''; g.rows.sort((a,b) => (asc?1:-1) * String(v(a[i])).localeCompare(String(v(b[i]))));
+    box.querySelector('tbody').innerHTML = g.rows.map(r=>`<tr>${g.check?'<td class="chk"><input type="checkbox"></td>':''}${r.map(c=>cellHtml(c,g.wrap)).join('')}</tr>`).join('');
+  }
+});
+$('#grids').addEventListener('change', e => { if (e.target.matches('[data-chkall]')) e.target.closest('table').querySelectorAll('tbody input[type=checkbox]').forEach(c => c.checked = e.target.checked); });
+/* Manage fields */
+let mfGrid = null;
+function openFields(g){ mfGrid = g; $('#ffObj').innerHTML = `${esc(g.obj)} <span class="pill" style="margin:0 0 0 6px">${esc(g.obj)}</span>`;
+  $('#ffSel').innerHTML = g.cols.filter(Boolean).concat(['Created Date','Last Modified Date','Owner']).map(c=>`<option>${esc(c)}</option>`).join('');
+  $('#visFields').innerHTML = g.cols.filter(Boolean).map(c=>`<li>${esc(c)}<button title="Remove">${icon('i-close')}</button></li>`).join(''); openModal('m-fields'); }
+$('#visFields').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { b.parentElement.remove(); return; } const li = e.target.closest('li'); if (!li) return; $$('#visFields li').forEach(x => x.classList.toggle('sel', x === li)); });
+$('#ffAdd').addEventListener('click', () => { const v = $('#ffSel').value; if ([...$$('#visFields li')].some(li => li.firstChild.textContent === v)) return; $('#visFields').insertAdjacentHTML('beforeend', `<li>${esc(v)}<button title="Remove">${icon('i-close')}</button></li>`); });
+$('#mfUp').addEventListener('click', () => { const s = $('#visFields li.sel'); if (s && s.previousElementSibling) s.parentElement.insertBefore(s, s.previousElementSibling); });
+$('#mfDown').addEventListener('click', () => { const s = $('#visFields li.sel'); if (s && s.nextElementSibling) s.parentElement.insertBefore(s.nextElementSibling, s); });
+$('#mfSave').addEventListener('click', () => { closeTop(); toast('Fields were saved.'); });
+/* Today's Tasks view menu */
+$('#taskDdBtn').addEventListener('click', e => { e.stopPropagation(); $('#taskDd').classList.toggle('open'); });
+$('#taskDd').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; $$('#taskDd a').forEach(x => x.classList.toggle('on', x === a)); closeDropdowns(); });
+/* New Task (Log Call Notes) */
+const today = () => new Date().toLocaleDateString('en-US');
+$('#ntSave').addEventListener('click', () => { closeTop(); toast(`Task "${$('#ntSubject').value || 'Call'}" was created.`); });
+$('#ntSaveNew').addEventListener('click', () => { toast(`Task "${$('#ntSubject').value || 'Call'}" was created.`); $('#ntSubject').value = 'Call'; });
+
+/* ================= MODAL ENGINE ================= */
+let stack = [];
+function openModal(id, trigger){
+  const m = document.getElementById(id); if (!m) return;
+  closeDropdowns();
+  if (id === 'm-events') prepEvents(trigger);
+  if (id === 'm-task') prepTask();
+  if (id === 'm-deal') dealStep(1);
+  if (id === 'm-newtask') { $('#ntSubject').value = 'Call'; $('#ntDue').value = today(); }
+  if (m.classList.contains('open')) return;
+  m.style.zIndex = 102 + stack.length * 2;
+  $('#backdrop').style.zIndex = 101 + stack.length * 2;
+  m.classList.add('open'); $('#backdrop').classList.add('open');
+  stack.push(m);
+}
+function closeTop(){
+  const m = stack.pop(); if (m) { m.classList.remove('open'); m.classList.remove('large'); const ex = m.querySelector('[data-expand] use'); if (ex) ex.setAttribute('href','#i-expand'); }
+  if (!stack.length) $('#backdrop').classList.remove('open'); else $('#backdrop').style.zIndex = 99 + stack.length * 2;
+}
+function toast(msg, err){ $('#toastMsg').textContent = msg; $('#toast').classList.toggle('err', !!err); $('#toast').classList.add('open'); clearTimeout(toast.t); toast.t = setTimeout(()=>$('#toast').classList.remove('open'), 3500); }
+function closeUtil(){ $$('.u-panel').forEach(p=>p.classList.remove('open')); $$('.u-btn').forEach(b=>b.classList.remove('on')); }
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) { if (o.closest('.u-panel')) closeUtil(); openModal(o.dataset.open, o); return; }
+  if (e.target.closest('[data-close]')) { closeTop(); return; }
+  const s = e.target.closest('[data-save]'); if (s) { closeTop(); toast(s.dataset.save); return; }
+  if (e.target.closest('[data-toast-close]')) { $('#toast').classList.remove('open'); return; }
+  if (e.target.closest('[data-close-dd]')) { closeDropdowns(); return; }
+  const ex = e.target.closest('[data-expand]'); if (ex) { const m = document.getElementById(ex.dataset.expand); const big = m.classList.toggle('large'); ex.querySelector('use').setAttribute('href', big ? '#i-contract' : '#i-expand'); ex.title = big ? 'contract' : 'expand'; return; }
+  const tt = e.target.closest('[data-tagtoggle]'); if (tt) { const w = document.getElementById(tt.dataset.tagtoggle); w.style.display = w.style.display === 'none' ? '' : 'none'; if (w.style.display === '') w.querySelector('input').focus(); return; }
+});
+$('#backdrop').addEventListener('click', closeTop);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (stack.length) closeTop(); else { closeDropdowns(); closeUtil(); } } });
+function closeDropdowns(){ $$('.dropdown').forEach(d => d.classList.remove('open')); }
+document.addEventListener('click', e => { if (!e.target.closest('.dd-wrap')) closeDropdowns(); });
+$$('.acc>.acc-h').forEach(h => h.addEventListener('click', () => h.parentElement.classList.toggle('closed')));
+/* tag search dropdowns (standard:quotes Tag button) */
+$$('[data-tagsearch]').forEach(inp => {
+  const ul = inp.parentElement.querySelector('.drop_ul');
+  const src = inp.dataset.src === 'TASK_TAGS' ? TASK_TAGS : TAG_LIST;
+  const show = () => { const q = inp.value.trim().toLowerCase(); const l = src.filter(([n]) => q.length < 2 || n.toLowerCase().includes(q));
+    ul.innerHTML = l.map(([n,t]) => `<li data-pick="${esc(n)}" data-type="${t}"><span class="pi" style="width:18px;height:18px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;background:${(PILL[t]||PILL.account)[0]}">${icon((PILL[t]||PILL.account)[1])}</span>${esc(n)}</li>`).join('') || '<li>No record found</li>';
+    ul.querySelectorAll('svg').forEach(s=>{s.style.fill='#fff';s.style.width='18px';s.style.height='18px'}); ul.classList.add('open'); };
+  inp.addEventListener('focus', show); inp.addEventListener('input', show);
+  inp.addEventListener('blur', () => setTimeout(() => ul.classList.remove('open'), 200));
+  ul.addEventListener('mousedown', e => { const li = e.target.closest('[data-pick]'); if (!li) return; const target = document.getElementById(inp.dataset.tagsearch);
+    const ex = [...target.querySelectorAll('.pill')].find(p => p.title === li.dataset.pick); if (ex) ex.remove(); else target.insertAdjacentHTML('beforeend', pill(li.dataset.pick, li.dataset.type)); });
+});
+
+function taskBox(){ const d=document.createElement('div'); d.className='task-box'; d.innerHTML=`<button class="x" title="Close" onclick="this.parentElement.remove()">${icon('i-close')}</button>
+  <div class="form-row" style="margin-bottom:4px"><div class="fg"><label>User</label><input class="inp" value="Robert Lozano"></div><div class="fg"><label>Subject</label><input class="inp"></div></div>
+  <div class="form-row" style="margin:0"><div class="fg"><label>Date</label><div class="inp-ico"><input class="inp" value="${new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}"><svg><use href="#i-date"/></svg></div></div><div class="fg"><label>Priority</label><select class="sel"><option>High</option><option selected>Normal</option><option>Low</option></select></div></div>`; return d; }
+$('#addTask').addEventListener('click', () => { if ($$('#taskList .task-box').length < 2) $('#taskList').appendChild(taskBox()); });
+
+/* ================= RICH TEXT NOTES ================= */
+/* Plain-text note → rich HTML: CAPS title line → heading; "1. ..." → bold section; "- x" → bullet list; "Label: value" → bold label */
+function textToRich(t){
+  if (!t) return '';
+  const L = String(t).replace(/\r/g,'').split('\n'); let out = '', ul = null;
+  const flush = () => { if (ul) { out += '<ul>' + ul.map(x => `<li>${x || '<br>'}</li>`).join('') + '</ul>'; ul = null; } };
+  L.forEach((raw, i) => {
+    const s = raw.trim();
+    if (/^[-•·*]\s?/.test(s)) { (ul = ul || []).push(esc(s.replace(/^[-•·*]\s?/,''))); return; }
+    flush();
+    if (!s) { out += '<p><br></p>'; return; }
+    if (i === 0 && s === s.toUpperCase() && /[A-Z]/.test(s)) { out += `<p class="rt-h">${esc(s)}</p>`; return; }
+    if (/^\d+\.\s/.test(s)) { out += `<p class="rt-s">${esc(s)}</p>`; return; }
+    const m = s.match(/^([^:]{2,40}):\s*(.*)$/);
+    if (m && !/^https?$/i.test(m[1])) { out += `<p><b>${esc(m[1])}:</b>${m[2] ? ' ' + esc(m[2]) : ''}</p>`; return; }
+    out += `<p>${esc(s)}</p>`;
+  });
+  flush();
+  return out.replace(/(<p><br><\/p>)+$/,'');
+}
+/* Pasted HTML (Word / Outlook / browser) → clean Salesforce-style rich text */
+function cleanPaste(html){
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('style,script,meta,link,title,xml,o\\:p').forEach(n => n.remove());
+  [...doc.querySelectorAll('span')].forEach(s => { if (/mso-list:\s*ignore/i.test(s.getAttribute('style') || '')) s.remove(); });
+  /* Word list paragraphs → <ul><li> */
+  [...doc.querySelectorAll('p')].forEach(p => {
+    if (!/MsoListParagraph/i.test(p.className || '') && !/mso-list/i.test(p.getAttribute('style') || '')) return;
+    const li = doc.createElement('li'); li.innerHTML = p.innerHTML.replace(/^(\s|&nbsp;|[·•o§-])+/, '');
+    const prev = p.previousElementSibling;
+    if (prev && prev.tagName === 'UL' && prev.dataset.word) prev.appendChild(li);
+    else { const ul = doc.createElement('ul'); ul.dataset.word = '1'; ul.appendChild(li); p.before(ul); }
+    p.remove();
+  });
+  const KEEP = {P:1,BR:1,B:1,STRONG:1,I:1,EM:1,U:1,S:1,STRIKE:1,UL:1,OL:1,LI:1,A:1,H1:1,H2:1,H3:1,H4:1,DIV:1,BLOCKQUOTE:1,TABLE:1,TBODY:1,THEAD:1,TR:1,TD:1,TH:1};
+  const walk = node => [...node.childNodes].forEach(c => {
+    if (c.nodeType === 8) { c.remove(); return; }
+    if (c.nodeType !== 1) return;
+    walk(c);
+    const tag = c.tagName;
+    if (!KEEP[tag]) {
+      /* keep bold / italic expressed as inline style on spans */
+      const st = (c.getAttribute && c.getAttribute('style')) || '';
+      let w = null;
+      if (/font-weight:\s*(bold|[6-9]00)/i.test(st)) { w = doc.createElement('b'); }
+      else if (/font-style:\s*italic/i.test(st)) { w = doc.createElement('i'); }
+      if (w) { while (c.firstChild) w.appendChild(c.firstChild); c.replaceWith(w); }
+      else c.replaceWith(...c.childNodes);
+      return;
+    }
+    [...c.attributes].forEach(a => { if (!(tag === 'A' && a.name === 'href')) c.removeAttribute(a.name); });
+    if (tag === 'DIV') { const p = doc.createElement('p'); while (c.firstChild) p.appendChild(c.firstChild); c.replaceWith(p); }
+  });
+  walk(doc.body);
+  [...doc.body.querySelectorAll('p')].forEach(p => { if (!p.textContent.replace(/ /g,'').trim() && !p.querySelector('br')) p.innerHTML = '<br>'; });
+  return doc.body.innerHTML.trim();
+}
+const RTE = {
+  el: () => $('#evNotes'),
+  setHTML: h => { RTE.el().innerHTML = h || ''; },
+  setText: t => { RTE.el().innerHTML = textToRich(t); },
+  html: () => RTE.el().innerHTML,
+  text: () => RTE.el().innerText.replace(/\n{3,}/g,'\n\n').trim()
+};
+try { document.execCommand('styleWithCSS', false, false); document.execCommand('defaultParagraphSeparator', false, 'p'); } catch(e) {}
+$('#evTb').addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
+$('#evTb').addEventListener('click', e => {
+  const b = e.target.closest('button[data-cmd]'); if (!b) return;
+  RTE.el().focus();
+  if (b.dataset.cmd === 'createLink') { const u = prompt('Enter a URL', 'https://'); if (u) document.execCommand('createLink', false, u); }
+  else document.execCommand(b.dataset.cmd, false, null);
+  syncTb();
+});
+$('#evTb').addEventListener('change', e => { const s = e.target.closest('select[data-cmd]'); if (!s || !s.value) return; RTE.el().focus(); document.execCommand(s.dataset.cmd, false, s.value); if (s.dataset.cmd === 'fontSize') s.value = ''; });
+function syncTb(){ ['bold','italic','underline','strikeThrough','insertUnorderedList','insertOrderedList'].forEach(c => { const b = $(`#evTb [data-cmd="${c}"]`); try { b.classList.toggle('on', document.queryCommandState(c)); } catch(e) {} }); }
+document.addEventListener('selectionchange', () => { if (document.activeElement === RTE.el()) syncTb(); });
+RTE.el().addEventListener('paste', e => {
+  const cd = e.clipboardData; if (!cd) return;
+  const html = cd.getData('text/html'), txt = cd.getData('text/plain');
+  e.preventDefault();
+  document.execCommand('insertHTML', false, html ? cleanPaste(html) : textToRich(txt));
+});
+
+/* @mention in notes */
+$('#evNotes').addEventListener('input', () => {
+  const sel = window.getSelection(), box = $('#evMention');
+  if (!sel.rangeCount || sel.anchorNode.nodeType !== 3) { box.classList.remove('open'); return; }
+  const before = sel.anchorNode.textContent.slice(0, sel.anchorOffset), m = before.match(/@([\w .&()\/-]{2,})$/);
+  if (!m) { box.classList.remove('open'); return; }
+  const q = m[1].toLowerCase(), l = TAG_LIST.filter(([n]) => n.toLowerCase().includes(q));
+  box.innerHTML = l.length ? l.map(([n,t]) => `<div data-mn="${esc(n)}" data-type="${t}"><span class="pi" style="width:16px;height:16px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;background:${(PILL[t]||PILL.account)[0]}"><svg style="width:16px;height:16px;fill:#fff"><use href="#${(PILL[t]||PILL.account)[1]}"/></svg></span>${esc(n)}</div>`).join('') : '<div>No results</div>';
+  box.style.left = '12px'; box.style.top = '100px'; box.classList.add('open');
+});
+$('#evMention').addEventListener('mousedown', e => {
+  const d = e.target.closest('[data-mn]'); if (!d) return; e.preventDefault();
+  const sel = window.getSelection();
+  if (sel.rangeCount && sel.anchorNode.nodeType === 3) {
+    const n = sel.anchorNode, off = sel.anchorOffset, before = n.textContent.slice(0, off).replace(/@[^@]*$/, d.dataset.mn + ' ');
+    n.textContent = before + n.textContent.slice(off);
+    const r = document.createRange(); r.setStart(n, before.length); r.collapse(true); sel.removeAllRanges(); sel.addRange(r);
+  }
+  $('#evMention').classList.remove('open');
+  if (![...$$('#evTags .pill')].some(p => p.title === d.dataset.mn)) $('#evTags').insertAdjacentHTML('beforeend', pill(d.dataset.mn, d.dataset.type));
+});
+
+/* ================= NOTIFICATIONS (pop-up + card) ================= */
+function notiRow(n, i, inCard){
+  const label = inCard && n.cardButton !== undefined ? n.cardButton : n.button;
+  const btn = !label ? '' : `<button class="btn brand ${inCard && label === 'Add Note' ? 'addnote' : ''}" data-n="${i}">${esc(label)}</button>`;
+  return `<div class="nrow${n.highlighted ? ' nhl' : ''}">
+    <div class="nx"><button title="Dismiss Notification" data-dismiss>${icon('i-clear')}</button></div>
+    <div class="nt"><p><a class="noti" href="javascript:void(0)" data-t="${i}" title="${esc(n.title)}">${esc(n.title)}</a></p>${n.body ? `<p class="bd" title="${esc(n.body)}">${esc(n.body.replace(/\s+/g,' '))}</p>` : ''}</div>
+    <div class="nb">${btn}</div></div>`;
+}
+function renderNotifications(){
+  $('#notiModal').innerHTML = NOTIFICATIONS.map((n,i) => n.where === 'card' ? '' : notiRow(n, i, false)).join('');
+  $('#notiCard').innerHTML = NOTIFICATIONS.map((n,i) => n.where === 'modal' ? '' : notiRow(n, i, true)).join('')
+    + (HIDDEN_AI_PROMPT ? '<div class="nrow nhl hidden-ai"><div></div><div></div><div class="nb"><button class="btn brand" data-aiprompt>Invisible</button></div></div>' : '');
+}
+renderNotifications();
+function startWorkflow(n){
+  if (n.review) { openSuggested(REVIEW_TAGS[n.review].tags, REVIEW_TAGS[n.review].details, REVIEW_TAGS[n.review].toast); return; }
+  if (n.note) openModal('m-events', {dataset:{note:n.note}});
+}
+document.addEventListener('click', e => {
+  const d = e.target.closest('[data-dismiss]'); if (d) { d.closest('.nrow').classList.add('gone'); return; }
+  const b = e.target.closest('[data-n]'); if (b) { const inModal = !!b.closest('#m-notifs'); if (inModal) closeTop(); startWorkflow(NOTIFICATIONS[+b.dataset.n]); return; }
+  const t = e.target.closest('[data-t]'); if (t && NOTIFICATIONS[+t.dataset.t].clip) { if (t.closest('#m-notifs')) closeTop(); openClip(); return; }
+  if (e.target.closest('[data-aiprompt]')) { $('#aiText').textContent = AI_CONFIRM.text; openModal('m-aiconfirm'); return; }
+});
+$('#snoozeBtn').addEventListener('click', () => { closeTop(); toast(SNOOZE_TOAST); });
+$('#aiYes').addEventListener('click', () => { closeTop(); openModal('m-events', {dataset:{note:AI_CONFIRM.note}}); });
+
+/* ================= EVENTS NOTE MODAL ================= */
+let curNote = null;
+function prepEvents(t){
+  const key = t && t.dataset.note, mode = t && t.dataset.ev || '';
+  curNote = key ? NOTES[key] : null; const n = curNote || {};
+  const head = {call:['Call Notes','i-phone'], task:['Task','i-task']}[mode] || ['Events','i-event'];
+  $('#evTitle').textContent = head[0]; $('#evIcon').style.display = ''; $('#evIcon').querySelector('use').setAttribute('href', '#' + head[1]);
+  $('#evSubject').value = n.subject || ''; RTE.setText(n.notes || ''); $('#evTpl').value = '';
+  $('#evUser').value = n.user || 'Robert Lozano'; $('#evDate').value = n.date || '';
+  $('#evType').innerHTML = '<option value="">Select Progress</option>' + (n.types || ['Business Development','Mandate-Client','Mandate-Buyer','Other']).map(x => `<option>${esc(x)}</option>`).join('');
+  $('#evSummary').value = '';
+  $('#evTags').innerHTML = (n.pills || []).map(([nm,ty]) => pill(nm, ty)).join('');
+  $('#evTagWrap').style.display = 'none';
+  $('#evAdv').classList.toggle('closed', curNote ? !n.advancedOpen : false); $('#evTasksAcc').classList.remove('closed');
+  $('#taskList').innerHTML = ''; $('#taskList').appendChild(taskBox());
+}
+$('#evSave').addEventListener('click', () => {
+  const s = curNote && curNote.afterSave; closeTop();
+  if (!s || s.toast && !s.dealTeam) { toast((s && s.toast) || 'Interaction successfully saved'); return; }
+  if (s.tags) { const det = curNote.liveDetails ? {subject:$('#evSubject').value, notes:RTE.text(), html:RTE.html(), user:$('#evUser').value, date:$('#evDate').value, tags:[...$$('#evTags .pill')].map(p => [p.title || p.textContent.trim(), 'contact'])} : SAVE_TAGS_DETAILS;
+    openSuggested(s.tags, det, SAVE_TAGS_TOAST); return; }
+  if (s.dealTeam) { openDealTeam(s); return; }
+});
+$('#evTpl').innerHTML = '<option value="">--None--</option>' + Object.keys(NOTE_TEMPLATES).map(k => `<option>${esc(k)}</option>`).join('');
+$('#evTpl').addEventListener('change', e => { if (e.target.value) RTE.setText(NOTE_TEMPLATES[e.target.value]); });
+/* Import Notes → Import → back to Events with the file's notes */
+$('#importNotes').addEventListener('click', () => { openModal('m-import'); });
+const backToEvents = () => closeTop();
+$('#importClose').addEventListener('click', backToEvents); $('#importClose2').addEventListener('click', backToEvents);
+$('#importFile').addEventListener('change', () => { closeTop(); RTE.setText((curNote && curNote.importNotes) || ('Imported notes from ' + ($('#importFile').files[0] || {name:'file'}).name)); toast('Files Imported Successfully'); });
+
+/* ================= SUGGESTED TAGS ================= */
+const TYPE_ICON = {Company:'account', Contact:'contact', Theme:'c20', Deal:'c47', Fund:'account'};
+let sgToast = '';
+function openSuggested(tags, det, msg){
+  sgToast = msg;
+  $('#sgBody').innerHTML = tags.map(([nm,ty]) => { const [bg,gl] = PILL[TYPE_ICON[ty]] || PILL.account;
+    return `<tr><td><input type="checkbox" class="sgChk" checked></td><td title="${esc(nm)}">${esc(nm)}</td><td><span class="sg-ty"><span class="pi" style="background:${bg}">${icon(gl)}</span>${esc(ty)}</span></td></tr>`; }).join('');
+  $('#sgSubj').textContent = det.subject; if (det.html) { $('#sgNotes').style.whiteSpace = 'normal'; $('#sgNotes').className = 'v-rich'; $('#sgNotes').innerHTML = det.html; } else { $('#sgNotes').style.whiteSpace = 'pre-line'; $('#sgNotes').className = ''; $('#sgNotes').textContent = det.notes; } $('#sgUser').textContent = det.user; $('#sgDate').textContent = det.date;
+  $('#sgTags').innerHTML = (det.tags || []).map(([nm,ty]) => pill(nm, ty, false)).join('');
+  $('#sgDet').classList.add('closed'); sgCount(); openModal('m-suggested');
+}
+const sgCount = () => { $('#sgCount').textContent = $$('.sgChk').filter(c=>c.checked).length; $('#sgAll').checked = $$('.sgChk').every(c=>c.checked); };
+$('#sgBody').addEventListener('change', sgCount); $('#sgAll').addEventListener('change', e => { $$('.sgChk').forEach(c=>c.checked=e.target.checked); sgCount(); });
+$('#sgTag').addEventListener('click', () => { closeTop(); toast(sgToast); });
+
+/* ================= ADD CONTACTS TO DEAL TEAM ================= */
+let dtToast = '';
+function openDealTeam(s){
+  dtToast = s.toast;
+  $('#dtBody').innerHTML = s.dealTeam.map(([nm, firm]) => `<tr><td><input type="checkbox" class="dtChk"></td><td title="${esc(nm)}">${esc(nm)}</td><td title="${esc(firm)}">${esc(firm)}</td>
+    <td><select class="sel" style="height:28px"><option value="">Select Role</option>${s.roles.map(r=>`<option>${esc(r)}</option>`).join('')}</select></td></tr>`).join('');
+  $('#dtAll').checked = false; openModal('m-dealteam');
+}
+$('#dtAll').addEventListener('change', e => $$('.dtChk').forEach(c => { c.checked = e.target.checked; c.closest('tr').style.background = c.checked ? '#f3f3f3' : ''; }));
+$('#dtBody').addEventListener('change', e => { if (e.target.matches('.dtChk')) e.target.closest('tr').style.background = e.target.checked ? '#f3f3f3' : ''; });
+$('#dtAdd').addEventListener('click', () => { closeTop(); toast(dtToast); });
+
+/* ================= CLIP ================= */
+function openClip(){
+  $('#clHead').textContent = CLIP.heading; $('#clSum').textContent = CLIP.summary; $('#clNotes').textContent = CLIP.notes; $('#clDate').textContent = CLIP.date;
+  $('#clTags').innerHTML = CLIP.tags.map(([nm,ty]) => pill(nm, ty, false)).join(''); openModal('m-clip');
+}
+/* clip Email → addNotesPopup "Task" */
+function prepTask(){ $('#taskNotes').textContent = TASK_NOTES; $('#taskTags').innerHTML = ''; $('#taskTagWrap').style.display = 'none'; }
+$('#taskSave').addEventListener('click', () => { closeTop(); toast('Task was saved.'); });
+/* ================= UTILITY BAR ================= */
+$$('.u-btn').forEach(b => b.addEventListener('click', () => {
+  const p = document.getElementById('u-' + b.dataset.u), was = p.classList.contains('open');
+  closeUtil(); if (!was) { p.classList.add('open'); b.classList.add('on'); }
+}));
+$$('[data-umin]').forEach(b => b.addEventListener('click', closeUtil));
+$('#clipTagBtn').addEventListener('click', () => { const w = $('#clipTagWrap'); w.style.display = w.style.display === 'none' ? '' : 'none'; });
+$('#clipPills').innerHTML = pill('Robert Lozano','user');
+$('#clipClear').addEventListener('click', () => $('#clipNotes').value = '');
+$('#clipSave').addEventListener('click', () => { closeUtil(); $('#csName').value=''; openModal('m-clipsave'); });
+$('#csSave').addEventListener('click', () => { const n = $('#csName').value.trim(); if (!n) { $('#csName').focus(); $('#csName').style.borderColor='var(--error)'; return; } closeTop(); toast(`Clip "${n}" was created.`); });
+$('#nfSave').addEventListener('click', () => { const n = $('#nfName').value.trim(); if (!n) { $('#nfName').style.borderColor='var(--error)'; return; } closeTop(); toast(`Firm ${n} was created.`); });
+
+/* New Deal wizard */
+function dealStep(n){
+  const B = $('#dealBody'), F = $('#dealFoot');
+  if (n === 1) { B.innerHTML = `<div class="fg"><label><span class="req">*</span>Deal Name</label><input class="inp" maxlength="80" id="dlName"></div><div class="fg"><label>Record Type</label><select class="sel"><option>Deal</option><option>Fund</option></select></div>`;
+    F.innerHTML = `<button class="btn" data-close>Cancel</button><button class="btn brand" id="dl1">Next</button>`;
+    $('#dl1').onclick = () => { if (!$('#dlName').value.trim()) { $('#dlName').style.borderColor='var(--error)'; return; } dealStep(2); }; }
+  if (n === 2) { B.innerHTML = `<p style="text-align:center;font-size:15px;padding:24px 0">Do you want to associate a Company with this Deal?</p>`;
+    F.innerHTML = `<button class="btn" id="dlNo">No</button><button class="btn brand" id="dlYes">Yes</button>`;
+    $('#dlNo').onclick = () => { closeTop(); toast('Deal was created.'); }; $('#dlYes').onclick = () => dealStep(3); }
+  if (n === 3) { B.innerHTML = `<h3 style="margin:0 0 12px;font-size:15px">Search Company</h3><div class="fg"><label><span class="req">*</span>Company Name</label><div class="inp-ico"><input class="inp" placeholder="Search"><svg><use href="#i-search"/></svg></div></div>`;
+    F.innerHTML = `<button class="btn" id="dlBack">Back</button><button class="btn brand" id="dl3">Save</button>`;
+    $('#dlBack').onclick = () => dealStep(2); $('#dl3').onclick = () => dealStep(4); }
+  if (n === 4) { B.innerHTML = `<h3 style="margin:0 0 12px;font-size:15px">Select Information From Company To Copy To The Deal</h3><table class="dt" style="border:1px solid var(--border)"><colgroup><col style="width:40px"><col></colgroup><thead><tr><th><input type="checkbox" checked></th><th>Select All</th></tr></thead><tbody>${['Industry','Description','Website','Address'].map(x=>`<tr><td><input type="checkbox" checked></td><td>${x}</td></tr>`).join('')}</tbody></table>`;
+    F.innerHTML = `<button class="btn" data-close>Cancel</button><button class="btn brand" id="dl4">Save</button>`; $('#dl4').onclick = () => dealStep(5); }
+  if (n === 5) { B.innerHTML = `<h3 style="margin:0 0 12px;font-size:15px">Select Contacts To Add To The Deal</h3><table class="dt" style="border:1px solid var(--border)"><colgroup><col style="width:40px"><col><col></colgroup><thead><tr><th></th><th>Name</th><th>Role</th></tr></thead><tbody>${CONTACTS.slice(0,3).map(c=>`<tr><td><input type="checkbox"></td><td>${c[0]}</td><td><select class="sel" style="height:28px"><option value="">Select Progress</option><option>Advisor</option><option>Management</option><option>Board</option></select></td></tr>`).join('')}</tbody></table>`;
+    F.innerHTML = `<button class="btn" data-close>Cancel</button><button class="btn brand" data-save="Deal was created.">Save</button>`; }
+}
+
+/* the Notifications pop-up opens on page load (notification_popup connectedCallback) */
+openModal('m-notifs');
+</script>
+</body>
+</html>
