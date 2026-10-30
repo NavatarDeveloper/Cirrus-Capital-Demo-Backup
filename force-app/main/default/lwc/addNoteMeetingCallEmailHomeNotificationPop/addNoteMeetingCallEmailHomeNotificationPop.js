@@ -36,6 +36,10 @@ const JPMC_NOTE_FORMATS = ['font', 'size', 'bold', 'italic', 'underline', 'strik
 // @mention list: size used to place it next to the typed text
 const MENTION_LIST_WIDTH = 300;
 const MENTION_LIST_HEIGHT = 230;
+// placeholder typed at the cursor while a paste is being inserted (never left in the notes)
+const PASTE_MARKER_PATTERN = /JPMCPASTEMARK\d+/;
+const PASTE_MARKER_GLOBAL = /JPMCPASTEMARK\d+/g;
+
 // fallback when the cursor can't be measured: bottom-right inside the Notes box
 const MENTION_DEFAULT_STYLE = 'top:auto;bottom:12px;left:auto;right:24px;min-width:18rem;margin:0;';
 
@@ -1074,6 +1078,9 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
     tags3 = true;
     // notesValue='';
     // notesValue='';
+    // Notes shown in the editor. Declared so every change refreshes the editor
+    // (pasted text, saved notes loaded on reopen).
+    notesValue;
     columns = columns;
     tempOptions = []
     connectedCallback() {
@@ -1234,7 +1241,18 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
     }
 
     handleJpmcNotesChange(event) {
-        this.notesValue = event.target.value;
+        const value = event.target.value || '';
+        // a paste is waiting for its placeholder to reach the editor: swap it now
+        if (this.pendingPaste && value.includes(this.pendingPaste.marker)) {
+            this.applyPendingPaste(value);
+            return;
+        }
+        // never leave a placeholder behind in the notes
+        if (PASTE_MARKER_PATTERN.test(value)) {
+            this.notesValue = value.replace(PASTE_MARKER_GLOBAL, '');
+            return;
+        }
+        this.notesValue = value;
         this.checkMention();
     }
 
@@ -1260,27 +1278,67 @@ export default class AddNotesPopupHomeNotification extends LightningElement {
         this.insertRichAtCursor(rich);
     };
 
-    // Puts rich text where the cursor is (marker text, then swap it for the HTML)
+    // Puts rich text where the cursor is: a placeholder is typed at the cursor, then swapped for
+    // the HTML as soon as the editor reports it (it can arrive a moment later).
+    pendingPaste = null;
+
     insertRichAtCursor(rich) {
         const editor = this.jpmcNotesEditor;
         const marker = 'JPMCPASTEMARK' + Date.now();
-        let current = null;
+        this.pendingPaste = { marker, rich };
         try {
             editor.insertTextAtCursor(marker);
-            current = editor.value;
         } catch (e) {
-            current = null;
-        }
-        if (!current || !current.includes(marker)) {
-            this.notesValue = (this.notesValue || '') + rich;
+            // cursor position not available: add the pasted notes at the end
+            this.pendingPaste = null;
+            this.notesValue = (this.notesValue || '').replace(PASTE_MARKER_GLOBAL, '') + rich;
             return;
         }
-        const [left, right] = current.split(marker);
-        const openTags = left.match(/<(p|h[1-6]|li)(\s[^>]*)?>/gi) || [];
-        const lastOpen = openTags.length ? openTags[openTags.length - 1] : '<p>';
-        const block = lastOpen.replace(/^<([a-z0-9]+).*$/i, '$1').toLowerCase();
-        this.notesValue = (left + `</${block}>` + rich + `<${block}>` + right)
-            .replace(/<(p|h[1-6]|li)>\s*<\/\1>/gi, '');
+        this.applyPendingPaste(editor.value);
+        // last resort: if the placeholder never shows up, add the notes at the end
+        // eslint-disable-next-line @lwc/lwc/no-async-operation
+        setTimeout(() => this.applyPendingPaste(editor.value, true), 400);
+    }
+
+    applyPendingPaste(current, isFinalTry) {
+        const pending = this.pendingPaste;
+        if (!pending) {
+            return;
+        }
+        if (current && current.includes(pending.marker)) {
+            this.pendingPaste = null;
+            // the notes were already added at the end (placeholder came very late): just drop it
+            if (pending.isAppended && this.containsPaste(current, pending.rich)) {
+                this.notesValue = current.replace(PASTE_MARKER_GLOBAL, '');
+                return;
+            }
+            const [left, right] = current.split(pending.marker);
+            const openTags = left.match(/<(p|h[1-6]|li)(\s[^>]*)?>/gi) || [];
+            const lastOpen = openTags.length ? openTags[openTags.length - 1] : '<p>';
+            const block = lastOpen.replace(/^<([a-z0-9]+).*$/i, '$1').toLowerCase();
+            this.notesValue = (left + `</${block}>` + pending.rich + `<${block}>` + right)
+                .replace(PASTE_MARKER_GLOBAL, '')
+                .replace(/<(p|h[1-6]|li)>\s*<\/\1>/gi, '');
+            return;
+        }
+        if (isFinalTry && !pending.isAppended) {
+            // placeholder not reported yet: add the notes at the end, but keep watching for it
+            // so a late placeholder is removed (or swapped) instead of losing the pasted text
+            pending.isAppended = true;
+            this.notesValue = (current || this.notesValue || '').replace(PASTE_MARKER_GLOBAL, '') + pending.rich;
+            // eslint-disable-next-line @lwc/lwc/no-async-operation
+            setTimeout(() => {
+                if (this.pendingPaste === pending) {
+                    this.pendingPaste = null;
+                }
+            }, 5000);
+        }
+    }
+
+    // Is the pasted text already in the notes? (compares the start of its plain text)
+    containsPaste(html, rich) {
+        const probe = richToText(rich).replace(/\s+/g, ' ').trim().slice(0, 40);
+        return !probe || richToText(html).replace(/\s+/g, ' ').includes(probe);
     }
 
     // "@" + 2 characters before the cursor opens the tag list
