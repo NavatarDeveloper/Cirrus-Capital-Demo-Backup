@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <availableInTouch>false</availableInTouch>
+    <confirmationTokenRequired>false</confirmationTokenRequired>
+    <description>Branded access-denied page shown to users who reach Geopointe Setup without the Geopointe Admin permission set.</description>
+    <label>s_SetupAccessDenied</label>
+</ApexPage>

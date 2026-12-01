@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- If one or more response mapping rule has &quot;Execute Sync Enabled&quot; set to true, this flag is set to true. --></help>
+        <label><!-- Execute Synchronous Mapping --></label>
+        <name>ArdiraSurvey__Execute_Synchronous_Mapping_Enabled__c</name>
+    </CustomFieldTranslation>

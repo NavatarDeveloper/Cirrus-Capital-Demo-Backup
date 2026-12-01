@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enabling this option allows users from your company, such as service agents, to respond to surveys that are initially intended for community users. This feature enables company users to participate in surveys that are typically targeted towards community users. --></help>
+        <label><!-- Allow Company Users to Respond --></label>
+        <name>ArdiraSurvey__Allow_My_Company_User_to_Respond__c</name>
+    </CustomFieldTranslation>

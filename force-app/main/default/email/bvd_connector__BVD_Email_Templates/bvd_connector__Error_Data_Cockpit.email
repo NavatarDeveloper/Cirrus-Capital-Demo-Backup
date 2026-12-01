@@ -1,0 +1,9 @@
+Dear BVD Administrator,
+
+There was an error detected in the execution of BVD {!bvd_connector__BvD_Job__c.Name} has gone in Error for following reason : {!bvd_connector__BvD_Job__c.bvd_connector__Failure_Reason__c}
+
+{!bvd_connector__BvD_Job__c.Link}
+
+Please investigate the error and solve the issue
+
+Regards

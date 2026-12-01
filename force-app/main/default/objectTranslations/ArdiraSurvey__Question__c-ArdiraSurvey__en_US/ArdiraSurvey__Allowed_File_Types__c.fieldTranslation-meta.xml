@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Limit the file types that can be uploaded to the survey solution. Enter file extensions separated with a comma for example  (jpg,doc,txt). To allow all file types, leave this field empty. --></help>
+        <label><!-- Allowed File Types --></label>
+        <name>ArdiraSurvey__Allowed_File_Types__c</name>
+    </CustomFieldTranslation>

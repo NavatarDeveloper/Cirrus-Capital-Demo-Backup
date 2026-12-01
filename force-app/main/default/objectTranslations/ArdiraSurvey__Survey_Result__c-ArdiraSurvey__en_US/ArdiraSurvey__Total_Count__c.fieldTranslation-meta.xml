@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Count of all the questions in the survey. Note that this count does not include dependent questions that may require response based on a source question response. --></help>
+        <label><!-- Total Count --></label>
+        <name>ArdiraSurvey__Total_Count__c</name>
+    </CustomFieldTranslation>

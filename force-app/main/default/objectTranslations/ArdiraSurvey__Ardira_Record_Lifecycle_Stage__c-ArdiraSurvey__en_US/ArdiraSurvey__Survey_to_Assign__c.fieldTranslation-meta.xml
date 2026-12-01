@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify which survey to send when the action type is set to Send Survey. --></help>
+        <label><!-- Survey to Assign --></label>
+        <name>ArdiraSurvey__Survey_to_Assign__c</name>
+        <relationshipLabel><!-- Ardira Record Lifecycle Stages --></relationshipLabel>
+    </CustomFieldTranslation>

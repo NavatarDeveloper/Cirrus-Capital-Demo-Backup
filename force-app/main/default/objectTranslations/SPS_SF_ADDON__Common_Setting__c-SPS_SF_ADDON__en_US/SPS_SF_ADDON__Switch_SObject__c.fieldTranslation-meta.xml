@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This Custom Setting is used to switch between Opportunity standard object and navpeII__Pipeline__c(Package - Navatar PE Version 2 Series). --></help>
+        <label><!-- Switch SObject --></label>
+        <name>SPS_SF_ADDON__Switch_SObject__c</name>
+    </CustomFieldTranslation>

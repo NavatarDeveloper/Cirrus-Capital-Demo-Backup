@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>bvd_connector__All</fullName>
+    <columns>NAME</columns>
+    <columns>bvd_connector__Execution_Time__c</columns>
+    <columns>bvd_connector__Failure_Reason__c</columns>
+    <columns>bvd_connector__Object__c</columns>
+    <columns>bvd_connector__Processing__c</columns>
+    <columns>bvd_connector__Status__c</columns>
+    <columns>bvd_connector__Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>bvd_connector__Processing__c</field>
+        <operation>equals</operation>
+        <value>Dry Run</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>equals</operation>
+        <value>JOB-24757</value>
+    </filters>
+    <label>All</label>
+</ListView>

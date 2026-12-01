@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Question is part of this survey. --></help>
+        <label><!-- Survey --></label>
+        <name>ArdiraSurvey__Survey__c</name>
+        <relationshipLabel><!-- Questions --></relationshipLabel>
+    </CustomFieldTranslation>

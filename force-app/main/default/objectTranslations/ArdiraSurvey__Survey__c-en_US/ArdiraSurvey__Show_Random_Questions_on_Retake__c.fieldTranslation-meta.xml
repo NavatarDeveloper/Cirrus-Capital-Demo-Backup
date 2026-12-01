@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, this option will generate a fresh set of randomly selected questions for participants with each quiz retake, ensuring a diverse experience with every attempt. Disabling this setting maintains consistency by presenting the same set of questions on quiz retakes. Note: If the &quot;Randomized Question Limit&quot; is not configured, all available questions will be presented regardless of this setting. --></help>
+        <label><!-- Re-Randomize Questions for Retakes --></label>
+        <name>ArdiraSurvey__Show_Random_Questions_on_Retake__c</name>
+    </CustomFieldTranslation>

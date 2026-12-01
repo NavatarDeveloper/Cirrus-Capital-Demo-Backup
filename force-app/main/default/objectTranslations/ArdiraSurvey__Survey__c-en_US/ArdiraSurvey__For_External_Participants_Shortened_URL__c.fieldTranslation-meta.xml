@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Survey Shortened Response URL to be used by authenticated and unauthenticated community users. --></help>
+        <label><!-- For External Participants Shortened URL --></label>
+        <name>ArdiraSurvey__For_External_Participants_Shortened_URL__c</name>
+    </CustomFieldTranslation>

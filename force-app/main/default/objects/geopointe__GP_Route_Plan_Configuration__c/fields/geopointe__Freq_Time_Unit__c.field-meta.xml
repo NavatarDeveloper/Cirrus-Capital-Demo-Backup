@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Freq_Time_Unit__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Target Frequency - Time Unit</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>day</fullName>
+                <default>false</default>
+                <label>day</label>
+            </value>
+            <value>
+                <fullName>week</fullName>
+                <default>true</default>
+                <label>week</label>
+            </value>
+            <value>
+                <fullName>month</fullName>
+                <default>false</default>
+                <label>month</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

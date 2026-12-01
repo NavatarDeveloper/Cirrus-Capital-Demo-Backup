@@ -1,0 +1,13 @@
+<apex:page standardcontroller="geopointe__Temp__c" showHeader="true" sidebar="false" standardstylesheets="true" cache="true" renderAs="pdf">
+  <head>
+    <apex:stylesheet value="{!URLFOR($Resource.geopointe__jquery, '/css/pdf.css')}" />
+  </head>
+
+  <apex:outputPanel layout="block" style="font-size: 10pt">
+    <apex:outputText value="{!geopointe__Temp__c.geopointe__Long_Text_1__c}" escape="false" />
+    <apex:outputText value="{!geopointe__Temp__c.geopointe__Long_Text_2__c}" escape="false" />
+    <apex:outputText value="{!geopointe__Temp__c.geopointe__Long_Text_3__c}" escape="false" />
+    <apex:outputText value="{!geopointe__Temp__c.geopointe__Long_Text_4__c}" escape="false" />
+    <apex:outputText value="{!geopointe__Temp__c.geopointe__Long_Text_5__c}" escape="false" />
+  </apex:outputPanel>
+</apex:page>

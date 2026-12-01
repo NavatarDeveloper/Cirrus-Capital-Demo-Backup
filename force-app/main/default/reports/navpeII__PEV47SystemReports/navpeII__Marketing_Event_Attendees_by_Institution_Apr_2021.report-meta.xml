@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>navpeII__Marketing_Event__c.navpeII__Attendees__r$Name</field>
+    </columns>
+    <columns>
+        <field>navpeII__Marketing_Event__c$Name</field>
+    </columns>
+    <columns>
+        <field>navpeII__Marketing_Event__c.navpeII__Attendees__r$navpeII__Attendee_Contact__c</field>
+    </columns>
+    <columns>
+        <field>navpeII__Marketing_Event__c.navpeII__Attendees__r$navpeII__Status__c</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>navpeII__Marketing_Event__c$Id</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>a0c8c00000GQNlk</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>navpeII__Marketing_Event__c.navpeII__Attendees__r$navpeII__Attendee_Contact__c.Account.Id</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>0018c00002BCbMw</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>Marketing Event Attendees by Institution</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>navpeII__Attendees_with_Marketing_Events_and_Accounts__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>navpeII__Marketing_Event__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

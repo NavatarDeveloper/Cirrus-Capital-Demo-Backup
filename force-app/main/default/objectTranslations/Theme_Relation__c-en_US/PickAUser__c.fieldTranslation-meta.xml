@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- PickAUser --></label>
+        <name>PickAUser__c</name>
+        <picklistValues>
+            <masterLabel>Christine Wilkinson</masterLabel>
+            <translation><!-- Christine Wilkinson --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Lauren Murphy</masterLabel>
+            <translation><!-- Lauren Murphy --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Mark Smith</masterLabel>
+            <translation><!-- Mark Smith --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Olivia Coffey</masterLabel>
+            <translation><!-- Olivia Coffey --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Robert Lozano</masterLabel>
+            <translation><!-- Robert Lozano --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

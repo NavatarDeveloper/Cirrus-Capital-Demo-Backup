@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>plaunch__Initial_Settings_Setup_Completed__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Store if the Initial Settings Setup was completed by the system administrator</description>
+    <inlineHelpText>NOTE: this setting is managed directly by PipeLaunch.</inlineHelpText>
+    <label>Initial Settings Setup Completed</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

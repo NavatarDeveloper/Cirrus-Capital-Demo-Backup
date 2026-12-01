@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>plaunch__NewCompanyTagline__c</fullName>
+    <deprecated>false</deprecated>
+    <description>New Company Tagline for the Company Change Signal type. E.g. &quot;Real-time customer intel with Salesforce LinkedIn Integration, improve Data Enrichment &amp; Sales Insights.&quot;</description>
+    <label>New Company Tagline</label>
+    <length>131072</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>2</visibleLines>
+</CustomField>

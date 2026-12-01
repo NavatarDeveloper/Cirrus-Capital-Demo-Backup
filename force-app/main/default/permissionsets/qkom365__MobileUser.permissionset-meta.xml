@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Q!365 Mobile User</label>
+    <classAccesses>
+        <apexClass>qkom365__MobileCtrl</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>qkom365__UseMobileFileViewer</name>
+    </customPermissions>
+</PermissionSet>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Represents the repeat position of this question result if it has been created as part of repeating questions of a section. --></help>
+        <label><!-- Repeat Position --></label>
+        <name>ArdiraSurvey__Repeat_Position__c</name>
+    </CustomFieldTranslation>

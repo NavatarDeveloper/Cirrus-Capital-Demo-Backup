@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Integration_Link_Field__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Holds the api name of the Salesforce field used as the link/join key for integration data on a dataset.</description>
+    <externalId>false</externalId>
+    <label>Integration Link Field</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

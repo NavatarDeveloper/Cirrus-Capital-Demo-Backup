@@ -1,0 +1,13 @@
+<!--
+  @description       : Redirect to setup page
+  @author            : samuel@pipelaunch.com
+  @group             : Setup
+  @last modified on  : 2023-03-24
+  @last modified by  : samuel@pipelaunch.com
+  Modifications Log
+  Ver   Date         Author                  Modification
+  1.0   2023-03-24   samuel@pipelaunch.com   Initial Version
+-->
+<apex:page controller="plaunch.SetupController" action="{!setupRedirect}">
+    Please Wait...
+</apex:page>

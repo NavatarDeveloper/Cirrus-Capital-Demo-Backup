@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify the maximum number of files that can be uploaded with each question. This setting limits the number of files that participants can attach to a question response. --></help>
+        <label><!-- Maximum Number of Files Allowed --></label>
+        <name>ArdiraSurvey__Maximum_Number_of_Files_Allowed__c</name>
+    </CustomFieldTranslation>

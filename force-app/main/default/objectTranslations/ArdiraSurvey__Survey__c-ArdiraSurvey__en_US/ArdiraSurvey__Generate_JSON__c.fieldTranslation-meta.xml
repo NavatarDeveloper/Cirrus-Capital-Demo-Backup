@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- If true, Survey Result JSON is generated when the survey status changes to &quot;Open&quot;. --></help>
+        <label><!-- Dep Generate JSON --></label>
+        <name>ArdiraSurvey__Generate_JSON__c</name>
+    </CustomFieldTranslation>

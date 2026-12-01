@@ -1,0 +1,13 @@
+<apex:page standardController="Account" extensions="pbk.pbAccountInfoController">
+    <apex:canvasApp developerName="PitchBook_Canvas_App"
+        entityFields="Name, pbk__pbId__c"
+        parameters="{
+            page: {class: 'AccountProfile'},
+            entityUrl: '{!URLFOR($Action.Account.View, Account.Id, null, true)}',
+            fromIFrame: true,
+            pluginVersion: '{!pitchBookPluginVersion}'
+        }"
+        width="900"
+       	height="650"
+    />
+</apex:page>

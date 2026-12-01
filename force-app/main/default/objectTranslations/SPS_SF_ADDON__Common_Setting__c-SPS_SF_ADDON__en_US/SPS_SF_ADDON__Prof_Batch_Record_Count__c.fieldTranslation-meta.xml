@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Prof Batch Record Count --></label>
+        <name>SPS_SF_ADDON__Prof_Batch_Record_Count__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to display time value in 24 hour format. --></help>
+        <label><!-- Date Time Question - 24 Hour Format --></label>
+        <name>ArdiraSurvey__C_Date_Time_24_Hour_Format__c</name>
+    </CustomFieldTranslation>

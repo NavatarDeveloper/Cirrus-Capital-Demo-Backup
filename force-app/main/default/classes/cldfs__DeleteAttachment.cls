@@ -1,0 +1,29 @@
+/*
+This file is generated and isn't the actual source code for this
+managed global class.
+This read-only file shows the class's global constructors,
+methods, variables, and properties.
+To enable code to compile, all methods return null.
+*/
+global class DeleteAttachment {
+    global DeleteAttachment() {
+
+    }
+    @InvocableMethod(label='CloudFiles: Delete Attachment')
+    global static void execute(List<cldfs.DeleteAttachment.FlowInput> inputs) {
+
+    }
+global class FlowInput {
+    @InvocableVariable(label='Library' required=false)
+    global String library;
+    @InvocableVariable(label='Salesforce Record Id' required=false)
+    global String recordId;
+    @InvocableVariable(label='Resource Id' required=false)
+    global String resourceId;
+    @InvocableVariable(label='Resource Type' required=false)
+    global String resourceType;
+    global FlowInput() {
+
+    }
+}
+}

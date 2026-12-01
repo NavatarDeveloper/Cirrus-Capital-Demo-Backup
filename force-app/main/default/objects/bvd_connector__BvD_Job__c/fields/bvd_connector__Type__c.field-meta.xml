@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>bvd_connector__Type__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Insert - Fetch the latest data from Orbis and insert records in Salesforce
+            Update - Fetch the latest data from Orbis and update records in Salesforce
+            Unlink - This will trigger outbound web service call to unlink data in Orbis</description>
+    <label>Action Type</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Insert</fullName>
+                <default>false</default>
+                <label>Insert</label>
+            </value>
+            <value>
+                <fullName>Update</fullName>
+                <default>false</default>
+                <label>Update</label>
+            </value>
+            <value>
+                <fullName>Link</fullName>
+                <default>false</default>
+                <label>Link</label>
+            </value>
+            <value>
+                <fullName>Unlink</fullName>
+                <default>false</default>
+                <label>Unlink</label>
+            </value>
+            <value>
+                <fullName>Match</fullName>
+                <default>false</default>
+                <label>Match</label>
+            </value>
+            <value>
+                <fullName>Add</fullName>
+                <default>false</default>
+                <label>Add</label>
+            </value>
+            <value>
+                <fullName>Remove</fullName>
+                <default>false</default>
+                <label>Remove</label>
+            </value>
+            <value>
+                <fullName>Manual Update</fullName>
+                <default>false</default>
+                <label>Manual Update</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

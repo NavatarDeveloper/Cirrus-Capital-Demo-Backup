@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Used for managing access to the Compliance Catalyst Match with Portfolio action.</description>
+    <isLicensed>false</isLicensed>
+    <label>(ComCat) Manage Portfolio - Match</label>
+</CustomPermission>

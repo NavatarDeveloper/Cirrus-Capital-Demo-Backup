@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Survey Result JSON segment. --></help>
+        <label><!-- Survey Result Segment2 --></label>
+        <name>ArdiraSurvey__Survey_Result_Segment2__c</name>
+    </CustomFieldTranslation>

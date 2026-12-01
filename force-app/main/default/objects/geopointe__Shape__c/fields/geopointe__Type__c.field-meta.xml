@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Type__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Polygon</fullName>
+                <default>false</default>
+                <label>Polygon</label>
+            </value>
+            <value>
+                <fullName>Polyline</fullName>
+                <default>false</default>
+                <label>Polyline</label>
+            </value>
+            <value>
+                <fullName>Circle</fullName>
+                <default>false</default>
+                <label>Circle</label>
+            </value>
+            <value>
+                <fullName>MultiPolygon</fullName>
+                <default>false</default>
+                <label>MultiPolygon</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

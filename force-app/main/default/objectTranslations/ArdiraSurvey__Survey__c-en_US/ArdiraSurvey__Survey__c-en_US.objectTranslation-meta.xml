@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Ardira Survey</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Surveys</value>
+    </caseValues>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <fieldSets>
+        <label><!-- Translatable Fields --></label>
+        <name>ArdiraSurvey__Translatable_Fields</name>
+    </fieldSets>
+    <layouts>
+        <layout>Survey Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Export Survey --></label>
+        <name>ArdiraSurvey__Export_Survey</name>
+    </quickActions>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Negative values are not allowed for this field. --></errorMessage>
+        <name>ArdiraSurvey__Disallow_Negative_Values_For_Time_To_Res</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Maximum Time Allowed in Minutes cannot be negative. --></errorMessage>
+        <name>ArdiraSurvey__Max_Time_Allowed_in_Min_check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Number of Retakes Allowed cannot be negative. --></errorMessage>
+        <name>ArdiraSurvey__Number_of_Attempts_Allowed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Number of Questions to Show cannot be negative. --></errorMessage>
+        <name>ArdiraSurvey__Number_of_Questions_to_Present_Check</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Passing Score cannot be negative. --></errorMessage>
+        <name>ArdiraSurvey__Passing_Score</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- If a passing score is configured, when a quiz survey is submitted, the system displays quiz results. To enable this functionality, you will have to first enable ‘Execute Synchronous Scoring’ in Survey Settings. --></errorMessage>
+        <name>ArdiraSurvey__Quiz_Rule_for_Passing_Score</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Survey auto archive date cannot be in the past. --></errorMessage>
+        <name>ArdiraSurvey__Survey_Auto_Archive_Date</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Survey auto close date cannot be in the past. --></errorMessage>
+        <name>ArdiraSurvey__Survey_Auto_Close_Date</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You cannot create survey with same name. --></errorMessage>
+        <name>ArdiraSurvey__Survey_Unique_Name</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Import_Survey --></label>
+        <name>ArdiraSurvey__Import_Survey</name>
+    </webLinks>
+</CustomObjectTranslation>

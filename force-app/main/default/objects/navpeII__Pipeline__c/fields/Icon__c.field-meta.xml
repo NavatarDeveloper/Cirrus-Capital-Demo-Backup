@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Icon__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF
+(
+Icon_Color__c  = &#39;Red&#39;, 
+HYPERLINK(&quot;https://cirruscapital.lightning.force.com/lightning/n/All_Interactions?c__recordId=&quot;+Id,
+IMAGE(&quot;https://cirruscapital--c.vf.force.com/resource/1725282874000/RedMeetingicon?&quot;, &quot;Red&quot;, 15, 15))
+, 
+IF
+(
+Icon_Color__c  = &#39;Blue&#39;, 
+HYPERLINK(&quot;https://cirruscapital.lightning.force.com/lightning/n/All_Interactions?c__recordId=&quot;+Id,
+IMAGE(&quot;https://cirruscapital--c.vf.force.com/resource/1738238147000/BlueMeetingIcon?&quot;, &quot;Blue&quot;, 15, 15))
+,
+IMAGE(&quot;https://cirruscapital--c.vf.force.com/resource/1725282660000/GreyMeetingIcon?&quot;, &quot;Grey&quot;, 15, 15)
+) 
+)</formula>
+    <label>ㅤㅤㅤㅤㅤㅤㅤㅤ</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

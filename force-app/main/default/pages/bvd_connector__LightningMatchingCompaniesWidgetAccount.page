@@ -1,0 +1,3 @@
+<apex:page id="LightningMatchingCompaniesWidgetAccount" standardController="Account" showHeader="false" sideBar="false">
+    <apex:include pageName="bvd_connector__LightningMatchingCompaniesWidget"/>
+</apex:page>

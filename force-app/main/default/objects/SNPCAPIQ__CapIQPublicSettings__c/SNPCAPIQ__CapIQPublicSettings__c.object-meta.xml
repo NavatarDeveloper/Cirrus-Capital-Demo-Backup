@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>Hierarchy</customSettingsType>
+    <description>Public custom setting for Market Intelligence application</description>
+    <enableFeeds>false</enableFeeds>
+    <label>Cap IQ Public Settings</label>
+    <visibility>Public</visibility>
+</CustomObject>

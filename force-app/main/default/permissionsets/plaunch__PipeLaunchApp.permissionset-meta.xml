@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Assign this permission to all users that should be able to access to the PipeLaunch
+        App and to the following tabs: Signals</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PipeLaunch: View App and Tabs</label>
+    <applicationVisibilities>
+        <application>plaunch__PipeLaunch</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <tabSettings>
+        <tab>plaunch__Signals</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Apex Job ID of the on going batch, which is used before processing another job request. --></help>
+        <label><!-- Batch Job ID --></label>
+        <name>ArdiraSurvey__Batch_Job_ID__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enter the scheduled or actual date of the Pre-IC meeting. --></help>
+        <label><!-- Pre-IC Meeting Date --></label>
+        <name>Pre_IC_Meeting_Date__c</name>
+    </CustomFieldTranslation>

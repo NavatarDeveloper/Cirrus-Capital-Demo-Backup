@@ -1,0 +1,3 @@
+<apex:page >
+  <apex:canvasApp applicationName="W2 Global Data" width="100%" scrolling="auto" height="1250" parameters="{recordId: '{!$CurrentPage.parameters.recordId}', view: '{!$CurrentPage.parameters.view}', Id: '{!$CurrentPage.parameters.Id}', objecttype: '{!$CurrentPage.parameters.objecttype}'}" />
+</apex:page>

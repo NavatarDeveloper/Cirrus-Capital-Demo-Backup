@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to show the landing page when a participant clicks to respond to a survey. Disable to take a participant directly to the survey response interface. --></help>
+        <label><!-- Show Landing Page --></label>
+        <name>ArdiraSurvey__Show_Landing_Page__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>navpeII__Current_Allocation_Private_Equity__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Current Allocation - Private Equity (mn)</label>
+    <precision>14</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Select dates to allow as a valid response for the question. --></help>
+        <label><!-- Date Question - Allowed Dates --></label>
+        <name>ArdiraSurvey__Date_Allowed_Dates__c</name>
+        <picklistValues>
+            <masterLabel>Any</masterLabel>
+            <translation><!-- Any --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Custom Date Range</masterLabel>
+            <translation><!-- Custom Date Range --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Future Date Only</masterLabel>
+            <translation><!-- Future Date Only --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Past Date Only</masterLabel>
+            <translation><!-- Past Date Only --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

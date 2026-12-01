@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Purchased from (Type) --></label>
+        <name>navpeII__Purchased_from_Type__c</name>
+        <picklistValues>
+            <masterLabel>Corporate</masterLabel>
+            <translation><!-- Corporate --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Family -Owned</masterLabel>
+            <translation><!-- Family -Owned --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Financial Sponsor</masterLabel>
+            <translation><!-- Financial Sponsor --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Other</masterLabel>
+            <translation><!-- Other --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Public to Private</masterLabel>
+            <translation><!-- Public to Private --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Refinancing</masterLabel>
+            <translation><!-- Refinancing --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

@@ -1,0 +1,9 @@
+Dear BVD Administrator, 
+
+{!bvd_connector__Log__c.bvd_connector__Logging_Level__c},  {!bvd_connector__Log__c.bvd_connector__Type__c}
+
+{!bvd_connector__Log__c.Link}
+
+Please investigate the warning and execute the necessary actions 
+
+Regards

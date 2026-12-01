@@ -1,0 +1,131 @@
+<apex:page id="pagid" controller="SPS_SF_ADDON.getSPSDataCtrlClone" sidebar="false" contentType="application/vnd.ms-excel#SPSFirmExport.xls" cache="true">
+    <!-- ClientTypeKey == 1 -->
+    <apex:outputPanel rendered="{!if(strClientTypeKey == '1', true, false)}">
+        <table class="slds-table slds-table--bordered slds-table--striped slds-table--cell-buffer slds-table--fixed-layout">
+            <thead>
+                <tr class="slds-text-heading--label">
+                    <th scope="col"></th>
+                    <th scope="col"><div class="slds-truncate" title="SPS Sync Datetime">SPS SYNC DATETIME</div></th>
+                    <!--<th scope="col"><div class="slds-truncate" title="Company Name">COMPANY NAME</div></th>
+                    <th scope="col"><div class="slds-truncate" title="Company Type">COMPANY TYPE</div></th>
+                    <th scope="col"><div class="slds-truncate" title="City">CITY</div></th>
+                    <th scope="col"><div class="slds-truncate" title="State">STATE</div></th>
+                    <th scope="col"><div class="slds-truncate" title="Deal Count">DEAL COUNT</div></th>
+                    <th scope="col"><div class="slds-truncate" title="Seen Deals">SEEN DEALS</div></th>
+                    <th scope="col"><div class="slds-truncate" title="Seen Percent">SEEN PERCENT</div></th>
+                    <th scope="col"><div class="slds-truncate" title="Deals Logged">DEALS LOGGED</div></th>-->
+                    <apex:repeat value="{!ListofFirmValuesfromCustomSetting}" var="fr">
+                        
+                        <apex:outputPanel layout="none" rendered="{!if(fr.Name != 'SeenCount' && fr.Name != 'SeenPercent' && fr.Name != 'ShownCount', true, false)}">
+                            <th scope="col"><div class="slds-truncate" title="{!fr.Name}">{!fr.SPS_SF_ADDON__PortalDisplayTitle__c}</div></th>
+                        </apex:outputPanel>
+                        
+                        <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '1' && (fr.Name == 'SeenCount' || fr.Name == 'SeenPercent' || fr.Name == 'ShownCount'), true, false)}">
+                            <th scope="col"><div class="slds-truncate" title="{!fr.Name}">{!fr.SPS_SF_ADDON__PortalDisplayTitle__c}</div></th>
+                        </apex:outputPanel>
+                    </apex:repeat>
+                </tr>
+            </thead>
+            <tbody>
+            
+                 <apex:repeat value="{!lstMainWrapF}" var="firmList">
+                   <tr>
+                       <apex:repeat value="{!firmList.lstwpF}" var="firm">
+                           <td>
+                               <div class="slds-truncate" title="{!firm.strValue}">
+                                   <apex:outputPanel rendered="{!if(firm.strType != 'SeenCount' && firm.strType != 'SeenPercent' && firm.strType != 'ShownCount', true, false)}">
+                                       <apex:outputPanel rendered="{!firm.strType == 'str'}">
+                                           {!firm.strValue}
+                                       </apex:outputPanel>
+                                       
+                                       <apex:outputPanel rendered="{!firm.strType == 'SyncDateTime'}">
+                                           {!SUBSTITUTE(firm.strValue, 'T00:00:00', '')}
+                                       </apex:outputPanel>
+                                       <apex:outputPanel rendered="{!firm.strType == 'DealCount'}"> 
+                                           {!firm.strValue}
+                                       </apex:outputPanel>
+                                       
+                                       <apex:outputPanel rendered="{!firm.strType == 'CompanyName'}">
+                                           <apex:outputPanel rendered="{!firm.mapValue[firm.strType][1] == 'false'}">
+                                               {!firm.strValue}
+                                           </apex:outputPanel>
+                                           <apex:outputPanel rendered="{!firm.mapValue[firm.strType][1] == 'true'}">
+                                               {!firm.strValue}
+                                           </apex:outputPanel>
+                                       </apex:outputPanel>
+                                   </apex:outputPanel>
+                                   
+                                   <apex:outputPanel rendered="{!if(strClientTypeKey == '1' && (firm.strType == 'SeenCount' || firm.strType == 'SeenPercent' || firm.strType == 'ShownCount'), true, false)}">
+                                       <apex:outputPanel rendered="{!firm.strType == 'SeenPercent'}">
+                                           {!firm.strValue}%
+                                       </apex:outputPanel>
+                                       
+                                       <apex:outputPanel rendered="{!firm.strType == 'ShownCount'}"> 
+                                           {!firm.strValue}
+                                       </apex:outputPanel>
+                                       
+                                       <apex:outputPanel rendered="{!firm.strType == 'SeenCount'}"> 
+                                           {!firm.strValue}
+                                       </apex:outputPanel>
+                                   </apex:outputPanel>
+                               </div>
+                           </td>
+                       </apex:repeat>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+    </apex:outputPanel>
+    <!-- ClientTypeKey == 2 || ClientTypeKey == 3 -->
+    <apex:outputPanel rendered="{!if(strClientTypeKey == '2' || strClientTypeKey == '3', true, false)}">
+        <table class="slds-table slds-table--bordered slds-table--striped slds-table--cell-buffer slds-table--fixed-layout">
+            <thead>
+                <tr class="slds-text-heading--label">
+                    <th scope="col"></th>
+                    <th scope="col"><div class="slds-truncate" title="SPS Sync Datetime">SPS SYNC DATETIME</div></th>
+                    <apex:repeat value="{!ListofFirmValuesfromCustomSetting}" var="fr">
+                        
+                        <apex:outputPanel layout="none" rendered="{!if(fr.Name != 'SeenCount' && fr.Name != 'SeenPercent' && fr.Name != 'ShownCount', true, false)}">
+                            <th scope="col"><div class="slds-truncate" title="{!fr.Name}">{!fr.SPS_SF_ADDON__PortalDisplayTitle__c}</div></th>
+                        </apex:outputPanel>
+                    </apex:repeat>
+                </tr>
+            </thead>
+            <tbody>
+            
+                <apex:repeat value="{!lstMainWrapF}" var="firmList">
+                    <tr>
+                        <apex:repeat value="{!firmList.lstwpF}" var="firm">
+                            <td>
+                                <div class="slds-truncate" title="{!firm.strValue}">
+                                    <apex:outputPanel rendered="{!if(firm.strType != 'SeenCount' && firm.strType != 'SeenPercent' && firm.strType != 'ShownCount', true, false)}">
+                                        <apex:outputPanel rendered="{!firm.strType == 'str'}">
+                                            {!firm.strValue}
+                                        </apex:outputPanel>
+                                        
+                                        <apex:outputPanel rendered="{!firm.strType == 'SyncDateTime'}">
+                                            {!SUBSTITUTE(firm.strValue, 'T00:00:00', '')}
+                                        </apex:outputPanel>
+                                        <apex:outputPanel rendered="{!firm.strType == 'DealCount'}"> 
+                                            {!firm.strValue}
+                                        </apex:outputPanel>
+                                        
+                                        <apex:outputPanel rendered="{!firm.strType == 'CompanyName'}">
+                                            <apex:outputPanel rendered="{!firm.mapValue[firm.strType][1] == 'false'}">
+                                                {!firm.strValue}
+                                            </apex:outputPanel>
+                                            <apex:outputPanel rendered="{!firm.mapValue[firm.strType][1] == 'true'}">
+                                                {!firm.strValue}
+                                            </apex:outputPanel>
+                                        </apex:outputPanel>
+                                    </apex:outputPanel>
+                                </div>
+                            </td>
+                        </apex:repeat>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+    </apex:outputPanel>
+
+</apex:page>

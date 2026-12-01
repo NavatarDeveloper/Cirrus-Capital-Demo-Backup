@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PDF_Icon__c</fullName>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(&quot;https://navatar48.lightning.force.com/resource/1697546590000/CirrusIRAllianzSummaryV1&quot;,
+IMAGE(&quot;https://cirruscapital--c.vf.force.com/resource/1725282432000/PDFSTDICON?&quot;, &quot;PDF&quot;, 15, 15))</formula>
+    <label>ㅤㅤㅤㅤ</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

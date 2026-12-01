@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Average percentage score of all submitted responses for the survey. --></help>
+        <label><!-- Average Score (Percentage) --></label>
+        <name>ArdiraSurvey__Average_Score_Percentage__c</name>
+    </CustomFieldTranslation>

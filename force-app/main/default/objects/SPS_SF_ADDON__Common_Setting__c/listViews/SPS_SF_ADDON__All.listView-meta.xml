@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPS_SF_ADDON__All</fullName>
+    <columns>NAME</columns>
+    <columns>SPS_SF_ADDON__App_Log_Deletion_Days__c</columns>
+    <columns>SPS_SF_ADDON__Dev_Base_URL__c</columns>
+    <columns>SPS_SF_ADDON__Live_Base_URL__c</columns>
+    <columns>SPS_SF_ADDON__Max_Count__c</columns>
+    <columns>SPS_SF_ADDON__Switch_SObject__c</columns>
+    <columns>SPS_SF_ADDON__Want_to_Use_Live_URLs__c</columns>
+    <columns>SPS_SF_ADDON__Records_Limited__c</columns>
+    <columns>SPS_SF_ADDON__System_Admin_Profiles__c</columns>
+    <columns>SPS_SF_ADDON__CT_Mapping_Field_On_Firm__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

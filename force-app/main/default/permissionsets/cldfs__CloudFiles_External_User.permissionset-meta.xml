@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>CloudFiles Permissions for experience cloud users</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>CloudFiles External User</label>
+    <classAccesses>
+        <apexClass>cldfs__CloudFilesController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>cldfs__CommunityController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>cldfs__FolderController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>cldfs__ResourceController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cldfs__analyticsRead</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cldfs__contentDownload</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cldfs__createFolder</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cldfs__fileUpload</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cldfs__linkRead</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cldfs__linkWrite</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>cldfs__resourceDelete</name>
+    </customPermissions>
+</PermissionSet>

@@ -1,5 +1,6 @@
 <template>
-    <div>
+    <!-- main-Container-noti: renderedCallback adds its button styles here (Add Note stays on one line) -->
+    <div class="main-Container-noti">
         <!-- Modal/Popup Box header here -->
         <header class="slds-modal__header">
            
@@ -15,6 +16,24 @@
    
                 <!-- Modal/Popup Box body starts here -->
                 <div class="slds-modal__content min-hght" id="modal-content-id-1">
+                    <lightning-layout vertical-align="center"
+                        class="slds-border_top slds-p-horizontal_small dismiss_notificationcss">
+                        <lightning-layout-item size="1" class="slds-text-align_center">
+                            <lightning-icon icon-name="utility:clear" class="cur_point" size="x-small"
+                                onclick={dismissNotification} title="Dismiss Notification"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="8">
+                            <p class="slds-truncate"><b>
+                                    <a href="javascript:void(0)" class="noti" title="Reference Call – Thomas Hale (Millennium) re: Citadel"
+                               >Reference Call – Thomas Hale (Millennium) re: Citadel</a></b></p>
+                            <p class="slds-truncate"> </p>
+                        </lightning-layout-item>
+                        <lightning-layout-item padding="around-small" size="3" class="slds-text-align_right">
+                            <lightning-button variant="brand" label="Add Note" title="Add Note"
+                                class="customBrandButton" onclick={handleNoteClickRefCitadel}></lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+
                     <lightning-layout vertical-align="center"
                         class="slds-border_top slds-p-horizontal_small dismiss_notificationcss">
                         <lightning-layout-item size="1" class="slds-text-align_center">
@@ -190,7 +209,7 @@ Alex
     <!--Add Note-->
     <c-add-Notes-Popup></c-add-Notes-Popup>
     <!--Add Note-->
-    <c-add-Note-Meeting-Call-Email-Home-Notification-Pop></c-add-Note-Meeting-Call-Email-Home-Notification-Pop>
+    <c-add-Note-Meeting-Call-Email-Home-Notification-Pop show-note-template={showNoteTemplate}></c-add-Note-Meeting-Call-Email-Home-Notification-Pop>
     <c-add-Note-Meeting-Call-Email-Home-Notification-Pop-C-L-P></c-add-Note-Meeting-Call-Email-Home-Notification-Pop-C-L-P>
     <c-add-Note-Meeting-Call-Email-Home-Notification-Pop-W-M></c-add-Note-Meeting-Call-Email-Home-Notification-Pop-W-M>
     <c-add-Note-Meeting-Call-Email-Pop-Cirrus-Capital></c-add-Note-Meeting-Call-Email-Pop-Cirrus-Capital>

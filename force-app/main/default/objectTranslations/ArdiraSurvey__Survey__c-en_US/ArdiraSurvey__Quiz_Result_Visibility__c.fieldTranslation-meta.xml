@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose how quiz results are presented to quiz takers:
+Quiz Details: Shows each question response.
+Quiz Score: Shows only the quiz score.
+Quiz Statistics: Shows overall quiz result statistics.
+Quiz Details &amp; Statistics: Shows each question response and statistics.
+Quiz Score &amp; Details: Shows the quiz score and each question response.
+Quiz Score &amp; Statistics: Shows the quiz score and statistics.
+Quiz Score, Statistics, &amp; Details: Shows the quiz score, statistics and each question response. --></help>
+        <label><!-- Quiz Result Visibility --></label>
+        <name>ArdiraSurvey__Quiz_Result_Visibility__c</name>
+        <picklistValues>
+            <masterLabel>Quiz Details</masterLabel>
+            <translation><!-- Quiz Details --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Quiz Details and Statistics</masterLabel>
+            <translation><!-- Quiz Details and Statistics --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Quiz Score</masterLabel>
+            <translation><!-- Quiz Score --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Quiz Score and Details</masterLabel>
+            <translation><!-- Quiz Score and Details --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Quiz Score and Statistics</masterLabel>
+            <translation><!-- Quiz Score and Statistics --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Quiz Score, Statistics, and Details</masterLabel>
+            <translation><!-- Quiz Score, Statistics, and Details --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Quiz Statistics</masterLabel>
+            <translation><!-- Quiz Statistics --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

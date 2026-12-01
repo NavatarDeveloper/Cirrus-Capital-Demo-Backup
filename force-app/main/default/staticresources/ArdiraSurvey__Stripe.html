@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>SurveyVista Stripe</title>
+    <script src="https://js.stripe.com/v3/" async defer></script>
+    <style></style>
+  </head>
+
+  <body class="stripe-payment">
+    <script type="text/javascript">
+      let stripe = undefined;
+      let card = undefined;
+      let checkout = undefined;
+      let clientSecret = undefined;
+      async function loadData(pKey) {
+        {
+          stripe = await Stripe(pKey);
+        }
+      }
+
+      async function initCheckout(clientSecret) {
+        // Initialize Checkout
+        checkout = await stripe.initEmbeddedCheckout({
+          clientSecret,
+          onComplete: handleComplete,
+        });
+
+        // Mount Checkout
+        checkout.mount('#checkout');
+      }
+
+      const handleComplete = async function () {
+        parent.postMessage(clientSecret, '*');
+        // Destroy Checkout instance
+        //checkout.destroy()
+      };
+
+      // For adjust height of iframe tag in parent
+      var stripeHeight = -1;
+      interval = setInterval(() => {
+        var B = document.body,
+          H = document.documentElement,
+          height;
+
+        if (typeof document.height !== 'undefined') {
+          height = document.height; // For webkit browsers
+        } else {
+          let stripeDiv = document.body;
+          if (stripeDiv && stripeDiv.style && stripeDiv.style.opacity === '0') {
+            height = 800; // Giving default height
+          } else {
+            height = Math.max(B.scrollHeight, B.offsetHeight, H.clientHeight, H.scrollHeight, H.offsetHeight);
+          }
+        }
+        if (document.querySelectorAll('.stripe-payment iframe')) {
+          let innerFrames = document.querySelectorAll('.stripe-payment iframe');
+          innerFrames.forEach((innerFrame) => {
+            let fWidth = innerFrame.style.width.replace('px', '');
+            let fHeigth = innerFrame.style.height.replace('px', '');
+            if (
+              innerFrame.style.visibility !== 'hidden' &&
+              innerFrame.style.opacity !== '0' &&
+              Number(fWidth) > 250 &&
+              Number(fHeigth) > 400
+            ) {
+              let innerFrameHeight = Math.max(
+                innerFrame.clientHeight,
+                innerFrame.scrollHeight,
+                innerFrame.offsetHeight
+              );
+              let innerFrameWidth = Math.max(innerFrame.clientWidth, innerFrame.scrollWidth, innerFrame.offsetWidth);
+              innerFrame.parentNode.style.width = innerFrameWidth + 4 + 'px';
+              innerFrame.parentNode.style.height = innerFrameHeight + 4 + 'px';
+              height = innerFrameHeight + 20;
+            }
+          });
+        }
+        if (stripeHeight !== height) {
+          parent.postMessage(String(height), '*');
+          stripeHeight = height;
+        }
+      }, 500);
+
+      window.addEventListener('message', function (event) {
+        if (event.data && event.data.toString().startsWith('pk_')) {
+          let pKey = event.data;
+          loadData(pKey);
+        } else if (event.data && event.data.toString().startsWith('cs_')) {
+          clientSecret = event.data;
+          initCheckout(clientSecret);
+        }
+      });
+    </script>
+    <div id="checkout"></div>
+  </body>
+</html>

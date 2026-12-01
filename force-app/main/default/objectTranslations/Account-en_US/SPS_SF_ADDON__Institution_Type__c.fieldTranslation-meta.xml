@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Institution Type --></label>
+        <name>SPS_SF_ADDON__Institution_Type__c</name>
+        <picklistValues>
+            <masterLabel>Advisors</masterLabel>
+            <translation><!-- Advisors --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Asset Manager</masterLabel>
+            <translation><!-- Asset Manager --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Bank</masterLabel>
+            <translation><!-- Bank --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Broker</masterLabel>
+            <translation><!-- Broker --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Buy-side M&amp;A</masterLabel>
+            <translation><!-- Buy-side M&amp;A --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Corporate M&amp;A</masterLabel>
+            <translation><!-- Corporate M&amp;A --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Corporate Pensions</masterLabel>
+            <translation><!-- Corporate Pensions --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Corporations</masterLabel>
+            <translation><!-- Corporations --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Family Office</masterLabel>
+            <translation><!-- Family Office --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Foundations/ Endowments</masterLabel>
+            <translation><!-- Foundations/ Endowments --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Friends &amp; Family</masterLabel>
+            <translation><!-- Friends &amp; Family --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Fund of Funds</masterLabel>
+            <translation><!-- Fund of Funds --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>High Net Worth Individual</masterLabel>
+            <translation><!-- High Net Worth Individual --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Insurance Company</masterLabel>
+            <translation><!-- Insurance Company --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Intermediaries</masterLabel>
+            <translation><!-- Intermediaries --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Lender</masterLabel>
+            <translation><!-- Lender --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Private Equity</masterLabel>
+            <translation><!-- Private Equity --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Public Pension Funds</masterLabel>
+            <translation><!-- Public Pension Funds --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Sell-side M&amp;A</masterLabel>
+            <translation><!-- Sell-side M&amp;A --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>VIP</masterLabel>
+            <translation><!-- VIP --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Vendor</masterLabel>
+            <translation><!-- Vendor --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

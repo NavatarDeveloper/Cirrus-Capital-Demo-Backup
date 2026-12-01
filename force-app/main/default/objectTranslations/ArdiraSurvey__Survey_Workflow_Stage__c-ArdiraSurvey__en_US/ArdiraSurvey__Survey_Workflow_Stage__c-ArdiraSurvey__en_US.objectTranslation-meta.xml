@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Ardira Survey Workflow Stage</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Ardira Survey Workflow Stages</value>
+    </caseValues>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <fieldSets>
+        <label><!-- Translatable Fields --></label>
+        <name>ArdiraSurvey__Translatable_Fields</name>
+    </fieldSets>
+    <layouts>
+        <layout>Ardira Survey Workflow Stage Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

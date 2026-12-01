@@ -1,0 +1,83 @@
+<apex:page id="LightningUpdateActionButton" sideBar="false">
+    <apex:include pageName="bvd_connector__VisualforceJavascriptHelper"/>
+
+    <apex:includeLightning />
+
+    <div id="bvd-connector__update-action-lightning" />
+
+    <apex:include pageName="bvd_connector__ClassicSpinner"/>
+
+    <script>
+
+        $Lightning.use("bvd_connector:VisualforceContainerApp", function() {
+            const CONTAINER_ID = 'bvd-connector__update-action-lightning';
+            $Lightning.createComponent(
+                    "bvd_connector:UpdateActionButton",
+                    {
+                        recordId            : "{!JSENCODE($CurrentPage.parameters.recordId)}",
+                        sObjectName         : "{!JSENCODE($CurrentPage.parameters.sObjectName)}",
+                        retURL              : "{!JSENCODE($CurrentPage.parameters.retURL)}",
+                        showMerge           : true,
+                        isLex               : false,
+                        conflictAttributes  : {
+                            batchJobId: "{!JSENCODE($CurrentPage.parameters.jobId)}",
+                            async: false,
+                            isLex: false
+                        }
+                    },
+                    CONTAINER_ID,
+                    function() {
+                        console.log("UpdateActionButton::Created");
+                        bvd_connector__toggleLoading();
+
+                        $A.eventService.addHandler({
+                            event: 'bvd_connector:AECloseModal',
+                            handler: function(event) {
+                                bvd_connector__toggleLoading();
+                            }
+                        });
+                        $A.eventService.addHandler({
+                            event: 'force:showToast',
+                            handler: function(event) {
+                                event.getParams().containerId = CONTAINER_ID;
+                                showToast(event);
+                            }
+                        });
+                        $A.eventService.addHandler({
+                            event: 'force:refreshView',
+                            handler: function(event) {
+                                navigateTo(
+                                        {
+                                            "caller" : "this",
+                                            "payload" : {
+                                                "navigateTo" : "retURL"
+                                            }
+                                        }
+                                        ,getURLCallback
+                                );
+
+                                function getURLCallback(caller,payload){
+                                    if(payload.navigateTo == 'retURL') {
+                                        return payload.retURL;
+                                    }
+                                }
+                            }
+                        });
+                        $A.eventService.addHandler({
+                            event: 'bvd_connector:AENavigateTo',
+                            handler: function(event) {
+                                console.log('bvd_connector:AENavigateTo');
+                                navigateTo(event.getParams(),getURLCallback);
+
+                                function getURLCallback(caller,payload) {
+                                    if (payload.navigateTo == 'retURL') {
+                                        return payload.retURL;
+                                    }
+                                }
+                            }
+                        });
+                    }
+            );
+        });
+    </script>
+</apex:page>

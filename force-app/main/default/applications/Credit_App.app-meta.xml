@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0070D2</headerColor>
+        <logo>Screenshot_20220316_114910</logo>
+        <logoVersion>1</logoVersion>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Cirrus Credit Lightning App</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Credit</label>
+    <navType>Standard</navType>
+    <tabs>standard-Account</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>VC_Pipeline</tabs>
+    <tabs>Watchlist_Coverage</tabs>
+    <tabs>Watchlist</tabs>
+    <tabs>Intermediary_Coverage</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <tabs>Theme_Relation__c</tabs>
+    <tabs>All_Interactions2</tabs>
+    <tabs>Email</tabs>
+    <tabs>LinkedIn</tabs>
+    <tabs>Call</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>CRM_clone_UtilityBar2</utilityBar>
+</CustomApplication>

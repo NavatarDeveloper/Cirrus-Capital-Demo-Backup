@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- A JSON representation of filter conditions to filter records that are included in this stage action. --></help>
+        <label><!-- Filter Records Criteria --></label>
+        <name>ArdiraSurvey__Target_Records_Criteria__c</name>
+    </CustomFieldTranslation>

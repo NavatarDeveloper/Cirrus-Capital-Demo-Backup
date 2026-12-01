@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>navpeII__Company_Letterhead</letterhead>
+    <name>Capital Call Notice</name>
+    <style>freeForm</style>
+    <subject>Capital Call Notice {!navpeII__Capital_Call__c.Name} of Commitment {!navpeII__Commitment__c.Name}</subject>
+    <textOnly>{!Organization.Name}
+
+{!Today} 
+
+{!navpeII__Commitment__c.navpeII__Limited_Partner__c} 
+{!navpeII__Commitment__c.navpeII__LPAddress__c} 
+
+Dear {!Contact.FirstName}, 
+
+In accordance with Section 8.5 of the {!navpeII__Fund_Drawdown__c.navpeII__Fund_Name__c} Limited Partnership Agreement, the General Partner is hereby calling capital equal to {!navpeII__Capital_Call__c.navpeII__CapitalCalledpc__c}% of {!navpeII__Commitment__c.navpeII__Limited_Partner__c}&#39;s commitment. This brings total capital called to {!navpeII__Capital_Call__c.navpeII__TotalCapitalCalledpc__c}% of your total capital commitment. 
+
+Your total commitment to the partnership is {!navpeII__Commitment__c.navpeII__Commitment_Amount_nearest__c}; therefore, unless you have notified us of new bank account information, the bank account you designated in your subscription documents will be debited on {!navpeII__Capital_Call__c.navpeII__Call_Date__c} for {!navpeII__Capital_Call__c.navpeII__Call_Amount__c}. 
+
+If you have any questions regarding the amount of your capital call or the account from which you capital will be debited, please email us at abc@xyz.com 
+
+Sincerely, 
+{!User.Name} 
+{!User.Title}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

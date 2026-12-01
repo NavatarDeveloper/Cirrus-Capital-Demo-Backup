@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- A message to display when unsubscribe preferences are updated. --></help>
+        <label><!-- Unsubscribe Message --></label>
+        <name>ArdiraSurvey__Unsubscribe_Message__c</name>
+    </CustomFieldTranslation>

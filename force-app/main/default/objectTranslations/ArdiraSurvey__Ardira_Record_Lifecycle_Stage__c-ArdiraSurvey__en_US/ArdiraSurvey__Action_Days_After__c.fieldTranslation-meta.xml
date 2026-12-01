@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Number of days after the trigger record meets the condition to execute the action. --></help>
+        <label><!-- Action Days After --></label>
+        <name>ArdiraSurvey__Action_Days_After__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- A URL to send to the survey participant for this survey result. Use Record Edit URL field instead of this field to have better file upload support. --></help>
+        <label><!-- Response URL --></label>
+        <name>ArdiraSurvey__Response_URL__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When the action button is clicked in the popup, a survey participant is redirected to this URL. --></help>
+        <label><!-- Validation Popup Action Button Link URL --></label>
+        <name>ArdiraSurvey__Validation_Popup_Action_Button_Link_URL__c</name>
+    </CustomFieldTranslation>

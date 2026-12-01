@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ArdiraSurvey__Survey__c.ArdiraSurvey__Questions__r$Name</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Survey__c.ArdiraSurvey__Questions__r$ArdiraSurvey__Section__c.ArdiraSurvey__Title__c</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Survey__c.ArdiraSurvey__Questions__r$ArdiraSurvey__Question__c</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Survey__c.ArdiraSurvey__Questions__r$ArdiraSurvey__Type__c</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Survey__c.ArdiraSurvey__Questions__r$ArdiraSurvey__Main_Question__c</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Survey__c.ArdiraSurvey__Questions__r.ArdiraSurvey__Answer_Choices__r$ArdiraSurvey__Choice_Label__c</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Survey__c.ArdiraSurvey__Questions__r.ArdiraSurvey__Answer_Choices__r$ArdiraSurvey__Choice_Value__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>ArdiraSurvey__Survey__c.ArdiraSurvey__Questions__r.ArdiraSurvey__Answer_Choices__r$ArdiraSurvey__Score__c</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Survey__c.ArdiraSurvey__Questions__r$ArdiraSurvey__Survey_Display_Order__c</field>
+    </columns>
+    <description>Report with surveys showing all the questions and choices. To get information about a particular survey add filter on survey name.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>ArdiraSurvey__Survey__c$Name</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Survey with Questions and Choices</name>
+    <params>
+        <name>co</name>
+        <value>0</value>
+    </params>
+    <reportType>ArdiraSurvey__Surveys_with_Questions_and_Choices__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>false</showGrandTotal>
+    <showSubTotals>false</showSubTotals>
+    <sortColumn>ArdiraSurvey__Survey__c.ArdiraSurvey__Questions__r$ArdiraSurvey__Survey_Display_Order__c</sortColumn>
+    <sortOrder>Asc</sortOrder>
+    <timeFrameFilter>
+        <dateColumn>ArdiraSurvey__Survey__c$ArdiraSurvey__CT_Auto_Archive_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

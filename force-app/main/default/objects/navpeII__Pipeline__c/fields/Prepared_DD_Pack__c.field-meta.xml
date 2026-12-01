@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prepared_DD_Pack__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Indicates the due diligence pack has been prepared ahead of Pre-IC.</description>
+    <inlineHelpText>Tick once the DD pack is prepared for Pre-IC review.</inlineHelpText>
+    <label>Prepared DD Pack</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

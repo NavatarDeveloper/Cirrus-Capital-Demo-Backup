@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This field value can be up to 600 max otherwise the application will behave unexpectedly. Also, should numeric value in it. --></help>
+        <label><!-- Max Count --></label>
+        <name>SPS_SF_ADDON__Max_Count__c</name>
+    </CustomFieldTranslation>

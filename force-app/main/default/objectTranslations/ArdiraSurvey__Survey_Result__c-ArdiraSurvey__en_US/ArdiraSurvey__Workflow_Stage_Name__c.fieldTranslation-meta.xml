@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Current workflow stage name. --></help>
+        <label><!-- Workflow Stage Name --></label>
+        <name>ArdiraSurvey__Workflow_Stage_Name__c</name>
+    </CustomFieldTranslation>

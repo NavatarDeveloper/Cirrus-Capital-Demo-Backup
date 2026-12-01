@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Selected answer choice triggering the dependency. --></help>
+        <label><!-- Selected Answer --></label>
+        <name>ArdiraSurvey__Selected_Answer__c</name>
+        <relationshipLabel><!-- Question Dependencies --></relationshipLabel>
+    </CustomFieldTranslation>

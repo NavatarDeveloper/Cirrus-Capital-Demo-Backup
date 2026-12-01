@@ -1,0 +1,62 @@
+<template>
+
+    <div class="slds-page-header slds-m-bottom_small">
+        <div class="slds-page-header__row">
+            <div class="slds-page-header__col-title">
+                <div class="slds-media" style="align-items: center;">
+                    <div class="slds-media__figure">
+                        <lightning-icon icon-name="standard:groups" alternative-text="Interactions"></lightning-icon>
+                    </div>
+                    <div class="slds-media__body">
+                        <h1><span class="slds-page-header__title slds-truncate" title={headerText}>{headerText}</span></h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slds-theme_shade slds-m-bottom_small">
+        <lightning-layout>
+            <lightning-layout-item size="12" padding="around-small">
+                <div class="slds-grid">
+                    <div class="slds-size_3-of-12">
+                        <lightning-input name="Search" label="Search" variant="label-hidden" type="search" onchange={handleSearch}></lightning-input>
+                    </div>
+                    <div class="slds-size_9-of-12">
+                        <div class="slds-is-relative">
+                            <lightning-icon icon-name="utility:filterList" size="x-small" onclick={toggleFilter} alternative-text="Filter" title="Filter" class="slds-float_right filtr-icon"></lightning-icon>
+                            <template lwc:if={isFilterOpen}>
+                                <section aria-label="Filters" class="slds-popover slds-nubbin_top-right slds-is-absolute filter-popover slds-popover_small" role="dialog">
+                                    <div class="slds-grid slds-m-around_small">
+                                        <div class="slds-size_1-of-2"><h3>Filters</h3></div>
+                                        <div class="slds-size_1-of-2">
+                                            <lightning-icon icon-name="utility:close" size="x-small" alternative-text="Close" title="Close" class="slds-float_right cur_point" onclick={closeFilter}></lightning-icon>
+                                        </div>
+                                    </div>
+                                    <div class="slds-popover__body slds-border_top">
+                                        <lightning-input type="checkbox" label="All Type" name="all" checked={allTypes} onchange={handleAllTypes}></lightning-input>
+                                        <template for:each={typeFilters} for:item="f">
+                                            <lightning-input key={f.type} type="checkbox" label={f.label} name={f.type} checked={f.checked} onchange={handleTypeFilter}></lightning-input>
+                                        </template>
+                                    </div>
+                                </section>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </lightning-layout-item>
+        </lightning-layout>
+        <lightning-layout>
+            <lightning-layout-item size="12" padding="vertical-small">
+                <div class="slds-border_left slds-border_right slds-border_top">
+                    <lightning-datatable key-field="id" data={rows} columns={columns} onrowaction={handleRowAction}
+                        hide-checkbox-column class="viewallScreen"></lightning-datatable>
+                </div>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+
+    <c-jpmc-deal-interaction-viewer onedit={handleViewerEdit}></c-jpmc-deal-interaction-viewer>
+    <c-add-note-meeting-call-email-pop></c-add-note-meeting-call-email-pop>
+    <c-all-interaction-pop></c-all-interaction-pop>
+
+</template>

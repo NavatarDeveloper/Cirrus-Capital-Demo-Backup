@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SNPCAPIQ__Unlink_from_Cap_IQ</fullName>
+    <availability>online</availability>
+    <description>Clear CapitalIQPersonID__c, CapitalIQProfessionalID__c and CapitalIQCompanyID__c.</description>
+    <displayType>button</displayType>
+    <linkType>page</linkType>
+    <masterLabel>Unlink from S&amp;P Capital IQ</masterLabel>
+    <openType>replace</openType>
+    <page>SNPCAPIQ__ContactUnlinkAction</page>
+    <protected>false</protected>
+</WebLink>

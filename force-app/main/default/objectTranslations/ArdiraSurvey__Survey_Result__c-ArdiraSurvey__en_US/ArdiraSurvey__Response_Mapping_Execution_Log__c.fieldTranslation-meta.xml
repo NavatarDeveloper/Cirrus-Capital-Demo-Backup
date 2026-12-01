@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This field stores detailed information regarding the execution of Response Mapping Rules for each survey result, including the outcomes of each execution. --></help>
+        <label><!-- Response Mapping Execution Log --></label>
+        <name>ArdiraSurvey__Response_Mapping_Execution_Log__c</name>
+    </CustomFieldTranslation>

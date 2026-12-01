@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- By enabling the Survey Workflow Advancement on Submit feature, you can automate the progression of the survey workflow when a survey is submitted within this stage. When this setting is enabled, the survey workflow will automatically advance to the next or previous stage, depending on your configuration, and update the survey status to &quot;In Progress.&quot; On the other hand, when the feature is disabled, the workflow will not advance, and the survey status will be set to Completed. --></help>
+        <label><!-- Survey Workflow Advancement on Submit --></label>
+        <name>ArdiraSurvey__Advance_Survey_Workflow_on_Submit__c</name>
+    </CustomFieldTranslation>

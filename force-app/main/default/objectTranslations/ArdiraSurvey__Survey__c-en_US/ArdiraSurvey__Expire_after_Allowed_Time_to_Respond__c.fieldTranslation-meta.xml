@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enabling this option expires a survey link once the designated response time limit is reached, ensuring timely data collection and enhancing survey result accuracy. Adjust the response time limit duration as needed to accommodate your survey requirements. --></help>
+        <label><!-- Expire Link after Time Limit --></label>
+        <name>ArdiraSurvey__Expire_after_Allowed_Time_to_Respond__c</name>
+    </CustomFieldTranslation>

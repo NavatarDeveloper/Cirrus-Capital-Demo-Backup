@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Dependencies are identified by using this logic type. --></help>
+        <label><!-- Logic Type --></label>
+        <name>ArdiraSurvey__Logic_Type__c</name>
+        <picklistValues>
+            <masterLabel>Answer to</masterLabel>
+            <translation><!-- Answer to --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Salesforce Data</masterLabel>
+            <translation><!-- Salesforce Data --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Score of</masterLabel>
+            <translation><!-- Score of --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

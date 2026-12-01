@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Show_Selected_Records__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>If checked, will show the selected records for the selected shapes when using the Multi Shape Editor for the User.</description>
+    <inlineHelpText>If checked, will show the selected records for the selected shapes when using the Multi Shape Editor for the User.</inlineHelpText>
+    <label>Show Selected Records in Shape Editor</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

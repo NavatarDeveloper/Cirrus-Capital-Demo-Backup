@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Text response for a question. Note that for any question type, a response will be copied as text in this field. --></help>
+        <label><!-- Answer Text --></label>
+        <name>ArdiraSurvey__Answer_Text__c</name>
+    </CustomFieldTranslation>

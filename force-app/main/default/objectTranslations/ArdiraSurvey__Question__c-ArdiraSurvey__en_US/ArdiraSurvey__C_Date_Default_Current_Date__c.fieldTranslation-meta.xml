@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to use today&apos;s date as the default response to the question. --></help>
+        <label><!-- Default Current Date --></label>
+        <name>ArdiraSurvey__C_Date_Default_Current_Date__c</name>
+    </CustomFieldTranslation>

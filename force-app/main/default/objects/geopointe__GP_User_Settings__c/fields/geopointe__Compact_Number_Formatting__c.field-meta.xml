@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Compact_Number_Formatting__c</fullName>
+    <defaultValue>true</defaultValue>
+    <deprecated>false</deprecated>
+    <inlineHelpText>When enabled, currency and numeric values in thematic tooltips, summaries, and legends are shown in a shortened format (e.g. $450K, $12.5M, $3.2B)</inlineHelpText>
+    <label>Compact Number Formatting</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

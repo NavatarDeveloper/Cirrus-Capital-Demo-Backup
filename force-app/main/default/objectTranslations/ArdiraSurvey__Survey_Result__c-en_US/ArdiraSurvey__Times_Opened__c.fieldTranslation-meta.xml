@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Number of times the recipient opened the email. --></help>
+        <label><!-- Times Opened --></label>
+        <name>ArdiraSurvey__Times_Opened__c</name>
+    </CustomFieldTranslation>

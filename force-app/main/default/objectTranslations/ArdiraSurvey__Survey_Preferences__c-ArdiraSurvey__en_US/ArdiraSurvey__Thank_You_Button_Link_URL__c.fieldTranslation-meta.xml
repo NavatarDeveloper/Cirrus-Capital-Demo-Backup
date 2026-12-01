@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- User will be redirected to the link added to this field upon clicking the thank you button.
+If this field is left empty, user’s browser window will be closed. --></help>
+        <label><!-- Deprecated Thank You Button Link URL --></label>
+        <name>ArdiraSurvey__Thank_You_Button_Link_URL__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, the system will display detailed quiz result information to the quiz taker after they have submitted the quiz. This includes information such as their score, the correct answers, and any additional feedback or explanations related to their responses. This feature provides participants with a comprehensive overview of their performance on the quiz. --></help>
+        <label><!-- Dep Display Quiz Result Details --></label>
+        <name>ArdiraSurvey__Show_Quiz_Result_Details_when_Submitted__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,11 @@
+<!-- 
+    File: TranslatedPicklistValues.page
+    Created: Friday, 19th July 2024 3:29:07 pm
+    Copyright 2024 - 2024, Ardira Corporation 
+ -->
+
+<!-- This vf page will use to retrieve translated picklist value -->
+<apex:page language="{!$CurrentPage.parameters.lang}" controller="ArdiraSurvey.PicklistTranslationService" applyBodyTag="false" 
+           applyHtmlTag="false" showHeader="false" sidebar="false" contentType="application/json">
+{!encodedEntries}
+</apex:page>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Body Style allows you to customize the visual style of the section body in the survey responder interface. You can use this option to apply CSS styles. e.g. background-color: #445566 !important;border-radius:20px;border: 3px solid #ff0000;font-size: 20px. --></help>
+        <label><!-- Section Body Style --></label>
+        <name>ArdiraSurvey__Advanced_Section_Body_Style__c</name>
+    </CustomFieldTranslation>

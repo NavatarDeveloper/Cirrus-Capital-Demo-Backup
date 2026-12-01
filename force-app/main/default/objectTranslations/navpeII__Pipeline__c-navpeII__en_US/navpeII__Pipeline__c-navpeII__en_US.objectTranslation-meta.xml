@@ -1,0 +1,786 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Pipeline</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Pipelines</value>
+    </caseValues>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <fieldSets>
+        <label><!-- Deal_Fieldset_CirrusCapital --></label>
+        <name>Deal_Fieldset_CirrusCapital</name>
+    </fieldSets>
+    <layouts>
+        <layout>Copy</layout>
+        <sections>
+            <label><!-- Deal Description --></label>
+            <section>Deal Description</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Information --></label>
+            <section>Deal Information</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Milestones --></label>
+            <section>Deal Milestones</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Source --></label>
+            <section>Deal Source</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Summary --></label>
+            <section>Deal Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Pipeline Data (All amounts in Millions) --></label>
+            <section>Pipeline Data (All amounts in Millions)</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Copy of Deal Cirrus Capital - SPX</layout>
+        <sections>
+            <label><!-- Deal Description --></label>
+            <section>Deal Description</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Information --></label>
+            <section>Deal Information</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Milestones --></label>
+            <section>Deal Milestones</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Source --></label>
+            <section>Deal Source</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Summary --></label>
+            <section>Deal Summary</section>
+        </sections>
+        <sections>
+            <label><!-- IC Review --></label>
+            <section>IC Review</section>
+        </sections>
+        <sections>
+            <label><!-- Pipeline Data (All amounts in Millions) --></label>
+            <section>Pipeline Data (All amounts in Millions)</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Copy of Deal Cirrus Capital - SPX -  LP User</layout>
+        <sections>
+            <label><!-- Deal Description --></label>
+            <section>Deal Description</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Information --></label>
+            <section>Deal Information</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Milestones --></label>
+            <section>Deal Milestones</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Source --></label>
+            <section>Deal Source</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Summary --></label>
+            <section>Deal Summary</section>
+        </sections>
+        <sections>
+            <label><!-- IC Review --></label>
+            <section>IC Review</section>
+        </sections>
+        <sections>
+            <label><!-- Pipeline Data (All amounts in Millions) --></label>
+            <section>Pipeline Data (All amounts in Millions)</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+        <sections>
+            <label><!-- Transaction Summary --></label>
+            <section>Transaction Summary</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Credit Investments</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Description --></label>
+            <section>Deal Description</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Information --></label>
+            <section>Deal Information</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Structure --></label>
+            <section>Deal Structure</section>
+        </sections>
+        <sections>
+            <label><!-- Last Interaction --></label>
+            <section>Last Interaction</section>
+        </sections>
+        <sections>
+            <label><!-- Source --></label>
+            <section>Source</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Deal Cirrus Capital</layout>
+        <sections>
+            <label><!-- Deal Description --></label>
+            <section>Deal Description</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Information --></label>
+            <section>Deal Information</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Milestones --></label>
+            <section>Deal Milestones</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Source --></label>
+            <section>Deal Source</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Summary --></label>
+            <section>Deal Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Pipeline Data (All amounts in Millions) --></label>
+            <section>Pipeline Data (All amounts in Millions)</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Direct</layout>
+        <sections>
+            <label><!-- Co-Investment Details --></label>
+            <section>Co-Investment Details</section>
+        </sections>
+        <sections>
+            <label><!-- Company Information --></label>
+            <section>Company Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Description --></label>
+            <section>Description</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Direct - LP User</layout>
+        <sections>
+            <label><!-- Co-Investment Details --></label>
+            <section>Co-Investment Details</section>
+        </sections>
+        <sections>
+            <label><!-- Company Information --></label>
+            <section>Company Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Description --></label>
+            <section>Description</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Fund</layout>
+        <sections>
+            <label><!-- Commitment Information --></label>
+            <section>Commitment Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Fund Description --></label>
+            <section>Fund Description</section>
+        </sections>
+        <sections>
+            <label><!-- Fund Information --></label>
+            <section>Fund Information</section>
+        </sections>
+        <sections>
+            <label><!-- Fund Source --></label>
+            <section>Fund Source</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Hedge Fund Due Diligence</layout>
+        <sections>
+            <label><!-- Deal Information --></label>
+            <section>Deal Information</section>
+        </sections>
+        <sections>
+            <label><!-- Description --></label>
+            <section>Description</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Hedge Fund Investment</layout>
+        <sections>
+            <label><!-- Commitment Information --></label>
+            <section>Commitment Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Fund Description --></label>
+            <section>Fund Description</section>
+        </sections>
+        <sections>
+            <label><!-- Fund Information --></label>
+            <section>Fund Information</section>
+        </sections>
+        <sections>
+            <label><!-- Performance &amp; Risk Metrics --></label>
+            <section>Performance &amp; Risk Metrics</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Master Secondaries</layout>
+        <sections>
+            <label><!-- Deal Description --></label>
+            <section>Deal Description</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Information --></label>
+            <section>Deal Information</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Milestones --></label>
+            <section>Deal Milestones</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Source --></label>
+            <section>Deal Source</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Summary --></label>
+            <section>Deal Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Pipeline Data (All amounts in Millions) --></label>
+            <section>Pipeline Data (All amounts in Millions)</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+        <sections>
+            <label><!-- Transaction Summary --></label>
+            <section>Transaction Summary</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Pipeline Layout</layout>
+        <sections>
+            <label><!-- Deal Details --></label>
+            <section>Deal Details</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Information --></label>
+            <section>Deal Information</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Notes --></label>
+            <section>Deal Notes</section>
+        </sections>
+        <sections>
+            <label><!-- Pipeline Data (All amounts in Millions) --></label>
+            <section>Pipeline Data (All amounts in Millions)</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Property Deal Page</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Description --></label>
+            <section>Deal Description</section>
+        </sections>
+        <sections>
+            <label><!-- Fields --></label>
+            <section>Fields</section>
+        </sections>
+        <sections>
+            <label><!-- Pipeline Comments --></label>
+            <section>Pipeline Comments</section>
+        </sections>
+        <sections>
+            <label><!-- Pipeline Information --></label>
+            <section>Pipeline Information</section>
+        </sections>
+        <sections>
+            <label><!-- Pricing --></label>
+            <section>Pricing</section>
+        </sections>
+        <sections>
+            <label><!-- Property Details --></label>
+            <section>Property Details</section>
+        </sections>
+        <sections>
+            <label><!-- Property Plan --></label>
+            <section>Property Plan</section>
+        </sections>
+        <sections>
+            <label><!-- Sourcing --></label>
+            <section>Sourcing</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Real Estate Investments</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Information --></label>
+            <section>Deal Information</section>
+        </sections>
+        <sections>
+            <label><!-- Description --></label>
+            <section>Description</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Sub Deal</layout>
+        <sections>
+            <label><!-- Activity Tracking --></label>
+            <section>Activity Tracking</section>
+        </sections>
+        <sections>
+            <label><!-- Analysis --></label>
+            <section>Analysis</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Details --></label>
+            <section>Deal Details</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Terms --></label>
+            <section>Deal Terms</section>
+        </sections>
+        <sections>
+            <label><!-- Linking --></label>
+            <section>Linking</section>
+        </sections>
+        <sections>
+            <label><!-- Pipeline Data (All amounts in Millions) --></label>
+            <section>Pipeline Data (All amounts in Millions)</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Venture Capital Deal</layout>
+        <sections>
+            <label><!-- Deal Description --></label>
+            <section>Deal Description</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Information --></label>
+            <section>Deal Information</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Milestones --></label>
+            <section>Deal Milestones</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Source --></label>
+            <section>Deal Source</section>
+        </sections>
+        <sections>
+            <label><!-- Deal Summary --></label>
+            <section>Deal Summary</section>
+        </sections>
+        <sections>
+            <label><!-- IC Review --></label>
+            <section>IC Review</section>
+        </sections>
+        <sections>
+            <label><!-- Pipeline Data (All amounts in Millions) --></label>
+            <section>Pipeline Data (All amounts in Millions)</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+        <sections>
+            <label><!-- Venture Capital --></label>
+            <section>Venture Capital</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Add To Theme --></label>
+        <name>Add_To_Theme</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Authenticate Shared Resource --></label>
+        <name>Authenticate_Shared_Resource</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Convert to Portfolio --></label>
+        <name>Convert_to_Portfolio</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create Task --></label>
+        <name>Create_Deal_Task</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Import --></label>
+        <name>Import</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Log a Call --></label>
+        <name>Log_a_Call</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Deal Contact --></label>
+        <name>New_Deal_Contact</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Lender --></label>
+        <name>New_Lender</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Meeting --></label>
+        <name>New_Meeting</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Review --></label>
+        <name>New_Review</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Task --></label>
+        <name>New_Task</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Team Member --></label>
+        <name>New_Team_Member</name>
+    </quickActions>
+    <recordTypes>
+        <label><!-- Credit Investments --></label>
+        <name>Credit_Investments</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Direct Investment --></label>
+        <name>Direct</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Private Equity Investment --></label>
+        <name>Fund</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- JPMC demo: hedge fund manager due diligence (Project Screens). --></description>
+        <label><!-- Hedge Fund Due Diligence --></label>
+        <name>Hedge_Fund_Due_Diligence</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Hedge Fund Investment --></label>
+        <name>Hedge_Fund_Investment</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Master Secondaries --></label>
+        <name>Master_Secondaries</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Property Deals --></label>
+        <name>Property_Deals</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Real Estate Investments --></label>
+        <name>Real_Estate_Investments</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Sub Deal --></label>
+        <name>Sub_Deal</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Venture Capital Deal --></label>
+        <name>Venture_Capital_Deal</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <webLinks>
+        <label><!-- Add_Sub_Deal --></label>
+        <name>Add_Sub_Deal</name>
+    </webLinks>
+</CustomObjectTranslation>

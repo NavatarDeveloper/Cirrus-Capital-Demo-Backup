@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Reason for Decline --></label>
+        <name>Reason_for_Decline_Property__c</name>
+        <picklistValues>
+            <masterLabel>Audit / Financial Issues</masterLabel>
+            <translation><!-- Audit / Financial Issues --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Key Man Risk</masterLabel>
+            <translation><!-- Key Man Risk --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Market Headwinds</masterLabel>
+            <translation><!-- Market Headwinds --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Operational Issues</masterLabel>
+            <translation><!-- Operational Issues --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Outbid</masterLabel>
+            <translation><!-- Outbid --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Outside of Criteria</masterLabel>
+            <translation><!-- Outside of Criteria --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Ownership Structure</masterLabel>
+            <translation><!-- Ownership Structure --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Pricing</masterLabel>
+            <translation><!-- Pricing --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Tenant Concentration</masterLabel>
+            <translation><!-- Tenant Concentration --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Too Early</masterLabel>
+            <translation><!-- Too Early --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Unfavorable Deal Structure</masterLabel>
+            <translation><!-- Unfavorable Deal Structure --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Valuation Expectations</masterLabel>
+            <translation><!-- Valuation Expectations --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Weak Investment Thesis</masterLabel>
+            <translation><!-- Weak Investment Thesis --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

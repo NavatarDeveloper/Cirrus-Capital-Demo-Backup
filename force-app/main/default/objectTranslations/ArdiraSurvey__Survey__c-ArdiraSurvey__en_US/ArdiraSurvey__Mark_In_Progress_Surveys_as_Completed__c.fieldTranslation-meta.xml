@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify the number of days since the last update to a participant&apos;s survey response after which the response will be automatically marked as completed. This feature ensures that in-progress survey responses are automatically completed if no updates are made within the specified timeframe. To enable this functionality, activate the scheduled job &quot;SurveyCompletionSchedulable&quot;. --></help>
+        <label><!-- Auto Complete In-Progress Responses --></label>
+        <name>ArdiraSurvey__Mark_In_Progress_Surveys_as_Completed__c</name>
+    </CustomFieldTranslation>

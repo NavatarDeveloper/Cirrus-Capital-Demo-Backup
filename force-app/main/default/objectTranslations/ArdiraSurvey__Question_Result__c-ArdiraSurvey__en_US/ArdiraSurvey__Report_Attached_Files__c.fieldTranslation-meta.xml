@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- A field that can be used to show/hide attached files in the survey result view response / report page. --></help>
+        <label><!-- Report Attached Files --></label>
+        <name>ArdiraSurvey__Report_Attached_Files__c</name>
+    </CustomFieldTranslation>

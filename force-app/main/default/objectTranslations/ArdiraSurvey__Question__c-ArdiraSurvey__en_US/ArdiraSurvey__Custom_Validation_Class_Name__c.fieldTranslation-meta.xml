@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- To enable a customized validation for the question response, set a class name that implements SurveyResponseValidationInterface. When accepting a question response, the class method &apos;validateQuestionResponse&apos; will be invoked to validate the response. --></help>
+        <label><!-- Custom Validation Class Name --></label>
+        <name>ArdiraSurvey__Custom_Validation_Class_Name__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- The conditions used to filter which Recipient Records receive the action. --></help>
+        <label><!-- Recipient Filter Criteria --></label>
+        <name>ArdiraSurvey__Recipient_Filter_Criteria__c</name>
+    </CustomFieldTranslation>

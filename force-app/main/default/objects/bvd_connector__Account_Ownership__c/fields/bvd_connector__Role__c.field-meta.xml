@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>bvd_connector__Role__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Role</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CSH</fullName>
+                <default>false</default>
+                <label>Controlling Shareholder</label>
+            </value>
+            <value>
+                <fullName>GUO</fullName>
+                <default>false</default>
+                <label>Global Ultimate Owner</label>
+            </value>
+            <value>
+                <fullName>ISH</fullName>
+                <default>false</default>
+                <label>Immediate Shareholder</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

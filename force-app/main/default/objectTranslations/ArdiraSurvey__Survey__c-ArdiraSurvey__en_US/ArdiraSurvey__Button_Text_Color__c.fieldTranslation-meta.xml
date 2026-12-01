@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Select a color to use for the button labels in the survey response interface. This customization option allows you to choose a color that aligns with your branding or design preferences, enhancing the visual appeal and usability of the survey for participants. --></help>
+        <label><!-- Button Text Color --></label>
+        <name>ArdiraSurvey__Button_Text_Color__c</name>
+    </CustomFieldTranslation>

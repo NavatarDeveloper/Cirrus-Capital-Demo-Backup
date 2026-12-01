@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Indicate the Flag for the question. --></help>
+        <label><!-- Flag --></label>
+        <name>ArdiraSurvey__Flag__c</name>
+        <picklistValues>
+            <masterLabel>Accepted</masterLabel>
+            <translation><!-- Accepted --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Need more information</masterLabel>
+            <translation><!-- Need more information --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

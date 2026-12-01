@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>navpeII__Fundraising__c$Name</field>
+    </columns>
+    <columns>
+        <field>navpeII__Fundraising__c.navpeII__Fundraising_Contact__r$navpeII__Contact__c</field>
+    </columns>
+    <columns>
+        <field>navpeII__Fundraising__c$navpeII__Stage__c</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>navpeII__Fundraising__c$navpeII__Legal_Name__c.Id</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>0018c00002BCbMn</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>navpeII__Fundraising__c.navpeII__Fundraising_Contact__r$navpeII__Contact__c.Account.Id</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>0018c00002BCbMx</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>Advisors Involved in Fundraising</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>navpeII__Fundraising_with_Fundraising_Contacts__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>navpeII__Fundraising__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

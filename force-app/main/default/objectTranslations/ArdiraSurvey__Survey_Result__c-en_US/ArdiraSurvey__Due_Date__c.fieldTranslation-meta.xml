@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Survey Response due date. Calculated by adding &quot;Allowed_Time_to_Respond_Days&quot; field value of the survey to today&apos;s date. --></help>
+        <label><!-- Due Date --></label>
+        <name>ArdiraSurvey__Due_Date__c</name>
+    </CustomFieldTranslation>

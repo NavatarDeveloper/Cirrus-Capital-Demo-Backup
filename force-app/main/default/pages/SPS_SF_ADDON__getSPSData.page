@@ -1,0 +1,510 @@
+<apex:page id="pagid" controller="SPS_SF_ADDON.getSPSDataCtrlClone" docType="html-5.0" standardStylesheets="false">
+    <apex:pageMessages id="showmsg"></apex:pageMessages>
+    <apex:slds />
+
+    <apex:includeLightning />
+
+    <apex:includeScript value="{!URLFOR($Resource.SPS_SF_ADDON__SPSResources, 'SPS-Resources/JS/jquery_1.12.04.min.js')}" />
+    <apex:includeScript value="{!URLFOR($Resource.SPS_SF_ADDON__SPSResources, 'SPS-Resources/JS/jquery_1.12.0.min.js')}" />
+
+
+
+    <style type="text/css">
+        .alert {
+            padding: 10px;
+            background-color: #f44336;
+            color: white;
+        }
+
+        .closebtn {
+            margin-left: 15px;
+            color: white;
+            font-weight: bold;
+            float: right;
+            font-size: 18px;
+            line-height: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: none!important;
+        }
+
+        .closebtn:hover {
+            color: red;
+
+            .msgIcon {
+                display: none!important;
+            }
+            .customMessage * {
+                color: #fff!important
+            }
+            .customMessage {
+                margin: 5px 0!important;
+                max-width: 1280px;
+                opacity: 1!important;
+                width: 100%;
+                font-size: 12px;
+                border: 0px;
+                padding-left: 10px;
+            }
+            .message {
+                opacity: .1
+            }
+            .badge {
+                display: inline-block;
+                width: 20px;
+                height: 20px;
+                text-align: center;
+                vertical-align: middle;
+            }
+            .badgeText {
+                color: white !important;
+                font-weight: bold;
+            }
+    </style>
+    <apex:slds />
+    <script>
+        $(document).ready(function () {
+            console.log('Test');
+            //overridePageMessages();
+        });
+
+        function overridePageMessages() {
+            var textureEffect = '';
+            //Uncomment below line for texture effect on page messages
+            textureEffect = 'slds-theme--alert-texture';
+            $('.warningM3').addClass('slds-notify slds-notify--toast slds-theme--warning customMessage ' + textureEffect);
+            $('.confirmM3').addClass('slds-notify slds-notify--alert slds-theme--success  customMessage ' + textureEffect);
+            // $('.errorM3').addClass('slds-notify slds-notify--alert slds-theme--error customMessage ' + textureEffect);
+            $('.infoM3').addClass('slds-notify slds-notify--toast customMessage ' + textureEffect);
+
+            // $('.errorM3').removeClass('errorM3');
+            $('.confirmM3').removeClass('confirmM3');
+            $('.infoM3').removeClass('infoM3');
+            $('.warningM3').removeClass('warningM3');
+            sortTable(7);
+
+        }
+    </script>
+    <script>
+        var j$ = jQuery.noConflict();
+        setTimeout(function () { document.getElementById('spinner').className += ' slds-hide' }, 7000);
+    </script>
+    <apex:slds />
+    <div class="slds-scope">
+        <apex:form id="frmMain">
+            <script type="text/javascript">          
+                function noenter(ev, src) {
+                    if (window.event && (window.event.keyCode == 13 || ev.which == 13)) {
+                        if (src === 'professional') {
+                            //searchContacts();
+                            //callLightningProsfessionalEvent();
+                            // fetchProsMethod();
+                            return false;
+                        }
+                        else if (src === 'firms') {
+                            //getFirms();
+                            //callLightningFirmEvent();
+                            // fetchFirmMethod();
+                            return false;
+                        }
+                        else if (src === 'deals') {
+                            // getDeals();
+                            // callLightningDealEvent();
+                            return false;
+                        }
+
+                    } else {
+                        return true;
+                    }
+                }
+
+                function checkAll(cb) {
+                    var inputElem = document.getElementsByTagName("input");
+                    for (var i = 0; i < inputElem.length; i++) {
+                        if (inputElem[i].id.indexOf("checkedone") != -1)
+                            inputElem[i].checked = cb.checked;
+
+                        if (inputElem[i].id.indexOf("checkedone1") != -1)
+                            inputElem[i].checked = cb.checked;
+                    }
+                }
+                function getProsMapped() {
+                    getProsMethodDeleteRecord();
+                    getProsMethod();
+                }
+
+                function getFirmMapped() {
+                    getFirmMethodDeleteRecord();
+                    getFirmMethod();
+                }
+
+                function getlookupMapped() {
+                    getLookupMethodDeleteRecord();
+
+                }
+
+                function runSchedualeJobManually() {
+                    runSchedualeJob();
+                }
+
+                function createLookupMethod() {
+                    getlooupMethod();
+                }
+
+                // <!-------------sort function-  ---------------------->
+
+                function sortTable(n) {
+
+                    var table, rows, x, y;
+                    table = document.getElementById("contable");
+                    rows = table.rows;
+                    for (i = 1; i < rows.length - 1; i++) {
+                        for (j = 1; j < rows.length - 1; j++) {
+                            x = rows[j].getElementsByTagName("TD")[n];
+                            y = rows[j + 1].getElementsByTagName("TD")[n];
+
+                            let x1 = Number(x.innerHTML);
+                            let x2 = Number(y.innerHTML);
+                            if (isNaN(x1)) {
+                                if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+                                    //if so, mark as a switch and break the loop:
+                                    rows[j].parentNode.insertBefore(rows[j + 1], rows[j]);
+                                }
+                            } else {
+                                if (x1 < x2) {
+                                    rows[j].parentNode.insertBefore(rows[j + 1], rows[j]);
+                                }
+                            }
+                        }
+                    }
+                }
+
+
+                    //   <!--------------- sort table ---------------->
+            </script>
+
+            <apex:outputpanel rendered="true">
+                <div id="lightningDealhide" class="slds-hide" style="margin-left:-20px;" />
+                <div id="lightningFirmhide" class="slds-hide" style="margin-left:-20px;" />
+                <div id="lightningProshide" class="slds-hide" style="margin-left:-20px;" />
+            </apex:outputpanel>
+            <image src="{!URLFOR($Resource.SPSResources, 'SPS-Resources/Image/spslogo.jpg')}" width="120" height="120" />
+
+            <apex:actionStatus id="custompopupstatus">
+                <apex:facet name="start">
+                    <div class="slds-spinner_container">
+                        <div id="mySpinner" role="status" class="slds-spinner slds-spinner_large slds-spinner_brand">
+                            <span class="slds-assistive-text">Loading</span>
+                            <div class="slds-spinner__dot-a"></div>
+                            <div class="slds-spinner__dot-b"></div>
+                        </div>
+                    </div>
+                </apex:facet>
+            </apex:actionStatus>
+
+            <div class="slds-tabs--default">
+                <ul class="slds-tabs--default__nav" role="tablist">
+
+                    <apex:outputPanel layout="none" rendered="{!IsMappingUtilitiesHideShow}">
+                        <li class="slds-tabs--default__item slds-text-heading--label slds-active" title="Mapping" action="{!clearAll}"
+                            role="presentation" id="idLiMaping">
+                            <a class="slds-tabs--default__link" href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-default-5"
+                                id="tab-default-5__item">Mapping</a>
+                        </li>
+                        <li class="slds-tabs--default__item slds-text-heading--label" title="Utility" action="{!clearAll}"
+                            role="presentation" id="idLiUtility">
+                            <a class="slds-tabs--default__link" href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-default-6"
+                                id="tab-default-6__item">Utility</a>
+                        </li>
+                        <!-- <li class="slds-tabs--default__item slds-text-heading--label" title="Sync" action="{!clearAll}"
+                            role="presentation" id="idLiSync">
+                            <a class="slds-tabs--default__link" href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-default-7"
+                                id="tab-default-7__item">Sync</a>
+                        </li> -->
+                    </apex:outputPanel>
+                    <!-- <apex:actionFunction oncomplete="overridePageMessages();" name="getcontactDetails" action="{!valueChangetoFirm}" reRender="changeFirmTab,changeContactTab "
+                    /> -->
+                    <!-- ,firmsPanel,dealsPanel,contactsPanel-->
+                </ul>
+                
+                <div id="tab-default-5" class="slds-tabs--default__content slds-show" role="tabpanel" aria-labelledby="tab-default-5__item">
+                    <apex:iframe src="/apex/MappingSFToAPIChild" scrolling="true" id="theIframe" />
+                </div>
+                <div id="tab-default-6" class="slds-tabs--default__content slds-hide" role="tabpanel" aria-labelledby="tab-default-6__item">
+                    <apex:outputPanel id="UtilityPanel">
+                        <!----------------------------------------start Custom Page message Pop up ------------------------------------------------------------>
+                        <apex:outputPanel id="PageMessagesPopupid">
+                            <apex:outputPanel rendered="{!IsPageMessages}">
+                                <div class="slds-modal_small">
+                                    <div role="dialog" tabindex="-1" aria-labelledby="header99" class="slds-modal slds-fade-in-open ">
+                                        <div class="slds-modal__container ">
+                                            <div class="slds-modal__header">
+                                                <h2 id="header99" class="slds-text-heading--medium">Information</h2>
+                                            </div>
+                                            <div class="slds-modal__content slds-p-around--medium">
+                                                <apex:pagemessages id="idmsg" />
+                                            </div>
+                                            <div class="slds-modal__footer">
+                                                <apex:commandButton oncomplete="overridePageMessages();" styleClass="slds-button slds-button_destructive" value="Close" status="PageSearchStatus"
+                                                    action="{!closedPageMessagePopUp}" reRender="UtilityPanel" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-backdrop slds-backdrop--open"></div>
+
+                                    <apex:actionStatus id="PageSearchStatus">
+                                        <apex:facet name="start">
+                                            <!--<div class="slds-spinner_container">-->
+                                            <div id="mySpinner" style="margin-left:-90px;" role="status" class="slds-spinner slds-spinner_large slds-spinner_brand">
+                                                <span class="slds-assistive-text">Loading</span>
+                                                <div class="slds-spinner__dot-a"></div>
+                                                <div class="slds-spinner__dot-b"></div>
+                                            </div>
+                                            <!-- </div> -->
+                                        </apex:facet>
+                                    </apex:actionStatus>
+                                </div>
+                            </apex:outputPanel>
+
+                        </apex:outputPanel>
+                        <!----------------------------------------end Custom Page message pop up -------------------------------------------------------------->
+
+                        <div style="margin-left:20px;">
+                            
+                            <apex:commandButton onClick="runSchedualeJobManually();" styleClass="slds-button slds-button_brand"
+                                value="Run Nightly Sync" status="custompopupstatus" rerender="UtilityPanel,idmsg" /> &nbsp; -
+                            <apex:outputText value="Run Schedule Job Manually." />
+                            <br/>
+                            <br/>
+                            <apex:commandButton oncomplete="createLookupMethod();" onClick="getlookupMapped();" styleClass="slds-button slds-button_brand"
+                                value="Get All Lookup Value" status="custompopupstatus" rerender="UtilityPanel,idmsg" /> &nbsp; -
+                            <apex:outputText value="{!$Label.SPS_SF_ADDON__Get_all_Lookup_Values}" />
+                            <br/>
+                            <br/>
+                            <apex:actionFunction oncomplete="overridePageMessages();" name="getLookupMethodDeleteRecord" action="{!deleteAllLookupValues}"
+                                status="custompopupstatus" reRender="UtilityPanel,idmsg" />
+
+                                <apex:actionFunction oncomplete="overridePageMessages();" name="runSchedualeJob" action="{!runSchedualeJob}"
+                                status="custompopupstatus" reRender="UtilityPanel,idmsg" />
+
+                            <apex:actionFunction oncomplete="overridePageMessages();" name="getlooupMethod" action="{!addGetAllLookupValues}" status="custompopupstatus"
+                                reRender="UtilityPanel,idmsg" />
+
+                            <apex:commandButton oncomplete="overridePageMessages();" onClick="getProsMapped();" styleClass="slds-button slds-button_brand"
+                                value="Get Contacts Mapping" status="custompopupstatus" rerender="UtilityPanel,idmsg" /> &nbsp; -
+                            <apex:outputText value="{!$Label.SPS_SF_ADDON__Get_Contacts_Mapping}" />
+                            <br/>
+                            <br/>
+                            <apex:actionFunction oncomplete="overridePageMessages();" name="getProsMethodDeleteRecord" action="{!deleteAllProfessionalValues}"
+                                status="custompopupstatus" reRender="UtilityPanel,idmsg" />
+                            <apex:actionFunction oncomplete="overridePageMessages();" name="getProsMethod" action="{!addContactMappingUtilities}" status="custompopupstatus"
+                                reRender="UtilityPanel,idmsg" />
+
+                            <apex:commandButton oncomplete="overridePageMessages();" onClick="getFirmMapped();" styleClass="slds-button slds-button_brand"
+                                value="Get Firms Mapping" status="custompopupstatus" rerender="UtilityPanel,idmsg" /> &nbsp; -
+                            <apex:outputText value="{!$Label.SPS_SF_ADDON__Get_Firms_Mapping}" />
+                            <br/>
+                            <br/>
+                            <apex:actionFunction oncomplete="overridePageMessages();" name="getFirmMethodDeleteRecord" action="{!deleteAllSPSFirmValues}"
+                                status="custompopupstatus" reRender="UtilityPanel,idmsg" />
+                            <apex:actionFunction oncomplete="overridePageMessages();" name="getFirmMethod" action="{!addFirmsMappingUtilities}" status="custompopupstatus"
+                                reRender="UtilityPanel,idmsg" />
+
+
+                            <apex:commandButton oncomplete="overridePageMessages();" styleClass="slds-button slds-button_brand" action="{!companyTypeInfo}"
+                                value="Get Company Types" status="custompopupstatus" rerender="idcmpmaping" /> &nbsp; -
+                            <apex:outputText value="{!$Label.SPS_SF_ADDON__Get_Company_Mapping}" />
+                            <br/>
+                            <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!noRecords}"></apex:outputText>
+                            <br/>
+                            <apex:commandButton oncomplete="overridePageMessages();" styleClass="slds-button slds-button_brand" action="{!getfieldConfigurationvalues}"
+                                value="Get Field Configuration" status="custompopupstatus" reRender="UtilityPanel,idmsg" /> &nbsp; -
+                            <apex:outputText value="{!$Label.SPS_SF_ADDON__Get_Field_Configuration_Mapping}" />
+                            <br/>
+                            <apex:outputPanel id="idcmpmaping">
+                                <apex:outputPanel id="IDcompanyMapping" rendered="{!IscompanyMapping}">
+                                    <!--<apex:pagemessages id="idmsgcmp"/>-->
+                                    <br/>
+                                    <br/>
+                                    <div style="height:380px;" class="slds-scrollable">
+                                        <table class="slds-table slds-table--bordered slds-table--striped slds-table--cell-buffer slds-table--fixed-layout">
+                                            <thead>
+                                                <tr class="slds-text-heading--label">
+                                                    <th scope="col">
+                                                        <div class="slds-truncate" title="Salesforce Value">Salesforce Value</div>
+                                                    </th>
+                                                    <th scope="col">
+                                                        <div class="slds-truncate" title="SPS Value">SPS Value</div>
+                                                    </th>
+                                                    <th scope="col">
+                                                        <div class="slds-truncate" title="Product Quantity">Action</div>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+
+                                                <apex:variable var="count" value="{!0}" />
+                                                <apex:variable var="removeCount" value="{!0}" />
+                                                <apex:repeat value="{!lstCompanyInfoWrapper}" var="CTM">
+                                                    <tr>
+                                                        <td>
+                                                            <div class="slds-truncate">
+                                                                <apex:outputPanel rendered="{!CTM.isAlreadyExist}">
+                                                                    <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!CTM.objCompanTypeMap.SPS_SF_ADDON__Salesforce_Value__c}"
+                                                                    />
+                                                                </apex:outputPanel>
+                                                                <apex:outputPanel rendered="{!!CTM.isAlreadyExist}">
+                                                                    <apex:inputtext styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!CTM.objCompanTypeMap.SPS_SF_ADDON__Salesforce_Value__c}"
+                                                                    />
+                                                                </apex:outputPanel>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="slds-truncate">
+                                                                <apex:outputPanel rendered="{!CTM.isAlreadyExist}">
+                                                                    <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!CTM.objCompanTypeMap.SPS_SF_ADDON__SPS_Value__c}"
+                                                                    />
+                                                                </apex:outputPanel>
+                                                                <apex:outputPanel rendered="{!!CTM.isAlreadyExist}">
+                                                                    <apex:inputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!CTM.objCompanTypeMap.SPS_SF_ADDON__SPS_Value__c}"
+                                                                    />
+                                                                </apex:outputPanel>
+                                                            </div>
+                                                        </td>
+
+                                                        <td>
+                                                            <div class="slds-truncate">
+                                                                <apex:outputPanel layout="block" rendered="{!CTM.isAlreadyExist}">
+                                                                    <apex:commandlink action="{!removeObjCompany}" oncomplete="overridePageMessages();" rerender="idcmpmaping" status="custompopupstatus">
+                                                                        <apex:image value="{!URLFOR($Resource.SPS_SF_ADDON__SPSResources, 'SPS-Resources/Image/DeleteRecordImage.png')}" width="25" height="25"
+                                                                        />
+                                                                        <apex:param name="indexToRemove1" value="{!count}" assignTo="{!indexRemove}" />
+                                                                    </apex:commandlink>
+                                                                </apex:outputPanel>
+                                                                <apex:outputPanel layout="block" rendered="{!!CTM.isAlreadyExist}">
+                                                                    <apex:commandlink action="{!addObjCompany}" rerender="idcmpmaping" oncomplete="overridePageMessages();" status="custompopupstatus">
+                                                                        <apex:image value="{!URLFOR($Resource.SPS_SF_ADDON__SPSResources, 'SPS-Resources/Image/AddRow.png')}" width="25" height="25" />
+                                                                    </apex:commandlink>
+                                                                    <apex:commandlink action="{!removeObjCompany}" oncomplete="overridePageMessages();" rerender="idcmpmaping" style="float:right;"
+                                                                        rendered="{!if(removeCount != 0,true,false)}" status="custompopupstatus">
+                                                                        <apex:param name="indexToRemove" value="{!count}" assignTo="{!indexRemove}" />
+                                                                        <apex:image value="{!URLFOR($Resource.SPS_SF_ADDON__SPSResources, 'SPS-Resources/Image/DeleteRow.png')}" width="25" height="25" />
+                                                                    </apex:commandlink>
+                                                                    <apex:variable value="{!removeCount + 1}" var="removeCount" />
+                                                                </apex:outputPanel>
+                                                            </div>
+                                                            <apex:variable value="{!count + 1}" var="count" />
+                                                        </td>
+                                                    </tr>
+                                                </apex:repeat>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <br/>
+                                    <br/>
+                                    <apex:commandButton oncomplete="overridePageMessages();" styleClass="slds-button slds-button_brand" action="{!saveCompanyTypeInfo}"
+                                        value="Save" status="custompopupstatus" rerender="UtilityPanel,IDcompanyMapping,idmsg"
+                                    />
+                                    <br/>
+                                    <br/>
+                                </apex:outputPanel>
+
+                                <!----------------------------------------------- Create Notification Custom Popup ---------------------------------------------------------------->
+                                <apex:outputPanel id="refreshErrorProfessionalPopupId">
+                                    <apex:outputPanel id="tspopupNotification" rendered="{!showErrorNotificationPopup}">
+                                        <div class="demo-only">
+                                            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1"
+                                                class="slds-modal slds-fade-in-open">
+                                                <div class="slds-modal__container">
+                                                    <header class="slds-modal__header slds-theme_error">
+                                                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Error</h2>
+                                                    </header>
+                                                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                                        <!--<apex:pagemessages id="dealPagemessage"/>-->
+                                                        <b>{!$label.Please_fill_record}</b>
+                                                        <br/>
+                                                        <br/>
+
+                                                        <apex:commandButton style="margin-left:260px;" status="noticeficationSPSConSearch" styleClass="slds-button slds-button_brand"
+                                                            value="Close" action="{!CloseMethod}" reRender="idcmpmaping" />
+                                                        <br/>
+                                                        <br/>
+
+                                                    </div>
+                                                </div>
+                                            </section>
+                                            <div class="slds-backdrop slds-backdrop_open"></div>
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:outputPanel>
+                                <!--------------------------------------------- End Notification Custom Popup ---------------------------------------------------------------------->
+
+                                <!----------------------------------------------- success Message Custom Popup ---------------------------------------------------------------->
+                                <apex:outputPanel id="refreshsuccessProfessionalPopupId">
+                                    <apex:outputPanel id="successpopupNotification" rendered="{!showsuccessNotificationPopup}">
+                                        <div class="demo-only">
+                                            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1"
+                                                class="slds-modal slds-fade-in-open">
+                                                <div class="slds-modal__container">
+                                                    <header class="slds-modal__header slds-theme_success">
+                                                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Success </h2>
+                                                    </header>
+                                                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                                        <!--<apex:pagemessages id="dealPageSuccessmessage"/>-->
+                                                        <b>{!$label.Record_inserted_successfully}</b>
+                                                        <br/>
+                                                        <br/>
+
+                                                        <apex:commandButton style="margin-left:260px;" status="noticeficationSPSConSearch" styleClass="slds-button slds-button_brand"
+                                                            value="Close" action="{!CloseMethodsuccess}" reRender="idcmpmaping"
+                                                        />
+                                                        <br/>
+                                                        <br/>
+
+                                                    </div>
+                                                </div>
+                                            </section>
+                                            <div class="slds-backdrop slds-backdrop_open"></div>
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:outputPanel>
+                                <!--------------------------------------------- End Notification Custom Popup ---------------------------------------------------------------------->
+                            </apex:outputPanel>
+                        </div>
+                    </apex:outputPanel>
+                </div>
+
+                <!-- <div id="tab-default-7" class="slds-tabs--default__content slds-hide" role="tabpanel" aria-labelledby="tab-default-7__item">
+                    <apex:iframe src="/apex/SyncTool" scrolling="true" id="syncIframe" />
+                </div> -->
+            </div>
+
+            <script>
+
+                /*SLDS Tabs JS*/
+                j$('.slds-tabs--default__link,.slds-tabs--scoped__link').click(function () {
+                    j$(this).parent().parent().find('.slds-tabs--default__link,.slds-tabs--scoped__link').attr('aria-selected', 'false');
+                    j$(this).attr('aria-selected', 'true');
+                    j$(this).parent().parent().find('.slds-tabs--default__link,.slds-tabs--scoped__link').attr('tabindex', '-1');
+                    j$(this).attr('tabindex', '0');
+                    j$(this).parent().addClass('slds-active').siblings().removeClass('slds-active');
+                    j$(this).parent().parent().parent().find('.' + j$(this).parent().parent().parent().find('.slds-tabs--default__content,.slds-tabs--scoped__content')[0].classList[0]).removeClass('slds-show').addClass('slds-hide');
+                    j$(this).parent().parent().parent().find('#' + j$(this).attr('aria-controls')).removeClass('slds-hide').addClass('slds-show');
+                });
+        /*SLDS Tabs JS*/
+
+            </script>
+
+
+        </apex:form>
+
+
+    </div>
+    <div id="spinner" class="slds-spinner_container slds-is-fixed">
+        <div role="status" class="slds-spinner slds-spinner--large slds-spinner--brand">
+            <div class="slds-spinner__dot-a"></div>
+            <!--slds-spinner_container slds-is-relative-->
+            <div class="slds-spinner__dot-b"></div>
+        </div>
+    </div>
+</apex:page>

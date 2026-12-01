@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>navpeII__Detailed_View</fullName>
+    <columns>NAME</columns>
+    <columns>navpeII__Stage__c</columns>
+    <columns>navpeII__Snapshot_Date__c</columns>
+    <columns>navpeII__Company_Name__c</columns>
+    <columns>navpeII__Pipeline_Name__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>Detailed View</label>
+    <language>en_US</language>
+</ListView>

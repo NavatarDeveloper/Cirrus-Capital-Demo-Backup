@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Contact$navpeII__Contact_Full_Name__c</field>
+    </columns>
+    <columns>
+        <field>Contact$Email</field>
+    </columns>
+    <columns>
+        <field>Contact$Account</field>
+    </columns>
+    <columns>
+        <field>Contact.navpeII__Correspondence_List__r$navpeII__Correspondence_Received__c</field>
+    </columns>
+    <columns>
+        <field>Contact$Id</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>Contact.navpeII__Correspondence_List__r$navpeII__Correspondence_Received__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>includes</operator>
+            <value>Distribution Notices</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Contact.navpeII__Correspondence_List__r$navpeII__Commitment__c.navpeII__Partnership__c.navpeII__Fund__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Distribution Notice Recipients (by Fund)</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>navpeII__Contacts_with_correspondence_Received_By_Funds__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>false</showGrandTotal>
+    <showSubTotals>false</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Contact$Birthdate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

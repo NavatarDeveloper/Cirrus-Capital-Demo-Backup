@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When checked, it indicates that the survey is the latest version in the chain of versioned surveys. --></help>
+        <label><!-- Is Latest Version --></label>
+        <name>ArdiraSurvey__Is_Latest_Version__c</name>
+    </CustomFieldTranslation>

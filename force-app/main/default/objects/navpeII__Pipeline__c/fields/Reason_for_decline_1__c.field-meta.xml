@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_for_decline_1__c</fullName>
+    <label>Reason for decline</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>First Time Fund</fullName>
+                <default>false</default>
+                <label>First Time Fund</label>
+            </value>
+            <value>
+                <fullName>Track Record</fullName>
+                <default>false</default>
+                <label>Track Record</label>
+            </value>
+            <value>
+                <fullName>Large Step up</fullName>
+                <default>false</default>
+                <label>Large Step up</label>
+            </value>
+            <value>
+                <fullName>Team / Personnel issues</fullName>
+                <default>false</default>
+                <label>Team / Personnel issues</label>
+            </value>
+            <value>
+                <fullName>Risk Profile</fullName>
+                <default>false</default>
+                <label>Risk Profile</label>
+            </value>
+            <value>
+                <fullName>Investment Terms</fullName>
+                <default>false</default>
+                <label>Investment Terms</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

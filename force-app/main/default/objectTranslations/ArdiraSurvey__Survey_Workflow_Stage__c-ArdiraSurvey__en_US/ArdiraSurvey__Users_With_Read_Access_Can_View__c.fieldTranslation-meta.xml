@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When Salesforce Record View Authorization is enabled, SurveyVista seamlessly integrates with Salesforce&apos;s robust authorization framework to control access to survey result records. When Salesforce Record View Authorization is enabled, users who possess read access to a survey result record gain the ability to view responses within the context of the workflow stage. --></help>
+        <label><!-- Salesforce Record View Authorization --></label>
+        <name>ArdiraSurvey__Users_With_Read_Access_Can_View__c</name>
+    </CustomFieldTranslation>

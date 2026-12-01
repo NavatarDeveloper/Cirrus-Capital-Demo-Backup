@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_for_decline_2__c</fullName>
+    <label>Reason for decline</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Deal Structure</fullName>
+                <default>false</default>
+                <label>Deal Structure</label>
+            </value>
+            <value>
+                <fullName>Management Team</fullName>
+                <default>false</default>
+                <label>Management Team</label>
+            </value>
+            <value>
+                <fullName>Legal Issues</fullName>
+                <default>false</default>
+                <label>Legal Issues</label>
+            </value>
+            <value>
+                <fullName>GP Loss</fullName>
+                <default>false</default>
+                <label>GP Loss</label>
+            </value>
+            <value>
+                <fullName>Deal Size</fullName>
+                <default>false</default>
+                <label>Deal Size</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

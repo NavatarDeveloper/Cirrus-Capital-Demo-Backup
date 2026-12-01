@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Draft - Default
+Open - Active survey
+Closed - Does not allow sending to new participants. Existing participants can respond, if not completed
+Archived - Does not allow sending to new participants. Existing participants can NOT respond, if not completed --></help>
+        <label><!-- Status --></label>
+        <name>ArdiraSurvey__Status__c</name>
+        <picklistValues>
+            <masterLabel>Archived</masterLabel>
+            <translation><!-- Archived --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Closed</masterLabel>
+            <translation><!-- Closed --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Draft</masterLabel>
+            <translation><!-- Draft --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Marked for Deletion</masterLabel>
+            <translation><!-- Marked for Deletion --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Open</masterLabel>
+            <translation><!-- Open --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

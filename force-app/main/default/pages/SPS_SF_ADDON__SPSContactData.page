@@ -1,0 +1,240 @@
+<apex:page id="pagid" controller="SPS_SF_ADDON.getSPSDataCtrlClone" sidebar="false" contentType="application/vnd.ms-excel#SPSContactExport.xls"
+    cache="true">
+    <apex:form >
+        <table class="slds-table slds-table--bordered slds-table--striped slds-table--cell-buffer slds-table--fixed-layout">
+            <thead>
+                <tr class="slds-text-heading--label">
+                    <!--<th scope="col"><div class="slds-truncate"> 
+                     <apex:inputCheckbox >
+                        <apex:actionSupport event="onclick" onsubmit="checkAll(this)" rerender="ProsOutputPanelId"/>
+                     </apex:inputCheckbox></div>
+                    </th>-->
+                    <th></th>
+                    <th scope="col">
+                        <div class="slds-truncate" title="SPS Sync Datetime">SPS SYNC DATETIME</div>
+                    </th>
+                    <!-- 22-02-2021 Chnaged to dynamically show the table data and column - start -->
+                    <apex:repeat value="{!ListofContactValuesfromCustomSetting}" var="fr">
+                        <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '2' && fr.Name == 'Title', true, false)}">
+                            <th scope="col">
+                                <div class="slds-truncate" title="{!fr.SPS_SF_ADDON__PortalDisplayTitle__c}">{!fr.SPS_SF_ADDON__PortalDisplayTitle__c}</div>
+                            </th>
+                        </apex:outputPanel>
+                        <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey != '2' && fr.Name == 'Title', true, false)}">
+                            <th scope="col">
+                                <div class="slds-truncate" title="{!fr.SPS_SF_ADDON__PortalDisplayTitle__c}">{!fr.SPS_SF_ADDON__PortalDisplayTitle__c}</div>
+                            </th>
+                        </apex:outputPanel>
+                        <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '1' && (fr.Name == 'SeenCount' || fr.Name == 'SeenPercent'), true, false)}">
+                            <th scope="col">
+                                <div class="slds-truncate" title="{!fr.SPS_SF_ADDON__PortalDisplayTitle__c}">{!fr.SPS_SF_ADDON__PortalDisplayTitle__c}</div>
+                            </th>
+                        </apex:outputPanel>
+
+                        <apex:outputPanel layout="none" rendered="{!if(fr.Name != 'SeenCount' && fr.Name != 'SeenPercent' && fr.Name != 'Title', true, false)}">
+                            <th scope="col">
+                                <div class="slds-truncate" title="{!fr.SPS_SF_ADDON__PortalDisplayTitle__c}">{!fr.SPS_SF_ADDON__PortalDisplayTitle__c}</div>
+                            </th>
+                        </apex:outputPanel>
+                    </apex:repeat>
+                    <!-- 22-02-2021 Chnaged to dynamically show the table data and column - end -->
+
+
+                    <!--<apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '2', true, false)}">
+                    <th scope="col"><div class="slds-truncate" title="Title">TITLE</div></th>
+                    </apex:outputPanel>
+                    <th scope="col"><div class="slds-truncate" title="Full Name">FULL NAME</div></th>
+                    <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey != '2', true, false)}">
+                    <th scope="col"><div class="slds-truncate" title="Title">TITLE</div></th>
+                    </apex:outputPanel>
+                    <th scope="col"><div class="slds-truncate" title="Company Name">COMPANY NAME</div></th>
+                    <th scope="col"><div class="slds-truncate" title="Company Type">COMPANY TYPE</div></th>
+                    <th scope="col"><div class="slds-truncate" title="City">CITY</div></th>
+                    <th scope="col"><div class="slds-truncate" title="State">STATE</div></th>
+                    <th scope="col"><div class="slds-truncate" title="Email">EMAIL</div></th>
+                    <th scope="col"><div class="slds-truncate" title="Deals">DEALS</div></th>
+                    <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '1', true, false)}">
+                    <th scope="col"><div class="slds-truncate" title="Seen Deals">SEEN DEALS</div></th>
+                    <th scope="col"><div class="slds-truncate" title="Seen Percent">SEEN PERCENT</div></th>
+                    </apex:outputPanel>-->
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- 22-02-2021 Commented start-->
+                <!--<apex:repeat value="{!spsProfessionalDetail}" var="p">
+                   <tr>-->
+                <!-- 22-02-2021 Commented end-->
+
+                <!-- 22-02-2021 Chnaged to dynamically show the table data and column - start -->
+                <apex:repeat value="{!lstMainWrapP}" var="profesList">
+                    <tr>
+                        <!--<td><div class="slds-truncate">
+                         <apex:outputPanel rendered="{!p.AlreadyImported}">
+                               <apex:commandLink oncomplete="overridePageMessages();" status="custompopupstatus" action="{!updateSelectedSPSProfessionals}" reRender="ProsOutputPanelId,ProfessionalPageMessageId">
+                                   <apex:param name="SPSId" value="{!p.SfId}" assignTo="{!SPSProfessionalsIDs}"/>
+                                   <apex:image title="Synchronize" value="{!URLFOR($Resource.SPSResources, 'SPS-Resources/Image/Imported.png')}"  alt="Already Imported" width="25" height="25"/>
+                               </apex:commandLink>
+                          </apex:outputPanel> 
+                       
+                            <apex:outputPanel rendered="{!!p.AlreadyImported}">
+                                <apex:commandLink oncomplete="overridePageMessages();" status="custompopupstatus" action="{!insertSelectedSPSProfessionals}" reRender="ProsOutputPanelId,ProfessionalPageMessageId,duplicateRecordpanel">
+                                   <apex:param name="SPSId" value="{!p.ProfessionalKey}" assignTo="{!SPSImProfessionalKey}"/>
+                                   <apex:image title="Link" url="{!$Resource.Export}" width="28" height="28"/>
+                                </apex:commandLink>
+                            </apex:outputPanel>                                       
+                             
+                          &nbsp;
+
+                         <apex:outputPanel rendered="{!p.IsEmailDup}">
+                            
+                               <apex:commandLink status="custompopupstatus" action="{!openEmailDupConatctPopup}" reRender="refreshProfessionalPopupId">
+                                   <apex:param name="nickName" value="{!p.email}" assignTo="{!strdupemail}"/>
+                                   <apex:param name="nickName99" value="{!p.FullName}" assignTo="{!SPSFullName}"/>
+                                   <apex:image value="{!URLFOR($Resource.SPSResources, 'SPS-Resources/Image/EmailDup.png')}"  alt="Email Duplicate" width="25" height="25"/>
+                               </apex:commandLink>
+                           
+                          </apex:outputPanel>  
+                         
+                        </div></td>-->
+
+
+                        <apex:repeat value="{!profesList.lstwpP}" var="profes">
+                            <td>
+                                <div class="slds-truncate" title="{!profes.strValue}">
+                                    <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '2' && profes.strType == 'Title', true, false)}">
+                                        {!profes.strValue}
+                                    </apex:outputPanel>
+
+                                    <apex:outputPanel layout="none" rendered="{!if(profes.strType != 'SeenCount' && profes.strType != 'SeenPercent' && profes.strType != 'Title', true, false)}">
+
+                                        <apex:outputPanel rendered="{!profes.strType == 'str'}">
+                                            {!profes.strValue}
+                                        </apex:outputPanel>
+
+                                        <apex:outputPanel rendered="{!profes.strType == 'SyncDateTime'}">
+                                            <!--apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{0,date,MM/dd/yyyy HH:mm:ss}"> 
+<apex:param value="{!profes.strValue}"/> </apex:outputText-->
+                                            {!SUBSTITUTE(profes.strValue, 'T00:00:00', '')}
+                                        </apex:outputPanel>
+
+                                        <apex:outputPanel rendered="{!profes.strType == 'FullName'}">
+                                            <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '2' && VALUE(profes.mapValue[profes.strType][0]) != 1 && VALUE(profes.mapValue[profes.strType][0]) != 4, true, false)}">
+                                                {!profes.strValue}
+                                            </apex:outputPanel>
+                                            <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey != '2' || (strClientTypeKey == '2' && (VALUE(profes.mapValue[profes.strType][0]) == 1 || VALUE(profes.mapValue[profes.strType][0]) == 4)), true, false)}">
+                                                <apex:outputPanel rendered="{!profes.mapValue[profes.strType][1] == 'false'}">
+                                                    <!--<apex:commandLink status="custompopupstatus" action="{!openPopup}" value="{!profes.strValue}" reRender="refreshProfessionalPopupId">
+                                                        <apex:param name="nickName" value="{!profes.strValue}" assignTo="{!SPSFullName}" />
+                                                        <apex:param name="nickCMP" value="{!profes.mapValue[profes.strType][2]}" assignTo="{!strProfessionalKey}" />
+                                                    </apex:commandLink>-->
+                                                    {!profes.strValue}
+                                                </apex:outputPanel>
+                                                <apex:outputPanel rendered="{!profes.mapValue[profes.strType][1] == 'true'}">
+                                                    <!--<apex:commandLink status="custompopupstatus" action="{!openNoticePopup}" value="{!profes.strValue}" reRender="refreshProfessionalPopupId">
+                                                        <apex:param name="nickName" value="{!profes.mapValue[profes.strType][3]}" assignTo="{!ContactFullName}" />
+                                                        <apex:param name="nickCMP1" value="{!profes.mapValue[profes.strType][2]}" assignTo="{!strProfessionalKey}" />
+                                                        <apex:param name="nickName21" value="{!profes.strValue}" assignTo="{!SPSFullName}" />
+                                                    </apex:commandLink>-->
+                                                    {!profes.strValue}
+                                                </apex:outputPanel>
+                                            </apex:outputPanel>
+                                        </apex:outputPanel>
+
+                                        <apex:outputPanel rendered="{!profes.strType == 'CompanyName'}">
+                                            <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '2' && VALUE(profes.mapValue[profes.strType][0]) != 1 && VALUE(profes.mapValue[profes.strType][0]) != 4, true, false)}">
+                                                {!profes.strValue}
+                                            </apex:outputPanel>
+                                            <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey != '2' || (strClientTypeKey == '2' && (VALUE(profes.mapValue[profes.strType][0]) == 1 || VALUE(profes.mapValue[profes.strType][0]) == 4)), true, false)}">
+                                                <!--<apex:commandLink status="custompopupstatus" action="{!openProsFirmPopup}" value="{!profes.strValue}" reRender="refreshProfessionalPopupId">
+                                                    <apex:param name="nickProsFName" value="{!profes.strValue}" assignTo="{!strProsFirmCmpName}" />
+                                                    <apex:param name="nickProsFCMP" value="{!profes.mapValue[profes.strType][1]}" assignTo="{!strProsFirmCompanyKey}" />
+                                                </apex:commandLink>-->
+                                                {!profes.strValue}
+                                            </apex:outputPanel>
+                                        </apex:outputPanel>
+
+                                        <apex:outputPanel rendered="{!profes.strType == 'DealCount'}">
+                                            <span class="badge" style="background-color:{!if(VALUE(profes.strValue) <= 4, '#dfba49', if(VALUE(profes.strValue) <= 9, '#428bca', '#F3565D'))};">
+                                                <apex:commandLink status="custompopupstatus" action="{!getProfessionaletailsDealsFromSPSAPI}" value="{!profes.strValue}"
+                                                    styleClass="badgeText" reRender="refreshProfessionalPopupId">
+                                                    <apex:param name="proskey" value="{!profes.mapValue[profes.strType][0]}" assignTo="{!strDealsProfessionalKey}" />
+                                                    <apex:param name="name" value="{!profes.mapValue[profes.strType][1]}" assignTo="{!strProfessionalName}" />
+                                                    <apex:param name="seen" value="0" assignTo="{!professionalDealsSeen}" />
+                                                </apex:commandLink>
+                                            </span>
+                                        </apex:outputPanel>
+
+                                    </apex:outputPanel>
+
+                                    <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '1' && (profes.strType == 'SeenCount' || profes.strType == 'SeenPercent'), true, false)}">
+                                        <apex:outputPanel rendered="{!profes.strType == 'SeenCount'}">
+                                            <span class="badge" style="background-color:{!if(VALUE(profes.strValue) <= 4, '#dfba49', if(VALUE(profes.strValue) <= 9, '#428bca', '#F3565D'))};">
+                                                <apex:commandLink status="custompopupstatus" action="{!getProfessionaletailsDealsFromSPSAPI}" value="{!profes.strValue}"
+                                                    styleClass="badgeText" reRender="refreshProfessionalPopupId" rendered="{!if(VALUE(profes.strValue) > 0, true, false)}">
+                                                    <apex:param name="proskey" value="{!profes.mapValue[profes.strType][0]}" assignTo="{!strDealsProfessionalKey}" />
+                                                    <apex:param name="name" value="{!profes.mapValue[profes.strType][1]}" assignTo="{!strProfessionalName}" />
+                                                    <apex:param name="seen" value="1" assignTo="{!professionalDealsSeen}" />
+                                                </apex:commandLink>
+                                                <apex:outputText rendered="{!if(VALUE(profes.strValue) == 0, true, false)}" value="{!profes.strValue}" styleClass="badgeText"
+                                                />
+                                            </span>
+                                        </apex:outputPanel>
+
+                                        <!-- <apex:outputPanel rendered="{!profes.strType == 'SeenCountClone'}">
+                                          {!profes.strValue}
+                                       </apex:outputPanel>-->
+
+                                        <apex:outputPanel rendered="{!profes.strType == 'SeenPercent'}">
+                                            {!profes.strValue}%
+                                        </apex:outputPanel>
+                                    </apex:outputPanel>
+
+                                    <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey != '2' && profes.strType == 'Title', true, false)}">
+                                        {!profes.strValue}
+                                    </apex:outputPanel>
+                                </div>
+                            </td>
+                        </apex:repeat>
+                        <!-- 22-02-2021 Chnaged to dynamically show the table data and column - end -->
+
+
+                        <!-- 22-02-2021 Commented start-->
+                        <!--<td><div class="slds-truncate" title="{!p.SyncDateTime}">
+                              <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{0,date,MM/dd/yyyy HH:mm:ss}"> 
+                              <apex:param value="{!p.SyncDateTime}"/> </apex:outputText> 
+                            </div>
+                        </td>
+                        <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '2', true, false)}">
+                        <td><div class="slds-truncate" title="{!p.Title}">{!p.Title}</div></td>
+                        </apex:outputPanel>
+                        <td>
+                          <div class="slds-truncate" title="{!p.FullName}">
+                            <apex:outputPanel rendered="{!!p.AlreadyImported}">
+                                {!p.FullName}
+                            </apex:outputPanel>
+                            <apex:outputPanel rendered="{!p.AlreadyImported}">
+                               {!p.FullName}
+                            </apex:outputPanel>
+                          </div>
+                        </td>
+                        <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey != '2', true, false)}">
+                        <td><div class="slds-truncate" title="{!p.Title}">{!p.Title}</div></td>
+                        </apex:outputPanel>
+                        <td><div class="slds-truncate" title="{!p.CompanyName}">{!p.CompanyName}</div></td>
+                        <td><div class="slds-truncate" title="{!p.CompanyTypeName}">{!p.CompanyTypeName}</div></td>
+                        <td><div class="slds-truncate" title="{!p.City}">{!p.City}</div></td>
+                        <td><div class="slds-truncate" title="{!p.State}">{!p.State}</div></td>
+                        <td><div class="slds-truncate" title="{!p.Email}">{!p.Email}</div></td>
+                        <td><div class="slds-truncate" title="{!p.DealCount}">{!p.DealCount}</div></td>
+                        <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '1', true, false)}">
+                        <td><div class="slds-truncate" title="{!p.SeenCount}">{!p.SeenCount}</div></td>
+                        <td><div class="slds-truncate" title="{!p.SeenPercent}">{!p.SeenPercent}%</div></td>
+                        </apex:outputPanel>-->
+                        <!-- 22-02-2021 Commented end-->
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+    </apex:form>
+</apex:page>

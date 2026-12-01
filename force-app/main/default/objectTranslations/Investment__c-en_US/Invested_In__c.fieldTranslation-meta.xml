@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Invested In --></label>
+        <name>Invested_In__c</name>
+        <relationshipLabel><!-- Investments (Invested In) --></relationshipLabel>
+    </CustomFieldTranslation>

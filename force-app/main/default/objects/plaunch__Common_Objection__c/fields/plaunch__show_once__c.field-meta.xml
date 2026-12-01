@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>plaunch__show_once__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <inlineHelpText>If true, show the objection only one time. After user choose this objection doesn&#39;t appear anymore in the list</inlineHelpText>
+    <label>Show Once</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

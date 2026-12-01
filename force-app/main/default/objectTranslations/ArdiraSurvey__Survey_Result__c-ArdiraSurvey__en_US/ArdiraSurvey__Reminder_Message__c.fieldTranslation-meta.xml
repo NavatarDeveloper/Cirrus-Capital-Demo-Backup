@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Text of the reminder notification. --></help>
+        <label><!-- Reminder Message --></label>
+        <name>ArdiraSurvey__Reminder_Message__c</name>
+    </CustomFieldTranslation>

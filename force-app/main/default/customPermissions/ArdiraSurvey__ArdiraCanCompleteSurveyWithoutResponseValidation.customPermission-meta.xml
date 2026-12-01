@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Users having this permission assigned can complete a survey without system validating responses. e.g. if a mandatory question is not responded and mandatory comment is not provided.</description>
+    <isLicensed>false</isLicensed>
+    <label>Ardira Can Complete Survey Without Response Validation</label>
+</CustomPermission>

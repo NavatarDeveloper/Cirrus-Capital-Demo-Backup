@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Answer Choice Button Selected Color allows you to customize the background color of selected answer choices in choice-based questions. You can use either a hex color code (e.g., #RRGGBB) or an RGB color code (e.g., rgb(R, G, B)) as the value. By selecting a specific color, you can visually highlight the chosen answer options and provide a clear indication to participants of their selected choices. --></help>
+        <label><!-- Answer Choice Button Selected Color --></label>
+        <name>ArdiraSurvey__Advanced_Answer_Choice_Button_Sel_Color__c</name>
+    </CustomFieldTranslation>

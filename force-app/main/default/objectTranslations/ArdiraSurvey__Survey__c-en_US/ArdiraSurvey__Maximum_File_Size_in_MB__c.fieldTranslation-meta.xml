@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify the maximum allowed file size for uploads in the survey solution. Enter the size limit in megabytes (MB). If you want to use the default limit of 2.5 MB, leave this field empty. --></help>
+        <label><!-- Maximum File Size (in MB) --></label>
+        <name>ArdiraSurvey__Maximum_File_Size_in_MB__c</name>
+    </CustomFieldTranslation>

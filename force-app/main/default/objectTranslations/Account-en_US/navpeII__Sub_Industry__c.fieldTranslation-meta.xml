@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Sub-Industry --></label>
+        <name>navpeII__Sub_Industry__c</name>
+        <picklistValues>
+            <masterLabel>Business Services</masterLabel>
+            <translation><!-- Business Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Consumer  - Personal Products</masterLabel>
+            <translation><!-- Consumer  - Personal Products --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Consumer - Apparel</masterLabel>
+            <translation><!-- Consumer - Apparel --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Consumer - Food and Beverage</masterLabel>
+            <translation><!-- Consumer - Food and Beverage --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Consumer - Home Furnishing and Appliances</masterLabel>
+            <translation><!-- Consumer - Home Furnishing and Appliances --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Consumer - Leisure</masterLabel>
+            <translation><!-- Consumer - Leisure --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Consumer - Other Services</masterLabel>
+            <translation><!-- Consumer - Other Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Consumer - Retail</masterLabel>
+            <translation><!-- Consumer - Retail --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Financial Services</masterLabel>
+            <translation><!-- Financial Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Media and Communications</masterLabel>
+            <translation><!-- Media and Communications --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Niche Industrials -  Building Products</masterLabel>
+            <translation><!-- Niche Industrials -  Building Products --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Niche Industrials - Automobiles</masterLabel>
+            <translation><!-- Niche Industrials - Automobiles --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Niche Industrials - Chemicals</masterLabel>
+            <translation><!-- Niche Industrials - Chemicals --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Niche Industrials - Logistics and Transportation</masterLabel>
+            <translation><!-- Niche Industrials - Logistics and Transportation --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Niche Industrials - Metals and Mining</masterLabel>
+            <translation><!-- Niche Industrials - Metals and Mining --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Niche Industrials - Other</masterLabel>
+            <translation><!-- Niche Industrials - Other --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Niche Industrials - Paper and Packaging</masterLabel>
+            <translation><!-- Niche Industrials - Paper and Packaging --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Niche Industrials - Utilities</masterLabel>
+            <translation><!-- Niche Industrials - Utilities --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Other</masterLabel>
+            <translation><!-- Other --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Other - Environmental</masterLabel>
+            <translation><!-- Other - Environmental --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Other - Healthcare</masterLabel>
+            <translation><!-- Other - Healthcare --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Other - Natural Resources</masterLabel>
+            <translation><!-- Other - Natural Resources --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Other - REITS</masterLabel>
+            <translation><!-- Other - REITS --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Other - Technology</masterLabel>
+            <translation><!-- Other - Technology --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

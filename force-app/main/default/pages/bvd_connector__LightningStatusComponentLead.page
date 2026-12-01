@@ -1,0 +1,3 @@
+<apex:page id="LightningStatusComponentLead" standardController="Lead" showHeader="false" sideBar="false">
+    <apex:include pageName="bvd_connector__LightningStatusComponent"/>
+</apex:page>

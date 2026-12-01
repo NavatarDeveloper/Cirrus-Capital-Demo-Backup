@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to add ‘Other’ as one of the answer choice for the question response. A text field will also be added along with this choice. --></help>
+        <label><!-- Multiple Choice - Allow Other --></label>
+        <name>ArdiraSurvey__Multiple_Choice_Allow_Other__c</name>
+    </CustomFieldTranslation>

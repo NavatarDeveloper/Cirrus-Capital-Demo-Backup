@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enables a participant to respond to the survey by clicking the public survey response link. Does not require the participant to authenticate and identify using her Salesforce credentials. --></help>
+        <label><!-- Open to Unassigned Participants --></label>
+        <name>ArdiraSurvey__CS_Open_to_Unassigned_Responders__c</name>
+    </CustomFieldTranslation>

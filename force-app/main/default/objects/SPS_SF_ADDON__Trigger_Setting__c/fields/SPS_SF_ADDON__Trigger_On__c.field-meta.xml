@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPS_SF_ADDON__Trigger_On__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Uncheck this check box when you do not want to run the trigger.</description>
+    <inlineHelpText>Uncheck this check box when you do not want to run the trigger.</inlineHelpText>
+    <label>Trigger On?</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

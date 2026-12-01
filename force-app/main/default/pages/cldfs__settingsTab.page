@@ -1,0 +1,9 @@
+<apex:page sidebar="false">
+  <apex:includeLightning />
+  <div id="lwc" />
+  <script>
+    $Lightning.use("cldfs:classicAdaptor", function () {
+      $Lightning.createComponent("cldfs:tabSettings", {}, "lwc");
+    });
+  </script>
+</apex:page>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SNPCAPIQ__Total_Cash_And_Short__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Total Cash And Short Term Investments</description>
+    <externalId>false</externalId>
+    <label>Total Cash And Short</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

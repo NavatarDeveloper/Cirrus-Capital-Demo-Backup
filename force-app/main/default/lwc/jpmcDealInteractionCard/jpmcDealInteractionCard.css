@@ -1,0 +1,145 @@
+:host {
+    --slds-c-card-header-spacing-block-end: 0px;
+    --slds-c-card-header-spacing-block-start: 0px;
+}
+
+.cls_butonSize1 {
+    --sds-c-button-line-height: 24px !important;
+    --sds-c-button-spacing-block-start: 0;
+    --sds-c-button-spacing-block-end: 0;
+}
+
+.text_detailCard {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.subject_text {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.interaction_sub {
+    text-decoration: none;
+    width: fit-content;
+}
+
+.cur_point {
+    cursor: pointer;
+}
+
+.cur_point_div{
+    padding: 10px;
+    border: 1px solid #DDDBDA; 
+    border-radius: 4px;
+    box-shadow: 0px 2px 2px rgb(0 0 0 / 10%);
+    height: 180px;
+    background-color: #fff;
+}
+
+.allcardheight{
+   min-height: 180px;
+   min-height: 180px;
+   background: #f3f3f3;
+    gap: 8.5px;
+    display: flex;
+    justify-content: center;
+}
+
+.dat_time_badge {
+    border-radius: 4px;
+    background: #e8f3fd;
+    font-weight: normal;
+    height: 28px;
+}
+
+.cur_def {
+    cursor: default;
+}
+
+.icon_div {
+    border: 1px solid #ccc;
+    padding: 4px;
+    border-radius: 4px;
+    background: #e8f3fd;
+    display: flex;
+    align-items: center;
+    height: 28px;
+}
+
+.col-grid1,
+.col-grid {
+    display: inline-flex;
+    min-height: 40px;
+}
+
+.interesttextcss{
+    min-height: 20px;
+}
+
+.des-css{
+    min-height: 30px;
+}
+/* as the HTML .icard p: notes keep their line breaks, 4 lines then ellipsis */
+.card-notes {
+    margin: 8px 0 12px;
+    min-height: 30px;
+    font-size: 12px;
+    line-height: 1.25;
+    color: #3e3e3c;
+    white-space: pre-line;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.help_txt{
+    padding-left: 4px;
+    position: relative;
+    top: -2px;
+}
+
+.view-all-wrapper {
+    display: flex;
+    justify-content: flex-end;
+}
+.view-all {
+    width: max-content;
+    display: inline-block;
+    margin-top: 6px;
+    margin-left: 17px;
+}
+@media (max-width: 1512px) {
+    .col-grid {
+        display: grid;
+        grid-template-columns: auto;
+        gap: 5px;
+        min-height: 65px;
+    }
+    .cur_point_div {
+        height: 220px;
+    }
+    .allcardheight {
+        min-height: 220px;
+    }
+}
+@media (max-width: 800px) {
+    .cur_point_div {
+        height: auto;
+    }
+}
+.bg-color-blue {
+    background: #0176d3;
+    padding: 1px 0.5px;
+}
+@media (min-width: 64em) {
+    .allcardheight .slds-large-size_3-of-12 {
+        width: 24%;
+    }
+}

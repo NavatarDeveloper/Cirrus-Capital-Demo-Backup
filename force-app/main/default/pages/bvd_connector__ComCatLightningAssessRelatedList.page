@@ -1,0 +1,107 @@
+<apex:page id="ComCatLightningAssessRelatedList" controller="bvd_connector.LightningDetailPageControllerNew"
+           showHeader="false" sideBar="false">
+    <base target="_parent" />
+    <apex:includeLightning />
+    
+    <div id="bvd-connector__assessments-lightning"/>
+    <apex:include pageName="bvd_connector__VisualforceJavascriptHelper"/>
+    
+    <script>
+    
+    $Lightning.use("bvd_connector:VisualforceContainerApp", function () {
+        const CONTAINER_ID = 'bvd-connector__assessments-lightning';
+        $Lightning.createComponent(
+            "bvd_connector:ccAssessmentsRelatedList",
+            {
+                recordId: "{!JSENCODE(recordId)}",
+                objectApiName: "{!JSENCODE(sObjectName)}",
+                retUrl: "{!JSENCODE(retURL)}",
+                isLex: false
+            },
+            CONTAINER_ID,
+            function () {
+                // Create a custom event
+                var event = new CustomEvent('AENavigateTo', { detail: { /* event details */ } });
+                
+                // Dispatch the custom event
+                document.dispatchEvent(event);
+                document.addEventListener("AENavigateTo", function (event) {
+                    event.stopPropagation();
+                    
+                    navigateTo(event.detail, getURLCallback);
+                    
+                    function getURLCallback(caller, payload) {
+                        const navigationMap = {
+                            "ComCatLightningAssessRelatedListShowAll": () => format(
+                                '{0}?id={1}&sObjectName={2}&isShowAll={3}&retURL={4}'
+                                , [
+                                    "/apex/bvd_connector__ComCatLightningAssessRelatedListShowAll",
+                                    payload.recordId,
+                                    payload.sObjectName,
+                                    payload.isShowAll,
+                                    (!!payload.retURL) ? payload.retURL : ""
+                                ]
+                            ),
+                            "ComCatLightningAssessmentDetails": () => format(
+                                '{0}?id={1}&recordId={2}&bvdEntity={3}&scoreKeyStyle={4}&retURL={5}'
+                                , [
+                                    "/apex/bvd_connector__ComCatLightningAssessmentDetails",
+                                    payload.recordId,
+                                    payload.id,
+                                    payload.bvdEntity,
+                                    payload.scoreKeyStyle,
+                                    (!!payload.retURL) ? payload.retURL : ""
+                                ]
+                            ),
+                        }
+                        if (payload.navigateTo == 'retURL') {
+                            return payload.retURL;
+                        } else if (payload.navigateTo == 'this') {
+                            return navigationMap[caller]();
+                        }
+                    }
+                });
+                
+                function handleAEResize(event) {
+                    event.stopPropagation();
+                    let clientHeight = event.detail && event.detail.clientHeight ? event.detail.clientHeight : null;
+                    let params = {
+                        caller: event.target.localName,
+                        eventType: event.type,
+                        packageNamespacePrefix: "{!JSENCODE(packageNamespacePrefix)}",
+                        payload: {
+                            clientHeight: event.detail.clientHeight
+                        }
+                    };
+                    
+                    handleAEResizeEvent(params, "{!JSENCODE(orgDomain)}");
+                }window.addEventListener("AEResize", handleAEResize);
+                
+                // Example function to remove the event listener when it's no longer needed
+                function removeAEResizeListener() {
+                    window.removeEventListener("AEResize", handleAEResize);
+                }
+                
+                
+                function handleShowToast(event) {
+                    event.stopPropagation();
+                    let toastAttributes = event.toastAttributes ? Object.assign({}, event.toastAttributes) : {};
+                    
+                    toastAttributes.containerId = CONTAINER_ID;
+                    toastAttributes.eventType = 'showToast';
+                    toastAttributes.packageNamespacePrefix = "{!JSENCODE(packageNamespacePrefix)}";
+                    
+                    showToastPostMessage(toastAttributes, "{!JSENCODE(orgDomain)}");
+                }
+                document.addEventListener("lightning__showtoast", handleShowToast);
+                
+                // Example function to remove the event listener when it's no longer needed
+                function removeShowToastListener() {
+                    document.removeEventListener("lightning__showtoast", handleShowToast);
+                }
+                
+            }
+        );
+    });
+    </script>
+</apex:page>

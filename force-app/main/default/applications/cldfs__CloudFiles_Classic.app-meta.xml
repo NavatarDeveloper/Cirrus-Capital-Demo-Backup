@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultLandingTab>cldfs__Home_Classic</defaultLandingTab>
+    <description>Document Automation &amp; Sharing</description>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>CloudFiles</label>
+    <tabs>cldfs__Home_Classic</tabs>
+    <tabs>cldfs__DocumentManagement_Classic</tabs>
+    <tabs>cldfs__DocumentGeneration_Classic</tabs>
+    <tabs>cldfs__DocumentAi_Classic</tabs>
+    <tabs>cldfs__ContentLibrary_Classic</tabs>
+    <tabs>cldfs__Settings_Classic</tabs>
+</CustomApplication>

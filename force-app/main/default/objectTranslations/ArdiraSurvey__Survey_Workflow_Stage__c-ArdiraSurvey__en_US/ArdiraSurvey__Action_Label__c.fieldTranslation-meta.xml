@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Action Label refers to the label assigned to a stage action within a workflow. It is typically used to indicate the desired action to be taken at that particular stage. For example, in a survey workflow, the Action Label for a stage where participants need to respond to the survey questions could be &quot;Respond&quot;, while the Action Label for a stage where survey responses are reviewed could be &quot;Review&quot;. --></help>
+        <label><!-- Action Label --></label>
+        <name>ArdiraSurvey__Action_Label__c</name>
+    </CustomFieldTranslation>

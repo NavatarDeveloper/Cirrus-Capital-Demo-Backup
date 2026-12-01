@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This field contains the first 255 characters of the answer text. This field can be used for history tracking. --></help>
+        <label><!-- Answer Text Short --></label>
+        <name>ArdiraSurvey__Answer_Text_Short__c</name>
+    </CustomFieldTranslation>

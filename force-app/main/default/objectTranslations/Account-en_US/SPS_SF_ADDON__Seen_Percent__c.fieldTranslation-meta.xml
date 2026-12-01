@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Seen Percent --></label>
+        <name>SPS_SF_ADDON__Seen_Percent__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,83 @@
+<!--
+ * LightningOrbisContainer.page
+ *
+ * @author          Piotr Rusinowski, Finally Sp. z o.o.
+ * @date            01.10.2019
+ * @description
+ *
+ -->
+
+<apex:page id="LightningOrbisContainer" sideBar="false" tabStyle="Source_Classic__tab">
+    <style>
+        .noSidebarCell {
+            padding: 0px !important;
+        }
+    </style>
+
+    <apex:include pageName="bvd_connector__VisualforceJavascriptHelper"/>
+
+    <apex:includeLightning />
+
+    <div id="bvd-connector__orbis-container-lightning" />
+
+    <script>
+        $Lightning.use("bvd_connector:VisualforceContainerApp", function() {
+            const CONTAINER_ID = 'bvd-connector__orbis-container-lightning';
+            console.log("OrbisContainerWithPermission::Created");
+            $Lightning.createComponent(
+                    "bvd_connector:OrbisContainer",
+                    {
+                        action : "{!JSENCODE($CurrentPage.parameters.action)}",
+                        recordId : "{!JSENCODE($CurrentPage.parameters.recordId)}",
+                        sObjectName : "{!JSENCODE($CurrentPage.parameters.sObjectName)}",
+                        source : "{!JSENCODE($CurrentPage.parameters.source)}",
+                        vfPageReference : "{!JSENCODE($CurrentPage.parameters.refURL)}",                                                
+                        isLex : false
+                    },
+                    CONTAINER_ID,
+                    function() {
+                        console.log("HierarchyActionButton::Created");
+                        $A.eventService.addHandler({
+                            event: 'force:showToast',
+                            handler: function(event) {
+                                event.getParams().containerId = CONTAINER_ID;
+                                showToast(event);
+                            }
+                        });
+                        $A.eventService.addHandler({
+                            event: 'force:refreshView',
+                            handler: function(event) {
+                                navigateTo(
+                                        {
+                                            "caller" : "this",
+                                            "payload" : {
+                                                "navigateTo" : "retURL"
+                                            }
+                                        }
+                                        ,getURLCallback
+                                );
+
+                                function getURLCallback(caller,payload){
+                                    if(payload.navigateTo == 'retURL') {
+                                        return payload.retURL;
+                                    }
+                                }
+                            }
+                        });
+                        $A.eventService.addHandler({
+                            event: 'bvd_connector:AENavigateTo',
+                            handler: function(event) {
+                                navigateTo(event.getParams(),getURLCallback);
+
+                                function getURLCallback(caller,payload) {
+                                    if (payload.navigateTo == 'retURL') {
+                                        return payload.retURL;
+                                    }
+                                }
+                            }
+                        });
+                    }
+            );
+        });
+    </script>
+</apex:page>

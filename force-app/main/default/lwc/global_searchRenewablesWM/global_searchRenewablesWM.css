@@ -1,0 +1,139 @@
+:host {
+    --sds-c-card-body-spacing-inline-start: 0px;
+}
+.bg_wh{
+    background-color: #fff;
+}
+
+.fn-wt300{
+    font-weight: 300;
+}
+.italic-font{
+font-style:italic;
+}
+.headerSearch{
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+.addto{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: end;
+}
+.d_none{
+    display:none;
+}
+.back_grey{
+    border: 1px solid #dddd;
+    background: #f3f3f3;
+}
+/* .hovLink:hover{
+    color:#0176d7;
+} */
+.slds-modal{
+    z-index:101;
+}
+.slds-backdrop{
+    z-index: 100;
+    height: 95vh !important;
+}
+.cur_point{
+    cursor: pointer;
+}
+.help_txt{
+    padding-left: 4px;
+    position: relative;
+    top: -2px;
+}
+.errorMsg{
+    color: red;
+}
+.slds-notify_alert{
+    justify-content: flex-start;
+}
+.errorCss{
+    border: 1px solid red;
+}
+.tag-icon{
+    --sds-c-icon-color-background: blue;
+}
+.tag-icon:hover{
+    cursor: pointer;
+}
+.slds-pill{
+    width: 100% !important;
+}
+
+:host {
+    --sds-c-textarea-sizing-min-height: 220px;
+}
+.topic2{
+    --sds-c-icon-color-foreground-default: #FFFFFF;
+    --sds-c-icon-color-background: #006DCC;
+}
+.pillClass{
+    --lwc-brandTextLink:#006DCC;
+    --slds-c-pill-line-height:20px;
+}
+.cutomFooter{
+    --slds-c-modal-footer-color-background:#F3F2F2;
+}
+.customBrandButton{
+    --slds-c-button-brand-color-background:#0070D2;
+}
+.accordation{
+    --slds-c-accordion-heading-text-color:var(--lwc-brandTextLink)
+}
+.dropLists{
+    display:flex;
+    gap:5px;   
+}
+.dropLists:hover{
+    background: #ecf4fe;
+    cursor: pointer;
+}
+.cur_point {
+    cursor: pointer;
+}
+.drop_ul{
+    box-shadow: 0px 2px 2px rgb(0 0 0 / 10%);
+    border: 1px solid #ddd;	
+    border-radius: 4px;
+}
+.hover {	
+    height: 170px;	
+    width: 125px;	
+    background: #ffff;	
+    box-shadow: -2px 5px 11px #ccc;	
+    position: absolute;	
+    border-radius: 4px;	
+    position: absolute;	
+    display: none;	
+    overflow-y: auto;	
+    overflow-x: auto;	
+}	
+.hover li {	
+    padding-top: 5px;	
+    padding-left: 5px;	
+    padding-right: 5px;	
+    display: inherit;	
+}	
+.hover li:hover {	
+    background: #efeded;	
+}	
+/* UI-FIX scroller bar is visible on x-axis to remove that scroll bar */	
+.mt_1 {	
+    width: 100%;	
+}	
+/* UI-FIX bug id 31237,31669 and 31434 on 20-09-22 for calender get hide  */	
+.slds-modal__content {	
+    overflow: auto !important;	
+}
+
+.cls-slds-absolute {
+    top:0;
+    right: 0;
+    transform: translate(-30%, 13%);
+}

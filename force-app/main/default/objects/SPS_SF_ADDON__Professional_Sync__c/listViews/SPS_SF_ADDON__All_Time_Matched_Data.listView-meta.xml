@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPS_SF_ADDON__All_Time_Matched_Data</fullName>
+    <columns>NAME</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>SPS_SF_ADDON__Matched_Contact__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>All Time Matched Data</label>
+</ListView>

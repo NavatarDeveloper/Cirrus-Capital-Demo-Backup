@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Generated question text after applying merged fields. --></help>
+        <label><!-- Merged Question Text --></label>
+        <name>ArdiraSurvey__Merged_Question_Text__c</name>
+    </CustomFieldTranslation>

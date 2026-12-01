@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Access level granted by this authorization. --></help>
+        <label><!-- Access Level --></label>
+        <name>ArdiraSurvey__Access_Level__c</name>
+        <picklistValues>
+            <masterLabel>View Only</masterLabel>
+            <translation><!-- View Only --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>View and Update Only</masterLabel>
+            <translation><!-- View and Update Only --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>View, Update, and Submit</masterLabel>
+            <translation><!-- View, Update, and Submit --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

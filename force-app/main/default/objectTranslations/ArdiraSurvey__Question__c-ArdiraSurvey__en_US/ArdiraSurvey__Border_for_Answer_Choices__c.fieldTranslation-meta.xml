@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Set border for answer choices. --></help>
+        <label><!-- Border for Answer Choices --></label>
+        <name>ArdiraSurvey__Border_for_Answer_Choices__c</name>
+        <picklistValues>
+            <masterLabel>Dark</masterLabel>
+            <translation><!-- Dark --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Light</masterLabel>
+            <translation><!-- Light --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

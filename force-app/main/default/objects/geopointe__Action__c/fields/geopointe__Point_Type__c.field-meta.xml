@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Point_Type__c</fullName>
+    <deprecated>false</deprecated>
+    <inlineHelpText>Select the type of Point this action can be applied to. Record, salesforce records. Places, the results of a places search, i.e. &#39;coffee shops&#39;. Map, apply any location on the map with an address search or right click. Route Stop, actions for route stops.</inlineHelpText>
+    <label>Point Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Map</fullName>
+                <default>false</default>
+                <label>Map</label>
+            </value>
+            <value>
+                <fullName>Place</fullName>
+                <default>false</default>
+                <label>Place</label>
+            </value>
+            <value>
+                <fullName>Record</fullName>
+                <default>true</default>
+                <label>Record</label>
+            </value>
+            <value>
+                <fullName>Route Stop</fullName>
+                <default>false</default>
+                <label>Route Stop</label>
+            </value>
+            <value>
+                <fullName>Calendar</fullName>
+                <default>false</default>
+                <label>Calendar</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

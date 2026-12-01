@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This field tracks the soft deletion status of answer choices in an open survey, enabling the deactivation or hiding of choices without permanently removing them. --></help>
+        <label><!-- Is Deleted --></label>
+        <name>ArdiraSurvey__Is_Deleted__c</name>
+    </CustomFieldTranslation>

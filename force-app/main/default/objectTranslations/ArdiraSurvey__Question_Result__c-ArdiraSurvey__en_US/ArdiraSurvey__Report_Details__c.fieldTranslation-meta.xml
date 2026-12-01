@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- A field that can be used to show/hide a hyperlink to a question result in the survey result view response / report page. --></help>
+        <label><!-- Report Details --></label>
+        <name>ArdiraSurvey__Report_Details__c</name>
+    </CustomFieldTranslation>

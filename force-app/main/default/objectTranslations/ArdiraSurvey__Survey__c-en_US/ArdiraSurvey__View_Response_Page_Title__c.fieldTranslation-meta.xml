@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enter the desired title for the preview page. This title will be displayed at the top of the preview response page and helps participants identify the content as the preview response interface. --></help>
+        <label><!-- Response Page Title --></label>
+        <name>ArdiraSurvey__View_Response_Page_Title__c</name>
+    </CustomFieldTranslation>

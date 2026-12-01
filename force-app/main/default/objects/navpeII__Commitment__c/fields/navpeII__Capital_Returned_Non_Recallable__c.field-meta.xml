@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>navpeII__Capital_Returned_Non_Recallable__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Capital Returned (Non-Recallable)</label>
+    <summarizedField>navpeII__Investor_Distribution__c.navpeII__Capital_Return__c</summarizedField>
+    <summaryFilterItems>
+        <field>navpeII__Investor_Distribution__c.navpeII__Capital_Recallable__c</field>
+        <operation>equals</operation>
+        <value>False</value>
+    </summaryFilterItems>
+    <summaryForeignKey>navpeII__Investor_Distribution__c.navpeII__Commitment__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

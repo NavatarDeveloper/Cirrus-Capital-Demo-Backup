@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Survey Responder Body Style allows you to customize the appearance of the survey body (excluding the header) in the survey responder interface using custom CSS styles. You can use standard CSS syntax to define styles such as background color, border radius, border color, and font size. For example, you can use the following syntax to define the style: &quot;background-color: #445566; border-radius: 20px; border: 3px solid #ff0000; font-size: 20px&quot;. --></help>
+        <label><!-- Survey Responder Body Style --></label>
+        <name>ArdiraSurvey__Advanced_Responder_Body_Style__c</name>
+    </CustomFieldTranslation>

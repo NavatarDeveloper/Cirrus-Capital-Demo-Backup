@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to color code an answer scale. --></help>
+        <label><!-- Color Code Answer Scale --></label>
+        <name>ArdiraSurvey__Show_Color_Coding_to_NPS_answer_scale__c</name>
+    </CustomFieldTranslation>

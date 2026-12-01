@@ -1,0 +1,10 @@
+.filter-popover {
+    right: -10px;
+    top: 34px;
+    width: 150px;
+    z-index: 1;
+}
+.filtr-icon,
+.cur_point {
+    cursor: pointer;
+}

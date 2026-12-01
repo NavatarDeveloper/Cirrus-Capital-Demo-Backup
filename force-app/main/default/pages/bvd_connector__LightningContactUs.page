@@ -1,0 +1,29 @@
+<!--
+ * LightningContactUs.page
+ *
+ * @author          Piotr Rusinowski, Finally Sp. z o.o.
+ * @date            03.10.2019
+ * @description
+ *
+ -->
+
+<apex:page id="LightningContactUs" sideBar="false" tabStyle="Contact_Us_Classic__tab">
+    <apex:include pageName="bvd_connector__VisualforceJavascriptHelper"/>
+    <apex:includeLightning />
+
+    <div id="bvd-connector__contact-us-lightning"/>
+
+    <script>
+        $Lightning.use("bvd_connector:VisualforceContainerApp", function () {
+            $Lightning.createComponent(
+                    "bvd_connector:orbisHelpContainer",
+                    {},
+                    "bvd-connector__contact-us-lightning",
+                    function () {
+                        console.log("LightningContactUs::Created");
+                        bvd_connector__toggleLoading();
+                    }
+            );
+        });
+    </script>
+</apex:page>

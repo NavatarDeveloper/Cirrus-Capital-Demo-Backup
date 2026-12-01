@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PickAUser__c</fullName>
+    <label>PickAUser</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Christine Wilkinson</fullName>
+                <default>false</default>
+                <label>Christine Wilkinson</label>
+            </value>
+            <value>
+                <fullName>Lauren Murphy</fullName>
+                <default>false</default>
+                <label>Lauren Murphy</label>
+            </value>
+            <value>
+                <fullName>Mark Smith</fullName>
+                <default>false</default>
+                <label>Mark Smith</label>
+            </value>
+            <value>
+                <fullName>Olivia Coffey</fullName>
+                <default>false</default>
+                <label>Olivia Coffey</label>
+            </value>
+            <value>
+                <fullName>Robert Lozano</fullName>
+                <default>false</default>
+                <label>Robert Lozano</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

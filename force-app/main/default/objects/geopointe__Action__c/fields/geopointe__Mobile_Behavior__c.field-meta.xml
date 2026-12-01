@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Mobile_Behavior__c</fullName>
+    <deprecated>false</deprecated>
+    <inlineHelpText>New Window - This link will navigate you away from the map, causing the map to refresh and lose saved progress.
+
+  Modal - The URL will open in a modal allowing the data set to persist. However some Flow Components may not work on mobile, see help article ...</inlineHelpText>
+    <label>Mobile Behavior</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New Window</fullName>
+                <default>false</default>
+                <label>New Window</label>
+            </value>
+            <value>
+                <fullName>Modal</fullName>
+                <default>false</default>
+                <label>Modal</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

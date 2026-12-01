@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__When__c</fullName>
+    <defaultValue>now()</defaultValue>
+    <deprecated>false</deprecated>
+    <inlineHelpText>Date Time of the Check-In</inlineHelpText>
+    <label>When</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

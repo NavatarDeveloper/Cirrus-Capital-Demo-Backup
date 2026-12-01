@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable analytics service to improve your user experience. By activating this
+        option you agree with the following privacy policy: https://pipelaunch.com/privacy-policy --></help>
+        <label><!-- Enable Analytics --></label>
+        <name>plaunch__Analytics__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Used to trigger the workflow rules sending email notifications. A value of 0 means email notifications are not sent. --></help>
+        <label><!-- Deprecated Notification Selector --></label>
+        <name>ArdiraSurvey__Notification_Selector__c</name>
+    </CustomFieldTranslation>

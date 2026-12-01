@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enabling this option allows multiple participants to respond to a survey from the same device. With this setting enabled, multiple individuals can use a single device to provide their survey responses. --></help>
+        <label><!-- Multiple Responses from a Device --></label>
+        <name>ArdiraSurvey__Allow_Multiple_Responses_From_Same_Devic__c</name>
+    </CustomFieldTranslation>

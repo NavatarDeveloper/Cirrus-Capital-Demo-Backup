@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- To customize a survey scoring, set name of a class implementing SurveyScoringInterface. When scoring survey responses, this class will be invoked. --></help>
+        <label><!-- Custom Scoring Class Name --></label>
+        <name>ArdiraSurvey__Custom_Scoring_Class_Name__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <availableInTouch>true</availableInTouch>
+    <confirmationTokenRequired>false</confirmationTokenRequired>
+    <description>JPMC demo: frames the Acuity_ExodusPoint static resource (Firm_Page_ExodusPoint v1a, Acuity tab). Shown only on ExodusPoint Capital Management via Hedge_Fund2 visibility rule.</description>
+    <label>Acuity ExodusPoint (Demo)</label>
+</ApexPage>

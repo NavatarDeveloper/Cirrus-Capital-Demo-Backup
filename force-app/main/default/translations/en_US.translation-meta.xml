@@ -1,0 +1,1818 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Translations xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customApplications>
+        <label><!-- SurveyVista --></label>
+        <name>ArdiraSurvey__Survey_Manager</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- CRM PERE --></label>
+        <name>CRM_PERE</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- CRM --></label>
+        <name>Cirrus_Capital</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Cirrus Corp --></label>
+        <name>Cirrus_Corp</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Cirrus LP --></label>
+        <name>Cirrus_LP</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Cirrus WM --></label>
+        <name>Cirrus_WM</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Credit --></label>
+        <name>Credit_App</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- HF --></label>
+        <name>HF</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Nintex DocGen --></label>
+        <name>Loop__LOOP</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Private Wealth --></label>
+        <name>Mutual_Fund</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- PE Cloud --></label>
+        <name>PE_Cloud</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- PE Cloud Mobile --></label>
+        <name>PE_Cloud_Mobile</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Market Intelligence --></label>
+        <name>SNPCAPIQ__SP_Capital_IQ</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Market Intelligence --></label>
+        <name>SNPCAPIQ__SP_Capital_IQ_Lightning</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- SPS --></label>
+        <name>SPS_SF_ADDON__SPS</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- SPS --></label>
+        <name>SPS_SF_ADDON__SPS_Lightning</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Moody&apos;s Orbis --></label>
+        <name>bvd_connector__BvD</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Moody&apos;s Orbis --></label>
+        <name>bvd_connector__BvD_Classic</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- CloudFiles --></label>
+        <name>cldfs__CloudFiles</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- CloudFiles --></label>
+        <name>cldfs__CloudFiles_Classic</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Geopointe --></label>
+        <name>geopointe__Geopointe</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- PipeLaunch --></label>
+        <name>plaunch__PipeLaunch</name>
+    </customApplications>
+    <customLabels>
+        <label><!-- DealRoom_LoginAs --></label>
+        <name>DealRoom_LoginAs</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- DealRoom_Url --></label>
+        <name>DealRoom_Url</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Invalid sObject for Editable SDG --></label>
+        <name>Invalid_sObject_for_Editable_SDG</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Navatar Document URL --></label>
+        <name>Navatar_Document_URL</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- After --></label>
+        <name>sdgAfter</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- sdgAgo --></label>
+        <name>sdgAgo</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Before --></label>
+        <name>sdgBefore</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Contains --></label>
+        <name>sdgContains</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Ends --></label>
+        <name>sdgEnds</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Equals --></label>
+        <name>sdgEquals</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- sdgExcludes --></label>
+        <name>sdgExcludes</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- False --></label>
+        <name>sdgFalse</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Filtered --></label>
+        <name>sdgFiltered</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Filtered Of --></label>
+        <name>sdgFilteredOf</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Greater than --></label>
+        <name>sdgGreaterThan</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- sdgIn --></label>
+        <name>sdgIn</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- sdgIncludes --></label>
+        <name>sdgIncludes</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Last Month --></label>
+        <name>sdgLastMonth</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Last quarter --></label>
+        <name>sdgLastQuarter</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Last Week --></label>
+        <name>sdgLastWeek</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Last Year --></label>
+        <name>sdgLastYear</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Less than --></label>
+        <name>sdgLessThan</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Next month --></label>
+        <name>sdgNextMonth</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Next Quarter --></label>
+        <name>sdgNextQuarter</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Next week --></label>
+        <name>sdgNextWeek</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Next year --></label>
+        <name>sdgNextYear</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- No data --></label>
+        <name>sdgNoData</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Not Contains --></label>
+        <name>sdgNotContains</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Not Equals --></label>
+        <name>sdgNotEquals</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Page --></label>
+        <name>sdgPage</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Page Size --></label>
+        <name>sdgPage_Size</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Starts --></label>
+        <name>sdgStarts</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- This Month --></label>
+        <name>sdgThisMonth</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- This quarter --></label>
+        <name>sdgThisQuarter</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- This Week --></label>
+        <name>sdgThisWeek</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- This Year --></label>
+        <name>sdgThisYear</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Today --></label>
+        <name>sdgToday</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Tomorrow --></label>
+        <name>sdgTomorrow</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- True --></label>
+        <name>sdgTrue</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- View All --></label>
+        <name>sdgView_All</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Yesterday --></label>
+        <name>sdgYesterday</name>
+    </customLabels>
+    <customPageWebLinks>
+        <label><!-- Deal Pipeline Sample --></label>
+        <name>Deal_Pipeline_Sample</name>
+    </customPageWebLinks>
+    <customPageWebLinks>
+        <label><!-- DocGen Help --></label>
+        <name>Loop__DDP_Help</name>
+    </customPageWebLinks>
+    <customPageWebLinks>
+        <label><!-- Configure --></label>
+        <name>SNPCAPIQ__Configure</name>
+    </customPageWebLinks>
+    <customPageWebLinks>
+        <label><!-- Link to Config --></label>
+        <name>SNPCAPIQ__Link_to_Config</name>
+    </customPageWebLinks>
+    <customPageWebLinks>
+        <label><!-- Geopointe Setup --></label>
+        <name>geopointe__Geopointe_Setup</name>
+    </customPageWebLinks>
+    <customPageWebLinks>
+        <label><!-- Configure --></label>
+        <name>plaunch__Configure</name>
+    </customPageWebLinks>
+    <customTabs>
+        <label><!-- Clips --></label>
+        <name>All_Clips</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Clips --></label>
+        <name>All_Clips1</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Interactions --></label>
+        <name>All_Interactions</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Interactions --></label>
+        <name>All_Interactions1</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Interactions --></label>
+        <name>All_Interactions2</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Themes --></label>
+        <name>All_Themes</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Themes --></label>
+        <name>All_Themes1</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- All Themes --></label>
+        <name>All_Themes_HF</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Ardira Administration --></label>
+        <name>ArdiraSurvey__Ardira_Administration</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- My Assigned Surveys --></label>
+        <name>ArdiraSurvey__My_Assigned_Surveys</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Record Lifecycle Maps --></label>
+        <name>ArdiraSurvey__Record_Lifecycle_Management</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- SurveyVista Dashboard --></label>
+        <name>ArdiraSurvey__SurveyVista_Dashboard</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- SurveyVista Getting Started --></label>
+        <name>ArdiraSurvey__SurveyVista_Getting_Started</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- SurveyVista Survey Print --></label>
+        <name>ArdiraSurvey__SurveyVista_Survey_Print</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Survey Builder --></label>
+        <name>ArdiraSurvey__Survey_Builder</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- CRM Pipeline Copy --></label>
+        <name>CRM_Pipeline_Copy</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Call --></label>
+        <name>Call</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Connections Details --></label>
+        <name>Connections_Details_PECloud</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Credit &amp; Hedge Fund Pipeline --></label>
+        <name>Credit_Hedge_Fund_Pipeline</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Deal Center --></label>
+        <name>Deal_Center</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Pipeline Deal --></label>
+        <name>Deal_Pipeline</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Email --></label>
+        <name>Email</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Fund Center --></label>
+        <name>Fund_Center</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Fund &amp; Co-Investments --></label>
+        <name>Fund_Co_Investments</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Intermediary --></label>
+        <name>Intermediary_Coverage</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- LinkedIn --></label>
+        <name>LinkedIn</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Nintex Admin --></label>
+        <name>Loop__DDP_Admin</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- DocGen Forms --></label>
+        <name>Loop__DDP_Forms</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- LOOP --></label>
+        <name>Loop__LOOP</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- My Lists --></label>
+        <name>My_Lists</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Navatar Global Settings --></label>
+        <name>Navatar_Global_Settings</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Investments --></label>
+        <name>Pipeline</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Investments --></label>
+        <name>Pipeline_LP</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Pipeline --></label>
+        <name>Pipeline_PE</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Pipeline --></label>
+        <name>Pipeline_PERE</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Research --></label>
+        <name>Power_Search</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Company ID Import --></label>
+        <name>SNPCAPIQ__S_P_Capital_IQ_Import</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Market Intelligence --></label>
+        <name>SNPCAPIQ__SnP_Capital_IQs</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- SPS Configuration --></label>
+        <name>SPS_SF_ADDON__SPS</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- SPS Search --></label>
+        <name>SPS_SF_ADDON__SPS_Search</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Credit Pipeline --></label>
+        <name>VC_Pipeline</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- W2 Global Data --></label>
+        <name>W2GlobalData__W2GlobalData</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- W2 Global Data (Classic) --></label>
+        <name>W2GlobalData__W2GlobalData_Classic</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- My BD --></label>
+        <name>Watchlist</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Watchlist --></label>
+        <name>Watchlist_Coverage</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Working Area --></label>
+        <name>Working_Area</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Setup --></label>
+        <name>bvd_connector__Administration</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- BvD ID Change Lookup --></label>
+        <name>bvd_connector__BvD_ID_Change_Lookup</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Contact us --></label>
+        <name>bvd_connector__Contact_Us_Classic</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Contact us --></label>
+        <name>bvd_connector__Contact_us</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Audit trail --></label>
+        <name>bvd_connector__Data_Cockpit</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Help --></label>
+        <name>bvd_connector__Help</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Help --></label>
+        <name>bvd_connector__Help_Support_Classic</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Logs --></label>
+        <name>bvd_connector__Logs</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Source --></label>
+        <name>bvd_connector__Orbis</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Search Company --></label>
+        <name>bvd_connector__Search_Company_Classic</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Source --></label>
+        <name>bvd_connector__Source_Classic</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Content Library --></label>
+        <name>cldfs__ContentLibrary</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Content Library --></label>
+        <name>cldfs__ContentLibrary_Classic</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Document AI --></label>
+        <name>cldfs__DocumentAi</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Document AI --></label>
+        <name>cldfs__DocumentAi_Classic</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Document Generation --></label>
+        <name>cldfs__DocumentGeneration</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Document Generation --></label>
+        <name>cldfs__DocumentGeneration_Classic</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Document Management --></label>
+        <name>cldfs__DocumentManagement</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Document Management --></label>
+        <name>cldfs__DocumentManagement_Classic</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Home --></label>
+        <name>cldfs__Home</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Home --></label>
+        <name>cldfs__Home_Classic</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Settings --></label>
+        <name>cldfs__Settings</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Settings --></label>
+        <name>cldfs__Settings_Classic</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Setup --></label>
+        <name>cldfs__Setup</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Setup --></label>
+        <name>cldfs__Setup_Classic</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Geopointe Setup --></label>
+        <name>geopointe__Geopointe_Setup</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Geopointe Map --></label>
+        <name>geopointe__Map</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Navatar Investor Manager --></label>
+        <name>navpeII__Investor_Portal_Manager</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Navatar Deal Connect --></label>
+        <name>navpeII__Navatar_Deal_Connect</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Navatar Setup --></label>
+        <name>navpeII__Navatar_Setup</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Special Settings --></label>
+        <name>navpeII__Special_Settings</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Insights --></label>
+        <name>plaunch__Insights</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- PipeLaunch --></label>
+        <name>plaunch__PipeLaunch</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- PipeLaunch Mobile --></label>
+        <name>plaunch__PipeLaunch_Mobile</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Quickstart --></label>
+        <name>plaunch__Quickstart</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- PipeLaunch Settings --></label>
+        <name>plaunch__Settings</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- PipeLaunch Signals --></label>
+        <name>plaunch__Signals</name>
+    </customTabs>
+    <flowDefinitions>
+        <flows />
+        <fullName>ArdiraSurvey__Ardira_Survey_Assignment_Notify_Participant</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>ArdiraSurvey__Survey_Assignment_Notification</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Display_Text_CMP</name>
+                </fields>
+                <name>Error_Message</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>New_Survey_Result_Aura</name>
+                </fields>
+                <name>Send_Survey</name>
+            </screens>
+        </flows>
+        <fullName>Ardira_Send_Survey</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Calculate_DealQuality_and_Deal_Shown_on_Account</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Calculate_DealQuality_and_Deal_Shown_on_Contact</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>CloudFiles_Account_SF_File_Attached_Event_Object_Handler</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <textTemplates>
+                <name>QueryText</name>
+            </textTemplates>
+        </flows>
+        <fullName>CloudFiles_Document_Processed_Event_Handler</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Already_a_portfolio_messsage</name>
+                </fields>
+                <name>Already_a_portfolio</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>confirm_update</name>
+                </fields>
+                <name>Confirmation</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>flow_complete_Confirmation</name>
+                </fields>
+                <name>Confirmation_message</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>Message</name>
+                </fields>
+                <name>Error_Message</name>
+            </screens>
+            <textTemplates>
+                <name>PortfolioTextID</name>
+            </textTemplates>
+        </flows>
+        <fullName>Convert_Deal_to_Portfolio</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Task_Type_Update</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Task_Type_Update4</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>Update_Highest_Stage_Reached_Field</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>userLocationComp</name>
+                </fields>
+                <name>Get_User_Location</name>
+            </screens>
+        </flows>
+        <fullName>geopointe__Get_User_Location</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Event_Type_Update</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Fund_Rollup</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Office_Location_Primary_Checkbox</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <textTemplates>
+                <name>sendsms</name>
+            </textTemplates>
+        </flows>
+        <fullName>navpeII__PartnershipsumRollup</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Rollupflowofpartnership</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Sync_Account_to_Contact_for_Individual_Investor</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Sync_Contact_to_Account_for_Individual_Investor</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Task_Type_Update</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Update_Account_for_Office_Location</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Update_Account_when_convert_Watchlist_to_Under_Evaluation</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Update_Contact_Mailing_Address_when_Office_Location_Fields_gets_changed</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Update_Contact_for_Office_Location</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Update_Mailing_Address_on_Contact_when_Office_Location_is_Updated</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Update_Office_Location_on_Account</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>navpeII__Update_Office_Location_on_Contact</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <textTemplates>
+                <name>MyTemp</name>
+            </textTemplates>
+            <textTemplates>
+                <name>test</name>
+            </textTemplates>
+        </flows>
+        <fullName>navpeII__portfolio_version</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Account_Name</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>fieldApiName</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>objectApiName</name>
+                        <value />
+                    </inputParameters>
+                    <name>Contact_Account_Lookup</name>
+                </fields>
+                <fields>
+                    <name>Create_new_Account_Checkbox</name>
+                </fields>
+                <name>Account_Selection</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>new_contact_Job_Title</name>
+                </fields>
+                <fields>
+                    <name>new_contact_email</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>new_contact_mobile</name>
+                </fields>
+                <fields>
+                    <name>new_contact_name</name>
+                </fields>
+                <fields>
+                    <name>new_contact_phone</name>
+                </fields>
+                <name>Create_new_Contact</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>new_lead_company</name>
+                </fields>
+                <fields>
+                    <name>new_lead_email</name>
+                </fields>
+                <fields>
+                    <name>new_lead_job_title</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>new_lead_mobile</name>
+                </fields>
+                <fields>
+                    <name>new_lead_name</name>
+                </fields>
+                <fields>
+                    <name>new_lead_phone</name>
+                </fields>
+                <name>New_Lead</name>
+            </screens>
+            <screens>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>type</name>
+                        <value />
+                    </inputParameters>
+                    <name>contact_email</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>contact_firstname</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>contact_jobtitle</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>contact_lastname</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>contact_mobile</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>type</name>
+                        <value />
+                    </inputParameters>
+                    <name>contact_phone</name>
+                </fields>
+                <name>Update_Contact_Information</name>
+            </screens>
+            <screens>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_account</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>type</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_email</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_firstname</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_jobtitle</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_lastname</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_mobile</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_phone</name>
+                </fields>
+                <name>Update_Lead</name>
+            </screens>
+        </flows>
+        <fullName>plaunch__Create_new_Contact_or_Lead</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Job_Title</name>
+                </fields>
+                <fields>
+                    <name>companyName</name>
+                </fields>
+                <fields>
+                    <name>contactname</name>
+                </fields>
+                <fields>
+                    <name>email</name>
+                </fields>
+                <fields>
+                    <name>phone</name>
+                </fields>
+                <name>New_Contact_Screen</name>
+            </screens>
+        </flows>
+        <fullName>plaunch__NewContactLead</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Account_Name</name>
+                </fields>
+                <fields>
+                    <name>Account_Type</name>
+                </fields>
+                <fields>
+                    <name>Address_Information</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>addressLabel</name>
+                        <value />
+                    </inputParameters>
+                    <name>Billing_Address</name>
+                </fields>
+                <fields>
+                    <name>Description</name>
+                </fields>
+                <fields>
+                    <name>Description_Information</name>
+                </fields>
+                <fields>
+                    <name>Employees</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>Fax</name>
+                </fields>
+                <fields>
+                    <name>Industry</name>
+                </fields>
+                <fields>
+                    <name>New_Account_Section1</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>width</name>
+                        <value />
+                    </inputParameters>
+                    <name>New_Account_Section1_Column1</name>
+                </fields>
+                <fields>
+                    <name>New_Account_Section2</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>width</name>
+                        <value />
+                    </inputParameters>
+                    <name>New_Account_Section2_Column1</name>
+                </fields>
+                <fields>
+                    <name>Phone</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>Website</name>
+                </fields>
+                <name>New_Account</name>
+            </screens>
+        </flows>
+        <fullName>plaunch__New_Account</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Account_Name</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>fieldApiName</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>objectApiName</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>recordId</name>
+                        <value />
+                    </inputParameters>
+                    <name>Contact_Account_Lookup</name>
+                </fields>
+                <fields>
+                    <name>Create_new_Account_Checkbox</name>
+                </fields>
+                <name>Account_Selection</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>new_contact_Job_Title</name>
+                </fields>
+                <fields>
+                    <name>new_contact_email</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>new_contact_mobile</name>
+                </fields>
+                <fields>
+                    <name>new_contact_name</name>
+                </fields>
+                <fields>
+                    <name>new_contact_phone</name>
+                </fields>
+                <name>Create_new_Contact</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>new_lead_company</name>
+                </fields>
+                <fields>
+                    <name>new_lead_email</name>
+                </fields>
+                <fields>
+                    <name>new_lead_job_title</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>new_lead_mobile</name>
+                </fields>
+                <fields>
+                    <name>new_lead_name</name>
+                </fields>
+                <fields>
+                    <name>new_lead_phone</name>
+                </fields>
+                <name>New_Lead</name>
+            </screens>
+            <screens>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>type</name>
+                        <value />
+                    </inputParameters>
+                    <name>contact_email</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>contact_firstname</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>contact_jobtitle</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>contact_lastname</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>contact_mobile</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>type</name>
+                        <value />
+                    </inputParameters>
+                    <name>contact_phone</name>
+                </fields>
+                <name>Update_Contact_Information</name>
+            </screens>
+            <screens>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_account</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>type</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_email</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_firstname</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_jobtitle</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_lastname</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_mobile</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>existingValue</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <name>lead_phone</name>
+                </fields>
+                <name>Update_Lead</name>
+            </screens>
+        </flows>
+        <fullName>plaunch__PL_ContactFlow</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>S01_Account_Address</name>
+                </fields>
+                <fields>
+                    <name>S01_Account_Name</name>
+                </fields>
+                <fields>
+                    <name>S01_Account_Website</name>
+                </fields>
+                <name>S01</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>S02_T01</name>
+                </fields>
+                <name>S02_Finish</name>
+            </screens>
+        </flows>
+        <fullName>plaunch__PipeLaunchSignals_Contact_Company_Change_Create_New_Account</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>plaunch__PipeLaunchSignals_Contact_Company_Change_Create_New_Lead</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>plaunch__PipeLaunchSignals_Update_Contact_Name</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows />
+        <fullName>plaunch__PipeLaunchSignals_Update_Contact_Title</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <inputParameters>
+                        <name>value</name>
+                        <value />
+                    </inputParameters>
+                    <name>Email</name>
+                </fields>
+                <fields>
+                    <name>First_Name</name>
+                </fields>
+                <fields>
+                    <name>Last_Name</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>label</name>
+                        <value />
+                    </inputParameters>
+                    <inputParameters>
+                        <name>value</name>
+                        <value />
+                    </inputParameters>
+                    <name>LinkedIn_URL</name>
+                </fields>
+                <fields>
+                    <inputParameters>
+                        <name>value</name>
+                        <value />
+                    </inputParameters>
+                    <name>Phone</name>
+                </fields>
+                <fields>
+                    <name>Title</name>
+                </fields>
+                <name>Contact</name>
+            </screens>
+        </flows>
+        <fullName>plaunch__Update_Contact</fullName>
+    </flowDefinitions>
+    <quickActions>
+        <label><!-- Log a Call --></label>
+        <name>ArdiraSurvey__LogACall</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Event --></label>
+        <name>ArdiraSurvey__NewEvent</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Task --></label>
+        <name>ArdiraSurvey__NewTask</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Guest Community Case --></label>
+        <name>GuestCommunityCase</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- LogACall --></label>
+        <name>LogACall</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Log a Call --></label>
+        <name>Log_a_Call_with_Multiple_Associations</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Nintex Forms --></label>
+        <name>Loop__NintexForms</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewAccount --></label>
+        <name>NewAccount</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewCase --></label>
+        <name>NewCase</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Community Case --></label>
+        <name>NewCommunityCase</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewContact --></label>
+        <name>NewContact</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Event --></label>
+        <name>NewEvent</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewGroup --></label>
+        <name>NewGroup</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewLead --></label>
+        <name>NewLead</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewNote --></label>
+        <name>NewNote</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewOpportunity --></label>
+        <name>NewOpportunity</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewTask --></label>
+        <name>NewTask</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Meeting --></label>
+        <name>New_Event_with_Multiple_Associations</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Task --></label>
+        <name>New_Task_with_Multiple_Associations</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Reset --></label>
+        <name>Reset</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Log a Call --></label>
+        <name>SNPCAPIQ__LogACall</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Email --></label>
+        <name>SNPCAPIQ__SendEmail</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- SendEmail --></label>
+        <name>SendEmail</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Check In --></label>
+        <name>geopointe__Check_In</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Check Out --></label>
+        <name>geopointe__Check_Out</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Correct Location --></label>
+        <name>geopointe__Correct_Location</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Link External Content --></label>
+        <name>qkom365__Link_External_Content</name>
+    </quickActions>
+    <reportTypes>
+        <description><!-- SurveyVista Questions with Question Results and Choices --></description>
+        <label><!-- SurveyVista Questions with Question Results and Choices --></label>
+        <name>ArdiraSurvey__Questions_with_Question_Results_and_Choices</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Ardira SurveyVista Survey Result with Survey Category Result --></description>
+        <label><!-- Ardira SurveyVista Survey Result with Survey Category Result --></label>
+        <name>ArdiraSurvey__Survey_Result_with_Survey_Category_Result</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Ardira SurveyVista Simple Survey Results with Question Results --></description>
+        <label><!-- Ardira SurveyVista Simple Survey Results with Question Results --></label>
+        <name>ArdiraSurvey__Survey_Results_with_Question_Results</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Ardira SurveyVista Surveys with Questions and Choices --></description>
+        <label><!-- Ardira SurveyVista Surveys with Questions and Choices --></label>
+        <name>ArdiraSurvey__Surveys_with_Questions_and_Choices</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- SurveyVista Surveys with Survey Results with Question Results and Choices --></description>
+        <label><!-- SurveyVista Surveys with Survey Results with Question Results and Choices --></label>
+        <name>ArdiraSurvey__Surveys_with_Survey_Results_with_Question_Results_with_Question_Result_Choices</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Contacts --></description>
+        <label><!-- Contacts --></label>
+        <name>Contacts</name>
+        <sections>
+            <label><!-- Contacts --></label>
+            <name>Contacts</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Contacts with Deals --></description>
+        <label><!-- Contacts with Deals --></label>
+        <name>Contacts_with_Deals</name>
+        <sections>
+            <label><!-- Contacts --></label>
+            <name>Contacts</name>
+        </sections>
+        <sections>
+            <label><!-- Deals --></label>
+            <name>Deals</name>
+        </sections>
+        <sections>
+            <label><!-- Deals Sourced --></label>
+            <name>Deals Sourced</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Firms with Contacts --></description>
+        <label><!-- Firms with Contacts --></label>
+        <name>Firms_with_Contacts</name>
+        <sections>
+            <label><!-- Accounts --></label>
+            <name>Accounts</name>
+        </sections>
+        <sections>
+            <label><!-- Contacts --></label>
+            <name>Contacts</name>
+        </sections>
+        <sections>
+            <label><!-- Firms --></label>
+            <name>Firms</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Firms with Deals --></description>
+        <label><!-- Firms with Deals --></label>
+        <name>Firms_with_Deals</name>
+        <sections>
+            <label><!-- Accounts --></label>
+            <name>Accounts</name>
+        </sections>
+        <sections>
+            <label><!-- Deals --></label>
+            <name>Deals</name>
+        </sections>
+        <sections>
+            <label><!-- Firms --></label>
+            <name>Firms</name>
+        </sections>
+        <sections>
+            <label><!-- Pipelines --></label>
+            <name>Pipelines</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Metedata definitions --></description>
+        <label><!-- Metedata definitions --></label>
+        <name>Metedata_definitions</name>
+        <sections>
+            <label><!-- Entity Definitions --></label>
+            <name>Entity Definitions</name>
+        </sections>
+        <sections>
+            <label><!-- Field Definitions --></label>
+            <name>Field Definitions</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Users with Activities --></description>
+        <label><!-- Users with Activities --></label>
+        <name>Users_with_Activities</name>
+        <sections>
+            <label><!-- Activity Relationships --></label>
+            <name>Activity Relationships</name>
+        </sections>
+        <sections>
+            <label><!-- Users --></label>
+            <name>Users</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Orchestration Run Logs Spring &apos;24 --></description>
+        <label><!-- Orchestration Run Logs Spring &apos;24 --></label>
+        <name>flow_orchestration_log_ootb_crt_two_four_eight</name>
+        <sections>
+            <label><!-- Orchestration Run Log --></label>
+            <name>Orchestration Run Log</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Orchestration Runs Spring &apos;24 --></description>
+        <label><!-- Orchestration Runs Spring &apos;24 --></label>
+        <name>flow_orchestration_run_ootb_crt_two_four_eight</name>
+        <sections>
+            <label><!-- Orchestration Runs --></label>
+            <name>Orchestration Runs</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Orchestration Stage Runs Spring &apos;24 --></description>
+        <label><!-- Orchestration Stage Runs Spring &apos;24 --></label>
+        <name>flow_orchestration_stage_run_ootb_crt_two_four_eight</name>
+        <sections>
+            <label><!-- Orchestration Stage Runs --></label>
+            <name>Orchestration Stage Runs</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Orchestration Step Runs Spring &apos;24 --></description>
+        <label><!-- Orchestration Step Runs Spring &apos;24 --></label>
+        <name>flow_orchestration_step_run_ootb_crt_two_four_eight</name>
+        <sections>
+            <label><!-- Orchestration Step Runs --></label>
+            <name>Orchestration Step Runs</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Orchestration Work Items Spring &apos;24 --></description>
+        <label><!-- Orchestration Work Items Spring &apos;24 --></label>
+        <name>flow_orchestration_work_item_ootb_crt_two_four_eight</name>
+        <sections>
+            <columns>
+                <label><!-- Orchestration Step Run: Label --></label>
+                <name>Orchestration Step Run: Label</name>
+            </columns>
+            <columns>
+                <label><!-- Orchestration Step Run: Name --></label>
+                <name>Orchestration Step Run: Name</name>
+            </columns>
+            <columns>
+                <label><!-- Orchestration Step Run: Status --></label>
+                <name>Orchestration Step Run: Status</name>
+            </columns>
+            <label><!-- Orchestration Step Runs --></label>
+            <name>Orchestration Step Runs</name>
+        </sections>
+        <sections>
+            <columns>
+                <label><!-- Assigned Group or Queue --></label>
+                <name>Assigned Group or Queue</name>
+            </columns>
+            <columns>
+                <label><!-- Assigned User --></label>
+                <name>Assigned User</name>
+            </columns>
+            <label><!-- Orchestration Work Items --></label>
+            <name>Orchestration Work Items</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Affiliations with Account info and Contact --></description>
+        <label><!-- Affiliations with Account info and Contact --></label>
+        <name>navpeII__Affiliations_with_Account_info_and_Contact</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Attendees with Marketing Events and Accounts --></description>
+        <label><!-- Attendees with Marketing Events and Accounts --></label>
+        <name>navpeII__Attendees_with_Marketing_Events_and_Accounts</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Commitments with Investor and Fund --></description>
+        <label><!-- Commitments with Investor and Fund --></label>
+        <name>navpeII__Commitments_with_Investor_and_Fund</name>
+        <sections>
+            <columns>
+                <label><!-- Address --></label>
+                <name>Address</name>
+            </columns>
+            <columns>
+                <label><!-- Investor Name --></label>
+                <name>Investor Name</name>
+            </columns>
+            <name>Commitments</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Contacts with Touchpoint Activities --></description>
+        <label><!-- Contacts with Touchpoint Activities --></label>
+        <name>navpeII__Contacts_with_Touchpoint_Activities</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Contacts with correspondence Received(By Funds) --></description>
+        <label><!-- Contacts with correspondence Received(By Funds) --></label>
+        <name>navpeII__Contacts_with_correspondence_Received_By_Funds</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Deal Experts with Contact and Deal --></description>
+        <label><!-- Deal Experts with Contact and Deal --></label>
+        <name>navpeII__Deal_Experts_with_Contact_and_Deal</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Deal with Deal Team --></description>
+        <label><!-- Deal with Deal Team --></label>
+        <name>navpeII__Deal_with_Deal_Team</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Entities with Indroduced By --></description>
+        <label><!-- Entities with Indroduced By --></label>
+        <name>navpeII__Entities_with_Indroduced_By</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- FOF Portfolio Companies --></description>
+        <label><!-- FOF Portfolio Companies --></label>
+        <name>navpeII__FOF_Portfolio_Companies</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Fundraising with Fundraising Contacts --></description>
+        <label><!-- Fundraising with Fundraising Contacts --></label>
+        <name>navpeII__Fundraising_with_Fundraising_Contacts</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Institution LP Commitment Partnership Fund --></description>
+        <label><!-- Institution LP Commitment Partnership Fund --></label>
+        <name>navpeII__Institution_LP_Commitment_Partnership_Fund</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Institutions with Deals(Company) --></description>
+        <label><!-- Institutions with Deals(Company) --></label>
+        <name>navpeII__Institutions_with_Deals_Company</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Institutions with Pipelines and Pipeline Stage Log --></description>
+        <label><!-- Institutions with Pipelines and Pipeline Stage Log --></label>
+        <name>navpeII__Institutions_with_Pipelines_and_Pipeline_Stage_Log</name>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Screen Flows --></description>
+        <label><!-- Screen Flows --></label>
+        <name>screen_flows_prebuilt_crt</name>
+        <sections>
+            <label><!-- Flow Interview Log Entries --></label>
+            <name>Flow Interview Log Entries</name>
+        </sections>
+        <sections>
+            <label><!-- Flow Interview Logs --></label>
+            <name>Flow Interview Logs</name>
+        </sections>
+    </reportTypes>
+</Translations>

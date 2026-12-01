@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Select display option for radio choices in the survey response interface. --></help>
+        <label><!-- Radio - Display Option --></label>
+        <name>ArdiraSurvey__C_Radio_Display__c</name>
+        <picklistValues>
+            <masterLabel>Dropdown</masterLabel>
+            <translation><!-- Dropdown --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Horizontal Radio</masterLabel>
+            <translation><!-- Horizontal Radio --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Typeahead</masterLabel>
+            <translation><!-- Typeahead --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Vertical Radio</masterLabel>
+            <translation><!-- Vertical Radio --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Vertical Radio - 2 Columns</masterLabel>
+            <translation><!-- Vertical Radio - 2 Columns --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Vertical Radio - 3 Columns</masterLabel>
+            <translation><!-- Vertical Radio - 3 Columns --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

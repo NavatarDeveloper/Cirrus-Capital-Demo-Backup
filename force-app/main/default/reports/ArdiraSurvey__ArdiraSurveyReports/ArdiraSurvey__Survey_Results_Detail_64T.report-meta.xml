@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ArdiraSurvey__Question__c.ArdiraSurvey__Question_Results__r$ArdiraSurvey__Survey_Result__c.Name</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Question__c$ArdiraSurvey__Survey__c.Name</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Question__c$ArdiraSurvey__Question_Plain_Text__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>ArdiraSurvey__Question__c.ArdiraSurvey__Question_Results__r$ArdiraSurvey__Answered__c</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Question__c.ArdiraSurvey__Question_Results__r$ArdiraSurvey__Answer_Text__c</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Question__c.ArdiraSurvey__Question_Results__r.ArdiraSurvey__Question_Result_Choices__r$ArdiraSurvey__Ans_Choice__c.ArdiraSurvey__Choice_Label__c</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Question__c.ArdiraSurvey__Question_Results__r$ArdiraSurvey__Comment__c</field>
+    </columns>
+    <description>Displays all survey questions with results</description>
+    <filter>
+        <criteriaItems>
+            <column>ArdiraSurvey__Question__c.ArdiraSurvey__Question_Results__r$ArdiraSurvey__Survey_Result__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>2020-000000028</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>Survey Results Detail</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>ArdiraSurvey__Questions_with_Question_Results_and_Choices__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>ArdiraSurvey__Question__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

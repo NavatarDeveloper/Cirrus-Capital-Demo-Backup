@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to display question text in the signature box. --></help>
+        <label><!-- Display Question Text in Signature Box --></label>
+        <name>ArdiraSurvey__Display_Question_Text_in_Signature_Box__c</name>
+    </CustomFieldTranslation>

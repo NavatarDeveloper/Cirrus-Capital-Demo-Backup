@@ -1,0 +1,646 @@
+<apex:page sidebar="false" renderAs="pdf" controller="SPS_SF_ADDON.clsContactPdfGenerator">
+    <!-- <apex:slds />-->
+
+    <head>
+        <style type="text/CSS">
+            @page { size:11.54in 13.50in; margin-top: 5.00cm; margin-bottom: 4.00cm; ; @top-center{ content: element(header); } @bottom-right
+            { content: element(footer); } } .page-break { display:block; page-break-after:always; } div.header { padding:
+            10px; position: running(header); } div.footer { display: block; padding: 5px; position: running(footer); } .pagenumber:before
+            { content: counter(page); } .pagecount:before { content: counter(pages); }
+
+            .slds-truncate{
+                font-size: 11px;
+            }
+            .slds-form-element__label{
+                font-size: 12px;
+            }
+        </style>
+    </head>
+
+    <div class="header">
+        <c:spsPDFHeader />
+    </div>
+
+    <div class="slds-form-element__group" style="font-family:'Salesforce Sans',Arial,sans-serif;">
+
+        <h3>PROFESSIONAL INFORMATION</h3>
+        <hr style="border-color:white;border-width: 0.5px;" />
+        <table width="100%" border="0">
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-01">Full Name</label>
+                </td>
+                <!-- <td width="20%">
+                     <label class="slds-form-element__label " for="input-01">First Name</label>
+                 </td>-->
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.FullName}"
+                        />
+                    </b>
+                </td>
+                <td style="font-size: 11px" width="5%" rowspan="16" valign="top">Bio</td>
+                <td width="45%" rowspan="16" valign="top">
+                    <b style="font-size: 10px">{!objProfessional.Bio}</b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-02">Nick Name</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.NickName}"
+                        />
+                    </b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-03">Title</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.Title}"
+                        />
+                    </b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-04">Street</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.Street}"
+                        />
+                    </b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-05">City</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.City}"
+                        />
+                    </b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-06">State</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.State}"
+                        />
+                    </b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-07">Zip</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.PostalCode}"
+                        />
+                    </b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-08">Region</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.Region}"
+                        />
+                    </b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-09">Country</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.Country}"
+                        />
+                    </b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-10">Phone</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.Phone}"
+                        />
+                    </b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-11">Mobile Phone</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.MobilePhone}"
+                        />
+                    </b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-12">Email</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.Email}"
+                        />
+                    </b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-12">Website</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.Website}"
+                        />
+                    </b>
+                </td>
+            </tr>
+
+            <apex:outputPanel layout="none" rendered="{!if(objProfessional.LinkedInUrl != null, true, false)}">
+                <tr class="slds-form-element__row">
+                    <td width="20%">
+                        <label class="slds-form-element__label " for="input-12">LinkedIn</label>
+                    </td>
+                    <td width="30%">
+                        <b>
+                            <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.LinkedInUrl}"
+                            />
+                        </b>
+                    </td>
+                </tr>
+            </apex:outputPanel>
+
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-12">Company Name</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.CompanyName}"
+                        /> </b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-12">Company Type</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.CompanyTypeName}"
+                        /> </b>
+                </td>
+            </tr>
+            <tr class="slds-form-element__row">
+                <td width="20%">
+                    <label class="slds-form-element__label " for="input-12">Company HQ</label>
+                </td>
+                <td width="30%">
+                    <b>
+                        <apex:outputText styleClass="slds-item_label slds-text-color_weak slds-truncate" value="{!objProfessional.CompanyLocation}"
+                        /> </b>
+                </td>
+            </tr>
+        </table>
+
+        <br/>
+        <h3>DEALS*</h3>
+        <hr style="border-color:white;border-width: 0.5px;" />
+        <br/>
+        <!-- ClientTypeKey == 1 -->
+        <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '1', true, false)}">
+            <table border="1" cellspacing="0" width="100%" style="-fs-table-paginate: paginate;border-color:white;border-width:0.8px;">
+                <thead>
+                    <tr class="slds-text-heading--label">
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Closed">Closed</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Deal Name">Deal Name</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Stage">Stage</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Range">Range</div>
+                        </th>
+                        <!-- <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Target">Target</div>
+                        </th> -->
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Intermediary">Intermediary</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Deal Type">Deal Type</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Portfolio Status">Portfolio Status</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Investor">Investor</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Industry">Industry</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="City">City</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="State">State</div>
+                        </th>
+                        <!-- <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Region">Region</div>
+                        </th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:repeat value="{!lstOfProfessionalDeals}" var="deals">
+                        <tr>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.ClosedDate}">
+                                    <apex:outputText value="{0, date, MM/dd/yyyy}">
+                                        <apex:param value="{!datevalue(deals.ClosedDate)}" />
+                                    </apex:outputText>
+                                </div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealName}">{!deals.DealName}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.Stage}">{!deals.Stage}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.Range}">{!deals.Range}</div>
+                            </td>
+                            <!-- <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.Target}">{!deals.Target}</div>
+                            </td> -->
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.Intermediary}">{!deals.Intermediary}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealType}">{!deals.DealType}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.PortfolioStatus}">{!deals.PortfolioStatus}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.Investor}">{!deals.Investor}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.IndustryName}">{!deals.IndustryName}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealCity}">{!deals.DealCity}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealState}">{!deals.DealState}</div>
+                            </td>
+                            <!-- <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealRegion}">{!deals.DealRegion}</div>
+                            </td> -->
+                        </tr>
+                    </apex:repeat>
+                </tbody>
+            </table>
+        </apex:outputPanel>
+        <!-- ClientTypeKey == 2 -->
+        <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '2', true, false)}">
+            <table border="1" cellspacing="0" width="100%" style="-fs-table-paginate: paginate;border-color:white;border-width:0.8px;">
+                <thead>
+                    <tr class="slds-text-heading--label">
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Closed">Closed</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Deal Name">Deal Name</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Stage">Stage</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Target">Target</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Investor">Investor</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Deal Type">Deal Type</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Portfolio Status">Portfolio Status</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Mezzanine Lender">Mezzanine Lender</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Senior Lender">Senior Lender</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Intermediary">Intermediary</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Industry">Industry</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Sub Industry">Sub Industry</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="State">State</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:repeat value="{!lstOfProfessionalDeals}" var="deals">
+                        <tr>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.ClosedDate}">
+                                    <apex:outputText value="{0, date, MM/dd/yyyy}">
+                                        <apex:param value="{!datevalue(deals.ClosedDate)}" />
+                                    </apex:outputText>
+                                </div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealName}">{!deals.DealName}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.Stage}">{!deals.Stage}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.Target}">{!deals.Target}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.Investor}">{!deals.Investor}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealType}">{!deals.DealType}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.PortfolioStatus}">{!deals.PortfolioStatus}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.MezzLender}">{!deals.MezzLender}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.SeniorLender}">{!deals.SeniorLender}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.Intermediary}">{!deals.Intermediary}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.IndustryName}">{!deals.IndustryName}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.SubIndustryName}">{!deals.SubIndustryName}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealState}">{!deals.DealState}</div>
+                            </td>
+                        </tr>
+                    </apex:repeat>
+                </tbody>
+            </table>
+        </apex:outputPanel>
+        <!-- ClientTypeKey == 3 -->
+        <apex:outputPanel layout="none" rendered="{!if(strClientTypeKey == '3', true, false)}">
+            <table border="1" cellspacing="0" width="100%" style="-fs-table-paginate: paginate;border-color:white;border-width:0.8px;">
+                <thead>
+                    <tr class="slds-text-heading--label">
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Closed">Closed</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Deal Name">Deal Name</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Target">Target</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Deal Type">Deal Type</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Portfolio Status">Portfolio Status</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Investor">Investor</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Sell-Side Financial Advisor">Sell-Side Financial Advisor</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Industry">Industry</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="City">City</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="State">State</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Region">Region</div>
+                        </th>
+                        <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="Closed">Deal Status</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:repeat value="{!lstOfProfessionalDeals}" var="deals">
+                        <tr>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.ClosedDate}">
+                                    <apex:outputText value="{0, date, MM/dd/yyyy}">
+                                        <apex:param value="{!datevalue(deals.ClosedDate)}" />
+                                    </apex:outputText>
+                                </div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealName}">{!deals.DealName}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.Target}">{!deals.Target}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealType}">{!deals.DealType}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.PortfolioStatus}">{!deals.PortfolioStatus}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.Investor}">{!deals.Investor}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.Intermediary}">{!deals.Intermediary}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.IndustryName}">{!deals.IndustryName}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealCity}">{!deals.DealCity}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealState}">{!deals.DealState}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealRegion}">{!deals.DealRegion}</div>
+                            </td>
+                            <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                <div class="slds-truncate" title="{!deals.DealStatus}">{!deals.DealStatus}</div>
+                            </td>
+                        </tr>
+                    </apex:repeat>
+                </tbody>
+            </table>
+        </apex:outputPanel>
+        <br/>
+        <!-- <apex:outputPanel layout="none" rendered="{!if(ProfessionalDealConnections.ProfessionalsCount > 0, true, false)}">
+            <br/>
+            <h3>DEAL CONNECTIONS</h3>
+            <hr style="border-color:white;border-width: 0.5px;" />
+            <br/>
+            <table border="1" cellspacing="0" width="100%" style="-fs-table-paginate: paginate;border-color:white;border-width:0.8px;">
+                <thead>
+                    <tr class="slds-text-heading--label">
+                        <th width="18%" scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="FULL NAME">FULL NAME</div>
+                        </th>
+                        <th width="25%" scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="COMPANY NAME">COMPANY NAME</div>
+                        </th>
+                        <th width="12%" scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="CITY">CITY</div>
+                        </th>
+                        <th width="7%" scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="STATE">STATE</div>
+                        </th>
+                        <th width="38%" scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                            <div class="slds-truncate" title="EMAIL">EMAIL</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:outputPanel layout="none" rendered="{!if(ProfessionalDealConnections.ProfessionalsCount > 0, true, false)}">
+                        <apex:repeat value="{!ProfessionalDealConnections.Professionals}" var="prof">
+                            <tr>
+                                <td width="18%" style="padding-left:2px;border-color:white;border-width:0.8px;">{!prof.FullName}</td>
+                                <td width="25%" style="padding-left:2px;border-color:white;border-width:0.8px;">{!prof.CompanyName}</td>
+                                <td width="12%" style="padding-left:2px;border-color:white;border-width:0.8px;">{!prof.City}</td>
+                                <td width="7%" style="padding-left:2px;border-color:white;border-width:0.8px;">{!prof.State}</td>
+                                <td width="38%" style="padding-left:2px;border-color:white;border-width:0.8px;">{!prof.Email}</td>
+                            </tr>
+                            <apex:outputPanel layout="none" rendered="{!if(prof.Deals.size > 0, true, false)}">
+                                <tr>
+                                    <td colspan="5" style="border-right:1px solid #D3D3D3; border-left:1px solid #D3D3D3; border-bottom:1px solid #D3D3D3; margin-bottom:10px; background-color: #f2f2f2; padding-bottom:10px;">
+                                        <table border="1" cellspacing="0" width="98%" style="-fs-table-paginate: paginate;border-color:white;border-width:0.8px; margin-left:10px; margin-right:10px; margin-top:-2px;">
+                                            <thead>
+                                                <tr class="slds-text-heading--label" style="background-color: #ffffff;">
+                                                    <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                                                        <div class="slds-truncate" title="Deal Name ">Deal Name </div>
+                                                    </th>
+                                                    <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                                                        <div class="slds-truncate" title="Target">Target</div>
+                                                    </th>
+                                                    <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                                                        <div class="slds-truncate" title="Deal Type">Deal Type</div>
+                                                    </th>
+                                                    <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                                                        <div class="slds-truncate" title="Investor">Investor</div>
+                                                    </th>
+                                                    <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                                                        <div class="slds-truncate" title="Sell-Side Financial Advisor">Sell-Side Financial Advisor</div>
+                                                    </th>
+                                                    <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                                                        <div class="slds-truncate" title="Industry">Industry</div>
+                                                    </th>
+                                                    <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                                                        <div class="slds-truncate" title="Sub Industry">Sub Industry</div>
+                                                    </th>
+                                                    <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                                                        <div class="slds-truncate" title="State">State</div>
+                                                    </th>
+                                                    <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                                                        <div class="slds-truncate" title="Closed">Closed</div>
+                                                    </th>
+                                                    <th scope="col" style="padding-left:2px;border-color:white;border-width:0.8px;">
+                                                        <div class="slds-truncate" title="Deal Status">Deal Status</div>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <apex:repeat value="{!prof.Deals}" var="deal">
+                                                    <tr style="background-color: #f2f2f2;">
+                                                        <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                                            <div class="slds-truncate" title="{!deal.DealName}">{!deal.DealName}</div>
+                                                        </td>
+                                                        <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                                            <div class="slds-truncate" title="{!deal.Target}">{!deal.Target}</div>
+                                                        </td>
+                                                        <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                                            <div class="slds-truncate" title="{!deal.DealType}">{!deal.DealType}</div>
+                                                        </td>
+                                                        <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                                            <div class="slds-truncate" title="{!deal.Investor}">{!deal.Investor}</div>
+                                                        </td>
+                                                        <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                                            <div class="slds-truncate" title="{!deal.Intermediary}">{!deal.Intermediary}</div>
+                                                        </td>
+                                                        <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                                            <div class="slds-truncate" title="{!deal.IndustryName}">{!deal.IndustryName}</div>
+                                                        </td>
+                                                        <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                                            <div class="slds-truncate" title="{!deal.SubIndustryName}">{!deal.SubIndustryName}</div>
+                                                        </td>
+                                                        <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                                            <div class="slds-truncate" title="{!deal.DealState}">{!deal.DealState}</div>
+                                                        </td>
+                                                        <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                                            <div class="slds-truncate" title="{!deal.ClosedDate}">
+                                                                <apex:outputText value="{0, date, MM/dd/yyyy}">
+                                                                    <apex:param value="{!datevalue(deal.ClosedDate)}" />
+                                                                </apex:outputText>
+                                                            </div>
+                                                        </td>
+                                                        <td style="padding-left:2px;background-color:#F9F9F9;border-color:white;border-width:0.8px;">
+                                                            <div class="slds-truncate" title="{!deal.DealStatus}">{!deal.DealStatus}</div>
+                                                        </td>
+                                                    </tr>
+                                                </apex:repeat>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </apex:outputPanel>
+                        </apex:repeat>
+                    </apex:outputPanel>
+                </tbody>
+            </table>
+        </apex:outputPanel> -->
+        <br/>
+        <br/>
+        <table border="0" width="100%">
+            <tr>
+                <td style="padding-left:2px;background-color:#E7EEE9;">{!$Label.SPS_SF_ADDON__sps_Professional_Pdf_instruction}</td>
+            </tr>
+        </table>
+    </div>
+</apex:page>

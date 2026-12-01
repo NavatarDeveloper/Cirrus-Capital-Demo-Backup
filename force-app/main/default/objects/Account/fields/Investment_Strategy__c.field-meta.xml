@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Investment_Strategy__c</fullName>
+    <label>Investment Strategy</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Value-Added</fullName>
+                <default>false</default>
+                <label>Value-Added</label>
+            </value>
+            <value>
+                <fullName>Vacant Space</fullName>
+                <default>false</default>
+                <label>Vacant Space</label>
+            </value>
+            <value>
+                <fullName>Deferred CAPEX</fullName>
+                <default>false</default>
+                <label>Deferred CAPEX</label>
+            </value>
+            <value>
+                <fullName>Recapitalization</fullName>
+                <default>false</default>
+                <label>Recapitalization</label>
+            </value>
+            <value>
+                <fullName>Opportunity</fullName>
+                <default>false</default>
+                <label>Opportunity</label>
+            </value>
+            <value>
+                <fullName>Land</fullName>
+                <default>false</default>
+                <label>Land</label>
+            </value>
+            <value>
+                <fullName>Entitlement</fullName>
+                <default>false</default>
+                <label>Entitlement</label>
+            </value>
+            <value>
+                <fullName>Development</fullName>
+                <default>false</default>
+                <label>Development</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

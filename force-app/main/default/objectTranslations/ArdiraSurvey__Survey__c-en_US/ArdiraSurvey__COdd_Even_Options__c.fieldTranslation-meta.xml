@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This setting determines how questions are classified as odd or even for the purpose of setting background colors.
+Odd-Even Over Entire Survey: Questions will be classified as odd or even based on their sequential order throughout the entire survey.
+Odd-Even Each Section Separately: Questions will be classified as odd or even based on their sequential order within each section separately. --></help>
+        <label><!-- Odd-Even Question Classification --></label>
+        <name>ArdiraSurvey__COdd_Even_Options__c</name>
+        <picklistValues>
+            <masterLabel>Odd-Even Each Section Separately</masterLabel>
+            <translation><!-- Odd-Even Each Section Separately --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Odd-Even Over Entire Survey</masterLabel>
+            <translation><!-- Odd-Even Over Entire Survey --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

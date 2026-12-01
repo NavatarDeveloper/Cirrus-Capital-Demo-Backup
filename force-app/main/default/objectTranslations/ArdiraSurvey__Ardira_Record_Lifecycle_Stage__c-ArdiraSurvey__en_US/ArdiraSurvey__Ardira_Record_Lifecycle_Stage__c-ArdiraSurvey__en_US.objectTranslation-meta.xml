@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Ardira Record Lifecycle Stage</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Ardira Record Lifecycle Stages</value>
+    </caseValues>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <layouts>
+        <layout>Record Lifecycle Stage Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Lifecycle Stage Action Recipients --></label>
+            <section>Lifecycle Stage Action Recipients</section>
+        </sections>
+        <sections>
+            <label><!-- Lifecycle Stage Action Schedule --></label>
+            <section>Lifecycle Stage Action Schedule</section>
+        </sections>
+        <sections>
+            <label><!-- Lifecycle Stage Action Setting --></label>
+            <section>Lifecycle Stage Action Setting</section>
+        </sections>
+        <sections>
+            <label><!-- Lifecycle Stage Target Records --></label>
+            <section>Lifecycle Stage Target Records</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Please enter positive number. --></errorMessage>
+        <name>ArdiraSurvey__ActionDaysAfterValidation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please enter positive number. --></errorMessage>
+        <name>ArdiraSurvey__LimitNumberOfDaysValidation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please enter positive number. --></errorMessage>
+        <name>ArdiraSurvey__SurveyNotSendInDaysValidation</name>
+    </validationRules>
+</CustomObjectTranslation>

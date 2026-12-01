@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose a font family to be used for the question and response text in the survey. This allows you to customize the typography and style of the text, giving the survey interface a unique and visually appealing look. --></help>
+        <label><!-- Font Type --></label>
+        <name>ArdiraSurvey__Font_Type__c</name>
+        <picklistValues>
+            <masterLabel>Arial</masterLabel>
+            <translation><!-- Arial --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Courier</masterLabel>
+            <translation><!-- Courier --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Custom</masterLabel>
+            <translation><!-- Custom --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Garamond</masterLabel>
+            <translation><!-- Garamond --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Tahoma</masterLabel>
+            <translation><!-- Tahoma --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Times New Roman</masterLabel>
+            <translation><!-- Times New Roman --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Verdana</masterLabel>
+            <translation><!-- Verdana --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

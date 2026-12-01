@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This setting allows you to specify the number of times a user can retake a quiz in order to pass it. For example, if you set the number of retakes allowed to 3, a user will have up to 3 attempts to pass the quiz. --></help>
+        <label><!-- Number of Retakes Allowed --></label>
+        <name>ArdiraSurvey__Number_of_Attempts_Allowed__c</name>
+    </CustomFieldTranslation>

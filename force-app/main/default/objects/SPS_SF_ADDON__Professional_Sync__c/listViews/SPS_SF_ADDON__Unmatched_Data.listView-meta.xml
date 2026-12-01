@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPS_SF_ADDON__Unmatched_Data</fullName>
+    <columns>NAME</columns>
+    <columns>SPS_SF_ADDON__Ready_for_Sync__c</columns>
+    <columns>SPS_SF_ADDON__SPS_Title__c</columns>
+    <columns>SPS_SF_ADDON__SPS_FullName__c</columns>
+    <columns>SPS_SF_ADDON__SPS_Company_Name__c</columns>
+    <columns>SPS_SF_ADDON__SPS_Email__c</columns>
+    <columns>SPS_SF_ADDON__SPS_Active__c</columns>
+    <columns>SPS_SF_ADDON__SPS_City__c</columns>
+    <columns>SPS_SF_ADDON__SPS_Company_Id__c</columns>
+    <columns>SPS_SF_ADDON__SPS_CompanyTypeName__c</columns>
+    <columns>SPS_SF_ADDON__SPS_Professional_Key__c</columns>
+    <columns>SPS_SF_ADDON__SPS_DealCount__c</columns>
+    <columns>SPS_SF_ADDON__SPS_SeenCount__c</columns>
+    <columns>SPS_SF_ADDON__SPS_SeenPercent__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SPS_SF_ADDON__Matched_Contact__c</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>LAST_UPDATE</field>
+        <operation>equals</operation>
+        <value>TODAY</value>
+    </filters>
+    <label>Unmatched Data</label>
+</ListView>

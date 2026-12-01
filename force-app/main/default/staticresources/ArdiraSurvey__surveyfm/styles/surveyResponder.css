@@ -1,0 +1,483 @@
+:host {
+  --border-color: #319fd6;
+  --bg-color: transparent;
+  --progress-bar-color: #4de619;
+  --input-border-color: rgba(121, 121, 121, 0.24);
+  --input-border-width: 1px;
+  --btn-border-color: #a1a1a1;
+}
+
+.sr-view {
+  background-color: #ffffff;
+}
+
+.sr-view .sr-border-bottom {
+  border-bottom: 1px solid rgb(221, 219, 218);
+}
+
+.sr-view .slds-button_neutral {
+  height: 37px;
+  box-shadow: 2px 0 1px 0px rgba(0, 0, 0, 0.04);
+  border: solid 1px var(--btn-border-color, #a1a1a1);
+}
+
+.sr-view .slds-button_success {
+  height: 37px;
+}
+
+.sr-view .slds-button_brand {
+  height: 37px;
+  box-shadow: 2px 0 1px 0px rgba(0, 0, 0, 0.04);
+  border: solid 1px var(--btn-border-color, #a1a1a1);
+}
+
+.sr-view:not(.ardr-mobile) .slds-combobox .slds-combobox__input {
+  line-height: 36px;
+}
+
+.sr-view.ardr-tablet .slds-combobox .slds-combobox__input {
+  line-height: 36px;
+}
+
+.sr-view .slds-input {
+  height: 38px;
+  box-shadow: 2px 0 1px 0px rgba(0, 0, 0, 0.02);
+  border: var(--input-border-width, 1px) solid var(--input-border-color, rgba(121, 121, 121, 0.24));
+}
+
+.sr-view .slds-input::-ms-reveal, .sr-view .slds-input::-ms-clear {
+  display: none;
+}
+
+.sr-view .slds-textarea {
+  height: 88px;
+  box-shadow: 2px 0 1px 0px rgba(0, 0, 0, 0.02);
+  border: var(--input-border-width, 1px) solid var(--input-border-color, rgba(121, 121, 121, 0.24));
+}
+
+.sr-view .slds-rich-text-editor, .sr-view .slds-box {
+  border-radius: var(--slds-c-input-radius-border, 0.25rem);
+}
+
+.sr-view .slds-rich-text-editor__toolbar, .sr-view .slds-rich-text-editor, .sr-view .slds-input_faux, .sr-view .slds-radio .slds-radio--faux, .sr-view .slds-radio .slds-radio_faux, .sr-view .slds-rich-text-editor__toolbar .slds-button-group .slds-button, .sr-view .slds-rich-text-editor__toolbar .slds-button-group-list .slds-button, .sr-view .slds-box {
+  border-width: var(--lwc-borderWidthThin, 1px);
+}
+
+.sr-view .slds-button_icon-border-filled.slds-is-selected:hover, .sr-view .slds-button_icon-border-filled.slds-is-selected:focus, .sr-view .slds-button_icon-border-filled.slds-is-selected:active {
+  background-color: var(--slds-c-button-shadow-focus, #014486);
+  border-color: var(--slds-c-button-shadow-focus, #014486);
+}
+
+.sr-view .slds-rich-text-editor.slds-has-focus {
+  border-color: var(--slds-c-button-shadow-focus, #014486);
+}
+
+.sr-view .slds-rich-text-editor {
+  box-shadow: 2px 0 1px 0px rgba(0, 0, 0, 0.02);
+  background-color: #ffffff;
+}
+
+.sr-view .slds-input:focus, .sr-view .slds-textarea:focus, .sr-view .slds-rich-text-editor:focus {
+  box-shadow: var(--slds-c-input-shadow-focus, 0 0 3px var(--slds-g-color-brand-base-30, rgb(1, 118, 211)));
+  border-color: var(--slds-c-input-color-border-focus, var(--slds-c-input-color-border-focus, rgb(27, 150, 255)));
+}
+
+.sr-view .slds-button_neutral:focus-visible {
+  border-color: var(
+    --slds-c-button-neutral-color-border-hover,
+    var(--slds-g-color-brand-base-30, rgb(221, 219, 218))
+  ) !important;
+  border-width: 2px !important;
+  box-shadow: var(--slds-c-button-shadow-focus, var(--slds-c-radio-shadow-focus, 0 0 3px #0176d3)) !important;
+  outline: none;
+}
+
+.sr-view .sf-integration-class .slds-dropdown-trigger_click.slds-is-open .slds-dropdown, .sr-view .sf-integration-class .slds-dropdown-trigger--click.slds-is-open .slds-dropdown {
+  position: relative !important;
+}
+
+.sr-view .button:focus-visible {
+  border: 2px solid var(--slds-g-color-brand-base-30);
+  border-radius: var(--slds-c-input-radius-border);
+  outline: none;
+}
+
+.slds-file-selector__input:focus-visible ~ .slds-file-selector__body > .slds-file-selector__button {
+  border: 2px solid var(--slds-g-color-brand-base-30);
+  outline: none;
+}
+
+.sr-view lightning-helptext button {
+  --slds-c-button-color-background: none;
+}
+
+.sr-view lightning-helptext button:hover {
+  --slds-c-button-text-color-hover: rgb(116, 116, 116) !important;
+}
+
+.slds-radio .slds-radio--faux, .slds-radio .slds-radio_faux {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.slds-radio .slds-radio--faux, .slds-radio .slds-radio_faux {
+  box-shadow: none !important;
+}
+
+.slds-radio_button [type=radio]:focus-visible + .slds-radio_faux, .slds-radio_button [type=radio]:focus-visible + .slds-radio--faux, .slds-radio_button [type=radio]:focus-visible ~ .slds-radio_faux, .slds-radio_button [type=radio]:focus-visible ~ .slds-radio--faux, .slds-radio_button [type=radio]:focus-visible + .slds-radio_button__label, .slds-radio_button [type=radio]:focus-visible + .slds-radio--button__label, .slds-radio--button [type=radio]:focus-visible + .slds-radio_faux, .slds-radio--button [type=radio]:focus-visible + .slds-radio--faux, .slds-radio--button [type=radio]:focus-visible ~ .slds-radio_faux, .slds-radio--button [type=radio]:focus-visible ~ .slds-radio--faux, .slds-radio--button [type=radio]:focus-visible + .slds-radio_button__label, .slds-radio--button [type=radio]:focus-visible + .slds-radio--button__label {
+  border: 1px solid var(--slds-g-color-brand-base-30);
+  box-sizing: border-box;
+  outline: none;
+}
+
+.slds-radio_button [type=radio]:checked + .slds-radio_faux, .slds-radio_button [type=radio]:checked + .slds-radio--faux, .slds-radio_button [type=radio]:checked ~ .slds-radio_faux, .slds-radio_button [type=radio]:checked ~ .slds-radio--faux, .slds-radio_button [type=radio]:checked + .slds-radio_button__label, .slds-radio_button [type=radio]:checked + .slds-radio--button__label, .slds-radio--button [type=radio]:checked + .slds-radio_faux, .slds-radio--button [type=radio]:checked + .slds-radio--faux, .slds-radio--button [type=radio]:checked ~ .slds-radio_faux, .slds-radio--button [type=radio]:checked ~ .slds-radio--faux, .slds-radio--button [type=radio]:checked + .slds-radio_button__label, .slds-radio--button [type=radio]:checked + .slds-radio--button__label {
+  height: 100%;
+}
+
+.slds-button_icon-border.slds-is-selected {
+  background-color: var(--slds-g-color-brand-base-50, #2574a9);
+  border-color: var(--slds-g-color-brand-base-50, #2574a9);
+}
+
+.slds-button_icon-border.slds-is-selected:hover, .slds-button_icon-border.slds-is-selected:focus {
+  background-color: var(--slds-g-color-brand-base-30, #2574a9);
+  border-color: var(--slds-g-color-brand-base-30, #2574a9);
+}
+
+.slds-rich-text-area__content {
+  background-color: var(
+    --slds-c-input-color-background,
+    var(--sds-c-input-color-background, var(--slds-g-color-neutral-base-100))
+  );
+}
+
+.sr-view .slds-file-selector__dropzone {
+  height: 37px;
+}
+
+.sr-view .sr-section-list {
+  background-color: transparent;
+}
+
+.sr-view .selectedTile {
+  height: 112px;
+  box-shadow: 2px 0 1px 0px rgba(0, 0, 0, 0.04);
+  border: solid 1px var(--border-color) !important;
+  background-color: rgb(249, 249, 250) !important;
+}
+
+.sr-view .hoverSectionBox:hover {
+  cursor: pointer;
+  background-color: rgb(249, 249, 250) !important;
+}
+
+.sr-view .hoverSectionBox {
+  position: relative;
+  height: 112px;
+  border: solid 1px transparent;
+  background-color: #ffffff;
+}
+
+.sr-view .sr-questions {
+  border: solid 1px var(--border-color) !important;
+  background-color: rgba(255, 255, 255, 0) !important;
+  border-radius: 4px;
+  min-height: 100%;
+}
+
+.sr-view .sr-vertical-line {
+  height: 112px;
+  vertical-align: middle;
+  display: table-cell;
+}
+
+.sr-view .sr-vertical-line-width {
+  width: 23px;
+  border-top: solid 1px transparent;
+}
+
+.sr-view .sr-selectedHRLine {
+  border-top: solid 1px var(--border-color) !important;
+}
+
+.sr-content-card {
+  border: none !important;
+}
+
+.sr-view .slds-progress-bar__value {
+  background: var(--progress-bar-color);
+}
+
+.sr-view .slds-progress-bar_large {
+  height: 1.2rem;
+}
+
+.sr-view .sr-section-title {
+  font-size: 20px;
+  font-weight: 700;
+  border-radius: 0;
+  font-family: inherit !important;
+}
+
+.sr-questions :nth-child(1) .sr-section-title:nth-child(1) {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.sr-questions > .sr-section-title {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.sr-questions .section-header {
+  padding-left: var(--lwc-spacingMedium, 1rem) !important;
+  padding-right: var(--lwc-spacingMedium, 1rem) !important;
+  padding-top: var(--lwc-spacingXSmall, 0.5rem) !important;
+  padding-bottom: var(--lwc-spacingXSmall, 0.5rem) !important;
+}
+
+.sr-view .sr-header {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.sr-view .sr-header-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--slds-g-color-neutral-base-10, #333);
+}
+
+.sr-view .sr-header-bg {
+  background-color: transparent;
+  width: 100%;
+}
+
+.sr-view .sr-header-logo {
+  display: block;
+  max-height: 300px;
+  width: auto;
+  height: auto;
+}
+
+.sr-view .sr-landing-page {
+  font-weight: normal;
+  font-size: 1rem;
+}
+
+.sr-view .sr-main {
+  cursor: auto;
+}
+
+.sr-view .slds-form-element__label {
+  font-size: inherit !important;
+  color: inherit;
+}
+
+.sr-view .slds-radio .slds-radio__label {
+  cursor: pointer;
+}
+
+.sr-view .slds-radio .slds-radio__label span {
+  color: inherit;
+}
+
+.sr-view .slds-radio .slds-radio__label .slds-form-element__label, .sr-view .slds-radio .slds-radio__label span:not(.slds-radio_faux) {
+  display: inline;
+  padding: 2px 8px 2px 0;
+  vertical-align: middle;
+}
+
+.sr-view .sr-section-description {
+  font-size: 16px;
+  font-weight: normal;
+}
+
+[dir=rtl] .sr-view lightning-textarea .slds-form-element__label {
+  width: 100%;
+  text-align: right;
+}
+
+.sr-view .sr-question-design {
+  font-weight: 700;
+}
+
+.sr-view .sr-btn {
+  font-weight: 700;
+}
+
+.sr-btn:disabled {
+  background-color: #dddddd !important;
+}
+
+.ardr-mobile {
+  height: calc(100vh - 110px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.ardr-height {
+  height: 100%;
+}
+
+.sr-view .mandatory-sign + p {
+  display: inline;
+}
+
+.sr-view .slds-datepicker tbody > tr > td:not(.slds-day_adjacent-month):not(.slds-is-selected) > .slds-day {
+  color: #1a1b1e;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'holiday_brushregular';
+  src: url('fonts/holiday_brush-webfont.woff2?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg') format('woff2'), url('fonts/holiday_brush-webfont.woff?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'wayfarerregular';
+  src: url('fonts/wayfarer-regular-webfont.woff2?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg') format('woff2'), url('fonts/wayfarer-regular-webfont.woff?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'yonderregular';
+  src: url('fonts/yonder-regular-webfont.woff2?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg') format('woff2'), url('fonts/yonder-regular-webfont.woff?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'MyriadPro-Regular';
+  src: url('fonts/MyriadPro-Regular.eot?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg#iefix') format('embedded-opentype'), url('fonts/MyriadPro-Regular.otf?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg') format('opentype'), url('fonts/MyriadPro-Regular.woff?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg') format('woff'), url('fonts/MyriadPro-Regular.ttf?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg') format('truetype'), url('fonts/MyriadPro-Regular.svg?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg#MyriadPro-Regular') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Avenir-Medium';
+  src: url('fonts/Avenir-Medium.eot?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg#iefix') format('embedded-opentype'), url('fonts/Avenir-Medium.woff?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg') format('woff'), url('fonts/Avenir-Medium.ttf?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg') format('truetype'), url('fonts/Avenir-Medium.svg?orgId=00D8c000004uvE9&orgId=00D6g0000094hBg#Avenir-Medium') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@media only screen and (max-width: 768px) {
+  .sr-view .sr-box-border, .sr-view .ardr-container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  
+  .sr-view .sr-questions {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) and (orientation: portrait) and (-webkit-min-device-pixel-ratio: 1) {
+  .sr-view .sr-box-border, .sr-view .ardr-container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) and (orientation: portrait) and (-webkit-min-device-pixel-ratio: 2) {
+  .sr-view .sr-box-border, .sr-view .ardr-container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media only screen and (min-device-width: 834px) and (max-device-width: 834px) and (orientation: portrait) and (-webkit-min-device-pixel-ratio: 2) {
+  .sr-view .sr-box-border, .sr-view .ardr-container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 568px) and (-webkit-min-device-pixel-ratio: 2) {
+  .sr-view .sr-box-border, .sr-view .ardr-container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media only screen and (min-device-width: 375px) and (max-device-width: 667px) and (-webkit-min-device-pixel-ratio: 2) {
+  .sr-view .sr-box-border, .sr-view .ardr-container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media only screen and (min-device-width: 414px) and (max-device-width: 736px) and (-webkit-min-device-pixel-ratio: 3) {
+  .sr-view .sr-box-border, .sr-view .ardr-container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media only screen and (min-device-width: 375px) and (max-device-width: 812px) and (-webkit-min-device-pixel-ratio: 3) {
+  .sr-view .sr-box-border, .sr-view .ardr-container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .sr-view .slds-radio .slds-radio_faux, .sr-view .slds-radio .slds-radio--faux {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  
+  .sr-view .slds-radio [type=radio]:checked + .slds-radio_faux:after, .sr-view .slds-radio [type=radio]:checked + .slds-radio--faux:after, .sr-view .slds-radio [type=radio]:checked ~ .slds-radio_faux:after, .sr-view .slds-radio [type=radio]:checked ~ .slds-radio--faux:after, .sr-view .slds-radio [type=radio]:checked + .slds-radio__label .slds-radio_faux:after, .sr-view .slds-radio [type=radio]:checked + .slds-radio__label .slds-radio--faux:after {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+  
+  .sr-view .slds-checkbox .slds-checkbox_faux, .sr-view .slds-checkbox .slds-checkbox--faux {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  
+  .sr-view .slds-checkbox [type=checkbox]:checked + .slds-checkbox_faux:after, .sr-view .slds-checkbox [type=checkbox]:checked + .slds-checkbox--faux:after, .sr-view .slds-checkbox [type=checkbox]:checked ~ .slds-checkbox_faux:after, .sr-view .slds-checkbox [type=checkbox]:checked ~ .slds-checkbox--faux:after, .sr-view .slds-checkbox [type=checkbox]:checked + .slds-checkbox__label .slds-checkbox_faux:after, .sr-view .slds-checkbox [type=checkbox]:checked + .slds-checkbox__label .slds-checkbox--faux:after {
+    height: 0.4rem;
+    width: 0.7rem;
+  }
+  
+  .sr-view .slds-checkbox_toggle .slds-checkbox_faux, .sr-view .slds-checkbox_toggle .slds-checkbox--faux, .sr-view .slds-checkbox--toggle .slds-checkbox_faux, .sr-view .slds-checkbox--toggle .slds-checkbox--faux {
+    width: 4rem;
+    height: 2rem;
+  }
+  
+  .sr-view .slds-checkbox_toggle .slds-checkbox_faux:after, .sr-view .slds-checkbox_toggle .slds-checkbox--faux:after, .sr-view .slds-checkbox--toggle .slds-checkbox_faux:after, .sr-view .slds-checkbox--toggle .slds-checkbox--faux:after {
+    top: 3px;
+    left: 2px;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  
+  .sr-view .slds-checkbox_toggle [type=checkbox]:checked + .slds-checkbox_faux:before, .sr-view .slds-checkbox_toggle [type=checkbox]:checked + .slds-checkbox--faux:before, .sr-view .slds-checkbox_toggle [type=checkbox]:checked ~ .slds-checkbox_faux:before, .sr-view .slds-checkbox_toggle [type=checkbox]:checked ~ .slds-checkbox--faux:before, .sr-view .slds-checkbox_toggle [type=checkbox]:checked + .slds-checkbox_faux_container .slds-checkbox_faux:before, .sr-view .slds-checkbox_toggle [type=checkbox]:checked + .slds-checkbox--faux_container .slds-checkbox--faux:before, .sr-view .slds-checkbox--toggle [type=checkbox]:checked + .slds-checkbox_faux:before, .sr-view .slds-checkbox--toggle [type=checkbox]:checked + .slds-checkbox--faux:before, .sr-view .slds-checkbox--toggle [type=checkbox]:checked ~ .slds-checkbox_faux:before, .sr-view .slds-checkbox--toggle [type=checkbox]:checked ~ .slds-checkbox--faux:before, .sr-view .slds-checkbox--toggle [type=checkbox]:checked + .slds-checkbox_faux_container .slds-checkbox_faux:before, .sr-view .slds-checkbox--toggle [type=checkbox]:checked + .slds-checkbox--faux_container .slds-checkbox--faux:before {
+    top: 3px;
+    right: 2px;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  
+  .sr-view .slds-checkbox_toggle [type=checkbox]:checked + .slds-checkbox_faux:after, .sr-view .slds-checkbox_toggle [type=checkbox]:checked + .slds-checkbox--faux:after, .sr-view .slds-checkbox_toggle [type=checkbox]:checked ~ .slds-checkbox_faux:after, .sr-view .slds-checkbox_toggle [type=checkbox]:checked ~ .slds-checkbox--faux:after, .sr-view .slds-checkbox_toggle [type=checkbox]:checked + .slds-checkbox_faux_container .slds-checkbox_faux:after, .sr-view .slds-checkbox_toggle [type=checkbox]:checked + .slds-checkbox--faux_container .slds-checkbox--faux:after, .sr-view .slds-checkbox--toggle [type=checkbox]:checked + .slds-checkbox_faux:after, .sr-view .slds-checkbox--toggle [type=checkbox]:checked + .slds-checkbox--faux:after, .sr-view .slds-checkbox--toggle [type=checkbox]:checked ~ .slds-checkbox_faux:after, .sr-view .slds-checkbox--toggle [type=checkbox]:checked ~ .slds-checkbox--faux:after, .sr-view .slds-checkbox--toggle [type=checkbox]:checked + .slds-checkbox_faux_container .slds-checkbox_faux:after, .sr-view .slds-checkbox--toggle [type=checkbox]:checked + .slds-checkbox--faux_container .slds-checkbox--faux:after {
+    top: 0.4rem;
+    left: 0.6rem;
+    height: 1rem;
+    width: 0.5rem;
+  }
+  
+  .sr-view .slds-checkbox_toggle [type=checkbox] + .slds-checkbox_faux_container, .sr-view .slds-checkbox_toggle [type=checkbox] + .slds-checkbox--faux_container, .sr-view .slds-checkbox--toggle [type=checkbox] + .slds-checkbox_faux_container, .sr-view .slds-checkbox--toggle [type=checkbox] + .slds-checkbox--faux_container {
+    font-size: 0.8em;
+  }
+}

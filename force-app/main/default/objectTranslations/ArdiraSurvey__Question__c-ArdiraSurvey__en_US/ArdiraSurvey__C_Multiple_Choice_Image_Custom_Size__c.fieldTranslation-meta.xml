@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Custom display width x heigt of an answer choice image. --></help>
+        <label><!-- Multiple Choice - Image Custom Size --></label>
+        <name>ArdiraSurvey__C_Multiple_Choice_Image_Custom_Size__c</name>
+    </CustomFieldTranslation>

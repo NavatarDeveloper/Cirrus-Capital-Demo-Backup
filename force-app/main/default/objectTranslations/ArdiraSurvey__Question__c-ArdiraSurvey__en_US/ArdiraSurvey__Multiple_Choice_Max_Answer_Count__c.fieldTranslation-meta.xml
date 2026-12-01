@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enter the maximum number of answer choices that can be selected for the question response.
+The number must be equal to or less than the number of available answer choices. --></help>
+        <label><!-- Multiple Choice - Max Answer Count --></label>
+        <name>ArdiraSurvey__Multiple_Choice_Max_Answer_Count__c</name>
+    </CustomFieldTranslation>

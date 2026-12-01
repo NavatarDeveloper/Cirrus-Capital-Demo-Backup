@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, the system will reset or clear the previous answers of the quiz before presenting it for retake to the quiz takers. This ensures a fresh start for each retake and allows quiz takers to provide new responses without any pre-filled or retained answers from their previous attempts. --></help>
+        <label><!-- Clear Answers on Retake --></label>
+        <name>ArdiraSurvey__Clear_Answers_on_Retake__c</name>
+    </CustomFieldTranslation>

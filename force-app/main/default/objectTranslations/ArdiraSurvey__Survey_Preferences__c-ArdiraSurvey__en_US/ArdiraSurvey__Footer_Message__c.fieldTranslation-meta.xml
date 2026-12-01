@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Message to display in footer area of the survey response interface. --></help>
+        <label><!-- Footer Message --></label>
+        <name>ArdiraSurvey__Footer_Message__c</name>
+    </CustomFieldTranslation>

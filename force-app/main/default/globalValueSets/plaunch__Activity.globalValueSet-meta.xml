@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>cc</fullName>
+        <default>false</default>
+        <label>Call Connect</label>
+    </customValue>
+    <customValue>
+        <fullName>cna</fullName>
+        <default>false</default>
+        <label>Call not answered</label>
+    </customValue>
+    <customValue>
+        <fullName>li</fullName>
+        <default>false</default>
+        <label>LinkedIn</label>
+    </customValue>
+    <customValue>
+        <fullName>meet</fullName>
+        <default>false</default>
+        <label>Meeting</label>
+    </customValue>
+    <customValue>
+        <fullName>vm</fullName>
+        <default>false</default>
+        <label>VoiceMail</label>
+    </customValue>
+    <customValue>
+        <fullName>rmd</fullName>
+        <default>false</default>
+        <label>Reminder</label>
+    </customValue>
+    <customValue>
+        <fullName>cn</fullName>
+        <default>false</default>
+        <label>Call note</label>
+    </customValue>
+    <customValue>
+        <fullName>email</fullName>
+        <default>false</default>
+        <label>E-Mail</label>
+    </customValue>
+    <customValue>
+        <fullName>nw</fullName>
+        <default>false</default>
+        <label>News</label>
+    </customValue>
+    <description>PipeLaunch Activity picklist</description>
+    <masterLabel>Activity</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

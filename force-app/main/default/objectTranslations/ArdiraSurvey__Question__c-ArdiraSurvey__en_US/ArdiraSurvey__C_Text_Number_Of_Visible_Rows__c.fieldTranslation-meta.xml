@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enter the number of rows to be visible in the question response text area. --></help>
+        <label><!-- Text Question - Number Of Visible Rows --></label>
+        <name>ArdiraSurvey__C_Text_Number_Of_Visible_Rows__c</name>
+    </CustomFieldTranslation>

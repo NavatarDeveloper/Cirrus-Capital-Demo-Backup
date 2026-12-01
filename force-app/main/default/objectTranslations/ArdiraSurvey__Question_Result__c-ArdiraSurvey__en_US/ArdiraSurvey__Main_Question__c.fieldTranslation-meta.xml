@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Reference from sub questions to the main question of a grid like question. --></help>
+        <label><!-- Main Question --></label>
+        <name>ArdiraSurvey__Main_Question__c</name>
+        <relationshipLabel><!-- Sub Question Results --></relationshipLabel>
+    </CustomFieldTranslation>

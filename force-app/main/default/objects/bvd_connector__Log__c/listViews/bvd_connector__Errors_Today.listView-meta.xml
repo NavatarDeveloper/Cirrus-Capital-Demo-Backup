@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>bvd_connector__Errors_Today</fullName>
+    <columns>NAME</columns>
+    <columns>bvd_connector__Apex_Class_Name__c</columns>
+    <columns>bvd_connector__Apex_Exception_Type__c</columns>
+    <columns>bvd_connector__Apex_Method_Name__c</columns>
+    <columns>bvd_connector__Apex_Stack_Trace__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>bvd_connector__Message__c</columns>
+    <columns>bvd_connector__BvD_Job__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CREATED_DATE</field>
+        <operation>equals</operation>
+        <value>TODAY</value>
+    </filters>
+    <filters>
+        <field>bvd_connector__Logging_Level__c</field>
+        <operation>equals</operation>
+        <value>ERROR</value>
+    </filters>
+    <label>Errors - Today</label>
+</ListView>

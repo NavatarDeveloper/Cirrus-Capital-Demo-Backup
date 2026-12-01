@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- URL of the community associated with this survey. This is populated based on the community Id associated with the survey when this survey result is created. --></help>
+        <label><!-- Community URL --></label>
+        <name>ArdiraSurvey__Community_URL__c</name>
+    </CustomFieldTranslation>

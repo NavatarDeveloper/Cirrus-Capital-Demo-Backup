@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- JSON raw data with the Person Profile details --></help>
+        <label><!-- Person Profile Insights JSON Data --></label>
+        <name>plaunch__PersonProfileInsightsJsonData__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Time when the participant started responding to the survey. --></help>
+        <label><!-- Response Start Time --></label>
+        <name>ArdiraSurvey__Response_Start_Time__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify the file extensions for which a Public URL will be generated and displayed in the Tabular Report. Enter the file extensions separated by commas (e.g., jpg, doc, text). Leave this field empty to allow all file types. This feature generates publicly accessible URLs for the specified file types, making them accessible and viewable in the Tabular Report. --></help>
+        <label><!-- Public URL for File Types --></label>
+        <name>ArdiraSurvey__Generate_Public_URL_for_Attachment_Types__c</name>
+    </CustomFieldTranslation>

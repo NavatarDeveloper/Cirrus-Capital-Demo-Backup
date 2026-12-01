@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- A campaign that is the target of the survey representing the survey subject evaluated using the survey. --></help>
+        <label><!-- Target Campaign --></label>
+        <name>ArdiraSurvey__Target_Campaign__c</name>
+        <relationshipLabel><!-- Surveys --></relationshipLabel>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, only the questions that have been answered by the participant will be shown in the preview response interface. This allows for a concise and focused preview of the participant&apos;s responses, excluding any unanswered questions. --></help>
+        <label><!-- Display Answered Questions in Preview --></label>
+        <name>ArdiraSurvey__Show_Answered_Questions_only__c</name>
+    </CustomFieldTranslation>

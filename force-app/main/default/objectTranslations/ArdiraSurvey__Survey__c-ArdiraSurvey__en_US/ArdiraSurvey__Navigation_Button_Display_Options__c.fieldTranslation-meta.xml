@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose the preferred placement of navigation buttons (previous, next, and submit) in the survey response interface. This setting determines where the buttons will be displayed, allowing participants to navigate through the survey and submit their responses. Select the option that aligns with your survey design and provides the best user experience. --></help>
+        <label><!-- Navigation Button Placement --></label>
+        <name>ArdiraSurvey__Navigation_Button_Display_Options__c</name>
+        <picklistValues>
+            <masterLabel>Show at Bottom Only</masterLabel>
+            <translation><!-- Show at Bottom Only --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Show at Center Only</masterLabel>
+            <translation><!-- Show at Center Only --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Show at Top &amp; Bottom</masterLabel>
+            <translation><!-- Show at Top &amp; Bottom --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Show at Top Only</masterLabel>
+            <translation><!-- Show at Top Only --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

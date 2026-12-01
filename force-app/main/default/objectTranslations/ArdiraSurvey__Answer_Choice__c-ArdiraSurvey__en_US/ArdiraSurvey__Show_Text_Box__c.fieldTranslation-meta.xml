@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, shows a text box for additional value. --></help>
+        <label><!-- Show Text Box --></label>
+        <name>ArdiraSurvey__Show_Text_Box__c</name>
+    </CustomFieldTranslation>

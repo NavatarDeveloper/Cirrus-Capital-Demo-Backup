@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to apply alternate background colors to sub-question rows in a grid question. --></help>
+        <label><!-- Grid Question - Alternate Row Color --></label>
+        <name>ArdiraSurvey__C_Grid_Alternate_Row_Color__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Version number for the survey in the version sequence. --></help>
+        <label><!-- Version Number --></label>
+        <name>ArdiraSurvey__Version_Number__c</name>
+    </CustomFieldTranslation>

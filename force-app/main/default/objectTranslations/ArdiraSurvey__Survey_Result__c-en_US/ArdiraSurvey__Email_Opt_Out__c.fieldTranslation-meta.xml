@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- If checked, indicates that this survey response record Target Contact/Lead has Opted out for Email Notification. --></help>
+        <label><!-- Email Opt Out --></label>
+        <name>ArdiraSurvey__Email_Opt_Out__c</name>
+    </CustomFieldTranslation>

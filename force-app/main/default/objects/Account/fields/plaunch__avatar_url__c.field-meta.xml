@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>plaunch__avatar_url__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Company Logo/Avatar Image URL</description>
+    <inlineHelpText>Company Logo/Avatar Image URL</inlineHelpText>
+    <label>Avatar URL</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Url</type>
+</CustomField>

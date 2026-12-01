@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#56ABEC</headerColor>
+        <logo>plaunch__icon128</logo>
+        <logoVersion>1</logoVersion>
+        <shouldOverrideOrgTheme>true</shouldOverrideOrgTheme>
+    </brand>
+    <description>Sales Intelligence App for Salesforce</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>true</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>PipeLaunch</label>
+    <navType>Standard</navType>
+    <tabs>plaunch__PipeLaunch</tabs>
+    <tabs>plaunch__Insights</tabs>
+    <tabs>plaunch__Quickstart</tabs>
+    <tabs>plaunch__ScriptAndPitch_Scenario__c</tabs>
+    <tabs>plaunch__Common_Objection__c</tabs>
+    <tabs>plaunch__PipeLaunch_Mobile</tabs>
+    <tabs>plaunch__Signals</tabs>
+    <tabs>plaunch__PipelaunchSignal__c</tabs>
+    <tabs>plaunch__Settings</tabs>
+    <tabs>plaunch__PipelaunchLog__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

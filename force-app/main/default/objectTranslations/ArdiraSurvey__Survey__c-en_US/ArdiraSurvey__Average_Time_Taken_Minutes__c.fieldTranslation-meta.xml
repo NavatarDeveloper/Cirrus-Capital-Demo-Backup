@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Average time taken by a participant to complete the survey. --></help>
+        <label><!-- Average Time Taken (Minutes) --></label>
+        <name>ArdiraSurvey__Average_Time_Taken_Minutes__c</name>
+    </CustomFieldTranslation>

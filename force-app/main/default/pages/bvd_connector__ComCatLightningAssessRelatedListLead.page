@@ -1,0 +1,12 @@
+<!--
+ * ComCatLightningAssessRelatedListLead.page
+ *
+ * @author          Piotrek, Finally Sp. z o.o.
+ * @date            04.11.2020
+ * @description
+ *
+ -->
+
+<apex:page id="ComCatLightningAssessRelatedListLead" standardController="Lead" showHeader="false" sideBar="false">
+    <apex:include pageName="bvd_connector__ComCatLightningAssessRelatedList"/>
+</apex:page>

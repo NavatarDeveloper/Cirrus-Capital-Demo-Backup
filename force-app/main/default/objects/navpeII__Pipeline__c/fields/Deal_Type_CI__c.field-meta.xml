@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Type_CI__c</fullName>
+    <label>Deal Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Refinancing</fullName>
+                <default>false</default>
+                <label>Refinancing</label>
+            </value>
+            <value>
+                <fullName>Add-On</fullName>
+                <default>false</default>
+                <label>Add-On</label>
+            </value>
+            <value>
+                <fullName>Acquisition</fullName>
+                <default>false</default>
+                <label>Acquisition</label>
+            </value>
+            <value>
+                <fullName>Leveraged Buyout</fullName>
+                <default>false</default>
+                <label>Leveraged Buyout</label>
+            </value>
+            <value>
+                <fullName>Recapitalisation</fullName>
+                <default>false</default>
+                <label>Recapitalisation</label>
+            </value>
+            <value>
+                <fullName>Growth Capital</fullName>
+                <default>false</default>
+                <label>Growth Capital</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Hedge Fund Due Diligence</fullName>
+                <default>false</default>
+                <label>Hedge Fund Due Diligence</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

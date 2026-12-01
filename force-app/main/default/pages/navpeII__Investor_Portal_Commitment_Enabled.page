@@ -1,0 +1,18 @@
+<apex:page standardController="navpeII__Commitment__c" extensions="navpeII.Investor_Portal_Commitment_Enabled_cls" showHeader="false" sidebar="false">    
+    <script>  
+        var ipurl = ''; 
+        var erromsg = '{!JSENCODE(error)}';
+
+        if(erromsg == 'msg')   
+        ipurl = '{!$Label.navpeii__ip_url}'+'Show_Error_onfund_Page1?Errorpage=Commitment';   
+        // IP V1.8 Remove Co-Investment restriction  
+        //else if(erromsg == 'Co-investment')      
+        //ipurl = '{!$Label.navpeii__ip_url}'+'Show_Error_onfund_Page?Errorpage=Commitment&Fundtype=Co-investment';  
+        else if(erromsg == 'false' || erromsg == false)          
+        ipurl = '{!$Label.navpeii__ip_url}'+'apex/Gateway?startURL=/apex/PE_Commitment_Enabled?id={!JSENCODE(session)}_@_{!JSENCODE(passhost)}_@_{!JSENCODE(fundid)}_@_{!JSENCODE(orgid)}_@_{!JSENCODE(accountid)}_@_{!JSENCODE(recordtypename)}';
+        else if(erromsg == 'true' || erromsg == true)   
+        ipurl = '{!$Label.navpeii__ip_url}'+'Show_Error_onfund_Page?Errorpage=Commitment'; 
+
+        window.location=ipurl ;       
+    </script>    
+</apex:page>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enter help text to display with the question in the survey response interface. --></help>
+        <label><!-- Help Text --></label>
+        <name>ArdiraSurvey__Help_Text__c</name>
+    </CustomFieldTranslation>

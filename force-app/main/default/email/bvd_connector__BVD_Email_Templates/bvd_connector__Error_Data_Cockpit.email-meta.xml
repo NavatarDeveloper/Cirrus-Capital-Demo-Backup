@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Text template for testing the workflow towards BVD Administrators</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Error Data Cockpit</name>
+    <style>none</style>
+    <subject>Data Cockpit - Batchjob in error</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>bvd_connector__All</fullName>
+    <columns>NAME</columns>
+    <columns>OBJECT_ID</columns>
+    <columns>bvd_connector__SObject__c</columns>
+    <columns>bvd_connector__BvD_Entity__c</columns>
+    <columns>bvd_connector__Key__c</columns>
+    <columns>bvd_connector__BvD_List_View__c</columns>
+    <columns>bvd_connector__BvD_Query__c</columns>
+    <filterScope>Mine</filterScope>
+    <label>All</label>
+</ListView>

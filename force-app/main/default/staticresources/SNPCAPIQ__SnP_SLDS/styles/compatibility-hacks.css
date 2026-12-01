@@ -1,0 +1,41 @@
+
+html {
+	font-family: "Salesforce Sans",Arial,sans-serif;
+	font-size: 100%;
+	line-height: 1.5;
+	color: #16325c;
+}
+
+body,
+body.sfdcBody {
+	padding:0 !important;
+	font-family: "Salesforce Sans",Arial,sans-serif  !important;
+	font-size: .8125rem  !important;
+/*	line-height: 1.5;*/
+	color: #16325c  !important;
+}
+body.apexPageInline {
+	margin:0 !important;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: "Salesforce Sans",Arial,sans-serif;
+}
+
+
+
+.slds-modal__custom-height {
+	height:174px;
+	overflow-y:hidden;
+}
+.slds-modal__custom-height .slds-modal__header {
+	height:62px;
+}
+.slds-modal__custom-height .slds-modal__content {
+	height:50px;
+	padding:1rem 0 0;
+}
+.slds-modal__custom-height .slds-modal__footer {
+	height:62px;
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enabling this option allows participants to view their completed survey responses. Once enabled, participants will have the ability to access and review their previously submitted survey responses. --></help>
+        <label><!-- Viewing of Submitted Responses --></label>
+        <name>ArdiraSurvey__Allow_to_view_submitted_responses__c</name>
+    </CustomFieldTranslation>

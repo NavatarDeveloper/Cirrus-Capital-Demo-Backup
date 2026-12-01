@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Label for the center value of the question answer choice. --></help>
+        <label><!-- Center Label --></label>
+        <name>ArdiraSurvey__Center_Label__c</name>
+    </CustomFieldTranslation>

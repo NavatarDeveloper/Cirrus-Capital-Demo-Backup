@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- CSAT survey respondent’s case owner / support agent full name. --></help>
+        <label><!-- CSAT Case Owner --></label>
+        <name>ArdiraSurvey__CSAT_Case_Owner__c</name>
+    </CustomFieldTranslation>

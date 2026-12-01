@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>plaunch__NewCompanyLogoUrl__c</fullName>
+    <deprecated>false</deprecated>
+    <description>New Company Logo picture URL for the Company Change Signal type. E.g. https://pp.pipelaunch.com/v1/l/px/2f9ed84a8409a64147dd9c4d9a070dc1a388bd76b187fee4f3ef0003354b3f494c3aa2e4959f15aaf221041d9df52dce</description>
+    <label>New Company Logo URL</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Url</type>
+</CustomField>

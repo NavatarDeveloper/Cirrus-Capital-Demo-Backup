@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Set a date for automatic survey closure. After this date, the survey status will be changed to &apos;Closed&apos;. Existing participants can still complete the survey, but new participant assignments will not be allowed. --></help>
+        <label><!-- Auto Close Date --></label>
+        <name>ArdiraSurvey__CT_Auto_Close_Date__c</name>
+    </CustomFieldTranslation>

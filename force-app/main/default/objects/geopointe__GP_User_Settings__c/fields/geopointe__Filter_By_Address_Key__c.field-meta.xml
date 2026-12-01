@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Filter_By_Address_Key__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>If checked, will group records by address when displaying multiple records at the same location in the mobile map view.</description>
+    <inlineHelpText>If checked, will group records by address when displaying multiple records at the same location in the mobile map view.</inlineHelpText>
+    <label>Filter By Address Key (Mobile)</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

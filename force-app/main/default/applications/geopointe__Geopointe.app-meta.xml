@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultLandingTab>geopointe__Map</defaultLandingTab>
+    <description>Geopointe location-enables Salesforce allowing Customers to gain spatial insights via maps and apply geography to business processes.</description>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Geopointe</label>
+    <logo>geopointe__Geopointe/geopointe__Geopointe_Logo.png</logo>
+    <tabs>standard-Lead</tabs>
+    <tabs>standard-Account</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>standard-Opportunity</tabs>
+    <tabs>standard-Case</tabs>
+    <tabs>geopointe__Map</tabs>
+    <tabs>geopointe__Geopointe_Setup</tabs>
+</CustomApplication>

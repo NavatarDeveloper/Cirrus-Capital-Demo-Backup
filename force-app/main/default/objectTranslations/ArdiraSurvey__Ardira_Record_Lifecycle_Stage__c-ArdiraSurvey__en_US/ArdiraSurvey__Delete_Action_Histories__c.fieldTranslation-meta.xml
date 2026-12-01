@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Delete RLM action history when the stage is deleted --></help>
+        <label><!-- Delete Action Histories --></label>
+        <name>ArdiraSurvey__Delete_Action_Histories__c</name>
+    </CustomFieldTranslation>

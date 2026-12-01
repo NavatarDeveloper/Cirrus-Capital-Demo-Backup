@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This field will be used to hold the Firm field API name(should have exact same) for company type mapping, this could be either Picklist OR Multipicklist type field. Also, make sure to check the mapping in the &quot;Utility&quot; tab in admin setup. --></help>
+        <label><!-- CT Mapping Field On Firm --></label>
+        <name>SPS_SF_ADDON__CT_Mapping_Field_On_Firm__c</name>
+    </CustomFieldTranslation>

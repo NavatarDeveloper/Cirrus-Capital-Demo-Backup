@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- If checked, indicates that this survey result record was created just in time when the user clicked the link to respond to the survey. If this flag is set, survey response required notification is not sent to the assignee. --></help>
+        <label><!-- Created on Demand --></label>
+        <name>ArdiraSurvey__Created_on_Demand__c</name>
+    </CustomFieldTranslation>

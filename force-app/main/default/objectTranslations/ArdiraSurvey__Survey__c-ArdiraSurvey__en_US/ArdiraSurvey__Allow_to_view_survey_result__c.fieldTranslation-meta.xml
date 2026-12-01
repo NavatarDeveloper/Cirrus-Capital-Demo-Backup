@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enabling this option allows participants to view the completed survey results. Once enabled, participants will have the ability to access and review the aggregated survey results after completing the survey. --></help>
+        <label><!-- Viewing of Survey Results --></label>
+        <name>ArdiraSurvey__Allow_to_view_survey_result__c</name>
+    </CustomFieldTranslation>

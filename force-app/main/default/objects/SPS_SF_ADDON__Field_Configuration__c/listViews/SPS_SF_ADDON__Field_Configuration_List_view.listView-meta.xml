@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPS_SF_ADDON__Field_Configuration_List_view</fullName>
+    <columns>SPS_SF_ADDON__FieldId__c</columns>
+    <columns>NAME</columns>
+    <columns>SPS_SF_ADDON__Enabled__c</columns>
+    <columns>SPS_SF_ADDON__DisplayByDefault__c</columns>
+    <columns>SPS_SF_ADDON__EntityTypeId__c</columns>
+    <columns>SPS_SF_ADDON__EntityTypeName__c</columns>
+    <columns>SPS_SF_ADDON__ConfigurationId__c</columns>
+    <columns>SPS_SF_ADDON__Field_Name__c</columns>
+    <columns>SPS_SF_ADDON__PortalDisplayTitle__c</columns>
+    <columns>SPS_SF_ADDON__ExportDisplayTitle__c</columns>
+    <columns>SPS_SF_ADDON__ExportEnabled__c</columns>
+    <columns>SPS_SF_ADDON__SortOrder__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SPS_SF_ADDON__EntityTypeName__c</field>
+        <operation>equals</operation>
+        <value>Deals</value>
+    </filters>
+    <label>Field Configuration List view</label>
+</ListView>

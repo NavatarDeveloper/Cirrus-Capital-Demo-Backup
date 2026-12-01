@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose the preferred navigation style for the survey response interface:
+No Pagination: Participants can view and respond to all the questions on a single page.
+Question: Participants can view and respond to one question at a time, navigating through the survey using previous and next buttons.
+Section: Participants can view and respond to all questions within a section at a time, navigating through the survey using previous and next buttons.
+Select the option that best suits survey format. --></help>
+        <label><!-- Pagination --></label>
+        <name>ArdiraSurvey__CNav_Pagination__c</name>
+        <picklistValues>
+            <masterLabel>No Pagination</masterLabel>
+            <translation><!-- No Pagination --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Question</masterLabel>
+            <translation><!-- Question --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Section</masterLabel>
+            <translation><!-- Section --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

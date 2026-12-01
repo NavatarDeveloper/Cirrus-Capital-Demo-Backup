@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage__c</fullName>
+    <label>Stage</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Screening</fullName>
+                <default>false</default>
+                <label>Screening</label>
+            </value>
+            <value>
+                <fullName>First Meeting</fullName>
+                <default>false</default>
+                <label>First Meeting</label>
+            </value>
+            <value>
+                <fullName>Second Meeting</fullName>
+                <default>false</default>
+                <label>Second Meeting</label>
+            </value>
+            <value>
+                <fullName>Portfolio Review Meeting</fullName>
+                <default>false</default>
+                <label>Portfolio Review Meeting</label>
+            </value>
+            <value>
+                <fullName>Formal Due Diligence</fullName>
+                <default>false</default>
+                <label>Formal Due Diligence</label>
+            </value>
+            <value>
+                <fullName>Legal Meeting</fullName>
+                <default>false</default>
+                <label>Legal Meeting</label>
+            </value>
+            <value>
+                <fullName>Investment Committee</fullName>
+                <default>false</default>
+                <label>Investment Committee</label>
+            </value>
+            <value>
+                <fullName>Closed / Committed</fullName>
+                <default>false</default>
+                <label>Closed / Committed</label>
+            </value>
+            <value>
+                <fullName>Declined</fullName>
+                <default>false</default>
+                <label>Declined</label>
+            </value>
+            <value>
+                <fullName>Exited</fullName>
+                <default>false</default>
+                <label>Exited</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

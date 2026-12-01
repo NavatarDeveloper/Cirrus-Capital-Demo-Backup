@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Geopointe_Resource_View_Group__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Geopointe Resource View Group</label>
+    <referenceTo>geopointe__GP_Resource_View_Group__c</referenceTo>
+    <relationshipLabel>Resource View Group Members</relationshipLabel>
+    <relationshipName>Geopointe_Resource_View_Group_Members</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Type --></label>
+        <name>Type__c</name>
+        <picklistValues>
+            <masterLabel>Diligence</masterLabel>
+            <translation><!-- Diligence --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Financial Diligence</masterLabel>
+            <translation><!-- Financial Diligence --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Sales Diligence</masterLabel>
+            <translation><!-- Sales Diligence --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Technical Diligence</masterLabel>
+            <translation><!-- Technical Diligence --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

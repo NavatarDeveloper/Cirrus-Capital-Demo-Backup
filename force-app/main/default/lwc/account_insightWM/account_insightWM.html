@@ -1,4 +1,9 @@
 <template>
+    <!-- Citadel shows the same page as Cirrus LP -->
+    <template if:true={isCitadel}>
+        <c-account_insight-c-l-p record-id={recordId}></c-account_insight-c-l-p>
+    </template>
+    <template if:false={isCitadel}>
 
     <!--Start Main Container-->
     <div class="slds-theme_default main-Container main-cont">
@@ -776,6 +781,7 @@
     <c-clip-View-Pop></c-clip-View-Pop>
     <c-clip-View-Pop-C-L-P></c-clip-View-Pop-C-L-P>
     <c-clip-View-Clp record-id={recordId}></c-clip-View-Clp>
+    </template>
 </template>
 
 <!-- nikita 10 - 22 - 4:38 -->

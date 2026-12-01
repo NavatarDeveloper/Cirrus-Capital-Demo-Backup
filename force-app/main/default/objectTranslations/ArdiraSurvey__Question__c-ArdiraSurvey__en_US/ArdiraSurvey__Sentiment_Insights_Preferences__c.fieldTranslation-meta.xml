@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Customize your Sentiment Insight Analysis preferences by selecting the types of insights you want SurveyVista to analyze from your survey responses. --></help>
+        <label><!-- Sentiment Insights Preferences --></label>
+        <name>ArdiraSurvey__Sentiment_Insights_Preferences__c</name>
+        <picklistValues>
+            <masterLabel>Key Phrases</masterLabel>
+            <translation><!-- Key Phrases --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Sentiment</masterLabel>
+            <translation><!-- Sentiment --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Targeted Sentiment</masterLabel>
+            <translation><!-- Targeted Sentiment --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

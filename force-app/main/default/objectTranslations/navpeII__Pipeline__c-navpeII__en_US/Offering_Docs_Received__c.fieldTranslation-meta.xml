@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Tick when the PPM / offering memorandum and subscription docs have been received. --></help>
+        <label><!-- Offering Docs Received --></label>
+        <name>Offering_Docs_Received__c</name>
+    </CustomFieldTranslation>

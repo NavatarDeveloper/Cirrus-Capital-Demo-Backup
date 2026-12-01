@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose a color for the text displayed in the section area of the survey response interface. This allows you to customize the appearance of the section text and ensure it is visually distinguishable from the background color. By selecting an appropriate text color, you can improve readability and ensure a cohesive design for the survey. --></help>
+        <label><!-- Section Text --></label>
+        <name>ArdiraSurvey__CColor_Section_Text__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <!--[if gte mso 9
+      ]><xml>
+        <o:OfficeDocumentSettings>
+          <o:AllowPNG />
+          <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+      </xml><!
+    [endif]-->
+    <title>Survey Assignment Notification</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 " />
+<style>
+ .mainDiv {
+     width: 80%;
+     border: 1px solid #ccc;
+     border-bottom: 4px solid #007f00;
+}
+ .divImage {
+     text-align: center;
+     border-bottom: 1px solid #ccc;
+     padding: 16px;
+}
+ .mainContent {
+     font-size: 14px;
+     letter-spacing: 0.35px;
+     color: #404040;
+     padding: 16px;
+     display: block;
+}
+ .embedQuestion {
+     font-size: 14px;
+     color: #404040;
+     padding: 0 16px;
+     display: block;
+}
+ .linkURL {
+     margin-top: 12px;
+}
+ .btnStartSurvey {
+     background-color: #1c87c9;
+     border: none;
+     text-align: center;
+     display: inline-block;
+     padding-top: 8px;
+     padding-bottom: 8px;
+     width: 150px;
+}
+ .startSurvey {
+     color: #ffffff !important;
+     text-decoration: none;
+     font-size: 16px;
+}
+ .footerMessage {
+     font-size: 11px;
+     text-align: center;
+     color: #787878;
+}
+ .divBorderFooter {
+     border-top: 1px solid #ccc;
+}
+ .subContent {
+     display: block;
+}
+ .ardr-question {
+     border: 1px solid #319fd6;
+     border-radius: 4px;
+     font-size: 20px;
+     width: 100%;
+}
+ .ardr-size {
+     font-size: 20px;
+}
+ .ardr-color {
+     color: #404040;
+}
+ .ardr-text {
+     margin: 16px 16px 0;
+}
+ .ardr-center {
+     text-align: center;
+     margin: 16px 16px 0;
+}
+ .ardr-choice {
+     color: #606060;
+     margin: 16px;
+}
+ .ardr-yesno-box {
+     border: 1px solid #dddbda;
+     border-collapse: collapse;
+}
+ .ardr-yesno-btn {
+     text-decoration: none;
+     color: rgb(85, 95, 178) !important;
+}
+ .ardr-yesno-margin {
+     margin: 0 16px !important;
+}
+ .ardr-yesno-center {
+     margin: 0 auto;
+}
+ .ardr-square-box {
+     border: solid 1px #dddbda;
+     border-radius: 4px;
+     font-size: 0px;
+}
+ .ardr-switch-box {
+     background-color: #b0adab;
+     border-radius: 16px;
+     width: 48px;
+     height: 24px;
+     display: inline-flex;
+}
+ .ardr-switch-btn {
+     border: solid 1px #ffffff;
+     border-radius: 16px;
+     margin: 2px 0;
+     background: white;
+     font-size: 14px;
+     text-decoration: none;
+     height: 18px;
+     width: 18px;
+}
+ .ardr-cs-box {
+     border: solid 1px #dddbda;
+     border-radius: 4px;
+     display: inline-flex;
+     min-width: 150px;
+     min-height: 40px;
+     margin: 4px;
+}
+ .ardr-cs-box:hover {
+     background-color: #f3f3f2;
+}
+ .ardr-margin {
+     margin: 0 16px 16px !important;
+}
+ .ardr-cust-sat {
+     padding: 16px 4px;
+     width: 100%;
+     text-decoration: none;
+     color: #000000 !important;
+}
+ .ardr-box {
+     border: solid 2px #dddbda;
+     border-radius: 4px;
+     max-width: 100%;
+}
+ .ardr-ns-np {
+     text-decoration: none;
+     color: #000000 !important;
+     font-size: 20px;
+     padding: 10px;
+     height: 28px;
+     min-width: 28px;
+     display: inline-block;
+}
+ .ardr-box-shadow {
+     background-color: #808080;
+     opacity: 0.35;
+     height: 45px;
+     width: auto;
+}
+ .ardr-box-shadow-hide {
+     background-color: #ffffff !important;
+}
+ .ardr-border {
+     border: solid 1px #dddbda;
+}
+ .ardr-circle {
+     border-radius: 50%;
+}
+ .ardr-nps-circle-border {
+     border: solid 1px #dddbda;
+}
+ .ardr-left {
+     font-size: 12px;
+     text-align: left;
+     padding-top: 8px;
+     padding-bottom: 8px;
+}
+ .ardr-nps-ns-left {
+     font-size: 12px;
+     text-align: left;
+     padding-top: 8px;
+     padding-bottom: 8px;
+}
+ .ardr-ns-center {
+     font-size: 12px;
+     text-align: center;
+     padding-top: 8px;
+     padding-bottom: 8px;
+}
+ .ardr-right {
+     font-size: 12px;
+     text-align: right;
+     padding-top: 8px;
+     padding-bottom: 8px;
+}
+ .ardr-nps-ns-right {
+     font-size: 12px;
+     text-align: right;
+     padding-top: 8px;
+     padding-bottom: 8px;
+}
+ .ardr-nps-left {
+     margin: 0 16px;
+}
+ .ardr-nps-center {
+}
+ .ardr-nps-vertical-align {
+}
+ .ardr-nps-choice {
+     border-spacing: 3px 0;
+     -webkit-border-horizontal-spacing: 3px;
+     -webkit-border-vertical-spacing: 0px;
+}
+ .nps-content {
+     font-size: 15px;
+     color: black;
+     text-decoration: none;
+}
+ .ardr-star-nps>a{
+     text-decoration: none;
+}
+ .ardr-scroll {
+     -webkit-overflow-scrolling: touch;
+     max-width: 100%;
+     overflow: hidden;
+     overflow-x: auto;
+}
+ .ardr-radio-btn {
+     text-decoration: none;
+     color: #dddbda !important;
+     font-size: 24px;
+     display: block;
+     padding: 4px;
+     height: auto;
+}
+ .ardr-dropbtn {
+     padding: 0 8px;
+     font-size: 20px;
+     min-width: 300px;
+}
+ .ardr-dropdown {
+     border: 1px solid #dddbda;
+     border-radius: 4px;
+}
+ .ardr-drop-content {
+     display: none;
+     font-size: 20px;
+     z-index: 1;
+}
+ .ardr-drop-content a {
+     color: #000000;
+     padding: 0 8px;
+     text-decoration: none;
+     display: block;
+}
+ .ardr-drop-content:hover {
+     background-color: #1589ee;
+}
+ .ardr-dropdown:hover .ardr-drop-content {
+     display: block;
+}
+ .ardr-drop-link:hover {
+     color: #ffffff;
+}
+ .ardr-link {
+     text-decoration: none;
+     color: #000000 !important;
+}
+ .ardr-table-col {
+     text-align: center;
+     border: solid 1px #dddbda;
+     min-width: 100px;
+}
+ .ardr-table-th {
+     text-align: center;
+     padding: 8px;
+     min-width: 100px;
+     font-size: 20px;
+}
+ .ardr-show-other {
+     border: solid 1px #dddbda;
+}
+ .ardr-radio-other {
+     text-align: left;
+     text-decoration: none;
+     color: #dddbda !important;
+     padding: 8px;
+     display: block;
+}
+ .ardr-check-space {
+     text-decoration: none;
+     font-size: 12px;
+}
+ .ardr-nps-check-space {
+     text-decoration: none;
+     font-size: 12px;
+}
+ .ardr-square {
+     font-size: 32px;
+     line-height: 1;
+     display: inline-block !important;
+}
+ .ardr-label {
+     line-height: 1;
+}
+ .ardr-icon {
+     line-height: 1;
+     display: inline-block;
+}
+ .ardr-rating {
+     font-size: 48px;
+     text-decoration: none;
+     color: #000000 !important;
+}
+ .ardr-rating-rs {
+     width: max-content;
+     display: inline-block;
+     margin: 0 16px 16px;
+}
+ .ardr-rating-circle {
+     font-size: 80px;
+}
+ .ardr-choice-width {
+     width: 100%;
+}
+ .ardr-choice-width-2 {
+     width: 48%;
+}
+ .ardr-choice-width-3 {
+     width: 32%;
+}
+ .ardr-choice-border {
+     border: solid 1px #dddbda;
+     border-radius: 4px;
+     font-size: 20px;
+     display: inline-block;
+     margin: 2px 4px;
+}
+ .ardr-choice-table {
+     min-width: 30%;
+     width: fit-content;
+}
+ .ardr-choice-table-2 {
+     width: 98%;
+}
+ .ardr-image-scale {
+     display: inline-block;
+     width: max-content;
+     text-decoration: none;
+     color: #000000 !important;
+     font-size: 14px;
+}
+ .ardr-image-bd {
+     border: solid 1px #dddbda;
+     border-radius: 4px;
+     width: 16%;
+     display: inline-block;
+     margin: 8px;
+}
+ .ardr-image-bd:hover {
+     background-color: #f3f3f2;
+     text-align: center;
+}
+ .ardr-table {
+     text-align: center;
+     margin-left: auto;
+     margin-right: auto;
+     width: 96%;
+}
+ .ardr-reverse {
+     direction: rtl;
+}
+ .ardr-cs-tr {
+     display: contents;
+}
+ .ardr-mobile {
+     vertical-align: top;
+}
+ .ardr-small-device-label {
+     display: none;
+}
+ .ardr-star-nps {
+     text-decoration : none;
+}
+ .ardr-star-nps > p {
+     text-align: center;
+     padding: 0px;
+     margin : 0px;
+     margin-top: 0px;
+}
+ .nps-star {
+     font-size: 3.1em;
+     text-transform: none;
+}
+/* Small devices */
+ @media only screen and (max-width: 480px) {
+     .ardr-rating-circle {
+         font-size: 48px;
+    }
+     .mainDiv {
+         width: 100%;
+         border: 1px solid #ccc;
+         border-bottom: 4px solid #007f00;
+    }
+     .ardr-mobile {
+         display: grid;
+    }
+     .ardr-choice-border {
+         border: solid 1px #dddbda;
+         border-radius: 4px;
+         font-size: 20px;
+         display: block;
+         margin: 4px;
+         height: auto;
+    }
+     .ardr-choice-table {
+         width: 95%;
+    }
+     .ardr-choice-table-2 {
+         width: 95%;
+    }
+     .ardr-choice-width {
+         width: 95%;
+    }
+     .ardr-choice-width-2 {
+         width: 95%;
+    }
+     .ardr-choice-width-3 {
+         width: 95%;
+    }
+     .ardr-image-bd {
+         border: solid 1px #dddbda;
+         border-radius: 4px;
+         display: block;
+         width: 80%;
+         margin: 8px;
+    }
+     .ardr-nps-center {
+    }
+     .ardr-nps-check-space {
+         display: none;
+    }
+     .ardr-nps-vertical-align {
+         display: block;
+         margin-bottom: 5px;
+    }
+     .ardr-circle {
+         border-radius: 50%;
+         display: block;
+         margin: 2px;
+    }
+     .ardr-nps-circle-border {
+         border: solid 1px #dddbda;
+    }
+     .ardr-border {
+         border: solid 1px #dddbda;
+    }
+     td.ardr-border {
+         border: solid 1px #dddbda;
+         height: 25px !important;
+         width: 25px !important;
+    }
+     .ardr-box-shadow {
+         background-color: #808080;
+         opacity: 0.35;
+         height: 40px !important;
+    }
+     .ardr-nps {
+         min-width: 250px !important;
+         box-sizing: border-box;
+    }
+     .ardr-ns-np {
+         text-decoration: none;
+         color: #000000 !important;
+         font-size: 20px;
+         padding: 10px;
+         height: 28px;
+         min-width: 28px;
+         display: block;
+    }
+     .ardr-small-device-label {
+         display: unset;
+    }
+     .ardr-reverse {
+         direction: rtl;
+    }
+     .ardr-nps-ns-left {
+         display: none;
+    }
+     .ardr-nps-ns-right {
+         display: none;
+    }
+     .ardr-star-nps {
+         line-height: 20px;
+         display:block;
+    }
+     .ardr-star-nps>p {
+         text-align: center;
+         padding: 0px;
+         margin-bottom: 19px;
+    }
+}
+ @media only screen and (max-width: 600px) {
+     .mainDiv {
+         width: 100%;
+         border: 1px solid #ccc;
+         border-bottom: 4px solid #007f00;
+    }
+     .ardr-mobile {
+         display: grid;
+    }
+     .ardr-choice-border {
+         border: solid 1px #dddbda;
+         border-radius: 4px;
+         font-size: 20px;
+         display: block;
+         margin: 4px;
+         height: auto;
+    }
+     .ardr-choice-table {
+         width: 95%;
+    }
+     .ardr-choice-table-2 {
+         width: 95%;
+    }
+     .ardr-choice-width {
+         width: 95%;
+    }
+     .ardr-choice-width-2 {
+         width: 95%;
+    }
+     .ardr-choice-width-3 {
+         width: 95%;
+    }
+     .ardr-image-bd {
+         border: solid 1px #dddbda;
+         border-radius: 4px;
+         display: block;
+         width: 80%;
+         margin: 8px;
+    }
+     .ardr-nps-center {
+    }
+     td.ardr-border {
+         border: solid 1px #dddbda;
+         height: 25px !important;
+         width: 25px !important;
+    }
+     .ardr-box-shadow {
+         background-color: #808080;
+         opacity: 0.35;
+         height: 40px !important;
+    }
+     .ardr-reverse {
+         direction: rtl;
+    }
+}
+</style>
+  </head>
+  <body>
+    <table class="mainDiv">
+      <!-- ARDIRA Image -->
+      <tr>
+        <td class="divImage">
+          <img alt="Ardira" src="https://i0.wp.com/ardira.com/wp-content/uploads/2019/09/cropped-300x55-03.png" />
+        </td>
+      </tr>
+      <!-- Main content -->
+      <tr class="mainContent">
+        <!-- Survey Recepient Details -->
+        <td class="subContent">
+          <p>Dear {!ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Assignee__c},</p>
+          <p>You have been assigned the survey {!ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Survey__c}.</p>
+          <p>You can respond by clicking the below link or button</p>
+        </td>
+      </tr>
+      <tr class="embedQuestion">
+        <td class="subContent">
+          {!ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Email_Embedded_Question_Preview__c}
+        </td>
+      </tr>
+      <tr class="mainContent">
+        <td class="subContent">
+          <table cellspacing="4" cellpadding="4">
+            <tr>
+              <td class="btnStartSurvey">
+                <b><a href="{!ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Record_Edit_URL__c}" class="startSurvey">Start Survey</a></b>
+              </td>
+            </tr>
+          </table>
+          <p class="linkURL">{!ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Record_Edit_URL__c}</p>
+          <!-- Thank You -->
+          <p>Thank you,</p>
+          <p>Ardira SurveyVista</p>
+        </td>
+      </tr>
+      <!-- Footer Message -->
+      <tr>
+        <td class="divBorderFooter">
+          <p class="footerMessage">
+            Please do not forward this email as its survey link is unique to you.<br />
+            Powered by <a href="https://surveyvista.com">Ardira SurveyVista</a>
+          </p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

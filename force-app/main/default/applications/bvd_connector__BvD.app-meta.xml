@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during
+      activation.</comment>
+        <content>bvd_connector__Log_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>bvd_connector__Log__c</pageOrSobjectType>
+    </actionOverrides>
+    <brand>
+        <headerColor>#001489</headerColor>
+        <logo>bvd_connector__Moodys_Logo</logo>
+        <logoVersion>1</logoVersion>
+        <shouldOverrideOrgTheme>true</shouldOverrideOrgTheme>
+    </brand>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Moody&#39;s Orbis</label>
+    <navType>Standard</navType>
+    <tabs>bvd_connector__Administration</tabs>
+    <tabs>bvd_connector__Data_Cockpit</tabs>
+    <tabs>bvd_connector__Orbis</tabs>
+    <tabs>bvd_connector__BvD_ID_Change_Lookup</tabs>
+    <tabs>bvd_connector__Logs</tabs>
+    <tabs>bvd_connector__Contact_us</tabs>
+    <tabs>bvd_connector__BvD_Job__c</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>bvd_connector__BvD_UtilityBar</utilityBar>
+</CustomApplication>

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Investment_Strategy__c</fullName>
+    <label>Investment Strategy</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <controllingField>Fund_Asset_Class__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Mega Buyout</fullName>
+                <default>false</default>
+                <label>Mega Buyout</label>
+            </value>
+            <value>
+                <fullName>Large Buyout</fullName>
+                <default>false</default>
+                <label>Large Buyout</label>
+            </value>
+            <value>
+                <fullName>Upper Middle Market</fullName>
+                <default>false</default>
+                <label>Upper Middle Market</label>
+            </value>
+            <value>
+                <fullName>Lower Middle Market</fullName>
+                <default>false</default>
+                <label>Lower Middle Market</label>
+            </value>
+            <value>
+                <fullName>Small Cap</fullName>
+                <default>false</default>
+                <label>Small Cap</label>
+            </value>
+            <value>
+                <fullName>Growth</fullName>
+                <default>false</default>
+                <label>Growth</label>
+            </value>
+            <value>
+                <fullName>Late Stage</fullName>
+                <default>false</default>
+                <label>Late Stage</label>
+            </value>
+            <value>
+                <fullName>Early Stage</fullName>
+                <default>false</default>
+                <label>Early Stage</label>
+            </value>
+            <value>
+                <fullName>Seed</fullName>
+                <default>false</default>
+                <label>Seed</label>
+            </value>
+            <value>
+                <fullName>Core</fullName>
+                <default>false</default>
+                <label>Core</label>
+            </value>
+            <value>
+                <fullName>Core Plus</fullName>
+                <default>false</default>
+                <label>Core Plus</label>
+            </value>
+            <value>
+                <fullName>Value Add</fullName>
+                <default>false</default>
+                <label>Value Add</label>
+            </value>
+            <value>
+                <fullName>Opportunistic</fullName>
+                <default>false</default>
+                <label>Opportunistic</label>
+            </value>
+            <value>
+                <fullName>Development</fullName>
+                <default>false</default>
+                <label>Development</label>
+            </value>
+            <value>
+                <fullName>Buyout</fullName>
+                <default>false</default>
+                <label>Buyout</label>
+            </value>
+            <value>
+                <fullName>Venture</fullName>
+                <default>false</default>
+                <label>Venture</label>
+            </value>
+            <value>
+                <fullName>Real Estate</fullName>
+                <default>false</default>
+                <label>Real Estate</label>
+            </value>
+            <value>
+                <fullName>Infrastructure</fullName>
+                <default>false</default>
+                <label>Infrastructure</label>
+            </value>
+            <value>
+                <fullName>Secondaries</fullName>
+                <default>false</default>
+                <label>Secondaries</label>
+            </value>
+            <value>
+                <fullName>Debt</fullName>
+                <default>false</default>
+                <label>Debt</label>
+            </value>
+            <value>
+                <fullName>FoF</fullName>
+                <default>false</default>
+                <label>FoF</label>
+            </value>
+            <value>
+                <fullName>Senior</fullName>
+                <default>false</default>
+                <label>Senior</label>
+            </value>
+            <value>
+                <fullName>Mezzanine</fullName>
+                <default>false</default>
+                <label>Mezzanine</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Buyout</controllingFieldValue>
+            <valueName>Mega Buyout</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Buyout</controllingFieldValue>
+            <valueName>Large Buyout</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Buyout</controllingFieldValue>
+            <valueName>Upper Middle Market</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Buyout</controllingFieldValue>
+            <valueName>Lower Middle Market</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Buyout</controllingFieldValue>
+            <valueName>Small Cap</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Growth</controllingFieldValue>
+            <controllingFieldValue>FoF</controllingFieldValue>
+            <controllingFieldValue>Secondaries</controllingFieldValue>
+            <valueName>Growth</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Venture</controllingFieldValue>
+            <valueName>Late Stage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Venture</controllingFieldValue>
+            <valueName>Early Stage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Venture</controllingFieldValue>
+            <valueName>Seed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Real Estate</controllingFieldValue>
+            <controllingFieldValue>Infrastructure</controllingFieldValue>
+            <valueName>Core</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Real Estate</controllingFieldValue>
+            <controllingFieldValue>Infrastructure</controllingFieldValue>
+            <valueName>Core Plus</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Real Estate</controllingFieldValue>
+            <controllingFieldValue>Infrastructure</controllingFieldValue>
+            <valueName>Value Add</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Real Estate</controllingFieldValue>
+            <controllingFieldValue>Infrastructure</controllingFieldValue>
+            <valueName>Opportunistic</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Real Estate</controllingFieldValue>
+            <controllingFieldValue>Infrastructure</controllingFieldValue>
+            <valueName>Development</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>FoF</controllingFieldValue>
+            <controllingFieldValue>Secondaries</controllingFieldValue>
+            <valueName>Buyout</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>FoF</controllingFieldValue>
+            <controllingFieldValue>Secondaries</controllingFieldValue>
+            <valueName>Venture</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>FoF</controllingFieldValue>
+            <controllingFieldValue>Secondaries</controllingFieldValue>
+            <valueName>Real Estate</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Secondaries</controllingFieldValue>
+            <controllingFieldValue>Debt</controllingFieldValue>
+            <valueName>Infrastructure</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Secondaries</controllingFieldValue>
+            <valueName>Secondaries</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Secondaries</controllingFieldValue>
+            <valueName>Debt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Debt</controllingFieldValue>
+            <valueName>FoF</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Debt</controllingFieldValue>
+            <valueName>Senior</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Debt</controllingFieldValue>
+            <valueName>Mezzanine</valueName>
+        </valueSettings>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

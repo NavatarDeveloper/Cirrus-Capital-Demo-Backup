@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- BU --></label>
+        <name>BU__c</name>
+        <picklistValues>
+            <masterLabel>AGL</masterLabel>
+            <translation><!-- AGL --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>AGL &amp; AOL</masterLabel>
+            <translation><!-- AGL &amp; AOL --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>All</masterLabel>
+            <translation><!-- All --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>CUES</masterLabel>
+            <translation><!-- CUES --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>CUES/ULC</masterLabel>
+            <translation><!-- CUES/ULC --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Digital</masterLabel>
+            <translation><!-- Digital --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Marine</masterLabel>
+            <translation><!-- Marine --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Monitoring</masterLabel>
+            <translation><!-- Monitoring --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>RD</masterLabel>
+            <translation><!-- RD --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Road lighting</masterLabel>
+            <translation><!-- Road lighting --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Transportation</masterLabel>
+            <translation><!-- Transportation --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

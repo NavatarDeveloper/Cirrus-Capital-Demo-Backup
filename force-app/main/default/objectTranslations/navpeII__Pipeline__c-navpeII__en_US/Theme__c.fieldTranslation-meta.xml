@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Theme --></label>
+        <name>Theme__c</name>
+        <picklistValues>
+            <masterLabel>Affordable Housing</masterLabel>
+            <translation><!-- Affordable Housing --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Climate &amp; Clean Energy</masterLabel>
+            <translation><!-- Climate &amp; Clean Energy --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>ESG &amp; Impact Aligned</masterLabel>
+            <translation><!-- ESG &amp; Impact Aligned --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Emerging Markets</masterLabel>
+            <translation><!-- Emerging Markets --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Long Only Equity</masterLabel>
+            <translation><!-- Long Only Equity --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Long/Short Equity</masterLabel>
+            <translation><!-- Long/Short Equity --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Market Dislocation Recovery</masterLabel>
+            <translation><!-- Market Dislocation Recovery --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Private Credit – Core</masterLabel>
+            <translation><!-- Private Credit – Core --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Private Credit – Opportunistic</masterLabel>
+            <translation><!-- Private Credit – Opportunistic --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Secondary Fund Opportunities</masterLabel>
+            <translation><!-- Secondary Fund Opportunities --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

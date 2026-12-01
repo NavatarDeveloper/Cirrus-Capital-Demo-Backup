@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enter the message to be displayed when a quiz taker fails the quiz. This message is shown to participants who do not meet the passing score or criteria set for the quiz. It can provide encouragement, guidance, or any other relevant information to motivate the quiz taker to retake the quiz and improve their performance. --></help>
+        <label><!-- Retake Message --></label>
+        <name>ArdiraSurvey__Retake_Message__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,242 @@
+<apex:page sidebar="false" controller="SPS_SF_ADDON.BatchJobProgressBarController" docType="html-5.0" standardStylesheets="false" showheader="false">
+
+    <head>
+        <apex:slds />
+        <apex:includeLightning />
+
+        <apex:includeScript value="{!URLFOR($Resource.SPS_SF_ADDON__SPSResources, 'SPS-Resources/JS/jquery_1.12.04.min.js')}" />
+    </head>
+    <style>
+        .Processing {
+            position: fixed;
+            background: url('/img/loading32.gif');
+            background-repeat: no-repeat;
+            background-position: center;
+            width: 100%;
+            height: 100%;
+            z-index: 1004;
+            left: 0%;
+            top: 0%;
+        }
+
+        .customMessage * {
+            color: #FFF!important
+        }
+
+        .customMessage {
+            margin: 5px 0!important;
+            max-width: 1280px;
+            opacity: 1!important;
+            width: 100%;
+            font-size: 12px;
+            border: 0px;
+            padding-left: 10px;
+        }
+
+        .message {
+            opacity: .2
+        }
+
+
+        .prog-bar {
+            height: 14px;
+            margin: 3px;
+            padding: 0px;
+            padding-right: 3px;
+            background: #FFA037;
+            text-align: right;
+            font-size: 12px;
+            font-weight: bold;
+            color: #333333;
+        }
+
+        .prog-bar-done {
+            height: 14px;
+            margin: 3px;
+            padding: 0px;
+            padding-right: 3px;
+            background: #C9DDEC;
+        }
+
+        .prog-border {
+            width: 209px;
+            background: #fff;
+            border: 1px solid silver;
+            margin: 0px;
+            padding: 0px;
+        }
+
+        .customPopup {
+            background-color: lightgrey;
+            border-style: solid;
+            border-radius: 10px;
+            border-width: 1px;
+            left: 55%;
+            position: fixed;
+            padding: 5px;
+            box-shadow: 0px 3px 7px rgba(1, 1, 1, 5);
+            background: #fff;
+            width: 600px;
+            margin-left: -200px;
+            top: 10px;
+            max-width: 700px;
+        }
+
+        .customPopup .close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            transition: all 200ms;
+            font-size: 20px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .customPopup .close:hover {
+            color: red;
+        }
+
+        @page {
+            @top-center {
+                content: element(header);
+            }
+            @bottom-left {
+                content: element(footer);
+            }
+        }
+
+        div.header {
+            padding: 10px;
+            position: running(header);
+        }
+
+        div.footer {
+            display: block;
+            padding: 5px;
+            position: running(footer);
+        }
+
+        .pagenumber:before {
+            content: counter(page);
+        }
+
+        .pagecount:before {
+            content: counter(pages);
+        }
+    </style>
+	
+
+    <apex:pageMessages id="pgMsgId"></apex:pageMessages>
+    <apex:actionStatus id="syncStatus">
+        <apex:facet name="start">
+            <div class="slds-spinner_container">
+                <div id="mySpinner" role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                    <span class="slds-assistive-text">Loading</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </apex:facet>
+    </apex:actionStatus>
+    <apex:form id="frmSyncTool">
+        <apex:pageBlock >
+            <div class="slds-box slds-m-around_medium slds-align_absolute-center" style="background-color:#B9D9EA">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_12-of-12">
+                        <div class="slds-text-heading_large slds-align_absolute-center">{!$Label.SPS_SF_ADDON__Profesional_Sync_Label}</div>
+                    </div>
+                    <div class="slds-col slds-size_12-of-12">
+                        <apex:commandButton value="Open Wizard" action="{!showPopup}" rerender="popup" status="syncStatus" styleClass="slds-align_absolute-center slds-button slds-button_brand"/>
+                    </div>
+                </div>
+            </div>
+
+            <apex:outputPanel id="popup">
+                <apex:outputPanel layout="block" rendered="{!displayPopUp}" id="firstpopup">
+                    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1"
+                        class="slds-modal slds-fade-in-open">
+                        <div class="slds-modal__container">
+                            <header class="slds-modal__header">
+                                <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Professional Sync</h2>
+                                <apex:outputPanel rendered="{!if(noRecords!='',true ,false)}">
+                                    <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                                        <span class="slds-assistive-text">error</span>
+                                        <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small" title="Description of icon when needed">
+                                        </span>
+                                        <h2>{!noRecords}
+                                        </h2>
+                                    </div>
+                                </apex:outputPanel>
+                            </header>
+                            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <p>Total Records : {!total_size}</p>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <apex:commandlink action="{!matchList}" target="_blank">
+                                            Match Data : {!MatchData}
+                                        </apex:commandLink>
+                                        
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <p>Not processed : {!notProcessed}</p>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <apex:commandlink action="{!unMatchList}" target="_blank">
+                                            UnMatch Data : {!UnMatchData}
+                                        </apex:commandLink>
+                                    </div>
+                                </div>
+                                <br/>
+                                <apex:commandButton value="Start" action="{!StartBactJob}" rerender="frmSyncTool" status="syncStatus" disabled="{!startbuttondisable}" styleClass="slds-button slds-button_brand slds-align_absolute-center"
+                                />
+                                <apex:actionPoller rerender="frmSyncTool" interval="5" action="{!updateProgress}" status="counterstatus" />
+                                <br/>
+                                <table class="slds-p-around_small slds-table slds-table_cell-buffer slds-table_bordered">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Status"> {!$ObjectType.AsyncApexJob.fields.Status.label}</div>
+                                            </th>
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Progress"> Progress (%)</div>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <apex:repeat value="{!Jobs}" var="item">
+                                            <tr>
+                                                <th scope="col">
+                                                    <div reRender="firstpopup">
+                                                        <apex:outputText value="{!item.aj.status}" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                        <apex:image url="/img/loading.gif" id="progressbar_img1" rendered="{!ShowProgressBar}" style="visibility: {!IF(item.isCompleted,'hidden','visible')}"
+                                                        />
+                                                    </div>
+                                                </th>
+                                                <th scope="col">
+                                                    <div>
+                                                        <apex:outputPanel layout="block" styleClass="{!if(item.Percent>=100,'prog-bar-done','prog-bar')}"
+                                                            style="width: {!item.Percent*2}px;">
+                                                            <apex:outputText value="{!item.Percent}" rendered="{!if(item.Percent!=100,true,false)}" />
+                                                            
+                                                        </apex:outputPanel>
+                                                    </div>
+                                                </th>
+                                            </tr>
+                                        </apex:repeat>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <footer class="slds-modal__footer">
+                                <apex:commandLink value="close" action="{!closePopup}" rerender="popup , frmSyncTool" status="syncStatus" styleClass="slds-button slds-button_brand"
+                                />
+                            </footer>
+                        </div>
+                    </section>
+                    <div class="slds-backdrop slds-backdrop_open"></div>
+                </apex:outputPanel>
+            </apex:outputPanel>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

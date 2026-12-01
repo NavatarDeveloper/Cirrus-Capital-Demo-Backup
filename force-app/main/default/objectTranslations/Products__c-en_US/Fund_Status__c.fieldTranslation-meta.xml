@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Fund Status --></label>
+        <name>Fund_Status__c</name>
+        <picklistValues>
+            <masterLabel>Dissolved</masterLabel>
+            <translation><!-- Dissolved --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Fundraising</masterLabel>
+            <translation><!-- Fundraising --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>In Development</masterLabel>
+            <translation><!-- In Development --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Investing</masterLabel>
+            <translation><!-- Investing --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Realized</masterLabel>
+            <translation><!-- Realized --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Recent</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Recents</value>
+    </caseValues>
+    
+    
+    <layouts>
+        <layout>Theme Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Email --></label>
+        <name>Email_Targets_LWC</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Export --></label>
+        <name>Export</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Team Member --></label>
+        <name>New_Team_Member</name>
+    </quickActions>
+    <startsWith>Consonant</startsWith>
+    <webLinks>
+        <label><!-- Ardira_Send_Survey_List --></label>
+        <name>Ardira_Send_Survey_List</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_Surveys_Record --></label>
+        <name>Send_Surveys_Record</name>
+    </webLinks>
+</CustomObjectTranslation>

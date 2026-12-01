@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pre_IC_Status__c</fullName>
+    <description>Tracks where the deal sits in the Pre-IC review process ahead of Investment Committee.</description>
+    <inlineHelpText>Update as the deal moves through Pre-IC. Set to Cleared for IC once the Pre-IC review signs off.</inlineHelpText>
+    <label>Pre-IC Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Started</fullName>
+                <default>false</default>
+                <label>Not Started</label>
+            </value>
+            <value>
+                <fullName>In Preparation</fullName>
+                <default>false</default>
+                <label>In Preparation</label>
+            </value>
+            <value>
+                <fullName>Pre-IC Held</fullName>
+                <default>false</default>
+                <label>Pre-IC Held</label>
+            </value>
+            <value>
+                <fullName>Cleared for IC</fullName>
+                <default>false</default>
+                <label>Cleared for IC</label>
+            </value>
+            <value>
+                <fullName>Returned for Further Work</fullName>
+                <default>false</default>
+                <label>Returned for Further Work</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

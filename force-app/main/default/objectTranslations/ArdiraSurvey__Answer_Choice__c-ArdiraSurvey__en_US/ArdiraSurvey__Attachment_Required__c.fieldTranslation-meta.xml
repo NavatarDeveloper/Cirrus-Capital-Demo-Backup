@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to make an attachment upload mandatory when this answer choice is selected. --></help>
+        <label><!-- Attachment Mandatory --></label>
+        <name>ArdiraSurvey__Attachment_Required__c</name>
+    </CustomFieldTranslation>

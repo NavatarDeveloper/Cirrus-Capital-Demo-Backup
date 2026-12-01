@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>callconnect</fullName>
+        <default>false</default>
+        <label>Call connect</label>
+    </customValue>
+    <customValue>
+        <fullName>noanswer</fullName>
+        <default>false</default>
+        <label>No answer</label>
+    </customValue>
+    <customValue>
+        <fullName>voicemail</fullName>
+        <default>false</default>
+        <label>Voice mail</label>
+    </customValue>
+    <description>Value Set for the Contact status related to a contact/lead on PipeLaunch</description>
+    <masterLabel>Contact Status</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

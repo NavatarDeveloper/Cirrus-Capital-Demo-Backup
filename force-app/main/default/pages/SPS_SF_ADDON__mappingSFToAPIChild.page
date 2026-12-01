@@ -1,0 +1,316 @@
+<apex:page sidebar="false" controller="SPS_SF_ADDON.clsSFtoAPIMapping" docType="html-5.0" standardStylesheets="false" showHeader="false">
+    <head>
+        <apex:slds />
+        <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>-->
+        <apex:includeScript value="{!URLFOR($Resource.SPS_SF_ADDON__SPSResources, 'SPS-Resources/JS/jquery_1.12.0.min.js')}"/>
+    </head>
+    <style>
+        .Processing
+        {
+        position: fixed;
+        background: url('/img/loading32.gif');
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 100%;
+        height: 100%;
+        z-index: 1004;
+        left: 0%;
+        top: 0%;
+        }
+        
+        .customMessage * {
+            color: #FFF!important
+        }
+        .customMessage {
+            margin: 5px 0!important;
+            max-width: 1280px;
+            opacity: 1!important;
+            width: 100%;
+            font-size: 12px;
+            border: 0px;
+            padding-left: 10px;
+        }
+        .message {
+            opacity: .2
+        }
+    </style>
+    
+    <script>
+        $(document).ready(function(){
+           overridePageMessages();
+        });
+     
+        function overridePageMessages(){
+            var textureEffect = '';
+            //Uncomment below line for texture effect on page messages
+            //textureEffect = 'slds-theme--alert-texture';
+     
+            $('.warningM3').addClass('slds-notify slds-notify--toast slds-theme--warning customMessage '+textureEffect);
+            $('.confirmM3').addClass('slds-notify slds-notify--alert slds-theme--success  customMessage '+textureEffect);
+            $('.errorM3').addClass('slds-notify slds-notify--alert slds-theme--error customMessage '+textureEffect);
+            $('.infoM3').addClass('slds-notify slds-notify--toast customMessage '+textureEffect);    
+     
+            $('.errorM3').removeClass('errorM3');
+            $('.confirmM3').removeClass('confirmM3');
+            $('.infoM3').removeClass('infoM3');
+            $('.warningM3').removeClass('warningM3');
+        }
+    </script>
+    <apex:pageMessages id="pgMsgId"></apex:pageMessages>
+    <apex:actionStatus id="dealSearchStatus">
+        <apex:facet name="start">
+            <div class="slds-spinner_container">
+                <div id="mySpinner" role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                    <span class="slds-assistive-text">Loading</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </apex:facet>
+    </apex:actionStatus> 
+    <apex:actionstatus id="stsId" startStyleClass="Processing"/>
+    <apex:form id="frmId">
+        <br/><br/>
+        <apex:pageMessage title="Notification: "
+        summary="{!$Label.SPS_SF_ADDON__Please_make_sure_to_add_the_same_data_type_fields_together}"
+        severity="info" strength="2" />
+        
+        <div class="slds-scope">
+            <apex:outputPanel rendered="{!!isNextClear}">
+              
+                <div style="width: 50%; margin-left: 25%;" class="slds-box">
+                    <div class="slds-form slds-form_compound">
+                        <fieldset class="slds-form-element">
+                            <div class="slds-form-element__group">
+                                <div class="slds-form-element__row">
+                                    <div class="slds-form-element slds-size_1-of-2" style="width: 100%;">
+                                        <label class="slds-form-element__label" for="input-01">Select Salesforce Object : </label>
+                                        <apex:SelectList value="{!selectedSobject}" size="1" styleClass="slds-select slds-input slds-input--small" style="width:50%">
+                                            <apex:selectOptions value="{!lstSFObject}"></apex:selectOptions>
+                                        </apex:SelectList>
+                                    </div>
+                                </div>
+                            </div>
+                            <br/>
+                            <div class="slds-form-element__group">
+                                <div class="slds-form-element__row">
+                                    <div class="slds-form-element slds-size_1-of-2" style="width: 100%;">
+                                        <label class="slds-form-element__label" for="input-02">Select SPS Object : </label>
+                                       <apex:SelectList value="{!selectedQBobject}" size="1" styleClass="slds-select slds-input slds-input--small" style="margin-left:35px;width:50%">
+                                            <apex:selectOptions value="{!lstQBObject}"></apex:selectOptions>
+                                        </apex:SelectList>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <br/><br/>
+                            <div class="slds-form-element__group">
+                                <div class="slds-form-element__row">
+                                    <div class="slds-form-element slds-size_4-of-4" style="text-align: center;">
+                                        <apex:commandButton value="Next" action="{!createObjectMapping}" rerender="frmId" status="dealSearchStatus" styleClass="slds-button slds-button_brand"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </apex:outputPanel>
+            
+            <apex:outputPanel rendered="{!isNextClear}" id="wrapLst">
+                <div style="width: 50%; margin-left: 25%;" class="slds-box">
+                    <div class="slds-form slds-form_compound">
+                        <fieldset class="slds-form-element">
+                           <!-- <div class="slds-form-element__group">
+                                <div class="slds-form-element__row">
+                                    <div class="slds-form-element slds-size_1-of-2" style="width: 100%;">
+                                        <label class="slds-form-element__label" for="input-01">Select Salesforce Object : </label>
+                                        <apex:SelectList value="{!selectedSobject}" size="1" styleClass="slds-select slds-input slds-input--small" style="width:50%">
+                                            <apex:selectOptions value="{!lstSFObject}"></apex:selectOptions>
+                                           <apex:actionSupport oncomplete="overridePageMessages();" event="onchange" rerender="wrapLst,pgMsgId" status="dealSearchStatus" action="{!createObjectMapping}"/>
+                                        </apex:SelectList>
+                                    </div>
+                                </div>
+                            </div>-->
+                            <div class="slds-form-element__group">
+                                <div class="slds-form-element__row">
+                                    <div class="slds-form-element slds-size_1-of-2" style="width: 100%;">
+                                        <label class="slds-form-element__label" for="input-02">Select SPS Object : </label>
+                                       <!-- <apex:outputText value="{!selectedQBobject}" styleClass="slds-text-heading_medium" /> -->
+                                       <apex:SelectList value="{!selectedQBobject}" size="1" styleClass="slds-select slds-input slds-input--small" style="margin-left:35px;width:50%">
+                                            <apex:selectOptions value="{!lstQBObject}"></apex:selectOptions>
+                                            <apex:actionSupport oncomplete="overridePageMessages();" event="onchange" rerender="wrapLst,pgMsgId" status="dealSearchStatus" action="{!assignSFObject}"/>
+                                        </apex:SelectList>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                             <div class="slds-form-element__group">
+                                <div class="slds-form-element__row">
+                                    <div class="slds-form-element slds-size_1-of-2" style="width: 100%;">
+                                        <label class="slds-form-element__label" for="input-01">Select Salesforce Object : </label>
+                                        <!--<apex:outputText value="{!selectedSobject}" styleClass="slds-text-heading_medium"/>-->
+                                        <apex:SelectList value="{!selectedSobject}" size="1" styleClass="slds-select slds-input slds-input--small" style="width:50%">
+                                            <apex:selectOptions value="{!lstSFObject}"></apex:selectOptions>
+                                           <apex:actionSupport oncomplete="overridePageMessages();" event="onchange" rerender="wrapLst,pgMsgId" status="dealSearchStatus" action="{!createObjectMapping}"/>
+                                        </apex:SelectList>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <br/>
+                <br/>
+
+                
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                    <thead>
+                        <tr class="slds-text-title_caps">
+                            <th scope="col">
+                                <div class="slds-truncate" title="Product Name">SALESFORCE OBJECT FIELD</div>
+                            </th>
+                            <th scope="col">
+                                <div class="slds-truncate" title="Product Code">SPS Object Field</div>
+                            </th>
+                            <th scope="col">
+                                <div class="slds-truncate" title="Product Code">Sync SPS</div>
+                            </th>
+                            <th scope="col">
+                                <div class="slds-truncate" title="Product Quantity">Action</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <apex:variable var="count" value="{!0}" />
+                        <apex:variable var="removeCount" value="{!0}" /> 
+                        <apex:repeat value="{!lstMapObjectWrapper}" var="objWrap">
+                            <tr>
+                                <th  scope="row" data-label="SALESFORCE OBJECT FIELD">
+                                    <div class="slds-truncate" title="{!objWrap.strSelectedSFField}">
+                                        
+                                        <apex:outputPanel layout="block" rendered="{!AND(objWrap.isAlreadyExist,!objWrap.isOverride)}"> 
+                                            <b><apex:outputText value="{!objWrap.strSelectedSFField}" /></b>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel layout="block" rendered="{!AND(objWrap.isAlreadyExist,objWrap.isOverride)}"> 
+                                            <apex:outputText value="{!objWrap.strSelectedSFField}" />
+                                        </apex:outputPanel>
+                                        <apex:outputPanel rendered="{!!objWrap.isAlreadyExist}"> 
+                                            <apex:SelectList value="{!objWrap.strSelectedSFField}" size="1" styleClass="slds-select slds-input slds-input--small">
+                                                <apex:selectOptions value="{!objWrap.lstSFObjectField}">
+                                                </apex:selectOptions>
+                                            </apex:SelectList>
+                                        </apex:outputPanel>
+                                        
+                                    </div>
+                                </th>
+                                <th scope="row" data-label="SPS OBJECT Field">
+                                    <div class="slds-truncate" title="{!objWrap.strSelectedQBField}">
+                                        <apex:outputPanel layout="block" rendered="{!AND(objWrap.isAlreadyExist,!objWrap.isOverride)}"> 
+                                            <apex:outputText value="{!objWrap.strSelectedQBField}" />
+                                        </apex:outputPanel>
+                                         <apex:outputPanel layout="block" rendered="{!AND(objWrap.isAlreadyExist,objWrap.isOverride)}"> 
+                                            <b><apex:outputText value="{!objWrap.strSelectedQBField}" /></b>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel layout="block" rendered="{!!objWrap.isAlreadyExist}"> 
+                                            <apex:SelectList value="{!objWrap.strSelectedQBField}" size="1" styleClass="slds-select slds-input slds-input--small">
+                                                <apex:selectOptions value="{!objWrap.lstQBObjectField}">
+                                                </apex:selectOptions>
+                                            </apex:SelectList>
+                                        </apex:outputPanel>
+                                    </div>
+                                </th>
+                                <th scope="row" data-label="Is Override?">
+                                    <div class="slds-truncate" title="{!objWrap.isOverride}">
+                                        <apex:outputPanel layout="block"> 
+                                            <apex:inputCheckbox value="{!objWrap.isOverride}" />
+                                        </apex:outputPanel>
+                                    </div>
+                                </th>
+                                <th style="Width:30%" scope="row" data-label="Action">
+                                    <div class="slds-truncate" style="width: 30%;">
+                                        <apex:outputPanel layout="block" rendered="{!if(objWrap.isAlreadyExist && objWrap.strSelectedSFField != 'Professional_Key__c' && objWrap.strSelectedSFField !='SPS_DealCount__c' && objWrap.strSelectedSFField !='Company_Key__c' ,true,false)}">
+                                            <apex:commandlink action="{!removeObjMapping}" rerender="wrapLst,isdel,pgMsgId" oncomplete="overridePageMessages();">
+                                               <apex:image value="{!URLFOR($Resource.SPS_SF_ADDON__SPSResources, 'SPS-Resources/Image/DeleteRecordImage.png')}"  width="25" height="25"/>
+                                               <apex:param name="indexToRemove1" value="{!count}" assignTo="{!indexRemove}"/>
+                                            </apex:commandlink>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel layout="block" rendered="{!!objWrap.isAlreadyExist}">
+                                            <apex:commandlink action="{!addObjMapping}" rerender="wrapLst,isdel,refreshProfessionalPopupId" oncomplete="overridePageMessages();">
+                                                 <apex:image value="{!URLFOR($Resource.SPS_SF_ADDON__SPSResources, 'SPS-Resources/Image/AddRow.png')}"  width="25" height="25"/>
+                                            </apex:commandlink>
+                                            <apex:commandlink action="{!removeObjMapping}" style="float:right;" rerender="wrapLst,isdel,pgMsgId" rendered="{!if(removeCount != 0,true,false)}">
+                                             <!--   <apex:image id="remImage" value="{!URLFOR($Asset.SLDS, 'assets/icons/utility/clear_60.png')}" alt="Remove" title="Remove Row" style="height:20px;"/>-->
+                                             <apex:param name="indexToRemove" value="{!count}" assignTo="{!indexRemove}"/>
+                                             <apex:image value="{!URLFOR($Resource.SPS_SF_ADDON__SPSResources, 'SPS-Resources/Image/DeleteRow.png')}"  width="25" height="25"/>
+                                            </apex:commandlink>
+
+                                            <apex:variable value="{!removeCount + 1}" var="removeCount"/>
+                                        </apex:outputPanel>
+                                    </div>
+                                    <apex:variable value="{!count + 1}" var="count"/>
+                                </th>
+                            </tr>
+                        </apex:repeat>
+                    </tbody>
+                </table>
+                <apex:outputPanel rendered="{!isShowButton}">
+                    <div style="width: 25%; margin: 4%;">
+                        <div class="slds-form slds-form_compound">
+                            <fieldset class="slds-form-element">
+                                <div class="slds-form-element__group">
+                                    <div class="slds-form-element__row">
+                                             <div class="slds-form-element slds-size_1-of-2" >
+                                                <apex:commandButton oncomplete="overridePageMessages();" value="Show All Fields" action="{!addAllFields}" rerender="frmId" status="dealSearchStatus" styleClass="slds-button slds-button_brand"/>
+                                            </div>
+                                            <div class="slds-form-element slds-size_1-of-2">
+                                                <apex:commandButton oncomplete="overridePageMessages();" value="Save Mapping" action="{!saveFieldMapping}" rerender="frmId" status="dealSearchStatus" styleClass="slds-button slds-button_brand"/>
+                                            </div>
+                                        
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                  </apex:outputPanel>
+            </apex:outputPanel>
+        </div>
+        
+        <!----------------------------------------------- Create Notification Custom Popup ---------------------------------------------------------------->
+            <apex:outputPanel id="refreshProfessionalPopupId">                   
+                <apex:outputPanel id="tstpopupNotification" rendered="{!showNotificationPopup}">
+                    <div class="demo-only">
+                          <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                            <div class="slds-modal__container">
+                              <header class="slds-modal__header slds-theme_error">
+                                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Error</h2>
+                              </header>
+                              <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                 <apex:outputText value="{!$Label.SPS_SF_ADDON__Please_fill_record}" style="font-weight:bold"/>
+                                <br/>
+                                <br/>
+                                  
+                                 <apex:commandButton style="margin-left:220px;" status="noticeficationSPSConSearch" styleClass="slds-button slds-button_brand" value="Close" action="{!CloseMethod}" reRender="refreshProfessionalPopupId"/>
+                                <br/>
+                                <br/>
+                               
+                              </div>
+                            </div>
+                          </section>
+                          <div class="slds-backdrop slds-backdrop_open"></div>
+                           <apex:actionStatus id="noticeficationSPSConSearch">
+                             <apex:facet name="start">
+                                
+                                    <div id="mySpinner"   role="status" class="slds-spinner slds-spinner_large slds-spinner_brand">
+                                        <span class="slds-assistive-text">Loading</span>
+                                        <div class="slds-spinner__dot-a"></div>
+                                        <div class="slds-spinner__dot-b"></div>
+                                    </div>
+                               
+                              </apex:facet>  
+                            </apex:actionStatus>   
+                        </div>
+                </apex:outputPanel>
+             </apex:outputPanel>
+            <!--------------------------------------------- End Notification Custom Popup ---------------------------------------------------------------------->
+    </apex:form>
+</apex:page>

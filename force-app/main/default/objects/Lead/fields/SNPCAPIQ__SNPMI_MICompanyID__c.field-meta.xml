@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SNPCAPIQ__SNPMI_MICompanyID__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Created as part of user story # 3090543 - [MI APP] Update the APEX code to include the new fields on accounts and leads</description>
+    <externalId>false</externalId>
+    <label>S&amp;P MI Company Key</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

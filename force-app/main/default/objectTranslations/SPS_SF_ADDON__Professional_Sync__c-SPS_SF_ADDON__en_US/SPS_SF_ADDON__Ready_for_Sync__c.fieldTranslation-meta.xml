@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Ready for Sync? --></label>
+        <name>SPS_SF_ADDON__Ready_for_Sync__c</name>
+    </CustomFieldTranslation>

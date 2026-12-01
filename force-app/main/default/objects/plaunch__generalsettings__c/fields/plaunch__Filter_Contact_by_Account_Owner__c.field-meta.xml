@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>plaunch__Filter_Contact_by_Account_Owner__c</fullName>
+    <defaultValue>true</defaultValue>
+    <deprecated>false</deprecated>
+    <inlineHelpText>PipeLaunch Planning automatically filter out contacts where the current user is not the Account Owner. N.B. the user will still be able to manually add contacts where is not the account owner.</inlineHelpText>
+    <label>Filter Contact by Account Owner</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

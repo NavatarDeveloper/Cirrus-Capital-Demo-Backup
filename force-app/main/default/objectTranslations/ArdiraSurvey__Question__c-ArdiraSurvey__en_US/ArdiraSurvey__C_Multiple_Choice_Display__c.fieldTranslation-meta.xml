@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Select how you would like to display multiple choices in the survey response interface.
+The radio button format allows user to select only single choice. --></help>
+        <label><!-- Multiple Choice - Display Option --></label>
+        <name>ArdiraSurvey__C_Multiple_Choice_Display__c</name>
+        <picklistValues>
+            <masterLabel>Checkbox</masterLabel>
+            <translation><!-- Checkbox --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Checkbox - 2 Columns</masterLabel>
+            <translation><!-- Checkbox - 2 Columns --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Checkbox - 3 Columns</masterLabel>
+            <translation><!-- Checkbox - 3 Columns --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Hierarchy Tree</masterLabel>
+            <translation><!-- Hierarchy Tree --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>List</masterLabel>
+            <translation><!-- List --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Radio</masterLabel>
+            <translation><!-- Radio --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Radio - 2 Columns</masterLabel>
+            <translation><!-- Radio - 2 Columns --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Radio - 3 Columns</masterLabel>
+            <translation><!-- Radio - 3 Columns --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Typeahead</masterLabel>
+            <translation><!-- Typeahead --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

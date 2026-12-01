@@ -1,0 +1,27 @@
+<apex:page id="LightningHelpSupport" sideBar="false" tabStyle="Help_Support_Classic__tab">
+    <apex:include pageName="bvd_connector__VisualforceJavascriptHelper"/>
+    <apex:includeLightning />
+
+    <div id="bvd-connector__help-support-lightning" />
+    <script>
+        $Lightning.use("bvd_connector:VisualforceContainerApp", function() {
+            const CONTAINER_ID = 'bvd-connector__help-support-lightning';
+            console.log("HelpSupportWithPermission::Created");
+            $Lightning.createComponent(
+                    "HelpSupportWithPermission",
+                    {},
+                    CONTAINER_ID,
+                    function() {
+                        $A.eventService.addHandler(
+                                {
+                                    event: 'force:showToast',
+                                    handler: function(event) {
+                                        showToast(event);
+                                    }
+                                }
+                        );
+                    }
+            );
+        });
+    </script>
+</apex:page>

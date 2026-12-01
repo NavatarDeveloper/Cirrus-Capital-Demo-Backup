@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Next Button Style allows you to customize the visual appearance of the next button in the survey responder interface using custom CSS styles. e.g. background-color: #445566;border-radius:20px;border: 3px solid #ff0000. --></help>
+        <label><!-- Next Button Style --></label>
+        <name>ArdiraSurvey__Advanced_Navigation_Next_Button_Style__c</name>
+    </CustomFieldTranslation>

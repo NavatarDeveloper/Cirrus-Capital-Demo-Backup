@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When a survey is assigned to a contact, enabling this option allows you to automatically link the contact as the target contact for the survey. --></help>
+        <label><!-- Link Assigned Contact as Target Contact --></label>
+        <name>ArdiraSurvey__Assigned_to_Contact_as_Target_Contact__c</name>
+    </CustomFieldTranslation>

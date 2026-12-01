@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify whether to skip recipients whose email addresses have previously bounced. --></help>
+        <label><!-- Recipient Skip Email Bounced --></label>
+        <name>ArdiraSurvey__Recipient_Skip_Email_Bounced__c</name>
+    </CustomFieldTranslation>

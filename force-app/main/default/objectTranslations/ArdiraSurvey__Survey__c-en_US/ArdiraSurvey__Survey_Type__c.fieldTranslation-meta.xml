@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This field to distinguish between various types of survey records. Choose &quot;Survey&quot; or &quot;Form&quot; for regular data collection surveys/forms, and select &quot;Design Template&quot; for reusable survey/form design templates. If the field is left empty, it indicates a regular survey. --></help>
+        <label><!-- Survey Type --></label>
+        <name>ArdiraSurvey__Survey_Type__c</name>
+        <picklistValues>
+            <masterLabel>Design Template</masterLabel>
+            <translation><!-- Design Template --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Form</masterLabel>
+            <translation><!-- Form --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Survey</masterLabel>
+            <translation><!-- Survey --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Number_of_Fields_Displayed_in_Table__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Sets the number of fields displayed in the table under the map.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>This value controls how many of the selected fields are displayed in the search results table under the map. For example, if &#39;5&#39; is selected, the first 5 fields the current user has access to will be displayed in the table.</inlineHelpText>
+    <label>Number of Fields Displayed in Table</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Reason for decline --></label>
+        <name>Reason_for_decline_1__c</name>
+        <picklistValues>
+            <masterLabel>First Time Fund</masterLabel>
+            <translation><!-- First Time Fund --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Investment Terms</masterLabel>
+            <translation><!-- Investment Terms --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Large Step up</masterLabel>
+            <translation><!-- Large Step up --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Risk Profile</masterLabel>
+            <translation><!-- Risk Profile --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Team / Personnel issues</masterLabel>
+            <translation><!-- Team / Personnel issues --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Track Record</masterLabel>
+            <translation><!-- Track Record --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

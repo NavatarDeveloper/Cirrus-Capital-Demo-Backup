@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Thematic --></label>
+        <name>navpeII__Thematic__c</name>
+        <picklistValues>
+            <masterLabel>Advertising Migration from Mass Media to Online &amp; Alternative Channels</masterLabel>
+            <translation><!-- Advertising Migration from Mass Media to Online &amp; Alternative Channels --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Ageing Population</masterLabel>
+            <translation><!-- Ageing Population --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Audit/Regulatory Oversight</masterLabel>
+            <translation><!-- Audit/Regulatory Oversight --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Business Process Outsourcing/Support</masterLabel>
+            <translation><!-- Business Process Outsourcing/Support --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Convergence of Communications &amp; Media</masterLabel>
+            <translation><!-- Convergence of Communications &amp; Media --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Environmental Preservation</masterLabel>
+            <translation><!-- Environmental Preservation --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Health &amp; Wellness</masterLabel>
+            <translation><!-- Health &amp; Wellness --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Leisure Time as a Priority</masterLabel>
+            <translation><!-- Leisure Time as a Priority --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Orphaned &amp; Underleveraged Brands</masterLabel>
+            <translation><!-- Orphaned &amp; Underleveraged Brands --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Underleveraged Differentiated Media Content</masterLabel>
+            <translation><!-- Underleveraged Differentiated Media Content --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

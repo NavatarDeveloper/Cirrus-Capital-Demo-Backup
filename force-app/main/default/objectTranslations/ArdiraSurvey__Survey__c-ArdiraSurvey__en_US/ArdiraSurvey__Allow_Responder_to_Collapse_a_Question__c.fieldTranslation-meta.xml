@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, responders will have the option to collapse the response area of a question. This feature enhances usability, particularly on mobile devices, by allowing participants to hide the response area for individual questions. This helps improve the overall user experience, especially when there are numerous questions in the survey. --></help>
+        <label><!-- Collapsible Question Responses --></label>
+        <name>ArdiraSurvey__Allow_Responder_to_Collapse_a_Question__c</name>
+        <picklistValues>
+            <masterLabel>No</masterLabel>
+            <translation><!-- No --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Only on Mobile Devices</masterLabel>
+            <translation><!-- Only on Mobile Devices --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Yes</masterLabel>
+            <translation><!-- Yes --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

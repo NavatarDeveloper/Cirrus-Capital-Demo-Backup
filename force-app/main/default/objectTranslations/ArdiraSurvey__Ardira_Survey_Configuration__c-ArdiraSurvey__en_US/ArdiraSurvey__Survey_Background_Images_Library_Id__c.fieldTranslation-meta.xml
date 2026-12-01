@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Survey background images are stored in this library. --></help>
+        <label><!-- Survey Background Images Library Id --></label>
+        <name>ArdiraSurvey__Survey_Background_Images_Library_Id__c</name>
+    </CustomFieldTranslation>

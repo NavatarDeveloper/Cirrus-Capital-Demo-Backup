@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When a subset of questions selection is enabled by setting a limit, if a question is removed from the presented questions for a respondent, this flag will be set to true. --></help>
+        <label><!-- Randomly Excluded --></label>
+        <name>ArdiraSurvey__Randomly_Excluded__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose a background color to be used for the odd-numbered questions (e.g., 1, 3, 5...) in the survey response interface. This allows you to differentiate the odd questions from the even questions visually, providing a clear and organized presentation of the survey content. --></help>
+        <label><!-- Odd Question Background --></label>
+        <name>ArdiraSurvey__COdd_Question_Background_Color__c</name>
+    </CustomFieldTranslation>

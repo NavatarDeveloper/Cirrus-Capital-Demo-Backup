@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- To share this survey and corresponding survey results, enter a comma separated list of public group api names. Criteria based sharing rule(s) to be defined to implement the sharing. --></help>
+        <label><!-- Share With Groups --></label>
+        <name>ArdiraSurvey__Share_With_Groups__c</name>
+    </CustomFieldTranslation>

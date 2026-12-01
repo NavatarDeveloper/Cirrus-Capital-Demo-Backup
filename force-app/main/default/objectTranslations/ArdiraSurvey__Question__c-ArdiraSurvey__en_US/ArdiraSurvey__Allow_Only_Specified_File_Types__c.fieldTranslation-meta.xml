@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Allow only specified file types. --></help>
+        <label><!-- Allow Only Specified File Types --></label>
+        <name>ArdiraSurvey__Allow_Only_Specified_File_Types__c</name>
+    </CustomFieldTranslation>

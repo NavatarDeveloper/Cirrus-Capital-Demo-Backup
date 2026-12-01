@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Based on the selected action, user will be navigated to this question when the dependency criteria is met. --></help>
+        <label><!-- Dependent Question --></label>
+        <name>ArdiraSurvey__Dependent_Question__c</name>
+        <relationshipLabel><!-- Question Dependencies (Dependent) --></relationshipLabel>
+    </CustomFieldTranslation>

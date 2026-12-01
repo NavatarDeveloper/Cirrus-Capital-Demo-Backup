@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Set to 1 when the respondent’s response is satisfied. --></help>
+        <label><!-- CSAT Satisfied --></label>
+        <name>ArdiraSurvey__CSAT_Satisfied__c</name>
+    </CustomFieldTranslation>

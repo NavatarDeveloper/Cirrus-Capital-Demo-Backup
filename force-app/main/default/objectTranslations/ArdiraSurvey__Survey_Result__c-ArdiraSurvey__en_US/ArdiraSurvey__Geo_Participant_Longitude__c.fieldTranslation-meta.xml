@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Information about Participant Geo Longitude. --></help>
+        <label><!-- Geo Participant Longitude --></label>
+        <name>ArdiraSurvey__Geo_Participant_Longitude__c</name>
+    </CustomFieldTranslation>

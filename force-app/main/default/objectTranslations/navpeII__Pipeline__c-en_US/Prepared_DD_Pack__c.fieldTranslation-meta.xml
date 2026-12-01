@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Tick once the DD pack is prepared for Pre-IC review. --></help>
+        <label><!-- Prepared DD Pack --></label>
+        <name>Prepared_DD_Pack__c</name>
+    </CustomFieldTranslation>

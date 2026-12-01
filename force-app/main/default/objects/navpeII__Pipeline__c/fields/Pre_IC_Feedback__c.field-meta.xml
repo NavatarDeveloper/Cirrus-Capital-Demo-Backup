@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pre_IC_Feedback__c</fullName>
+    <description>Feedback and conditions raised at Pre-IC that the deal team must address before the deal goes to Investment Committee.</description>
+    <inlineHelpText>List open points, conditions and owners the deal team must close out before IC.</inlineHelpText>
+    <label>Pre-IC Feedback / Conditions</label>
+    <length>5000</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

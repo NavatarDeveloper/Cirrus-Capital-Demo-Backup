@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Select the action to be taken when a record qualifies for the lifecycle stage. Options include sending an email, sending a survey, and other actions. --></help>
+        <label><!-- Action Type --></label>
+        <name>ArdiraSurvey__Action_Type__c</name>
+        <picklistValues>
+            <masterLabel>Custom Action</masterLabel>
+            <translation><!-- Custom Action --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Send Email</masterLabel>
+            <translation><!-- Send Email --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Send Survey</masterLabel>
+            <translation><!-- Send Survey --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

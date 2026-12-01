@@ -1,0 +1,67 @@
+<apex:page id="ComCatLightningCreateAssessment" sideBar="false">
+    <apex:include pageName="bvd_connector__VisualforceJavascriptHelper"/>
+
+    <apex:includeLightning />
+
+    <div id="bvd-connector__cc-create-assessment-action-lightning"/>
+
+    <apex:include pageName="bvd_connector__ClassicSpinner"/>
+
+    <script>
+        $Lightning.use("bvd_connector:VisualforceContainerApp", function() {
+            const CONTAINER_ID = 'bvd-connector__cc-create-assessment-action-lightning';
+            $Lightning.createComponent(
+                "bvd_connector:ccCreateAssessmentAction",
+                {
+                    recordId             : "{!JSENCODE($CurrentPage.parameters.id)}",
+                    objectApiName        : "{!JSENCODE($CurrentPage.parameters.sObjectName)}",
+                    retUrl               : "{!JSENCODE($CurrentPage.parameters.retURL)}",
+                    isActionButtonHidden : true,
+                    isLex                : false
+                },
+                CONTAINER_ID,
+                function() {
+                    console.log("ccCreateAssessmentAction::Created");
+                    bvd_connector__toggleLoading();
+
+                    document.addEventListener("AEToggleLoading", function (event) {
+                        event.stopPropagation();
+                        bvd_connector__toggleLoading();
+                    });
+
+                    document.addEventListener("lightning__showtoast", function (event) {
+                        event.stopPropagation();
+                        let toastAttributes = Object.assign({}, event.toastAttributes);
+                        toastAttributes.containerId = CONTAINER_ID;
+                        toastAttributes.mode = 'toast';
+                        toastAttributes.details = toastAttributes.message;
+
+                        createAlert(toastAttributes);
+                    });
+
+                    document.addEventListener("AENavigateTo", function (event) {
+                        event.stopPropagation();
+                        bvd_connector__toggleLoading();
+
+                        navigateTo(
+                            {
+                                "caller" : "this",
+                                "payload" : {
+                                    "navigateTo" : "retURL",
+                                    "retURL": event.detail.payload.retURL || null
+                                }
+                            }
+                            ,getURLCallback
+                        );
+
+                        function getURLCallback(caller,payload){
+                            if(payload.navigateTo == 'retURL') {
+                                return payload.retURL;
+                            }
+                        }
+                    });
+                }
+            );
+        });
+    </script>
+</apex:page>

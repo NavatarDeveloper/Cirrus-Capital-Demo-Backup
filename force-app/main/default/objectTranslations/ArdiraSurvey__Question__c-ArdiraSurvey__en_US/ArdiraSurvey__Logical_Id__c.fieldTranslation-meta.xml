@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Unique value used to identify a question. Use this instead of database id to uniquely identify an exported/imported question. --></help>
+        <label><!-- Logical Id --></label>
+        <name>ArdiraSurvey__Logical_Id__c</name>
+    </CustomFieldTranslation>

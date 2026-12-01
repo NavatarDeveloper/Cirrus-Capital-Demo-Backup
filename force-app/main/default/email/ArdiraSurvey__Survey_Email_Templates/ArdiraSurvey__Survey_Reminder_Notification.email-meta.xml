@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>This email template is used to notify a survey participants when a user manually reminds a participant by clicking &quot;Remind Assignee&quot; button in a Survey Result record.</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Ardira Survey Reminder Notification</name>
+    <style>none</style>
+    <subject>{!IF(ISBLANK(ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Reminder_Subject__c),&quot;Reminder Email for &quot; &amp; ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Survey__c, ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Reminder_Subject__c )}</subject>
+    <textOnly>Survey Reminder Notification
+
+Dear {!IF(NOT(ISBLANK(ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Assigned_To_User__c)), ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Assigned_To_User__c, 	IF(NOT(ISBLANK(ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Assigned_To_Contact__c)), ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Assigned_To_Contact__c, 	ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Assigned_To_Email__c) )},
+
+{!IF(LEN(ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Reminder_Message__c) = 0,&quot; This is a reminder that you have been assigned to participate in &quot; &amp; ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Survey__c &amp; &quot;. Please note that the survey must be submitted before &quot; &amp; TEXT(ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Due_Date__c), ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Reminder_Message__c )}
+
+Start Survey
+
+{!ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Response_URL__c}
+
+Thank you,
+
+Ardira SurveyVista
+
+Please do not forward this email as its survey link is unique to you.
+Powered by Ardira SurveyVista</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

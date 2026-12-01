@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Errors encountered when calculating the score for the survey. --></help>
+        <label><!-- Score Calculation Errors --></label>
+        <name>ArdiraSurvey__Score_Calculation_Errors__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- The interaction (Event) these notes belong to. --></help>
+        <label><!-- Event Id --></label>
+        <name>Event_Id__c</name>
+    </CustomFieldTranslation>

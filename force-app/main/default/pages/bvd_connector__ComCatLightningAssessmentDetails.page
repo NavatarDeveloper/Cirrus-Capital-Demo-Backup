@@ -1,0 +1,77 @@
+<!--
+  @description       : 
+  @author            : glenn.deschuymer@wipro.com
+  @group             : 
+  @last modified on  : 09-08-2021
+  @last modified by  : glenn.deschuymer@wipro.com
+-->
+<apex:page id="ComCatLightningAssessmentDetails" sidebar="false">
+    <apex:include pageName="bvd_connector__VisualforceJavascriptHelper"/>
+
+    <apex:includeLightning />
+
+    <div id="bvd-connector__cc-assessment-details-lightning"/>
+
+    <apex:include pageName="bvd_connector__ClassicSpinner"/>
+
+    <script>
+        $Lightning.use("bvd_connector:VisualforceContainerApp", function () {
+            const CONTAINER_ID = 'bvd-connector__cc-assessment-details-lightning';
+
+            $Lightning.createComponent(
+                "bvd_connector:ccAssessmentDetails",
+                {
+                    assessmentId: "{!JSENCODE($CurrentPage.parameters.id)}",
+                    bvdEntity: "{!JSENCODE($CurrentPage.parameters.bvdEntity)}",
+                    recordId: "{!JSENCODE($CurrentPage.parameters.recordId)}",
+                    retURL: "{!JSENCODE($CurrentPage.parameters.retURL)}",
+                    scoreKeyStyle: "{!JSENCODE($CurrentPage.parameters.scoreKeyStyle)}",
+                    isLex: false
+                },
+                CONTAINER_ID,
+                function() {
+                    console.log("ccAssessmentDetails::Created");
+                    bvd_connector__toggleLoading();
+
+                    document.addEventListener("AEToggleLoading", function (event) {
+                        event.stopPropagation();
+                        bvd_connector__toggleLoading();
+                    });
+
+                    document.addEventListener("AENavigateTo", function (event) {
+                        event.stopPropagation();
+                        bvd_connector__toggleLoading();
+
+                        navigateTo(
+                            {
+                                "caller" : "this",
+                                "payload" : {
+                                    "navigateTo" : "retURL",
+                                    "retURL": event.detail.payload.retURL || null
+                                }
+                            }
+                            ,getURLCallback
+                        );
+
+                        function getURLCallback(caller,payload){
+                            if(payload.navigateTo == 'retURL') {
+                                return payload.retURL;
+                            }
+                        }
+                    });
+
+                    document.addEventListener("lightning__showtoast", function (event) {
+                        event.stopPropagation();
+
+                        let toastAttributes = Object.assign({}, event.toastAttributes);
+                        toastAttributes.containerId = CONTAINER_ID;
+                        toastAttributes.mode = 'toast';
+                        toastAttributes.details = toastAttributes.message;
+
+                        createAlert(toastAttributes);
+                    });
+                }
+            );
+        });
+    </script>
+</apex:page>

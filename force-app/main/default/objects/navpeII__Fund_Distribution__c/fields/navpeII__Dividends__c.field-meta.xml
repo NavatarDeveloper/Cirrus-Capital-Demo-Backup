@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>navpeII__Dividends__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Dividends</label>
+    <summarizedField>navpeII__Investor_Distribution__c.navpeII__Dividends__c</summarizedField>
+    <summaryForeignKey>navpeII__Investor_Distribution__c.navpeII__Fund_Distribution__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

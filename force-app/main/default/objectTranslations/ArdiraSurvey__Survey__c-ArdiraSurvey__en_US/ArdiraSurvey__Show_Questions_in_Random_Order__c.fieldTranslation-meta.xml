@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, this setting will randomize the order in which questions are presented to participants during each quiz session. This adds variety to the quiz experience and helps prevent bias or predictability. Disable this setting to present questions in their original order as defined in the quiz configuration. --></help>
+        <label><!-- Randomize Question Order --></label>
+        <name>ArdiraSurvey__Show_Questions_in_Random_Order__c</name>
+    </CustomFieldTranslation>

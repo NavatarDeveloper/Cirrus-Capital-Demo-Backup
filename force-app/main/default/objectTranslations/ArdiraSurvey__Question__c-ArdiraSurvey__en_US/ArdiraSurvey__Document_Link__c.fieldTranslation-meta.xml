@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enter the URL of the document to be downloaded by participants. --></help>
+        <label><!-- Document Link --></label>
+        <name>ArdiraSurvey__Document_Link__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,54 @@
+<apex:page controller="cldfs.DocumentMapperActionController" lightningStylesheets="true">
+    <apex:includeLightning />
+    <div id="lwc" />
+    <style>
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        #lwc {
+            margin: 0 !important;
+        }
+        .slds-scope {
+            margin: 0 !important;
+        }
+    </style>
+    <script>
+        document.addEventListener('lightning__showtoast', event => {
+            // Method 1: Try Salesforce One context
+            if (typeof sforce != 'undefined' && sforce.one) {
+                sforce.one.showToast(event.toastAttributes);
+                return;
+            }
+            // Method 2: Try Lightning context
+            if (typeof $A != 'undefined' && $A.get('e.force:showToast')) {
+                const toastEvent = $A.get('e.force:showToast');
+                toastEvent.setParams(event.toastAttributes);
+                toastEvent.fire();
+                return;
+            }
+            // Method 3: Fallback to browser alert for critical messages
+            if (event.toastAttributes.variant === 'error') {
+                alert('Error: ' + event.toastAttributes.message);
+            } else if (event.toastAttributes.variant === 'success') {
+                alert('Success: ' + event.toastAttributes.message);
+            } else {
+                alert(event.toastAttributes.title + ': ' + event.toastAttributes.message);
+            }
+        });
+        (function() {
+            const configIdFromApex = '{!JSENCODE(configId)}';
+            const recordIdFromApex = '{!JSENCODE(recordId)}';
+            $Lightning.use("cldfs:classicAdaptor", function() {
+                $Lightning.createComponent(
+                    "cldfs:documentMapperAction",
+                    { 
+                        configId: configIdFromApex,
+                        recordId: recordIdFromApex
+                    },
+                    "lwc"
+                );
+            });
+        })();
+    </script>
+</apex:page>

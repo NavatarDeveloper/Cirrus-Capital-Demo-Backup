@@ -1,0 +1,145 @@
+<!--
+  @description       : Compliance Catalyst Status Component
+  @author            : glenn.deschuymer@wipro.com
+  @group             : Visualforce pages
+  @last modified on  : 09-08-2021
+  @last modified by  : glenn.deschuymer@wipro.com
+  Modifications Log 
+  Ver   Date         Author                       Modification
+  1.0   09-07-2021   glenn.deschuymer@wipro.com   Initial Version
+-->
+<apex:page id="ComCatLightningStatusComponent" controller="bvd_connector.LightningDetailPageControllerNew" showHeader="false" sideBar="false">
+    <apex:include pageName="bvd_connector__VisualforceJavascriptHelper"/>
+
+    <apex:includeLightning />
+
+    <style>
+        .main-container {
+            float: left;
+            position: relative;
+            left: 50%;
+        }
+
+        .fixer-container {
+            float: left;
+            position: relative;
+            left: -50%;
+        }
+    </style>
+
+    <div class="main-container">
+        <br/>
+        <div id="bvd-connector__cc-status-lightning" class="fixer-container"/>
+    </div>
+
+    <script>
+        $Lightning.use("bvd_connector:VisualforceContainerApp", function () {
+            console.log("ccStatusComponent::Created");
+            const CONTAINER_ID = 'bvd-connector__cc-status-lightning';
+            $Lightning.createComponent(
+                "bvd_connector:ccStatusComponent",
+                {
+                    recordId: "{!JSENCODE(recordId)}",
+                    objectApiName: "{!JSENCODE(sObjectName)}",
+                    retUrl: "{!JSENCODE(retURL)}",
+                    isLex: false
+                },
+                CONTAINER_ID,
+                function () {
+                    console.log("ccStatusComponent::Created");
+                    document.addEventListener("AENavigateTo", function (event) {
+                        event.stopPropagation();
+
+                        navigateTo(event.detail, getURLCallback);
+
+                        function getURLCallback(caller, payload) {
+                            const navigationMap = {
+                                "ComCatCreateAssessmentAction": () => format(
+                                    '{0}?id={1}&sObjectName={2}&retURL={3}', 
+                                    [
+                                        "/apex/bvd_connector__ComCatLightningCreateAssessment",
+                                        payload.recordId,
+                                        payload.sObjectName,
+                                        (!!payload.retURL) ? payload.retURL : ""
+                                    ]
+                                ),
+                                "ComCatLightningAssessmentDetails": () => format(
+                                    '{0}?id={1}&recordId={2}&bvdEntity={3}&scoreKeyStyle={4}&retURL={5}', 
+                                    [
+                                        "/apex/bvd_connector__ComCatLightningAssessmentDetails",
+                                        payload.assessmentId,
+                                        payload.recordId,
+                                        payload.bvdEntity,
+                                        payload.scoreKeyStyle,                                        
+                                        (!!payload.retURL) ? payload.retURL : ""                                        
+                                    ]
+                                ),
+                                "ComCatLightningConflictResolver": () => format(
+                                    '{0}?async={1}&batchJobId={2}&recordId={3}',
+                                    [
+                                        "/apex/bvd_connector__ComCatLightningConflictResolver",                                        
+                                        payload.async,
+                                        payload.batchJobId,
+                                        payload.recordId
+                                    ]
+                                )
+                            }
+                            if (payload.navigateTo == 'retURL') {
+                                return payload.retURL;
+                            } else if (payload.navigateTo == 'this') {
+                                return navigationMap[caller]();
+                            }
+                        }
+                    });
+
+                    document.addEventListener("AERefreshView", function (event){
+                        navigateTo(
+                            {
+                                "caller": "this",
+                                "payload": {
+                                    "navigateTo": "retURL",
+                                    "retURL": event.detail.payload.retURL || null
+                                }
+                            }
+                            , getURLCallback
+                        );
+
+                        function getURLCallback(caller, payload) {
+                            if (payload.navigateTo == 'retURL') {
+                                return payload.retURL;
+                            }
+                        }
+                    });
+
+                    document.addEventListener("AEResize", function (event) {
+                        event.stopPropagation();
+
+                        let params = {
+                            caller: event.target.localName,
+                            eventType: event.type,
+                            packageNamespacePrefix: "{!JSENCODE(packageNamespacePrefix)}",
+                            payload: {
+                                clientHeight: event.detail.clientHeight
+                            }
+                        };
+
+                        handleAEResizeEvent(params, "{!JSENCODE(orgDomain)}");
+                    });
+
+                    document.addEventListener("lightning__showtoast", function (event) {
+                        event.stopPropagation();
+
+                        let toastAttributes = Object.assign({}, event.toastAttributes);
+                        toastAttributes.containerId = CONTAINER_ID;
+                        toastAttributes.eventType = 'showToast';
+                        toastAttributes.packageNamespacePrefix = "{!JSENCODE(packageNamespacePrefix)}";
+
+                        showToastPostMessage(toastAttributes, "{!JSENCODE(orgDomain)}");
+                    });
+                }
+            );
+        });
+    </script>
+
+
+</apex:page>

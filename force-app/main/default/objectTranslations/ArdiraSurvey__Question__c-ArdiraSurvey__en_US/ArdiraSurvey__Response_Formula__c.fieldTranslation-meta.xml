@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enter a formula to calculate the response. Use standard math operations (addition (+), subtraction (-), multiplication (*), division (/), and modulo (%)), and functions ROUND and ABS. You can include responses from previous questions and static values. E.g.  {{{Q1.Response}}} + {{{Q2.Response}}} * 2+ ROUND({{{Q1.Response}}},2), and ABS(ROUND(({{{Q1.Response}}}+{{{Q1.Response}}})/2,2)). --></help>
+        <label><!-- Response Formula --></label>
+        <name>ArdiraSurvey__Response_Formula__c</name>
+    </CustomFieldTranslation>

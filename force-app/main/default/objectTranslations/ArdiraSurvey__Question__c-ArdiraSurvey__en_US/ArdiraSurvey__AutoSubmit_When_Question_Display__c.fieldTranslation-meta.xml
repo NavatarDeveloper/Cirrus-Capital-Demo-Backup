@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, when this question is rendered in the survey responder interface, system will automatically submit the survey. --></help>
+        <label><!-- Auto Submit on this Question Display --></label>
+        <name>ArdiraSurvey__AutoSubmit_When_Question_Display__c</name>
+    </CustomFieldTranslation>

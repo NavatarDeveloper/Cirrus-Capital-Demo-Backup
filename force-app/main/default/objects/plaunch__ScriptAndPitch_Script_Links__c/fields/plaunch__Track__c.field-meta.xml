@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>plaunch__Track__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>If enabled, pipelaunch is going to track this link selection in the event system for the log</description>
+    <label>Track</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

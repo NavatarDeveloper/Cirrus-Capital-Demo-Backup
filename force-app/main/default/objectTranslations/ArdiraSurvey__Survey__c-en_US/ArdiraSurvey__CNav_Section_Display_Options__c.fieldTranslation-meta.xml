@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose the preferred section display option in the survey response interface:
+None: No section display is shown.
+Horizontal Path: Sections are displayed in a horizontal path, allowing participants to see their progress through the survey.
+Vertical Tab: Sections are displayed as vertical tabs, providing a clear overview of the survey&apos;s structure.
+Note that section display options are applicable only if the section-level navigation option is selected. --></help>
+        <label><!-- Section Display Options --></label>
+        <name>ArdiraSurvey__CNav_Section_Display_Options__c</name>
+        <picklistValues>
+            <masterLabel>Horizontal Path</masterLabel>
+            <translation><!-- Horizontal Path --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>None</masterLabel>
+            <translation><!-- None --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Vertical Tab</masterLabel>
+            <translation><!-- Vertical Tab --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This refers to the number of times a user is still allowed to retake a quiz in order to complete it, based on the maximum number of retakes allowed. For example, if a user is allowed up to 3 retakes to pass the quiz and has already taken the quiz twice, their &quot;number of retakes remaining&quot; would be 1. --></help>
+        <label><!-- Number of Retakes Remaining --></label>
+        <name>ArdiraSurvey__Number_of_Attempts_Remaining__c</name>
+    </CustomFieldTranslation>

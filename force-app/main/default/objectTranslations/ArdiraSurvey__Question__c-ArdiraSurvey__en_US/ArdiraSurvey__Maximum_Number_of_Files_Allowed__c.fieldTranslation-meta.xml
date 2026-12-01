@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Limit the number of file that can be uploaded with the question. --></help>
+        <label><!-- Maximum Number of Files Allowed --></label>
+        <name>ArdiraSurvey__Maximum_Number_of_Files_Allowed__c</name>
+    </CustomFieldTranslation>

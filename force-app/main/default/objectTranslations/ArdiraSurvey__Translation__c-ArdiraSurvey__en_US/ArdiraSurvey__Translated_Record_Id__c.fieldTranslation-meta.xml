@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Id of the translated record. --></help>
+        <label><!-- Translated Record Id --></label>
+        <name>ArdiraSurvey__Translated_Record_Id__c</name>
+    </CustomFieldTranslation>

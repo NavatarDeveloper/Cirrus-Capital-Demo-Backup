@@ -1,0 +1,78 @@
+<apex:page id="LightningUnlinkActionButton" sideBar="false">
+    <apex:include pageName="bvd_connector__VisualforceJavascriptHelper"/>
+
+    <apex:includeLightning />
+
+    <div id="bvd-connector__unlink-action-lightning" />
+
+    <apex:include pageName="bvd_connector__ClassicSpinner"/>
+
+    <script>
+
+        $Lightning.use("bvd_connector:VisualforceContainerApp", function() {
+            const CONTAINER_ID = 'bvd-connector__unlink-action-lightning';
+            console.log("UnlinkActionButton::Created");
+            $Lightning.createComponent(
+                    "bvd_connector:UnlinkActionButton",
+                    {
+                        recordId    : "{!JSENCODE($CurrentPage.parameters.recordId)}",
+                        sObjectName : "{!JSENCODE($CurrentPage.parameters.sObjectName)}",
+                        retURL      : "{!JSENCODE($CurrentPage.parameters.retURL)}",
+                        showOnLoad  : true,
+                        isLex       : false
+                    },
+                    CONTAINER_ID,
+                    function() {
+                        console.log("ContactsActionButton::Created");
+                        bvd_connector__toggleLoading();
+
+                        $A.eventService.addHandler({
+                            event: 'bvd_connector:AECloseModal',
+                            handler: function(event) {
+                                bvd_connector__toggleLoading();
+                            }
+                        });
+                        $A.eventService.addHandler({
+                            event: 'force:showToast',
+                            handler: function(event) {
+                                event.getParams().containerId = CONTAINER_ID;
+                                showToast(event);
+                            }
+                        });
+                        $A.eventService.addHandler({
+                            event: 'force:refreshView',
+                            handler: function(event) {
+                                navigateTo(
+                                        {
+                                            "caller" : "this",
+                                            "payload" : {
+                                                "navigateTo" : "retURL"
+                                            }
+                                        }
+                                        ,getURLCallback
+                                );
+
+                                function getURLCallback(caller,payload){
+                                    if(payload.navigateTo == 'retURL') {
+                                        return payload.retURL;
+                                    }
+                                }
+                            }
+                        });
+                        $A.eventService.addHandler({
+                            event: 'bvd_connector:AENavigateTo',
+                            handler: function(event) {
+                                navigateTo(event.getParams(),getURLCallback);
+
+                                function getURLCallback(caller,payload) {
+                                    if (payload.navigateTo == 'retURL') {
+                                        return payload.retURL;
+                                    }
+                                }
+                            }
+                        });
+                    }
+            );
+        });
+    </script>
+</apex:page>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>bvd_connector__AllFields</fullName>
+    <columns>NAME</columns>
+    <columns>bvd_connector__Job_Id__c</columns>
+    <columns>bvd_connector__Sobject__c</columns>
+    <columns>bvd_connector__Last_Batch_Run__c</columns>
+    <columns>UPDATEDBY_USER.ALIAS</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <label>AllFields</label>
+    <language>en_US</language>
+</ListView>

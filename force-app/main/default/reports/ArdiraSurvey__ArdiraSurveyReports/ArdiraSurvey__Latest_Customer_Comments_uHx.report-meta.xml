@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Target_Account__c</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Target_Contact__c</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__CSAT_Response__c</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__CSAT_Comment__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Score_Raw__c</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__View_Report__c</field>
+    </columns>
+    <description>Provide details of the Customer Comments for a CSAT Survey based on Survey Responses, including Case Owner (Support Agent),CSAT Response and Raw score.</description>
+    <filter>
+        <criteriaItems>
+            <column>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Survey_Name__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>CSAT Survey Use Case</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>FK_CASE_OWNER_NAME</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>CSAT Latest Customer Comments</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$ArdiraSurvey__Survey_Result__c@ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Target_Case__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>false</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Assigned_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

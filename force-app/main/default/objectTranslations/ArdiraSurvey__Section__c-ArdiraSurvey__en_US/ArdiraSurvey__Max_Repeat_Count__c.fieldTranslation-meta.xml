@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Maximum number of times a survey participant can repeat the section when responding. --></help>
+        <label><!-- Max Repeat Count --></label>
+        <name>ArdiraSurvey__Max_Repeat_Count__c</name>
+    </CustomFieldTranslation>

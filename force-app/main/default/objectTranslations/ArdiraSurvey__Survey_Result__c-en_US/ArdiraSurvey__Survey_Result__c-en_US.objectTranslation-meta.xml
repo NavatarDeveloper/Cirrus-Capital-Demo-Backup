@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Ardira Survey Result</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Survey Results</value>
+    </caseValues>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <fieldSets>
+        <label><!-- Field To Set as Question Response --></label>
+        <name>ArdiraSurvey__Fields_To_Allow_For_Question_Response</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- My Assigned Survey Fields --></label>
+        <name>ArdiraSurvey__My_Assigned_Survey_Fields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Response Mapping Survey Result Fields as Source Field --></label>
+        <name>ArdiraSurvey__Response_Mapping_Fields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Response Mapping Survey Result Fields as Target Field --></label>
+        <name>ArdiraSurvey__Response_Mapping_Target_Fields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Result Analysis Fields --></label>
+        <name>ArdiraSurvey__Result_Analysis_Fields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Survey Result Report Fields --></label>
+        <name>ArdiraSurvey__Survey_Result_Report_Fields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Tabular Report Fields --></label>
+        <name>ArdiraSurvey__Tabular_Report_Fields</name>
+    </fieldSets>
+    <layouts>
+        <layout>Default Survey Result Layout</layout>
+        <sections>
+            <label><!-- Assignee Information --></label>
+            <section>Assignee Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Metrics --></label>
+            <section>Metrics</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- Target Information --></label>
+            <section>Target Information</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Archive/Unarchive Result --></label>
+        <name>ArdiraSurvey__Archive_Unarchive_Result</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Remind Assignee --></label>
+        <name>ArdiraSurvey__Remind_Assignee</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Response Analysis --></label>
+        <name>ArdiraSurvey__Response_Analysis</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Update Result --></label>
+        <name>ArdiraSurvey__Update_Result</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Update Score --></label>
+        <name>ArdiraSurvey__Update_Score</name>
+    </quickActions>
+    <startsWith>Consonant</startsWith>
+    <webLinks>
+        <label><!-- Import_Survey_Result --></label>
+        <name>ArdiraSurvey__Import_Survey_Result</name>
+    </webLinks>
+</CustomObjectTranslation>

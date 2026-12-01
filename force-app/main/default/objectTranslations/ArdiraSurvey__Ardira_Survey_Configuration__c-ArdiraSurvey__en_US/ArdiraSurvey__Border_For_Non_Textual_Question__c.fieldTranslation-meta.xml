@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Border for non-textual questions, answer choices.
+0 - None, 1 - Light, 2 - Dark --></help>
+        <label><!-- Dep Border for non-textual questions --></label>
+        <name>ArdiraSurvey__Border_For_Non_Textual_Question__c</name>
+    </CustomFieldTranslation>

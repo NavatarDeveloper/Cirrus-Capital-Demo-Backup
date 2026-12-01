@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- W2 Disqualified Director --></label>
+        <name>W2GlobalData__W2DisqualifiedDirector__c</name>
+        <relationshipLabel><!-- W2 Director Disqualifications --></relationshipLabel>
+    </CustomFieldTranslation>

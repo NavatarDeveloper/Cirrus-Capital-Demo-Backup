@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- A recipient object field api name (either email field or contact field or user field) that will receive the action. --></help>
+        <label><!-- Recipient Field5 Name --></label>
+        <name>ArdiraSurvey__Recipient_Field5_API_Name__c</name>
+    </CustomFieldTranslation>

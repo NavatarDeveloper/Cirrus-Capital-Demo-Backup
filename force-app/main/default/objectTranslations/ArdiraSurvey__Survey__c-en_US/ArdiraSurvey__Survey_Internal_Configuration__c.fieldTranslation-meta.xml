@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Internal configuration information used by the application. --></help>
+        <label><!-- Survey Internal Configuration --></label>
+        <name>ArdiraSurvey__Survey_Internal_Configuration__c</name>
+    </CustomFieldTranslation>

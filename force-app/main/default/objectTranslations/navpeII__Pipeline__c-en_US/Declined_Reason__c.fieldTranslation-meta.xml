@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Declined Reason --></label>
+        <name>Declined_Reason__c</name>
+        <picklistValues>
+            <masterLabel>Credit Quality</masterLabel>
+            <translation><!-- Credit Quality --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Deal Structure</masterLabel>
+            <translation><!-- Deal Structure --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Pricing</masterLabel>
+            <translation><!-- Pricing --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

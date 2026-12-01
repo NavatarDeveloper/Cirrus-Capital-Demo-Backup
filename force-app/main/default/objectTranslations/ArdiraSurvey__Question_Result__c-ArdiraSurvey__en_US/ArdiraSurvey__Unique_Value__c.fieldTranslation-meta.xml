@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- A unique value to prevent duplicate reservation of appointment slots. --></help>
+        <label><!-- Unique Value --></label>
+        <name>ArdiraSurvey__Unique_Value__c</name>
+    </CustomFieldTranslation>

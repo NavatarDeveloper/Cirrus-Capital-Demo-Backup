@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Ardira Survey --></label>
+        <name>ArdiraSurvey__Survey__c</name>
+        <relationshipLabel><!-- Ardira Survey Preferences --></relationshipLabel>
+    </CustomFieldTranslation>

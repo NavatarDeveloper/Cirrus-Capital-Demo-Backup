@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Select the placement of the survey logo image with respect to the landing page message in the survey response interface. --></help>
+        <label><!-- Logo Placement --></label>
+        <name>ArdiraSurvey__Survey_Logo_Image_Placement__c</name>
+        <picklistValues>
+            <masterLabel>Left Center</masterLabel>
+            <translation><!-- Left Center --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Top Center</masterLabel>
+            <translation><!-- Top Center --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

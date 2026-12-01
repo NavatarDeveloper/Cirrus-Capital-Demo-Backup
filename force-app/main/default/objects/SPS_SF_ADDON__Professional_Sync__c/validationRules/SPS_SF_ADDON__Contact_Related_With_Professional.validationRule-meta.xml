@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPS_SF_ADDON__Contact_Related_With_Professional</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(SPS_SF_ADDON__Matched_Contact__c != null,SPS_SF_ADDON__SPS_Email__c !=  SPS_SF_ADDON__Matched_Contact__r.Email)</errorConditionFormula>
+    <errorDisplayField>SPS_SF_ADDON__Matched_Contact__c</errorDisplayField>
+    <errorMessage>Contact email doesn&#39;t match with professional email</errorMessage>
+</ValidationRule>

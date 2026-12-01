@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPS_SF_ADDON__All</fullName>
+    <columns>NAME</columns>
+    <columns>SPS_SF_ADDON__Class_Name__c</columns>
+    <columns>SPS_SF_ADDON__Error_Description__c</columns>
+    <columns>SPS_SF_ADDON__Method_Name__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>SPS_SF_ADDON__Origin__c</columns>
+    <columns>SPS_SF_ADDON__Record_Detail__c</columns>
+    <columns>SPS_SF_ADDON__Record_Details__c</columns>
+    <columns>SPS_SF_ADDON__Request_Body__c</columns>
+    <columns>SPS_SF_ADDON__Response_Body__c</columns>
+    <columns>SPS_SF_ADDON__Status_Code__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

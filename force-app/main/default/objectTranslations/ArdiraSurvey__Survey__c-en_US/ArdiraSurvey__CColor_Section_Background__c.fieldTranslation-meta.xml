@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose a background color to apply to the section area in the survey response interface. This allows you to differentiate sections visually and create a cohesive design for the survey. By selecting a specific background color for the section area, you can make it stand out and enhance the overall user experience during the survey response process. --></help>
+        <label><!-- Section Background --></label>
+        <name>ArdiraSurvey__CColor_Section_Background__c</name>
+    </CustomFieldTranslation>

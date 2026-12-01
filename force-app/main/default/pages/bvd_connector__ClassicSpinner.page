@@ -1,0 +1,57 @@
+<!--
+ * ClassicSpinner.page
+ *
+ * @author          Piotr Rusinowski, Finally Sp. z o.o.
+ * @date            15.10.2019
+ * @description
+ *
+ -->
+
+<apex:page id="ClassicSpinner">
+    <style type="text/css">
+        .bvd-connector__visualforce-loading-div1 {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            z-index: 1001;
+            margin: 25% 50%
+        }
+        .bvd-connector__visualforce-loading-div2 {
+            display: inline-block;
+            padding: 2px;
+            background-color: #fff;
+            width: 125px;
+            margin-left: -62px;
+        }
+        .bvd-connector__visualforce-loading-img {
+            float: left;
+            margin: 8px;
+        }
+        .bvd-connector__visualforce-loading-span {
+            display: inline-block;
+            padding: 10px 0px;
+        }
+    </style>
+
+    <script>
+        function bvd_connector__toggleLoading(){
+            var loadingDiv = document.getElementById("bvd-connector__visualforce-loading");
+
+            if(!loadingDiv.style.display)
+                loadingDiv.style = "display: none";
+            else
+                loadingDiv.style = "";
+        }
+    </script>
+
+    <div id="bvd-connector__visualforce-loading">
+        <div class="bvd-connector__visualforce-loading-div1">
+            <div class="bvd-connector__visualforce-loading-div2">
+                <img class="bvd-connector__visualforce-loading-img" src="/img/loading.gif"/>
+                <span class="bvd-connector__visualforce-loading-span">{!$Label.bvd_connector__BvD_Request_Please_Wait}</span>
+            </div>
+        </div>
+    </div>
+</apex:page>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enter the minimum value that can be entered in response to the question. --></help>
+        <label><!-- Number Question - Min Value --></label>
+        <name>ArdiraSurvey__Number_Min_Value_Number__c</name>
+    </CustomFieldTranslation>

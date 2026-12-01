@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to show the section description when user responds to questions in the section. --></help>
+        <label><!-- Show Section Description --></label>
+        <name>ArdiraSurvey__C_Display_Section_Description__c</name>
+    </CustomFieldTranslation>

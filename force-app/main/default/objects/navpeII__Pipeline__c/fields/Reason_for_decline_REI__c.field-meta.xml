@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_for_decline_REI__c</fullName>
+    <label>Reason for decline</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Transaction Size</fullName>
+                <default>false</default>
+                <label>Transaction Size</label>
+            </value>
+            <value>
+                <fullName>Deal Structure</fullName>
+                <default>false</default>
+                <label>Deal Structure</label>
+            </value>
+            <value>
+                <fullName>Business Cycle Timing</fullName>
+                <default>false</default>
+                <label>Business Cycle Timing</label>
+            </value>
+            <value>
+                <fullName>Concentration Risk</fullName>
+                <default>false</default>
+                <label>Concentration Risk</label>
+            </value>
+            <value>
+                <fullName>Financial Headwinds</fullName>
+                <default>false</default>
+                <label>Financial Headwinds</label>
+            </value>
+            <value>
+                <fullName>Legal Risk</fullName>
+                <default>false</default>
+                <label>Legal Risk</label>
+            </value>
+            <value>
+                <fullName>Valuation Expectations</fullName>
+                <default>false</default>
+                <label>Valuation Expectations</label>
+            </value>
+            <value>
+                <fullName>Market Risk</fullName>
+                <default>false</default>
+                <label>Market Risk</label>
+            </value>
+            <value>
+                <fullName>Out Bid</fullName>
+                <default>false</default>
+                <label>Out Bid</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

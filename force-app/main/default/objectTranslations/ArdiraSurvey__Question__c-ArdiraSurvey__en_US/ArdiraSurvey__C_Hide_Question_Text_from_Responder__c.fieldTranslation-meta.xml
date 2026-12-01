@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to hide the question text from a participant in the survey response interface. --></help>
+        <label><!-- Hide Question Text from Responder --></label>
+        <name>ArdiraSurvey__C_Hide_Question_Text_from_Responder__c</name>
+    </CustomFieldTranslation>

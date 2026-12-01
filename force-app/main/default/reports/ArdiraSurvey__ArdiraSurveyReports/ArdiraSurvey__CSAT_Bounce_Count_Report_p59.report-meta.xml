@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <aggregates>
+        <calculatedFormula>CDF1:SUM/RowCount</calculatedFormula>
+        <datatype>percent</datatype>
+        <developerName>FORMULA1</developerName>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>Bounce Rate</masterLabel>
+        <scale>2</scale>
+    </aggregates>
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Dispatch_Error__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>CDF1</field>
+    </columns>
+    <customDetailFormulas>
+        <calculatedFormula>IF(ISPICKVAL(ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Status__c,&quot;Dispatch Failed&quot;),1,0)</calculatedFormula>
+        <dataType>Double</dataType>
+        <developerName>CDF1</developerName>
+        <label>Bounced Count</label>
+        <scale>0</scale>
+    </customDetailFormulas>
+    <description>Provide details of the Email Bounce Count  for a CSAT Survey based on Survey Responses.</description>
+    <filter>
+        <criteriaItems>
+            <column>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Survey_Name__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>CSAT Survey Use Case</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Dispatch Failed</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Target_Account__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Assigned_To_Contact__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Status__c</field>
+        <sortOrder>Desc</sortOrder>
+    </groupingsDown>
+    <name>CSAT Bounce Count Report</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$ArdiraSurvey__Survey_Result__c@ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Target_Contact__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>false</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Assigned_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

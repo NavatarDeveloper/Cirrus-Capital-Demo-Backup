@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Action to perform when the question dependency criteria is met.
+Branch to: Move survey to the dependent question by skipping all questions in between
+Show: Show the dependent question else hide the dependent question
+Submit Survey: Submit the survey and take user to the thank you page based on the configuration --></help>
+        <label><!-- Dependency Type --></label>
+        <name>ArdiraSurvey__Dependency_Type__c</name>
+        <picklistValues>
+            <masterLabel>Branch to</masterLabel>
+            <translation><!-- Branch to --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Show</masterLabel>
+            <translation><!-- Show --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Submit Survey</masterLabel>
+            <translation><!-- Submit Survey --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

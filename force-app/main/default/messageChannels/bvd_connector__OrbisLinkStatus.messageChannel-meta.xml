@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Message triggers after (un)linking record from Orbis</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <description>Record that changed</description>
+        <fieldName>recordId</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Orbis link status</description>
+        <fieldName>status</fieldName>
+    </lightningMessageFields>
+    <masterLabel>OrbisLinkStatus</masterLabel>
+</LightningMessageChannel>

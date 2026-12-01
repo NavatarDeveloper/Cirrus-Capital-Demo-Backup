@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose your preferred notification method for survey invitations. Choose &apos;Do Not Send Email&apos; to opt out of email notifications entirely. Opt for &apos;This Survey Settings&apos; to have SurveyVista manage the email delivery process. Alternatively, you can select a specific flow, like &apos;Ardira Survey Assignment - Notify Participant&apos; or utilize a custom flow to handle email notifications according to your specific requirements. --></help>
+        <label><!-- Send Notification Email Using --></label>
+        <name>ArdiraSurvey__Send_Notification_Email_Using__c</name>
+        <picklistValues>
+            <masterLabel>Do Not Send Email</masterLabel>
+            <translation><!-- Do Not Send Email --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Flow: Ardira Survey Assignment - Notify Participant</masterLabel>
+            <translation><!-- Flow: Ardira Survey Assignment - Notify Participant --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Process: Ardira Survey Assignment - Notify Participant</masterLabel>
+            <translation><!-- Process: Ardira Survey Assignment - Notify Participant --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Process: Custom (Such as Flow, Journey Builder, Pardot)</masterLabel>
+            <translation><!-- Process: Custom (Such as Flow, Journey Builder, Pardot) --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>This Survey Settings</masterLabel>
+            <translation><!-- This Survey Settings --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

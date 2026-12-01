@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Grants per-user access to Q!365 / Q365Service named credentials for the SharePoint tab.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Q365 SharePoint Access</label>
+</PermissionSet>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify the label to be used for the &apos;save draft&apos; button in the survey response interface. This button allows participants to explicitly save their responses as a draft, even though responses are automatically saved. Providing this button gives participants the option to save their progress and return to complete the survey at a later time. --></help>
+        <label><!-- Save Draft Button Label --></label>
+        <name>ArdiraSurvey__CNav_Save_Draft_Button_Label__c</name>
+    </CustomFieldTranslation>

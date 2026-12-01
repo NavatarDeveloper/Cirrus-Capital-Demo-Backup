@@ -1,0 +1,7 @@
+<apex:page showHeader="false"
+    standardStylesheets="false"
+    title="Resolve Sharepoint Drive Item Web URL"
+    controller="qkom365.WebUrlResolverCtrl"
+    cache="false"
+    action="{!resolve}">
+</apex:page>

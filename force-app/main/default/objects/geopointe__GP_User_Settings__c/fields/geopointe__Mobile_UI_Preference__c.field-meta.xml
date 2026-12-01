@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Mobile_UI_Preference__c</fullName>
+    <deprecated>false</deprecated>
+    <description>This setting determines the default UI to load on iPad.</description>
+    <inlineHelpText>This setting determines the default UI to load on iPad.</inlineHelpText>
+    <label>Mobile UI Preference</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Desktop</fullName>
+                <default>false</default>
+                <label>Desktop</label>
+            </value>
+            <value>
+                <fullName>Mobile Optimized</fullName>
+                <default>true</default>
+                <label>Mobile Optimized</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

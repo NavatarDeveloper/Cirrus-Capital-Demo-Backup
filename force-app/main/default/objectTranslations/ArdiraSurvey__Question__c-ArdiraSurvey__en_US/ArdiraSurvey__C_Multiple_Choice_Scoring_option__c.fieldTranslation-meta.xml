@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Use Correct Answer Score - Uses the correct answer score when the question response is correct based on correct choices; 
+Use Choice Score - Uses the scores configured for the selected response choices --></help>
+        <label><!-- Multiple Choice - Scoring option --></label>
+        <name>ArdiraSurvey__C_Multiple_Choice_Scoring_option__c</name>
+        <picklistValues>
+            <masterLabel>Use Choice Score</masterLabel>
+            <translation><!-- Use Choice Score --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Use Correct Answer Score</masterLabel>
+            <translation><!-- Use Correct Answer Score --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Message to display when a participant submits incomplete survey response. --></help>
+        <label><!-- Validation Message --></label>
+        <name>ArdiraSurvey__Validation_Message__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Transaction Type --></label>
+        <name>navpeII__Transaction_Type__c</name>
+        <picklistValues>
+            <masterLabel>LBO</masterLabel>
+            <translation><!-- LBO --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>MBO</masterLabel>
+            <translation><!-- MBO --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Majority Control</masterLabel>
+            <translation><!-- Majority Control --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Minority Non-Control</masterLabel>
+            <translation><!-- Minority Non-Control --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Take Private</masterLabel>
+            <translation><!-- Take Private --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

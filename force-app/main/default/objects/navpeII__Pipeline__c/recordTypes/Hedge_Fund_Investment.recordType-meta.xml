@@ -1,0 +1,1421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hedge_Fund_Investment</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Private_Equity_Invesment</compactLayoutAssignment>
+    <label>Hedge Fund Investment</label>
+    <picklistValues>
+        <picklist>Clawback_Provision__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Closing__c</picklist>
+        <values>
+            <fullName>1st</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2nd</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3rd</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Co_Investment_Rights__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Commitment_Status__c</picklist>
+        <values>
+            <fullName>Committed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Review</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Customer_Traction_Metric_Type_optional__c</picklist>
+        <values>
+            <fullName>ARR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DAUs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MAUs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MRR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paying Customers</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Deal_Role__c</picklist>
+        <values>
+            <fullName>Buy-Side Advisor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Company Working Group</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal Counsel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Service Provider</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sell-Side Advisor</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Deal_Type_CI__c</picklist>
+        <values>
+            <fullName>Acquisition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Add-On</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Growth Capital</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Leveraged Buyout</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recapitalisation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refinancing</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Declined_Reason__c</picklist>
+        <values>
+            <fullName>Credit Quality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deal Structure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pricing</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Follow_On_Interest_Level__c</picklist>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medium</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Fund_Strategy__c</picklist>
+        <values>
+            <fullName>Buyout</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Growth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Real Assets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Venture</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Geography__c</picklist>
+        <values>
+            <fullName>Africa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Asia ex Japan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Europe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Japan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LATAM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Middle East</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>North America</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Oceania</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>IC_Decision__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vote in progress</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry_1__c</picklist>
+        <values>
+            <fullName>Consumer %26 Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Healthcare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Industrials</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media %26 Telecom</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Natural Resources</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Real Estate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technology</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Investment_Type__c</picklist>
+        <values>
+            <fullName>Add-On</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platform</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LPAC__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Lost_Reason__c</picklist>
+        <values>
+            <fullName>Deal Structure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pricing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sponsor Out bid</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Platform_or_Add_On__c</picklist>
+        <values>
+            <fullName>Add-On</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platform</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Pre_IC_Recommendation__c</picklist>
+        <values>
+            <fullName>Decline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Further DD Required</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Proceed to IC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Proceed with Conditions</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Pre_IC_Status__c</picklist>
+        <values>
+            <fullName>Cleared for IC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Preparation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Started</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pre-IC Held</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Returned for Further Work</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Property_Type__c</picklist>
+        <values>
+            <fullName>Hospitality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Industrial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medical</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mix Use</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Multi-Family</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Office</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Senior Living</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Student housing</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_for_Decline_Property__c</picklist>
+        <values>
+            <fullName>Audit %2F Financial Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Key Man Risk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Market Headwinds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Operational Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outbid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outside of Criteria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ownership Structure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Too Early</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unfavorable Deal Structure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Valuation Expectations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Weak Investment Thesis</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_for_decline_1__c</picklist>
+        <values>
+            <fullName>First Time Fund</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Investment Terms</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Large Step up</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Risk Profile</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Team %2F Personnel issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Track Record</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_for_decline_2__c</picklist>
+        <values>
+            <fullName>Deal Size</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deal Structure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GP Loss</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management Team</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_for_decline_REI__c</picklist>
+        <values>
+            <fullName>Business Cycle Timing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Concentration Risk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deal Structure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Headwinds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal Risk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Market Risk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Out Bid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transaction Size</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Valuation Expectations</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Record_Type__c</picklist>
+        <values>
+            <fullName>Sub Deal</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Region_REI__c</picklist>
+        <values>
+            <fullName>7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Midwest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Northeast</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Southeast</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Southwest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>West</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Round_Type__c</picklist>
+        <values>
+            <fullName>Growth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pre-Seed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Seed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Series A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Series B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Series C</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Stage_Deals__c</picklist>
+        <values>
+            <fullName>Closed %2F Committed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deal Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exited</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>First Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Formal Due Diligence</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Investment Committee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portfolio Review Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Second Meeting</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Stage_RealEstate__c</picklist>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Due Diligence</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Initial Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Passed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Term Sheet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Underwriting</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Stage_of_Product__c</picklist>
+        <values>
+            <fullName>Beta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>General Availability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Idea</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prototype</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scaling</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Committed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Review</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Strategy__c</picklist>
+        <values>
+            <fullName>Core</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Core Plus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Development</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Opportunistic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Value-Add</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Theme__c</picklist>
+        <values>
+            <fullName>Climate %26 Clean Energy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ESG %26 Impact Aligned</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Emerging Markets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Long Only Equity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Long%2FShort Equity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Market Dislocation Recovery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secondary Fund Opportunities</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Theme_new__c</picklist>
+        <values>
+            <fullName>Affordable Housing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Climate %26 Clean Energy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ESG %26 Impact Aligned</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Emerging Markets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Market Dislocation Recovery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secondary Fund Opportunities</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Use_of_Funds__c</picklist>
+        <values>
+            <fullName>Expansion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Go-To-Market</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hiring</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Development</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Working Capital</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>VC_Stages__c</picklist>
+        <values>
+            <fullName>Deal Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diligence</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Intro Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal %26 Closing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NDA Signed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Term Sheet</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Confidentiality_Agreement_Signed__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Deal_Lead__c</picklist>
+        <values>
+            <fullName>Deal Lead 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deal Lead 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deal Lead 3</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Deal_Size_Range_in_mn__c</picklist>
+        <values>
+            <fullName>%3E 1000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>0 - 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 - 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10 - 15</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>100 - 150</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15 - 20</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>150 - 200</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 - 4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20 - 25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>200 - 250</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25 - 30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>250 - 500</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30 - 35</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>35 - 40</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 - 6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>40 - 45</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>45 - 50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50 - 75</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>500 - 1000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6 - 8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>75 - 100</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8 - 10</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Deal_Team_Members__c</picklist>
+        <values>
+            <fullName>Team Member 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Team Member 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Team Member 3</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Deal_Type__c</picklist>
+        <values>
+            <fullName>Auction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Limited Auction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Proprietary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public to Private</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Decline_Reason__c</picklist>
+        <values>
+            <fullName>Business Cycle Timing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Concentration Risk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deal Structure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Headwinds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal Risk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Market Risk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Out bid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transaction Size</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Valuation Expectations</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__EBITDA_Range_in_mn__c</picklist>
+        <values>
+            <fullName>%3E 1000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>0 - 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 - 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10 - 15</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>100 - 150</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15 - 20</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>150 - 200</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 - 4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20 - 25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>200 - 250</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25 - 30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>250 - 500</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30 - 35</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>35 - 40</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 - 6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>40 - 45</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>45 - 50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50 - 75</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>500 - 1000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6 - 8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>75 - 100</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8 - 10</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Exclusive_Process__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Executive_Board_Members__c</picklist>
+        <values>
+            <fullName>Board Member 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Board Member 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Board Member 3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>None</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Management_Affiliates__c</picklist>
+        <values>
+            <fullName>Affiliate 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Affiliate 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Affiliate 3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>None</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Management_Meeting__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Our_Role__c</picklist>
+        <values>
+            <fullName>Co-Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Co-investment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Pipeline_Data_Currency__c</picklist>
+        <values>
+            <fullName>EUR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GBP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>USD</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Reason_to_Park__c</picklist>
+        <values>
+            <fullName>Broken Deal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Distress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Profitable Yet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prove Business Model</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Short-Term Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting to Scale</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Revenue_Range_in_mn__c</picklist>
+        <values>
+            <fullName>%3E 1000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>0 - 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 - 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10 - 20</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>100 - 150</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>150 - 200</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 - 5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20 - 30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>200 - 250</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>250 - 500</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30 - 40</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>40 - 50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5 - 10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50 - 75</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>500 - 1000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>75 - 100</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Source__c</picklist>
+        <values>
+            <fullName>Bank</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Broker</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Executive Board%2FManagement Affiliate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal Idea Generation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal Relationship</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Financial Sponsor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vendor</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Stage__c</picklist>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deal Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined%2FDead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Due Diligence</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exited</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IC Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IOI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LOI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lost</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NDA Signed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>navpeII__Transaction_Type__c</picklist>
+        <values>
+            <fullName>LBO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MBO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Majority Control</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Minority Non-Control</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Take Private</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

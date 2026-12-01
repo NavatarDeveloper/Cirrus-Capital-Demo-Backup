@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to display the survey label in the survey response interface. This option allows participants to easily identify the survey they are responding to. --></help>
+        <label><!-- Display Survey Label --></label>
+        <name>ArdiraSurvey__Show_Title__c</name>
+    </CustomFieldTranslation>

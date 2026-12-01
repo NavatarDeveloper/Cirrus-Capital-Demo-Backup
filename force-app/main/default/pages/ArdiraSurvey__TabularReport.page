@@ -1,0 +1,4 @@
+<!-- This vf page will use for export excel -->
+<apex:page controller="ArdiraSurvey.TabularReportController" readOnly="true" showheader="false">
+    <!-- No longer needed -->
+</apex:page>

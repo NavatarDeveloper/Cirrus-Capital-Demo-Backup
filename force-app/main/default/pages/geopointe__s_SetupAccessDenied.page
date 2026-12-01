@@ -1,0 +1,25 @@
+<apex:page showHeader="true" sidebar="false" tabStyle="Geopointe_Setup__tab" title="Geopointe - Access Restricted">
+  <apex:sectionHeader title="Geopointe" subtitle="Access Restricted" />
+  <apex:pageBlock >
+    <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px 10px">
+      <div
+        style="
+          background-image: url('{!URLFOR($Resource.angular, 'angular/img/desert.svg')}');
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: center;
+          height: 20rem;
+          width: 30rem;
+          max-width: 100%;
+        "
+      ></div>
+      <div style="font-size: 16pt; font-weight: bold; margin: 10px 0">You don't have access to Geopointe Setup.</div>
+      <div style="font-size: 11pt; max-width: 500px">
+        <p>
+          This area is only available to users with the
+          <b>Geopointe Admin</b> permission set. If you believe you should have access, ask your Geopointe Administrator to assign it to you.
+        </p>
+      </div>
+    </div>
+  </apex:pageBlock>
+</apex:page>

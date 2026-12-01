@@ -1,0 +1,43 @@
+<apex:page id="LightningAlert">
+    <script>
+        function createAlert(params) {
+            $Lightning.use("bvd_connector:VisualforceContainerApp", function () {
+                const CONTAINER_ID = 'bvd-connector__alert-lightning';
+                console.log("LightningAlert::Created");
+                $Lightning.createComponent(
+                        "bvd_connector:Alert",
+                        {
+                            show: true,
+                            mode: params.mode,
+                            fixed: params.isFixed,
+                            type: params.type,
+                            message: params.title,
+                            details: params.details
+                        },
+                        CONTAINER_ID,
+                        function () {
+                        }
+                );
+            });
+        }
+
+        window.addEventListener("message", processMessages);
+
+        function processMessages(event) {
+            if (event.data.eventType === "AEResize") {
+                let iFrame = document.querySelector("iframe[title=" + event.data.iFrameName + "]");
+                if (iFrame) {
+                    iFrame.style.transition = '600ms';
+                    iFrame.height = event.data.payload.clientHeight;
+                }
+            } else if (event.data.eventType == 'showToast') {
+                window.createAlert(event.data);
+            }
+        }
+
+    </script>
+
+    <div id="bvd-connector__alert-lightning"/>
+    <apex:includeLightning />
+
+</apex:page>

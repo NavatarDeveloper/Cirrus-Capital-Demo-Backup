@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Future datetime at which the survey is to be dispatched for response collection. If not set survey will be dispatched immediately.  For this functionality to work, a scheduled job must be configured using the Apex class SurveyDispatchSchedulable. --></help>
+        <label><!-- Dispatch at Future Time --></label>
+        <name>ArdiraSurvey__Dispatch_at_Time__c</name>
+    </CustomFieldTranslation>

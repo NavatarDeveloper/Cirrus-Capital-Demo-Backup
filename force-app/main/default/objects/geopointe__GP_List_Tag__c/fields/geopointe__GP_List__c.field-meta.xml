@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__GP_List__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Geopointe list that the list tag belongs to.</description>
+    <inlineHelpText>Geopointe list that the list tag belongs to.</inlineHelpText>
+    <label>Geopointe List</label>
+    <referenceTo>geopointe__GP_List__c</referenceTo>
+    <relationshipLabel>Geopointe List Tag List</relationshipLabel>
+    <relationshipName>Geopointe_List_Tag_List</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

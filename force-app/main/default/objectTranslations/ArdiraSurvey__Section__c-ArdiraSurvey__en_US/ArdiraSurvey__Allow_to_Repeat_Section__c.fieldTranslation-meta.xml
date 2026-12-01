@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, responder will be able to respond to all questions in the section multiple times. --></help>
+        <label><!-- Allow to Repeat Section --></label>
+        <name>ArdiraSurvey__Allow_to_Repeat_Section__c</name>
+    </CustomFieldTranslation>

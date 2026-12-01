@@ -113,7 +113,14 @@
                         </div> -->
                         <!-- </lightning-textarea> -->
 
-
+                        <!-- JPMC demo: Note Template picklist (Home page only) -->
+                        <template if:true={showNoteTemplate}>
+                            <div class="slds-p-horizontal_medium slds-m-horizontal_medium slds-m-top_x-small">
+                                <lightning-combobox name="noteTemplate" label="Note Template" value={noteTemplateValue}
+                                    placeholder="--None--" options={noteTemplateOptions} onchange={handleNoteTemplateChange}>
+                                </lightning-combobox>
+                            </div>
+                        </template>
 
                         <div style="position:relative" class="slds-p-horizontal_medium">
                             <!-- <lightning-input-rich-text onchange={handleChangeNotes} value={commentStr} class="slds-m-horizontal_medium texthelp" label="Notes" label-visible="true"
@@ -123,9 +130,41 @@
                                 <!-- <textarea onchange={handleChangeNotes} onkeyup={test} oninput={test1}
                                     class="slds-m-horizontal_medium texthelp"
                                     style="width: 95%;height: 200px;border-color: #c3c3c3;border-radius: 4px;">{notesValue}</textarea> -->
+                                <!-- JPMC demo v2 (Home page): rich text Notes with toolbar, formatted paste and @mention -->
+                                <template if:true={showNoteTemplate}>
+                                    <div class="jpmc-rte" style="position:relative">
+                                        <lightning-input-rich-text value={notesValue} formats={jpmcNoteFormats} placeholder="Compose text..."
+                                            class="slds-m-horizontal_medium texthelp" style={notesEditorStyle} onchange={handleJpmcNotesChange}>
+                                        </lightning-input-rich-text>
+                                        <template if:true={showMention}>
+                                            <div class="slds-dropdown slds-dropdown_left slds-dropdown_length-with-icon-5" style={mentionStyle} role="listbox" aria-label="Tags">
+                                                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                                    <template for:each={mentionResults} for:item="option">
+                                                        <li key={option.recordId} role="presentation" class="slds-listbox__item">
+                                                            <a href="#" role="option" data-id={option.recordId} onclick={handleMentionPick}
+                                                                class="slds-media slds-media_center slds-listbox__option slds-listbox__option_entity">
+                                                                <span class="slds-media__figure slds-listbox__option-icon">
+                                                                    <lightning-icon icon-name={option.iconName} size="small" alternative-text={option.objectName}></lightning-icon>
+                                                                </span>
+                                                                <span class="slds-media__body">
+                                                                    <span class="slds-listbox__option-text slds-listbox__option-text_entity">{option.name}</span>
+                                                                </span>
+                                                            </a>
+                                                        </li>
+                                                    </template>
+                                                    <template if:true={hasNoMentionResults}>
+                                                        <li role="presentation" class="slds-listbox__item slds-p-around_x-small">No results</li>
+                                                    </template>
+                                                </ul>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                <template if:false={showNoteTemplate}>
                                     <lightning-input-rich-text value={notesValue} formats={formats} class="slds-m-horizontal_medium texthelp"
-                                    style="width: 95%;height: 200px;border-color: #c3c3c3;border-radius: 4px;">
+                                    style={notesEditorStyle}>
                                     </lightning-input-rich-text>
+                                </template>
                             </div>
 
                             <div class="hover">
@@ -311,7 +350,7 @@
                                                 </lightning-input>
                                             </lightning-layout-item>
                                             <lightning-layout-item size="6" flexibility="auto">
-                                                <lightning-input type="date" value={datevalAssignTo} name="input1" label="Date"
+                                                <lightning-input type="date" value={datevalAssignTo} name="input1" label="Date" data-id="interactionDate"
                                                     onclick={tobottom}>
                                                 </lightning-input>
                                             </lightning-layout-item>
@@ -533,7 +572,14 @@
                                     <div class="slds-m-top_small">
                                         <div class="slds-form-element">
                                              <div class="slds-form-element__control slds-align_absolute-center">
-                                            
+                                                <!-- JPMC demo (Home page): "Upload Files" / "Or drop files", read in the browser only -->
+                                                <template if:true={showNoteTemplate}>
+                                                    <div class="jpmc-import">
+                                                        <lightning-input type="file" label="Upload Files" variant="label-hidden"
+                                                            onchange={handleJpmcImportFile}></lightning-input>
+                                                    </div>
+                                                </template>
+                                                <template if:false={showNoteTemplate}>
                                                 <lightning-file-upload
                                                     label=""
                                                     name="fileUploader"
@@ -542,6 +588,7 @@
                                                     onuploadfinished={handleUploadFinished}
                                                     multiple>
                                             </lightning-file-upload>
+                                                </template>
                                             </div>
                                           </div>
                                     </div>
@@ -605,6 +652,42 @@
                                     <lightning-accordion class="example-accordion" allow-multiple-sections-open
                                     active-section-name="">
                                     <lightning-accordion-section name="A" label="Details" class="advance-font detailsAccor">
+                                        <!-- JPMC demo: Details show the reference call note just saved -->
+                                        <template if:true={isRefCitadel}>
+                                            <div class="slds-form-element slds-m-horizontal_small">
+                                                <label class="slds-form-element__label" style="font-weight:700">Subject</label>
+                                                <p class="slds-truncate">{refCitadelDetails.subject}</p>
+                                            </div>
+                                            <div class="slds-form-element slds-m-horizontal_small">
+                                                <label class="slds-form-element__label" style="font-weight:700">Notes</label>
+                                                <div class="jpmc-rich">
+                                                    <lightning-formatted-rich-text value={refCitadelDetails.notes}></lightning-formatted-rich-text>
+                                                </div>
+                                            </div>
+                                            <lightning-layout class="slds-p-horizontal_small">
+                                                <lightning-layout-item size="6" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">User</label>
+                                                    <p>{refCitadelDetails.user}</p>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="6" flexibility="auto">
+                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Date</label>
+                                                    <p>{refCitadelDetails.date}</p>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            <lightning-layout class="slds-m-top_x-small slds-p-horizontal_small">
+                                                <lightning-layout-item size="12" flexibility="auto" class="slds-m-right_small">
+                                                    <label class="slds-form-element__label slds-m-top_x-small" style="font-weight:700">Tags</label>
+                                                    <div>
+                                                        <template for:each={refCitadelDetails.tags} for:item="t">
+                                                            <lightning-pill key={t.key} label={t.label} class="slds-m-right_xx-small">
+                                                                <lightning-icon icon-name={t.iconName} alternative-text={t.label}></lightning-icon>
+                                                            </lightning-pill>
+                                                        </template>
+                                                    </div>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                        </template>
+                                        <template if:false={isRefCitadel}>
                                         <div class="slds-form-element slds-m-horizontal_small">
                                             <label class="slds-form-element__label" style="font-weight:700" for="combobox-id-1"
                                             >Subject</label>
@@ -676,6 +759,7 @@
                                                 </template>
                                             </div>
                                         </div>
+                                        </template>
                                     </lightning-accordion-section>
                                 </lightning-accordion>
                                 </lightning-layout-item>

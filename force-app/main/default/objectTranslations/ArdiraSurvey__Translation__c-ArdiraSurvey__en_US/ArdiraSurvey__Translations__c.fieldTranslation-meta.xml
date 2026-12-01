@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Translation of the record contents. Stored as a name, value pair JSON where name is the API name of the field and value is the translated text for that field. --></help>
+        <label><!-- Translations --></label>
+        <name>ArdiraSurvey__Translations__c</name>
+    </CustomFieldTranslation>

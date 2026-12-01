@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Indicates archive status of a survey result record. --></help>
+        <label><!-- Archive Status --></label>
+        <name>ArdiraSurvey__Archive_Status__c</name>
+    </CustomFieldTranslation>

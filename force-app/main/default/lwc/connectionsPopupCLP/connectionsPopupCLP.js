@@ -1,4 +1,6 @@
 import { api, LightningElement, track } from 'lwc';
+import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
 import { NavigationMixin } from 'lightning/navigation';
 
 export default class ConnectionsPopupCLP extends NavigationMixin(LightningElement) {
@@ -61,22 +63,18 @@ export default class ConnectionsPopupCLP extends NavigationMixin(LightningElemen
             ];
         }
        
-        else if(this.recordId=='0018c00002rOVLBAA4'){
-            
-            this.headerText = 'Connections of Citadel'
-            this.dataInternal = [
-                {nameUrl: 'www.google.com', name: 'Robert Lozano', role: 'Director', dealuser: '4', MeetingsCalls: '2',  emails: '3',interactionnameTypeUrl: 'www.google.com',interactionnameType: 'Provided updates on CalPERS’ interest in Citadel’s ESG funds and shared feedback from recent strategy discussions.',interactiondateTypeDate:'01/15/2025',interactiondateURL:'www.google.com'},  
+        else if(this.recordId==EXODUS.EXODUS_ID){
+            // ExodusPoint (CD-230)
+            this.headerText = 'Connections of ' + (this.timeRefname || 'Mark Ellison');
+            this.dataInternal = EXODUS.CONNECTIONS_INTERNAL;
+            this.dataExternal = EXODUS.CONNECTIONS_EXTERNAL;
+        }
 
-                {nameUrl: 'www.google.com', name: 'Christine Wilkinson', role: 'Partner', dealuser: '3', MeetingsCalls: '3',  emails: '2',interactionnameTypeUrl: 'www.google.com',interactionnameType: 'Collaborated on a proposal for Citadel’s participation in JPM’s LP roundtable focusing on renewable energy opportunities.',interactiondateTypeDate:'01/05/2025',interactiondateURL:'www.google.com'} 
-            ];
-            this.dataExternal = [
-                {
-                    name: 'Marcie Frost',legalNameType: 'CalPERS',LegalNameUrl: 'www.google.com', nameUrl: 'www.google.com',role: 'CEO',deal: '4',mc: '3',email: '2',dynamicIcon: '',interactiondateType:'01/10/2025',interactiondateURL:'www.google.com',interactionnameType: 'Discussed strategic alignment between CalPERS and Citadel, with a focus on hedge fund performance and ESG initiatives.',interactionnameTypeUrl: 'www.google.com',
-                },
-                {
-                    name: 'Jacob Henderson',legalNameType: 'CalPERS',LegalNameUrl: 'www.google.com', nameUrl: 'www.google.com',role: 'Senior Portfolio Manager',deal: '3',mc: '2',email: '3',dynamicIcon: '',interactiondateType:'12/20/2024',interactiondateURL:'www.google.com',interactionnameType: 'Shared detailed performance metrics for Citadel’s flagship funds and their alignment with CalPERS’ portfolio goals.',interactionnameTypeUrl: 'www.google.com',
-                }
-            ];
+        else if(this.recordId=='0018c00002rOVLBAA4'){
+            // JPMC v1q connections (jpmcCitadelData)
+            this.headerText = 'Connections of Citadel';
+            this.dataInternal = CITADEL.CONNECTIONS_INTERNAL;
+            this.dataExternal = CITADEL.CONNECTIONS_EXTERNAL;
         }
     }
     dataInternal = [

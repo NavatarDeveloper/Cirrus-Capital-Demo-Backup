@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Maximum number of records that can be fetched via Salesforce Data Question types. --></help>
+        <label><!-- Salesforce Data Max Records Limit --></label>
+        <name>ArdiraSurvey__Salesforce_Data_Max_Records_Limit__c</name>
+    </CustomFieldTranslation>

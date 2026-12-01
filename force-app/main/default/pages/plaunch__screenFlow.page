@@ -1,0 +1,30 @@
+<apex:page id="screenFlow" showHeader="false" sidebar="false" lightningStylesheets="true">
+	<html>
+
+	<head>
+		<apex:includeLightning />
+	</head>
+
+	<body class="slds-scope">
+		<div id="screenFlow" />
+		<script>
+			const statusChange = function (event) {
+				parent.postMessage({
+					flowStatus: event.getParam("status"),
+					flowParams: event.getParam("outputVariables"),
+					flowOrigin: "{!JSENCODE($CurrentPage.parameters.origin)}"
+				}, "{!JSENCODE($CurrentPage.parameters.origin)}");
+			};
+
+			$Lightning.use("plaunch:screenFlowApp", function () {
+				$Lightning.createComponent("lightning:flow", { "onstatuschange": statusChange },
+					"screenFlow",
+					function (component) {
+						component.startFlow("{!JSENCODE($CurrentPage.parameters.flowname)}", {!$CurrentPage.parameters.params});
+			});
+			});
+		</script>
+	</body>
+
+	</html>
+</apex:page>

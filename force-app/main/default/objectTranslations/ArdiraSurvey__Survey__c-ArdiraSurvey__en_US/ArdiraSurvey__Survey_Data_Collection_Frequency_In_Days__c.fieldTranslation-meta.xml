@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify the number of days after which the survey response is to be recollected from participants. Enter a numeric value. Use 0 or leave the field empty for one-time data collection from survey participants, indicating that their responses will not be recollected. This setting allows you to determine the interval at which participants will be prompted to provide updated survey responses, ensuring that you collect the most recent and relevant data from them. --></help>
+        <label><!-- Response Recollection Cycle (In Days) --></label>
+        <name>ArdiraSurvey__Survey_Data_Collection_Frequency_In_Days__c</name>
+    </CustomFieldTranslation>

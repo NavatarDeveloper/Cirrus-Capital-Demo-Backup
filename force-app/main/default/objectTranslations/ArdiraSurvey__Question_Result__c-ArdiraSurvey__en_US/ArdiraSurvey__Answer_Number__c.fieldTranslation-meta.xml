@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Numeric/Decimal responses for a question. --></help>
+        <label><!-- Answer Number --></label>
+        <name>ArdiraSurvey__Answer_Number__c</name>
+    </CustomFieldTranslation>

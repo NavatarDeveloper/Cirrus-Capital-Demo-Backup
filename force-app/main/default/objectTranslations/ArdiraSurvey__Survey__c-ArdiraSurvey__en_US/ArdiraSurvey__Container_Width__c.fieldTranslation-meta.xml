@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Adjust the width of the survey responder interface to suit your preferences on desktop devices. This setting allows you to specify the width as a percentage relative to the screen area, ensuring optimal presentation. --></help>
+        <label><!-- Desktop Survey Interface Width (%) --></label>
+        <name>ArdiraSurvey__Container_Width__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>bvd_connector__Failure_Reason__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Failure Reason</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Invalid Field Mapping</fullName>
+                <default>false</default>
+                <label>Invalid Field Mapping</label>
+            </value>
+            <value>
+                <fullName>Value assignment Error</fullName>
+                <default>false</default>
+                <label>Value assignment Error</label>
+            </value>
+            <value>
+                <fullName>DML Error</fullName>
+                <default>false</default>
+                <label>DML Error</label>
+            </value>
+            <value>
+                <fullName>Insufficient Privileges</fullName>
+                <default>false</default>
+                <label>Insufficient Privileges</label>
+            </value>
+            <value>
+                <fullName>Company does not exist</fullName>
+                <default>false</default>
+                <label>Company does not exist</label>
+            </value>
+            <value>
+                <fullName>Execution Error</fullName>
+                <default>false</default>
+                <label>Execution Error</label>
+            </value>
+            <value>
+                <fullName>Record Not Found</fullName>
+                <default>false</default>
+                <label>Record Not Found</label>
+            </value>
+            <value>
+                <fullName>Service Error</fullName>
+                <default>false</default>
+                <label>Service Error</label>
+            </value>
+            <value>
+                <fullName>Duplicate Record</fullName>
+                <default>false</default>
+                <label>Duplicate Record</label>
+            </value>
+            <value>
+                <fullName>Company does not exist in Orbis</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Company does not exist in Orbis</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

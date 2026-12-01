@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- To activate auto-save during periods of inactivity, input a duration in seconds greater than 0. Please be aware that the system also automatically saves survey participants&apos; responses on next/previous/submit navigation button clicks. --></help>
+        <label><!-- Auto-Save Inactivity Period --></label>
+        <name>ArdiraSurvey__Auto_Save_Inactivity_Period__c</name>
+    </CustomFieldTranslation>

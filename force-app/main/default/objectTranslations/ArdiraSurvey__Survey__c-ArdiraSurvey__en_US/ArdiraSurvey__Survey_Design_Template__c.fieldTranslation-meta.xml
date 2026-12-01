@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- The design template for inheriting branding elements, question styles, language settings, and other properties essential for surveys, forms, or questionnaires. --></help>
+        <label><!-- Design Template --></label>
+        <lookupFilter>
+            <errorMessage><!-- Selected survey of Design Template type. --></errorMessage>
+            <informationalMessage><!-- Search for Design Template --></informationalMessage>
+        </lookupFilter>
+        <name>ArdiraSurvey__Survey_Design_Template__c</name>
+        <relationshipLabel><!-- Ardira Design Template --></relationshipLabel>
+    </CustomFieldTranslation>

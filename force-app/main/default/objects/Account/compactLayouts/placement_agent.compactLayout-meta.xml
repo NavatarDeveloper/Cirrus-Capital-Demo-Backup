@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>placement_agent</fullName>
+    <fields>Name</fields>
+    <fields>Website</fields>
+    <fields>Office_Number__c</fields>
+    <fields>BillingAddress</fields>
+    <fields>OwnerId</fields>
+    <label>placement agent</label>
+</CompactLayout>

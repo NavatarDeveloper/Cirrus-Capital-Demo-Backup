@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- You can change the Cancel button label for the confirmation popup. --></help>
+        <label><!-- Confirmation Cancel Button Label --></label>
+        <name>ArdiraSurvey__Confirmation_Cancel_Button_Label__c</name>
+    </CustomFieldTranslation>

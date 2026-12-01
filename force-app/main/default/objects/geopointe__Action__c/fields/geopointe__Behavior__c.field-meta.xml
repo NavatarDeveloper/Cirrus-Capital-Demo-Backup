@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Behavior__c</fullName>
+    <deprecated>false</deprecated>
+    <inlineHelpText>New Window - This link will open a new window or tab in the user&#39;s browser.
+
+Same Window - This link will redirect the user away from the current Map page.
+
+Modal - The URL will be opened in a popup (modal) window within the map page.</inlineHelpText>
+    <label>Desktop Behavior</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New Window</fullName>
+                <default>false</default>
+                <label>New Window</label>
+            </value>
+            <value>
+                <fullName>Same Window</fullName>
+                <default>false</default>
+                <label>Same Window</label>
+            </value>
+            <value>
+                <fullName>Modal Window</fullName>
+                <default>false</default>
+                <label>Modal Window</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

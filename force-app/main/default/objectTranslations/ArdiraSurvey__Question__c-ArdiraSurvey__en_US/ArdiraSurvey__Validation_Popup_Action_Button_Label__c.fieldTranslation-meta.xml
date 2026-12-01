@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When the action button label is provided, on click of button a survey participant is redirected to action button link URL. If label is empty, the action button is not displayed in the popup. --></help>
+        <label><!-- Validation Popup Action Button Label --></label>
+        <name>ArdiraSurvey__Validation_Popup_Action_Button_Label__c</name>
+    </CustomFieldTranslation>

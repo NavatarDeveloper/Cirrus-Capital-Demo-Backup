@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Count of responded questions. Note that this count does not include dependent questions that may require response based on a source question response. --></help>
+        <label><!-- Responded Count --></label>
+        <name>ArdiraSurvey__Responded_Count__c</name>
+    </CustomFieldTranslation>

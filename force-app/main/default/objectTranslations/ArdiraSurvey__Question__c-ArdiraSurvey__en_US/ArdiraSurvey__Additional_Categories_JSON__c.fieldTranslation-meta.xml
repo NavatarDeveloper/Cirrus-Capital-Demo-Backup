@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Select one or more categories to associate as additional categories. --></help>
+        <label><!-- Additional Categories JSON --></label>
+        <name>ArdiraSurvey__Additional_Categories_JSON__c</name>
+    </CustomFieldTranslation>

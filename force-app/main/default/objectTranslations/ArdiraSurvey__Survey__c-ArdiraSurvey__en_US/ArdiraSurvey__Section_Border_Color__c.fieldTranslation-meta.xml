@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose a color for the border of the section area in the survey response interface. This allows you to add visual separation and structure to the sections, making it easier for participants to navigate through the survey. By selecting an appropriate border color, you can customize the appearance of the section area and enhance the overall design of the survey. --></help>
+        <label><!-- Section Border --></label>
+        <name>ArdiraSurvey__Section_Border_Color__c</name>
+    </CustomFieldTranslation>

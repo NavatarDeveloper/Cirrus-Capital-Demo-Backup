@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Fundraising Contact</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Fundraising Contacts</value>
+    </caseValues>
+    
+    
+    
+    
+    
+    
+    
+    <layouts>
+        <layout>Fundraising Contact Layout</layout>
+        <sections>
+            <label><!-- Fundraising Contact Information --></label>
+            <section>Fundraising Contact Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <webLinks>
+        <label><!-- Set_Primary_Contact --></label>
+        <name>navpeII__Set_Primary_Contact</name>
+    </webLinks>
+</CustomObjectTranslation>

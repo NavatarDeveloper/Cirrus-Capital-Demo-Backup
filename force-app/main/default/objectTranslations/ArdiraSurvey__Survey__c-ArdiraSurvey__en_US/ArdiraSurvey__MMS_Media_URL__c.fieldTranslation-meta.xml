@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enter the public URL of the media file you wish to include when sending surveys via MMS. This URL will be used to attach images, videos, or other media content to your multimedia messages. --></help>
+        <label><!-- MMS Media URL --></label>
+        <name>ArdiraSurvey__MMS_Media_URL__c</name>
+    </CustomFieldTranslation>

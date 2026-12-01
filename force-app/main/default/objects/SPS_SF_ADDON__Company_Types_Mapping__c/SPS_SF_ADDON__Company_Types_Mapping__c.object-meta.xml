@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>List</customSettingsType>
+    <description>This Custom Setting is used to hold the values for Company Type Mapping.</description>
+    <enableFeeds>false</enableFeeds>
+    <label>Company Types Mapping</label>
+    <visibility>Public</visibility>
+</CustomObject>

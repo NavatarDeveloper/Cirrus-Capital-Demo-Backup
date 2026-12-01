@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>plaunch__ScriptAndPitch_Scenario__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <deprecated>false</deprecated>
+    <label>ScriptAndPitch Scenario</label>
+    <referenceTo>plaunch__ScriptAndPitch_Scenario__c</referenceTo>
+    <relationshipLabel>Common Objection Links</relationshipLabel>
+    <relationshipName>Common_Objection_Links</relationshipName>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

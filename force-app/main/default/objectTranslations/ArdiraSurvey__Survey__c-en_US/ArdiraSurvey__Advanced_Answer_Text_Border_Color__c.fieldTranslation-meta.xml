@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Answer Text Border Color allows you to customize the border color of choice-based questions in the survey responder interface. You can use either a hex color code (e.g., #RRGGBB) or an RGB color code (e.g., rgb(R, G, B)) as the value. --></help>
+        <label><!-- Answer Text Border Color --></label>
+        <name>ArdiraSurvey__Advanced_Answer_Text_Border_Color__c</name>
+    </CustomFieldTranslation>

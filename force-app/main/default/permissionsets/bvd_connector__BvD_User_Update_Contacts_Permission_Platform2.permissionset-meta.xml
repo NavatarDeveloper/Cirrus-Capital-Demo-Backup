@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Deprecated</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>zBvD User Update Contacts Permission Platform_DEPRECATED2</label>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>bvd_connector__Work_Item_Field_Conflict__c.bvd_connector__BvD_Field_Type__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>bvd_connector__Work_Item_Field_Conflict__c.bvd_connector__BvD_Value__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>bvd_connector__Work_Item_Field_Conflict__c.bvd_connector__Choice__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>bvd_connector__Work_Item_Field_Conflict__c.bvd_connector__Field__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>bvd_connector__Work_Item_Field_Conflict__c.bvd_connector__Salesforce_Value__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+</PermissionSet>

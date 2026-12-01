@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- CSAT survey respondent’s response in qualitative label. --></help>
+        <label><!-- CSAT Response --></label>
+        <name>ArdiraSurvey__CSAT_Response__c</name>
+    </CustomFieldTranslation>

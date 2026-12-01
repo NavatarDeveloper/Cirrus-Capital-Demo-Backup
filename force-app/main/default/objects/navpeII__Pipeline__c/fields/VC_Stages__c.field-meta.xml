@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VC_Stages__c</fullName>
+    <label>Credit Stages</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Deal Received</fullName>
+                <default>false</default>
+                <label>Deal Received</label>
+            </value>
+            <value>
+                <fullName>NDA Signed</fullName>
+                <default>false</default>
+                <label>NDA Signed</label>
+            </value>
+            <value>
+                <fullName>Intro Call</fullName>
+                <default>false</default>
+                <label>Intro Call</label>
+            </value>
+            <value>
+                <fullName>Underwriting</fullName>
+                <default>false</default>
+                <label>Underwriting</label>
+            </value>
+            <value>
+                <fullName>Diligence</fullName>
+                <default>false</default>
+                <label>Diligence</label>
+            </value>
+            <value>
+                <fullName>Term Sheet</fullName>
+                <default>false</default>
+                <label>Term Sheet</label>
+            </value>
+            <value>
+                <fullName>Legal &amp; Closing</fullName>
+                <default>false</default>
+                <label>Legal &amp; Closing</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Assign this permission to all users that should be able to use the Sales Engagement
+        feature. NOTE: this feature is only available for some Enterprise users</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PipeLaunch: Sales Engagement</label>
+    <applicationVisibilities>
+        <application>plaunch__PipeLaunch</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <tabSettings>
+        <tab>plaunch__Common_Objection__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>plaunch__Insights</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>plaunch__PipeLaunch</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>plaunch__PipeLaunch_Mobile</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>plaunch__Quickstart</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>plaunch__ScriptAndPitch_Scenario__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>

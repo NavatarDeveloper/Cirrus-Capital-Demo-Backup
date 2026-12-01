@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>navpeII__Decline_Reason__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Reason for Decline</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>navpeII__Stage__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Audit / Financial Issues</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Audit / Financial Issues</label>
+            </value>
+            <value>
+                <fullName>Business Cycle Timing</fullName>
+                <default>false</default>
+                <label>Business Cycle Timing</label>
+            </value>
+            <value>
+                <fullName>Business Uncertainty</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Business Uncertainty</label>
+            </value>
+            <value>
+                <fullName>Company Too Small</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Company Too Small</label>
+            </value>
+            <value>
+                <fullName>Concentration Risk</fullName>
+                <default>false</default>
+                <label>Concentration Risk</label>
+            </value>
+            <value>
+                <fullName>Deal Structure</fullName>
+                <default>false</default>
+                <label>Deal Structure</label>
+            </value>
+            <value>
+                <fullName>Financial Headwinds</fullName>
+                <default>false</default>
+                <label>Financial Headwinds</label>
+            </value>
+            <value>
+                <fullName>Lack of Audit</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Lack of Audit</label>
+            </value>
+            <value>
+                <fullName>Lack of Industry Fit</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Lack of Industry Fit</label>
+            </value>
+            <value>
+                <fullName>Legal Risk</fullName>
+                <default>false</default>
+                <label>Legal Risk</label>
+            </value>
+            <value>
+                <fullName>Market Risk</fullName>
+                <default>false</default>
+                <label>Market Risk</label>
+            </value>
+            <value>
+                <fullName>Not a Good Fit</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Not a Good Fit</label>
+            </value>
+            <value>
+                <fullName>Not Met Investment Criteria</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Not Met Investment Criteria</label>
+            </value>
+            <value>
+                <fullName>Operational Issues</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Operational Issues</label>
+            </value>
+            <value>
+                <fullName>Outbid</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Outbid</label>
+            </value>
+            <value>
+                <fullName>Out bid</fullName>
+                <default>false</default>
+                <label>Out bid</label>
+            </value>
+            <value>
+                <fullName>Pricing</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Pricing</label>
+            </value>
+            <value>
+                <fullName>Structure</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Structure</label>
+            </value>
+            <value>
+                <fullName>Transaction Size</fullName>
+                <default>false</default>
+                <label>Transaction Size</label>
+            </value>
+            <value>
+                <fullName>Valuation Expectations</fullName>
+                <default>false</default>
+                <label>Valuation Expectations</label>
+            </value>
+            <value>
+                <fullName>Weak Investment Thesis</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Weak Investment Thesis</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Declined/Dead</controllingFieldValue>
+            <valueName>Business Cycle Timing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Declined/Dead</controllingFieldValue>
+            <valueName>Concentration Risk</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Declined/Dead</controllingFieldValue>
+            <valueName>Deal Structure</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Declined/Dead</controllingFieldValue>
+            <valueName>Financial Headwinds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Declined/Dead</controllingFieldValue>
+            <valueName>Legal Risk</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Declined/Dead</controllingFieldValue>
+            <valueName>Market Risk</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Declined/Dead</controllingFieldValue>
+            <valueName>Out bid</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Declined/Dead</controllingFieldValue>
+            <valueName>Transaction Size</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Declined/Dead</controllingFieldValue>
+            <valueName>Valuation Expectations</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>navpeII__Check_Limited_Partner_Fund_Co_Inv</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(IF(navpeII__Commitment_Name__r.navpeII__Limited_Partner__r.RecordTypeId &lt;&gt; navpeII__Transfer_to_Limited_Partner__r.RecordTypeId , true, false), navpeII__Commitment_Name__r.navpeII__Portfolio_Company__c=null)</errorConditionFormula>
+    <errorDisplayField>navpeII__Transfer_to_Limited_Partner__c</errorDisplayField>
+    <errorMessage>Please select a Limited Partner.</errorMessage>
+</ValidationRule>

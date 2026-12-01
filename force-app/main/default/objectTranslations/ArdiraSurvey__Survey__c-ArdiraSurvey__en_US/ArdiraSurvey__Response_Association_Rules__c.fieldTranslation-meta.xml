@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Response association rules in JSON format. --></help>
+        <label><!-- Response Association Rules --></label>
+        <name>ArdiraSurvey__Response_Association_Rules__c</name>
+    </CustomFieldTranslation>

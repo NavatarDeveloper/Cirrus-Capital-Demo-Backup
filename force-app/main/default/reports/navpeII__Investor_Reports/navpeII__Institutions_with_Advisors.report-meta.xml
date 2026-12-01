@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>navpeII__Advisor__c.navpeII__Advisor__c</field>
+    </columns>
+    <columns>
+        <field>navpeII__Advisor__c.navpeII__Fundraising__c</field>
+    </columns>
+    <columns>
+        <field>navpeII__Advisor__c.navpeII__Role__c</field>
+    </columns>
+    <description>Show all institutions and their advisors</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>FK_NAME</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Institutions with Advisors</name>
+    <reportType>CustomEntity$navpeII__Advisor__c@navpeII__Advisor__c.navpeII__Client__c</reportType>
+    <scope>user</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>CUST_CREATED_DATE</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

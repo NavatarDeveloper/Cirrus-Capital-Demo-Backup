@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, the header will be displayed in the survey response interface. The header typically includes the survey title, description, and any other relevant information. However, if you are using the survey as a form and prefer a cleaner user experience, you can disable this option to hide the header. --></help>
+        <label><!-- Display Survey Header --></label>
+        <name>ArdiraSurvey__Show_Header__c</name>
+    </CustomFieldTranslation>

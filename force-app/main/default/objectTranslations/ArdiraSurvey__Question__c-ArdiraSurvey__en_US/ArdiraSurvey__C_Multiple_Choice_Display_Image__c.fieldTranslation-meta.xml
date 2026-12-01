@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to display an image with an answer choice. --></help>
+        <label><!-- Multiple Choice - Display Image --></label>
+        <name>ArdiraSurvey__C_Multiple_Choice_Display_Image__c</name>
+    </CustomFieldTranslation>

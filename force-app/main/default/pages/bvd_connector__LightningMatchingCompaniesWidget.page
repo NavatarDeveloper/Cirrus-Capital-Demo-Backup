@@ -1,0 +1,120 @@
+<apex:page id="LightningMatchingCompaniesWidget" controller="bvd_connector.LightningDetailPageControllerNew" showHeader="false"
+           sideBar="false">
+    <apex:includeLightning />
+
+    <div id="bvd-connector__matching-lightning"/>
+    <apex:include pageName="bvd_connector__VisualforceJavascriptHelper"/>
+    <script>
+
+        $Lightning.use("bvd_connector:VisualforceContainerApp", function () {
+            console.log("MatchingCompaniesWidget::Created");
+            const CONTAINER_ID = 'bvd-connector__matching-lightning';
+            $Lightning.createComponent(
+                    "bvd_connector:MatchingCompaniesWidgetWithPermission",
+                    {
+                        matchingCompaniesWidgetAttributes: {
+                            recordId: "{!JSENCODE(recordId)}",
+                            sObjectName: "{!JSENCODE(sObjectName)}",
+                            isShowAll: convertStringToBoolean("{!JSENCODE($CurrentPage.parameters.isShowAll)}"),
+                            retURL: "{!JSENCODE(retURL)}",
+                            isLex: false
+                        }
+                    },
+                    CONTAINER_ID,
+                    function () {
+                        $A.eventService.addHandler(
+                                {
+                                    event: 'force:showToast',
+                                    handler: function (event) {
+                                        event.getParams().containerId = CONTAINER_ID;
+                                        if(convertStringToBoolean("{!JSENCODE($CurrentPage.parameters.isShowAll)}")) {
+                                            showToast(event);
+                                        } else {
+                                            let params = Object.assign({}, event.getParams());
+                                            params.eventType = event.getDef().getDescriptor().name;
+                                            params.packageNamespacePrefix = "{!JSENCODE(packageNamespacePrefix)}";
+                                            showToastPostMessage(params, "{!JSENCODE(orgDomain)}");
+                                        }
+                                    }
+                                }
+                        );
+                        $A.eventService.addHandler({
+                            event: 'force:refreshView',
+                            handler: function (event) {
+                                navigateTo(
+                                        {
+                                            "caller": "this",
+                                            "payload": {
+                                                "navigateTo": "retURL",
+                                                "retURL": "{!JSENCODE(retURL)}"
+                                            }
+                                        }
+                                        , getURLCallback
+                                );
+
+                                function getURLCallback(caller, payload) {
+                                    if (payload.navigateTo == 'retURL') {
+                                        return payload.retURL;
+                                    }
+                                }
+                            }
+
+                        });
+                        $A.eventService.addHandler({
+                            event: 'bvd_connector:AENavigateTo',
+                            handler: function (event) {
+                                navigateTo(event.getParams(), getURLCallback);
+
+                                function getURLCallback(caller, payload) {
+                                    const navigationMap = {
+                                        "MatchingCompaniesWidgetShowAll": () => format(
+                                                '{0}?id={1}&sObjectName={2}&isShowAll={3}&retURL={4}'
+                                                , [
+                                                    "/apex/bvd_connector__LightningMatchingCompaniesWidgetShowAll",
+                                                    payload.recordId,
+                                                    payload.sObjectName,
+                                                    payload.isShowAll,
+                                                    (!!payload.retURL) ? payload.retURL : ""
+                                                ]
+                                        ),
+                                        "DetailReportAction": () => format(
+                                                '{0}?refURL={1}'
+                                                , [
+                                                    "/apex/bvd_connector__LightningOrbisContainer",
+                                                    (!!payload.refURL) ? payload.refURL : ""
+                                                ]
+                                        ),
+                                        "UpdateActionButton": () => format(
+                                                '{0}?recordId={1}&sObjectName={2}&jobId={3}&retURL={4}'
+                                                , [
+                                                    "/apex/bvd_connector__LightningUpdateActionButton",
+                                                    payload.recordId,
+                                                    payload.sObjectName,
+                                                    payload.jobId,
+                                                    (!!payload.retURL) ? payload.retURL : ""
+                                                ]
+                                        )
+                                    }
+                                    if (payload.navigateTo == 'retURL') {
+                                        return payload.retURL;
+                                    } else if (payload.navigateTo == 'this') {
+                                        return navigationMap[caller]();
+                                    }
+                                }
+                            }
+                        });
+                        $A.eventService.addHandler({
+                            event: 'bvd_connector:AEResize',
+                            handler: function (event) {
+                                let params = Object.assign({}, event.getParams());
+                                params.eventType = event.getDef().getDescriptor().name;
+                                params.packageNamespacePrefix = "{!JSENCODE(packageNamespacePrefix)}";
+
+                                handleAEResizeEvent(params, "{!JSENCODE(orgDomain)}");
+                            }
+                        });
+                    }
+            );
+        });
+    </script>
+</apex:page>

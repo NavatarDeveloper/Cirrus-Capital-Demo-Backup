@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Label to use for the &apos;thank you&apos; button in the survey response interface. --></help>
+        <label><!-- Thank You Button Label --></label>
+        <name>ArdiraSurvey__Thank_You_Button_Label__c</name>
+    </CustomFieldTranslation>

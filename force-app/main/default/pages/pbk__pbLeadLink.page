@@ -1,0 +1,13 @@
+<apex:page standardController="Lead" extensions="pbk.pbLeadInfoController">
+    <apex:canvasApp developerName="PitchBook_Canvas_App"
+        entityFields="FirstName, LastName, pbk__pbId__c"
+        parameters="{
+            page: {class: 'LeadLink'},
+            entityUrl: '{!URLFOR($Action.Lead.View, Lead.Id, null, true)}',
+            pluginVersion: '{!pitchBookPluginVersion}'
+        }"
+        width="800"
+        height="750"
+        scrolling="yes"
+     />
+</apex:page>

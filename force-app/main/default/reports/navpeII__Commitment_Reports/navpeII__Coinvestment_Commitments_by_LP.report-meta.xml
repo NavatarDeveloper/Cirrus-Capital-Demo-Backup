@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>navpeII__Commitment__c.navpeII__Portfolio_Company__c</field>
+    </columns>
+    <columns>
+        <field>navpeII__Commitment__c.navpeII__Partnership__c</field>
+    </columns>
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>navpeII__Commitment__c.navpeII__Commitment_Amount_nearest__c</field>
+    </columns>
+    <description>What are coinvestment commitments by limited partners?</description>
+    <filter>
+        <criteriaItems>
+            <column>navpeII__Commitment__c.navpeII__Portfolio_Company__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>notEqual</operator>
+            <value></value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>FK_NAME</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Coinvestment Commitments by LP</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$navpeII__Commitment__c@navpeII__Commitment__c.navpeII__Limited_Partner__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>navpeII__Commitment__c.navpeII__Final_Commitment_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

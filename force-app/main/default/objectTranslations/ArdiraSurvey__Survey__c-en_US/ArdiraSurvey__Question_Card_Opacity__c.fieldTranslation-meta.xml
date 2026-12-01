@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose a question card opacity level on a scale of 0 to 1. This setting determines the transparency of the background color of the question cards in the survey response interface. Adjusting the opacity can help achieve the desired visual effect, allowing the underlying elements or background image to be partially visible through the question cards. --></help>
+        <label><!-- Question Card Opacity --></label>
+        <name>ArdiraSurvey__Question_Card_Opacity__c</name>
+    </CustomFieldTranslation>

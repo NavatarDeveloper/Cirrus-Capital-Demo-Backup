@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Select a color to set as the progress bar color in the survey response interface. The progress bar provides visual indication of the participant&apos;s progress through the survey. --></help>
+        <label><!-- Progress Bar Color --></label>
+        <name>ArdiraSurvey__Progress_Bar_Color__c</name>
+    </CustomFieldTranslation>

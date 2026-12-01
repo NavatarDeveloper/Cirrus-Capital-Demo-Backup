@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This field serves multiple functions based on the type of question asked:For Address question, it stores Postal Code.For Full Name question, it stores Suffix. For Payment Gateway questions, it stores payment gateway provider. --></help>
+        <label><!-- Answer Text Other5 --></label>
+        <name>ArdiraSurvey__Answer_Text_Other5__c</name>
+    </CustomFieldTranslation>

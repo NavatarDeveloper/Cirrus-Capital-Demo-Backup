@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Textual representation of the score based on the &quot;Score Level Configuration&quot; defined for this survey. --></help>
+        <label><!-- Score Level --></label>
+        <name>ArdiraSurvey__Score_Level__c</name>
+    </CustomFieldTranslation>

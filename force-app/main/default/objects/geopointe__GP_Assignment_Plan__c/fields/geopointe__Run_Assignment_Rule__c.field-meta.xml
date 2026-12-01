@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Run_Assignment_Rule__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <inlineHelpText>When checked, the Assignment Plan batch job will also run the default Lead or Case Assignment Rule upon record update. This only affects plans using assignment fields. If Reassign Owner is also checked, the Assignment Rule will take precedence.</inlineHelpText>
+    <label>Run Assignment Rule</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

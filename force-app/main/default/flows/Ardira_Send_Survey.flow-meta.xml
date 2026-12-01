@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Here we are check that user has selected at lease one record from the list view, else we are display an error message to the user.</description>
+        <name>Selected_record_is_0</name>
+        <label>Selected record is &gt; 0</label>
+        <locationX>528</locationX>
+        <locationY>71</locationY>
+        <defaultConnector>
+            <targetReference>Send_Survey</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Display_Error_Message</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ids</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Error_Message</targetReference>
+            </connector>
+            <label>Display Error Message</label>
+        </rules>
+    </decisions>
+    <description>To send survey to the selected record of the list view.</description>
+    <interviewLabel>Ardira Send Survey {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
+    <label>Send Survey</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <screens>
+        <description>To display error message to the user when user does not select any record from the list view.</description>
+        <name>Error_Message</name>
+        <label>Error Message</label>
+        <locationX>540</locationX>
+        <locationY>296</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Display_Text_CMP</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;color: rgb(134, 124, 124);&quot;&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;/b&gt;&lt;b style=&quot;color: rgb(118, 112, 112);&quot;&gt;Please select at least one record to Send Survey. Click on the &quot;&lt;/b&gt;&lt;a href=&quot;https://www.google.com&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(118, 112, 112);&quot;&gt;&lt;b&gt;Finish&lt;/b&gt;&lt;/a&gt;&lt;b style=&quot;color: rgb(118, 112, 112);&quot;&gt;&quot; button to return to the previous page.&lt;/b&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <description>To send survey to the selected records.</description>
+        <name>Send_Survey</name>
+        <label>Send Survey</label>
+        <locationX>810</locationX>
+        <locationY>67</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>New_Survey_Result_Aura</name>
+            <extensionName>ArdiraSurvey:NewSurveyResultAura</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>targetIds</name>
+                <value>
+                    <elementReference>ids</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>parentRecordId</name>
+                <value>
+                    <elementReference>id</elementReference>
+                </value>
+            </inputParameters>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Selected_record_is_0</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>To store the current record id.</description>
+        <name>id</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>To store selected records ids.</description>
+        <name>ids</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

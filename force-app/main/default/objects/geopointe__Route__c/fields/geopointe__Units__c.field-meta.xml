@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Units__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Units</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>m</fullName>
+                <default>true</default>
+                <label>m</label>
+            </value>
+            <value>
+                <fullName>k</fullName>
+                <default>false</default>
+                <label>k</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

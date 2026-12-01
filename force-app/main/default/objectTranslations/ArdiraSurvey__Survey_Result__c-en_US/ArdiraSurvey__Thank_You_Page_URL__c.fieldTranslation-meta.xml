@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Thank You Page URL. --></help>
+        <label><!-- Thank You Page URL --></label>
+        <name>ArdiraSurvey__Thank_You_Page_URL__c</name>
+    </CustomFieldTranslation>

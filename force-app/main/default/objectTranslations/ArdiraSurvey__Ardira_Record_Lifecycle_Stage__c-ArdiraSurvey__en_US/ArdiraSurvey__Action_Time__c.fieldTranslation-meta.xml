@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This field indicates when to execute the action once a target record meets the criteria. --></help>
+        <label><!-- Action Time --></label>
+        <name>ArdiraSurvey__Action_Time__c</name>
+        <picklistValues>
+            <masterLabel>At Invocation</masterLabel>
+            <translation><!-- At Invocation --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Days after invocation</masterLabel>
+            <translation><!-- Days after invocation --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

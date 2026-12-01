@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credit</fullName>
+    <fields>Name</fields>
+    <fields>GP__c</fields>
+    <fields>Strategy__c</fields>
+    <fields>navpeII__Source_Company__c</fields>
+    <label>Credit</label>
+</CompactLayout>

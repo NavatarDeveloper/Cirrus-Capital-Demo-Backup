@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- You can review the question response and based on the assessment criteria, you can update one or more assessment fields. --></help>
+        <label><!-- Assessment Fields --></label>
+        <name>ArdiraSurvey__Assessment_Fields__c</name>
+    </CustomFieldTranslation>

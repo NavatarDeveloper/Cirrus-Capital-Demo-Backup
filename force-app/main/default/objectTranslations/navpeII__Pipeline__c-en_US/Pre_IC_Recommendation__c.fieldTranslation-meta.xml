@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Record the Pre-IC panel&apos;s recommendation after the meeting. --></help>
+        <label><!-- Pre-IC Recommendation --></label>
+        <name>Pre_IC_Recommendation__c</name>
+        <picklistValues>
+            <masterLabel>Decline</masterLabel>
+            <translation><!-- Decline --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Further DD Required</masterLabel>
+            <translation><!-- Further DD Required --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Proceed to IC</masterLabel>
+            <translation><!-- Proceed to IC --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Proceed with Conditions</masterLabel>
+            <translation><!-- Proceed with Conditions --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

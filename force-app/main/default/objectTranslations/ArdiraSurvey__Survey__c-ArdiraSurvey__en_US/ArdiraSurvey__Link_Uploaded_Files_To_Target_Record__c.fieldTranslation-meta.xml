@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, uploaded documents associated with question responses will be automatically linked to the survey target/subject record for easy reference. --></help>
+        <label><!-- Link Uploaded Files To Target Record --></label>
+        <name>ArdiraSurvey__Link_Uploaded_Files_To_Target_Record__c</name>
+    </CustomFieldTranslation>

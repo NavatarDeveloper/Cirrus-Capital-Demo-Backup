@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Indicates indentation level, mainly used for sub-questions in a grid question. --></help>
+        <label><!-- Indent Level --></label>
+        <name>ArdiraSurvey__Indent_Level__c</name>
+    </CustomFieldTranslation>

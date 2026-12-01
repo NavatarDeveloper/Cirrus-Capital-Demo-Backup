@@ -1,0 +1,179 @@
+<apex:page id="pagid" controller="SPS_SF_ADDON.getSPSDataCtrlClone" sidebar="false" contentType="application/vnd.ms-excel#SPSDealExport.xls" cache="true">
+    <apex:form >
+        <!-- ClientTypeKey == 1 -->
+        <apex:outputPanel rendered="{!if(strClientTypeKey == '1', true, false)}">
+            <table class="slds-table slds-table--bordered slds-table--striped slds-table--cell-buffer slds-scrollable">     <!--slds-table--fixed-layout-->
+                <thead>
+                    <tr class="slds-text-heading--label">
+                        <apex:repeat value="{!ListofDealValuesfromCustomSetting}" var="dl">
+                            
+                            <th scope="col"><div class="slds-truncate" title="{!dl.Name}">{!dl.SPS_SF_ADDON__PortalDisplayTitle__c}</div></th>
+                            
+                        </apex:repeat>
+                        <!--<th scope="col"><div class="slds-truncate" title="Deal Name">DEAL NAME</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Stage">STAGE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Target">TARGET</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Intermediary">INTERMEDIARY</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Deal Type">DEAL TYPE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Portfolio Status">PORTFOLIO STATUS</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Investor">INVESTOR</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Investor Type">INVESTOR TYPE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Industry">INDUSTRY</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Sub Industry">SUB INDUSTRY</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Target Description">TARGET DESCRIPTION</div></th>
+                        <th scope="col"><div class="slds-truncate" title="State">STATE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Trans Value Range">TRANS VALUE RANGE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Sell-Side Process">SELL-SIDE PROCESS</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Closed">CLOSED</div></th>-->
+                    </tr>
+                </thead>
+                <tbody>
+                 <!-- Use the Apex model and controller to fetch server side data -->
+                     <apex:repeat value="{!lstMainWrap}" var="deal">
+                        <tr>
+                            <apex:repeat value="{!deal.lstwp}" var="varCS">
+                                <td> 
+                                    <apex:outputPanel rendered="{!varCS.strType == 'str'}">
+                                        {!varCS.strValue}
+                                    </apex:outputPanel>
+                                    <apex:outputPanel rendered="{!varCS.strType == 'IsDate'}">
+                                        {!SUBSTITUTE(varCS.strValue, 'T00:00:00', '')}
+                                        <!-- <apex:outputText value="{0,date,MM/dd/yyyy}"> <apex:param value="{!varCS.strValue}" /> </apex:outputText>-->
+                                    </apex:outputPanel>
+                                    <apex:outputPanel rendered="{!varCS.strType == 'IsDealName'}">  
+                                        <apex:commandLink status="custompopupstatus" charset="" action="{!tabDealsDetailsInfomethod}" value="{!varCS.strValue}" reRender="refreshDealPopupId">
+                                            <apex:param name="tabdealskey" value="{!mapOfDealNameVsDealKey[varCS.strValue]}" assignTo="{!strtabDealKey}"/>   
+                                            <apex:param name="tabdealskeyFirmName" value="{!varCS.strValue}" assignTo="{!strTabDealKeyName}"/>
+                                        </apex:commandLink>
+                                        <!-- <apex:outputText value="{0,date,MM/dd/yyyy}"> <apex:param value="{!varCS.strValue}" /> </apex:outputText>-->
+                                    </apex:outputPanel> 
+                                </td>
+                            </apex:repeat>
+                            <!--<td><div class="slds-truncate" title="{!deal.DealName}">{!deal.DealName}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Stage}">{!deal.Stage}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Target}">{!deal.Target}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Intermediary}">{!deal.Intermediary}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.DealType}">{!deal.DealType}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.PortfolioStatus}">{!deal.PortfolioStatus}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Investor}">{!deal.Investor}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.InvestorType}">{!deal.InvestorType}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.IndustryName}">{!deal.IndustryName}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.SubIndustryName}">{!deal.SubIndustryName}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.DealDescription}">{!deal.DealDescription}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.DealState}">{!deal.DealState}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Range}"><span style="color:white;">'</span>{!deal.Range}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.SellSideProcess}">{!deal.SellSideProcess}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Closed}"><span style="color:white;">'</span>
+                               <apex:outputText value="{0,date,MM/dd/yyyy}"> <apex:param value="{!datevalue(deal.ClosedDate)}" /> </apex:outputText>
+                            </div></td>-->
+                        </tr>
+                    </apex:repeat>
+                </tbody>
+            </table>
+        </apex:outputPanel>
+        <!-- ClientTypeKey == 2 -->
+        <apex:outputPanel rendered="{!if(strClientTypeKey == '2', true, false)}">
+            <table class="slds-table slds-table--bordered slds-table--striped slds-table--cell-buffer slds-scrollable">     <!--slds-table--fixed-layout-->
+                <thead>
+                    <tr class="slds-text-heading--label">
+                        <th scope="col"><div class="slds-truncate" title="Deal Name">DEAL NAME</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Stage">STAGE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Target">TARGET</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Investor">INVESTOR</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Investor Type">INVESTOR TYPE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Deal Type">DEAL TYPE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Portfolio Status">PORTFOLIO STATUS</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Mezzanine Lender">MEZZANINE LENDER</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Senior Lender">SENIOR LENDER</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Intermediary - Seller">Intermediary - Seller</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Industry">INDUSTRY</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Sub Industry">SUB INDUSTRY</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Target Description">TARGET DESCRIPTION</div></th>
+                        <th scope="col"><div class="slds-truncate" title="State">STATE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Trans Value Range">TRANS VALUE RANGE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Closed">CLOSED</div></th>
+                    </tr>
+                </thead>
+                <tbody>
+                 <!-- Use the Apex model and controller to fetch server side data -->
+                     <apex:repeat value="{!spsDeals}" var="deal">
+                        <tr>
+                            <td><div class="slds-truncate" title="{!deal.DealName}">{!deal.DealName}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Stage}">{!deal.Stage}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Target}">{!deal.Target}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Investor}">{!deal.Investor}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.InvestorType}">{!deal.InvestorType}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.DealType}">{!deal.DealType}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.PortfolioStatus}">{!deal.PortfolioStatus}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.MezzLender}">{!deal.MezzLender}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.SeniorLender}">{!deal.SeniorLender}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Intermediary}">{!deal.Intermediary}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.IndustryName}">{!deal.IndustryName}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.SubIndustryName}">{!deal.SubIndustryName}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.DealDescription}">{!deal.DealDescription}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.DealState}">{!deal.DealState}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Range}"><span style="color:white;">'</span>{!deal.Range}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Closed}"><span style="color:white;">'</span>
+                               <apex:outputText value="{0,date,MM/dd/yyyy}"> <apex:param value="{!datevalue(deal.ClosedDate)}" /> </apex:outputText>
+                            </div></td>
+                        </tr>
+                    </apex:repeat>
+                </tbody>
+            </table>
+        </apex:outputPanel>
+        <!-- ClientTypeKey == 3 -->
+        <apex:outputPanel rendered="{!if(strClientTypeKey == '3', true, false)}">
+            <table class="slds-table slds-table--bordered slds-table--striped slds-table--cell-buffer slds-scrollable">     <!--slds-table--fixed-layout-->
+                <thead>
+                    <tr class="slds-text-heading--label">
+                        <th scope="col"><div class="slds-truncate" title="Deal Name">DEAL NAME</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Target">TARGET</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Deal Type">DEAL TYPE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Portfolio Status">PORTFOLIO STATUS</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Investor">INVESTOR</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Investor Type">INVESTOR TYPE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Sell-Side Financial Advisor">SELL-SIDE FINANCIAL ADVISOR</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Buy-Side Financial Advisor">BUY-SIDE FINANCIAL ADVISOR</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Sell-Side Legal Advisor">SELL-SIDE LEGAL ADVISOR</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Buy-Side Legal Advisor">BUY-SIDE LEGAL ADVISOR</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Senior Lender">SENIOR LENDER</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Industry">INDUSTRY</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Sub Industry">SUB INDUSTRY</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Target Description">TARGET DESCRIPTION</div></th>
+                        <th scope="col"><div class="slds-truncate" title="State">STATE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Trans Value Range">TRANS VALUE RANGE</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Closed">CLOSED</div></th>
+                        <th scope="col"><div class="slds-truncate" title="Deal Status">DEAL STATUS</div></th>
+                    </tr>
+                </thead>
+                <tbody>
+                 <!-- Use the Apex model and controller to fetch server side data -->
+                     <apex:repeat value="{!spsDeals}" var="deal">
+                        <tr>
+                            <td><div class="slds-truncate" title="{!deal.DealName}">{!deal.DealName}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Target}">{!deal.Target}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.DealType}">{!deal.DealType}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.PortfolioStatus}">{!deal.PortfolioStatus}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Investor}">{!deal.Investor}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.InvestorType}">{!deal.InvestorType}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Intermediary}">{!deal.Intermediary}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.BuySideIntermediary}">{!deal.BuySideIntermediary}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.SellSideLegalAdvisor}">{!deal.SellSideLegalAdvisor}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.BuySideLegalAdvisor}">{!deal.BuySideLegalAdvisor}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.SeniorLender}">{!deal.SeniorLender}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.IndustryName}">{!deal.IndustryName}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.SubIndustryName}">{!deal.SubIndustryName}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.DealDescription}">{!deal.DealDescription}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.DealState}">{!deal.DealState}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Range}"><span style="color:white;">'</span>{!deal.Range}</div></td>
+                            <td><div class="slds-truncate" title="{!deal.Closed}"><span style="color:white;">'</span>
+                               <apex:outputText value="{0,date,MM/dd/yyyy}"><apex:param value="{!datevalue(deal.ClosedDate)}" /></apex:outputText>
+                            </div></td>
+                            <td><div class="slds-truncate" title="{!deal.DealStatus}">{!deal.DealStatus}</div></td>
+                        </tr>
+                    </apex:repeat>
+                </tbody>
+            </table>
+        </apex:outputPanel>
+    </apex:form>
+</apex:page>

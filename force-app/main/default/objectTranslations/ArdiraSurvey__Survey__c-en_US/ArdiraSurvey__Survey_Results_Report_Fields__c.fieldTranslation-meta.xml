@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- List of fields to show in the survey results report for a survey. --></help>
+        <label><!-- Survey Results Report Fields --></label>
+        <name>ArdiraSurvey__Survey_Results_Report_Fields__c</name>
+    </CustomFieldTranslation>

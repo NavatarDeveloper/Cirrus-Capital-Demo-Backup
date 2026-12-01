@@ -1,0 +1,14 @@
+<table height="400" width="550" cellpadding="5" border="0" cellspacing="5" >
+<tr height="400" valign="top" >
+<td style=" color:#000000; font-size:12pt; background-color:#FFFFFF; font-family:arial; bLabel:main; bEditID:r3st1;" tEditID="c1r1" locked="0" aEditID="c1r1" >
+<![CDATA[<STYLE>p{margin-top:0px; margin-bottom:0px;}</STYLE>
+
+<P>{!Organization.Name}<BR><BR>{!Today}</P>
+<P><BR>{!navpeII__Commitment__c.navpeII__Limited_Partner__c} <BR>{!navpeII__Commitment__c.navpeII__LPAddress__c} <BR><BR>Dear {!Contact.FirstName}, <BR><BR>The sale of all of {!navpeII__Fund_Distribution__c.navpeII__Fund_Name__c}’s investors’ interest in Company XYZ resulted in distribution of {!navpeII__Fund_Distribution__c.navpeII__Total_Distributions__c}, which included {!navpeII__Fund_Distribution__c.navpeII__Capital_Return__c} of return of capital, {!navpeII__Fund_Distribution__c.navpeII__Realized_Gain__c} of capital gain and {!navpeII__Fund_Distribution__c.navpeII__Dividends__c} of dividend income.<BR>&nbsp;</P>
+<P>As an investor in {!navpeII__Fund_Distribution__c.navpeII__Fund_Name__c}, you hold an indirect interest in Company XYZ. As a result, you will receive a distribution of {!navpeII__Investor_Distribution__c.navpeII__Total_Distributions__c}.<BR><BR></P>
+<P>If you have any questions please email us at <A href="mailto:abc@xyz.com">abc@xyz.com</A></P>
+<P><BR></P>
+<P>Sincerely,</P>
+<P>{!User.Name}<BR>{!User.Title}</P>]]></td>
+</tr>
+</table>

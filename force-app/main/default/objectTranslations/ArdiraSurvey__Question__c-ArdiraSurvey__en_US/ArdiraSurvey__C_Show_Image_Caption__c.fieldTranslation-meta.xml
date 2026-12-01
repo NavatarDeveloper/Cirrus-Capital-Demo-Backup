@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to display image caption. --></help>
+        <label><!-- Show Image Caption --></label>
+        <name>ArdiraSurvey__C_Show_Image_Caption__c</name>
+    </CustomFieldTranslation>

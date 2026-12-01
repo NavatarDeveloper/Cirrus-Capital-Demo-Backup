@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Display name of the object of a record associated with survey result representing the record that was evaluated using the survey. --></help>
+        <label><!-- Target Record Object Type Label --></label>
+        <name>ArdiraSurvey__Target_Record_Object_Type_Label__c</name>
+    </CustomFieldTranslation>

@@ -64,3 +64,23 @@
   height: 95vh !important;
 }
 /* Carousal CSS Start here */
+/* Citadel (JPMC v1s): Edit / Delete Notification icon buttons in the viewer header */
+.cit-ibtn{
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin-left: 10px;
+  border: none;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+.cit-ibtn_blue{ background: #0176d3; }
+.cit-ibtn_blue:hover{ background: #014486; }
+.cit-ibtn_red{ background: #c23934; }
+.cit-ibtn_red:hover{ background: #a61a14; }
+.cit-ibtn[disabled]{ opacity: .45; cursor: default; }
+.cit-ibtn_red[disabled]:hover{ background: #c23934; }

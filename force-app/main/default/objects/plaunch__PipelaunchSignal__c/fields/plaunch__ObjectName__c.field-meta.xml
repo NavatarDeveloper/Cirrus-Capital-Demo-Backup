@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>plaunch__ObjectName__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Get the Object Name by looking to the not null lookup values</description>
+    <externalId>false</externalId>
+    <formula>IF(NOT(ISBLANK(plaunch__Contact__c)), &#39;Contact&#39;,
+IF(NOT(ISBLANK(plaunch__Lead__c)), &#39;Lead&#39;, &#39;Account&#39;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Object Name</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

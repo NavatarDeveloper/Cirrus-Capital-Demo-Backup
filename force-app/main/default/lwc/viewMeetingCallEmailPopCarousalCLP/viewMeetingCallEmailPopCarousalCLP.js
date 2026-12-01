@@ -1,4 +1,7 @@
 import { LightningElement, track, api } from 'lwc';
+import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import standardClpDoc from '@salesforce/resourceUrl/standardClpDoc';
 
 export default class ViewMeetingCallEmailPopCarousalCLP extends LightningElement {
@@ -12,7 +15,9 @@ export default class ViewMeetingCallEmailPopCarousalCLP extends LightningElement
      openModal(text) {
          // to open modal set isModalOpen tarck value as true
         this.isModalOpenview = true;
-        
+        this.citadelSlides = null;
+        this.isCitadelView = false;
+
         if(this.recordId=='a0p8c000007rmmsAAAe') {
             this.headingTextSlide1='Updates from Elon Musk';
             this.descriptionTextSlide1='Elon said he meet with Donal CEO of CleanBay Renewables. Elon shared the following intel about CleanBay:\n - CleanBay created utility-scale bioconversion facilities intended to fully recycle litter waste and produce clean power.\n - CleanBay looking to expand the offering to new parts of the state then expand to other states with the goal to head internationally.\n - CleanBay management team have indicated that they’re busy for the next 6 month then considering strategic investment interests Elon said he will share more information as he continues to engage with CleanBay management team Elon said he had a meeting last week with Waterford Services, they making waves in the Energy Storage space with new technology and offerings. Waterford’s strategic plan will be to expand their offerings through inorganic growth over the next 2 years.\n\nNothing will happen here for a while but will keep us posted. Elon also mentioned few other companies that he’ll be engaging with soon, Inprova Group and Cloudity. Elon said he will share more information in our next meeting.';
@@ -2538,169 +2543,19 @@ export default class ViewMeetingCallEmailPopCarousalCLP extends LightningElement
             this.iconNameSlide4='Meeting';          
         }
 
+        else if(this.recordId==EXODUS.EXODUS_ID) {
+            // ExodusPoint (CD-230): the 4 card interactions; clicked card in the active slide
+            this.citadelSlides = EXODUS.carouselSlides();
+            this.citadelIndex = Math.min(Math.max(Number(arguments[1]) || 0, 0), this.citadelSlides.length - 1);
+            this.showCitadelSlide();
+        }
+
         else if(this.recordId=='0018c00002rOVLBAA4') {
-            this.headingTextSlide1='Strategic Alignment Discussion';
-            this.descriptionTextSlide1='JPM met with Jonathan Carter to discuss Citadel’s positioning within JPM’s recommended hedge fund list. Topics included Citadel’s 21% ROI, risk-adjusted returns, and co-investment opportunities in AI and renewable energy sectors.';
-            this.pillsSlide1 = [
-
-                {
-                    id: '1',
-                    pillsIcon: 'standard:contact',
-                    pillsLabel: "Jonathan Carter",
-                },
-                {
-                    id: '2',
-                    pillsIcon: 'standard:contact',
-                    pillsLabel: "Lauren Murphy",
-                },
-                {
-                    id: '3',
-                    pillsIcon: 'standard:account',
-                    pillsLabel: "Citadel",
-                },
-                {
-                    id: '4',
-                    pillsIcon: 'standard:account',
-                    pillsLabel: "CalPERS",
-                },
-                {
-                    id: '5',
-                    pillsIcon: 'standard:account',
-                    pillsLabel: "AI Investments",
-                },
-                {
-                    id: '6',
-                    pillsIcon: 'custom:custom20',
-                    pillsLabel: "Renewable Energy",
-                },
-                {
-                    id: '7',
-                    pillsIcon: 'standard:contact',
-                    pillsLabel: "Strategic Alignment",
-                }
-               
-            ]
-            this.dateSlide1='01/15/2025';
-            this.assignedto='Robert Lozano';
-            this.iconNameSlide1='Meeting';
-            this.tag1A = 'One Equity Partners';
-
-            this.headingTextSlide2='Q4 2024 Hedge Fund Benchmarking Survey';
-            this.descriptionTextSlide2='The following questions and Citadel\'s responses were logged from JPM’s Q4 2024 Hedge Fund Benchmarking Survey:\n\nSurvey Questions and Responses:\n1. What was the 1-year ROI for 2024?\n- Response: 12%\n2. What is the ESG impact metric for your portfolio (e.g., carbon reduction)?\n- Response: 30% reduction in carbon emissions since 2022\n3. What are the primary sectors of focus?\n- Response: AI, Renewable Energy, and Healthcare\n4. What is the Sharpe Ratio for the fund?\n- Response: 1.8\n5. What percentage of the portfolio is allocated to renewable energy projects?\n- Response: 40%\n6. What is the AUM of the fund?\n- Response: $45 billion\n7. What is the management fee (%)?\n- Response: 1.5%\n8. What is the performance fee (%)?\n- Response: 20%\n9. What is the geographic focus of the fund?\n- Response: North America and Asia\n10. How does the fund rank on JPM’s ESG scale?\n- Response: 85 (out of 100)';
-            this.pillsSlide2 = [
-                {
-                    id: '1',
-                    pillsIcon: 'standard:contact',
-                    pillsLabel: "Sophia Bennett",
-                },
-                {
-                    id: '2',
-                    pillsIcon: 'standard:contact',
-                    pillsLabel: "Lauren Murphy",
-                },
-                {
-                    id: '3',
-                    pillsIcon: 'standard:account',
-                    pillsLabel: "Citadel",
-                },
-                {
-                    id: '4',
-                    pillsIcon: 'custom:custom20',
-                    pillsLabel: "Q4 2024 Survey",
-                },
-                {
-                    id: '5',
-                    pillsIcon: 'custom:custom20',
-                    pillsLabel: "ESG Alignment",
-                },
-                {
-                    id: '6',
-                    pillsIcon: 'standard:account',
-                    pillsLabel: "AI Investments",
-                },
-                {
-                    id: '7',
-                    pillsIcon: 'custom:custom20',
-                    pillsLabel: "Renewable Energy",
-                }
-            ]
-            this.dateSlide2='01/10/2025';
-            this.iconNameSlide2='Meeting';
-
-
-            this.headingTextSlide3='Follow-Up: 2024 Performance Summary';
-            this.descriptionTextSlide3='';
-            this.pillsSlide3 = [
-                {
-                    id: '1',
-                    pillsIcon: 'standard:contact',
-                    pillsLabel: "Robert Jones",
-                },
-                {
-                    id: '2',
-                    pillsIcon: 'standard:contact',
-                    pillsLabel: "Jonathan Carter",
-                },
-                {
-                    id: '3',
-                    pillsIcon: 'standard:account',
-                    pillsLabel: "Citadel",
-                },
-                {
-                    id: '4',
-                    pillsIcon: 'standard:contact',
-                    pillsLabel: "2024 ROI",
-                },
-                {
-                    id: '5',
-                    pillsIcon: 'standard:account',
-                    pillsLabel: "AI Investments",
-                },
-                {
-                    id: '6',
-                    pillsIcon: 'custom:custom20',
-                    pillsLabel: "Healthcare",
-                },
-                {
-                    id: '7',
-                    pillsIcon: 'standard:contact',
-                    pillsLabel: "LP Engagement",
-                }
-            ]
-            this.dateSlide3='01/05/2025';
-            this.iconNameSlide3='Meeting';
-
-            this.headingTextSlide4='Survey Question:  What are the primary sectors of focus? ';
-            this.descriptionTextSlide4='Response: Healthcare';
-            this.pillsSlide4 = [
-                {
-                    id: '1',
-                    pillsIcon: 'standard:contact',
-                    pillsLabel: "Sophia Bennett",
-                },
-                {
-                    id: '2',
-                    pillsIcon: 'standard:account',
-                    pillsLabel: "Citadel",
-                },
-                {
-                    id: '3',
-                    pillsIcon: 'standard:contact',
-                    pillsLabel: "Macroeconomic Trends",
-                },
-                {
-                    id: '4',
-                    pillsIcon: 'standard:contact',
-                    pillsLabel: "Sector Risks",
-                },
-                {
-                    id: '5',
-                    pillsIcon: 'standard:account',
-                    pillsLabel: "LP Advisory",
-                }
-            ]
-            this.dateSlide4='12/20/2024';
-            this.iconNameSlide4='Meeting';          
+            // JPMC v1q: same 4 interactions as the cards; the clicked card shows in the active slide (2), arrows walk the 4
+            this.citadelSlides = CITADEL.carouselSlides();
+            this.citadelIndex = Math.min(Math.max(Number(arguments[1]) || 0, 0), this.citadelSlides.length - 1);
+            this.isCitadelView = true;
+            this.showCitadelSlide();
         }
 
 
@@ -2914,7 +2769,43 @@ export default class ViewMeetingCallEmailPopCarousalCLP extends LightningElement
      @track prevdisableButton = false;
      @track currentindex = 0;
      
-     nextslide(event){  
+     /* Citadel (JPMC v1q) */
+     @track typeIconSlide2 = 'standard:call';
+     citadelSlides = null;
+     citadelIndex = 0;
+
+     // Delete Notification (Citadel only, demo): per interaction, kept while the page is open
+     deletedNoti = [];
+     // Citadel (JPMC v1s): Edit / Delete Notification shown as icon buttons; other firms keep the text buttons
+     isCitadelView = false;
+     // Citadel: long notes scroll inside the popup instead of being cut off
+     get notesBodyStyle(){ return this.isCitadelView ? 'overflow: auto; max-height: 500px' : 'max-height: 500px;'; }
+     get showDelNoti(){ return !!this.citadelSlides && !this.isCitadelView; }
+     get delNotiDone(){ return this.deletedNoti.includes(this.headingTextSlide2); }
+     get delNotiLabel(){ return this.delNotiDone ? 'Notification Deleted' : 'Delete Notification'; }
+     handleDelNoti(){
+         this.deletedNoti = [...this.deletedNoti, this.headingTextSlide2];
+         this.dispatchEvent(new ShowToastEvent({title: 'Notification was deleted.', variant: 'success'}));
+     }
+
+     showCitadelSlide(){
+         const s = this.citadelSlides[this.citadelIndex];
+         this.headingTextSlide2 = s.heading;
+         this.descriptionTextSlide2 = s.description;
+         this.pillsSlide2 = s.pills;
+         this.dateSlide2 = s.date;
+         this.iconNameSlide2 = s.type;
+         this.typeIconSlide2 = s.typeIcon;
+         this.assignedto2 = s.user;
+         this.prevdisableButton = this.citadelIndex === 0;
+         this.getdisabled = this.citadelIndex >= this.citadelSlides.length - 1;
+     }
+
+     nextslide(event){
+         if (this.citadelSlides) {
+             if (this.citadelIndex < this.citadelSlides.length - 1) { this.citadelIndex++; this.showCitadelSlide(); }
+             return;
+         }
          let items= this.template.querySelectorAll('.slds-carousel__panel');
          this.i = (this.i+1);
          console.log("this.i",  this.i);
@@ -2941,6 +2832,10 @@ export default class ViewMeetingCallEmailPopCarousalCLP extends LightningElement
          
      }
      prevslide(){
+         if (this.citadelSlides) {
+             if (this.citadelIndex > 0) { this.citadelIndex--; this.showCitadelSlide(); }
+             return;
+         }
          let items= this.template.querySelectorAll('.slds-carousel__panel');
          this.i = (this.i-1);
          console.log('Previous Slide',this.i);

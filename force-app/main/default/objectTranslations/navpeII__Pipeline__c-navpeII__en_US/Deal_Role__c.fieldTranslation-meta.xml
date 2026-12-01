@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Deal Role --></label>
+        <name>Deal_Role__c</name>
+        <picklistValues>
+            <masterLabel>Buy-Side Advisor</masterLabel>
+            <translation><!-- Buy-Side Advisor --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Company Working Group</masterLabel>
+            <translation><!-- Company Working Group --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Legal Counsel</masterLabel>
+            <translation><!-- Legal Counsel --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Other Service Provider</masterLabel>
+            <translation><!-- Other Service Provider --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Sell-Side Advisor</masterLabel>
+            <translation><!-- Sell-Side Advisor --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

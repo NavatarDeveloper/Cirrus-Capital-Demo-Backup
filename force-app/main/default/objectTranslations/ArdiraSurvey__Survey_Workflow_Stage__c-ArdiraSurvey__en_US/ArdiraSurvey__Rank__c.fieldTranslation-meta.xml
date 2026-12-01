@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- The Rank refers to the position or order of a stage within the workflow. It determines the sequence in which the stages are presented or processed. A lower rank number indicates an earlier stage in the workflow, while a higher rank number indicates a later stage. The Rank helps establish the flow and progression of the workflow stages. --></help>
+        <label><!-- Stage Rank --></label>
+        <name>ArdiraSurvey__Rank__c</name>
+    </CustomFieldTranslation>

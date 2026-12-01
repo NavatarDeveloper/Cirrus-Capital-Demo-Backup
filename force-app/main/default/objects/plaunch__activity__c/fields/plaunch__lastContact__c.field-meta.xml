@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>plaunch__lastContact__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Last time this contact/lead has been contacted via PipeLaunch</description>
+    <label>Last Contact</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

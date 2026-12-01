@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Name of the survey assignee. Convenience field to be used as merge field in email templates. --></help>
+        <label><!-- Assignee --></label>
+        <name>ArdiraSurvey__Assignee__c</name>
+    </CustomFieldTranslation>

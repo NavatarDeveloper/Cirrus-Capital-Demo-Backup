@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Score value to use when this answer choice is selected. --></help>
+        <label><!-- Score --></label>
+        <name>ArdiraSurvey__Score__c</name>
+    </CustomFieldTranslation>

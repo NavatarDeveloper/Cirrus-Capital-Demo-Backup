@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to allow Select All answer choices or Clear All answer choices for the question response. --></help>
+        <label><!-- Show Select All / Clear All --></label>
+        <name>ArdiraSurvey__Show_Select_All_Clear_All__c</name>
+    </CustomFieldTranslation>

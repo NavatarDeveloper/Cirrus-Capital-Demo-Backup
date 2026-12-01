@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Ardira Survey Preferences</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Ardira Survey Preferences</value>
+    </caseValues>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <fieldSets>
+        <label><!-- Translatable Fields --></label>
+        <name>ArdiraSurvey__Translatable_Fields</name>
+    </fieldSets>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- URL is not of correct format. It has to start with http:// or https:// --></errorMessage>
+        <name>ArdiraSurvey__Thank_You_Button_URL_Validation</name>
+    </validationRules>
+</CustomObjectTranslation>

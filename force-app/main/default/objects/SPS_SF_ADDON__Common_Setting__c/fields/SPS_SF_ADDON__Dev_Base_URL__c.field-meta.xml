@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPS_SF_ADDON__Dev_Base_URL__c</fullName>
+    <deprecated>false</deprecated>
+    <description>This field is used to hold the Base URL of the Dev environment.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>This field is used to hold the Base URL of the Dev environment.</inlineHelpText>
+    <label>Dev Base URL</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

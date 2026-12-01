@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Information about Participant Geo Region Code. --></help>
+        <label><!-- Geo Participant Region Code --></label>
+        <name>ArdiraSurvey__Geo_Participant_Region_Code__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Shortened Response URL to be used for responding to the survey and as a merge field in email templates. --></help>
+        <label><!-- Shortened Response URL --></label>
+        <name>ArdiraSurvey__Shortened_Response_URL__c</name>
+    </CustomFieldTranslation>

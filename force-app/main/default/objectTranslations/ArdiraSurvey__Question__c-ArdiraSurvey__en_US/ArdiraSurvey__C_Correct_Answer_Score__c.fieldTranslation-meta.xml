@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Score to set for the question when a response is a correct answer. --></help>
+        <label><!-- Correct Answer Score --></label>
+        <name>ArdiraSurvey__C_Correct_Answer_Score__c</name>
+    </CustomFieldTranslation>

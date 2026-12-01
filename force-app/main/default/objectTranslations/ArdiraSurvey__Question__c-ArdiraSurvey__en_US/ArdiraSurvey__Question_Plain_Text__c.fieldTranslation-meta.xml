@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Question Text, Plain Text. Converted automatically by the system using rich formatted question text. --></help>
+        <label><!-- Question Plain Text --></label>
+        <name>ArdiraSurvey__Question_Plain_Text__c</name>
+    </CustomFieldTranslation>

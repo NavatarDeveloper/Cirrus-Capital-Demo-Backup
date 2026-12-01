@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Information about Participant Geo City. --></help>
+        <label><!-- Geo Participant City --></label>
+        <name>ArdiraSurvey__Geo_Participant_City__c</name>
+    </CustomFieldTranslation>

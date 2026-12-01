@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to not associate a participants&apos; identify with a survey response records. Note that when explicit survey assignments are created, a participants&apos; identity is attached to the participants&apos; survey response records. --></help>
+        <label><!-- Dep Anonymize Responses --></label>
+        <name>ArdiraSurvey__CS_Anonymize_Responses__c</name>
+    </CustomFieldTranslation>

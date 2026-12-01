@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SNPCAPIQ__Ultimate_Parent_Company_ID__c</fullName>
+    <deprecated>false</deprecated>
+    <description>The field must be added to the layout in Professional Edition.</description>
+    <label>S&amp;P Capital IQ Ultimate Parent CompanyID</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>TextArea</type>
+</CustomField>

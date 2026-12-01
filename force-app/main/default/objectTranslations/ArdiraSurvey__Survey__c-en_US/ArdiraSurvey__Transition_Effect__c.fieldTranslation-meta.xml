@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- The selected effect will be applied when navigating to the next or previous page while responding to a survey. --></help>
+        <label><!-- Page Transition Effect --></label>
+        <name>ArdiraSurvey__Transition_Effect__c</name>
+        <picklistValues>
+            <masterLabel>Carousel</masterLabel>
+            <translation><!-- Carousel --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Carousel - Vertical</masterLabel>
+            <translation><!-- Carousel - Vertical --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Ease In/Out</masterLabel>
+            <translation><!-- Ease In/Out --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

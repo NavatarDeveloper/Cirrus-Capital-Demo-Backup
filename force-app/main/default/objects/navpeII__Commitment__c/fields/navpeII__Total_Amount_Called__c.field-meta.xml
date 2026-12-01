@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>navpeII__Total_Amount_Called__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Total Amount Called</label>
+    <summarizedField>navpeII__Capital_Call__c.navpeII__Call_Amount__c</summarizedField>
+    <summaryForeignKey>navpeII__Capital_Call__c.navpeII__Commitment__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

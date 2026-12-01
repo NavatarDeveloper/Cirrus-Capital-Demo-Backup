@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify the opacity level for the answer choices in the survey response. Use a scale of 0 to 1 to adjust the transparency of the answer choices. This allows you to control the visibility and visual presentation of the answer options, creating a desired effect for the survey interface. --></help>
+        <label><!-- Answer Choices Opacity --></label>
+        <name>ArdiraSurvey__Answer_Choices_Opacity__c</name>
+    </CustomFieldTranslation>

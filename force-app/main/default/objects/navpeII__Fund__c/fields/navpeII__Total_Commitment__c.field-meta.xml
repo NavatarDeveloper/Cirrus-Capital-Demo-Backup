@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>navpeII__Total_Commitment__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Total Commitment</label>
+    <summarizedField>navpeII__Partnership__c.navpeII__Total_Commitments_USD_mn__c</summarizedField>
+    <summaryForeignKey>navpeII__Partnership__c.navpeII__Fund__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

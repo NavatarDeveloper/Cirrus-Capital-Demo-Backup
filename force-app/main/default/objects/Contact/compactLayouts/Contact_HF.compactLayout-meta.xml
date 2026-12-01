@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_HF</fullName>
+    <fields>SPS_SF_ADDON__Company_Name__c</fields>
+    <fields>Phone</fields>
+    <fields>EmailHF__c</fields>
+    <label>Contact HF</label>
+</CompactLayout>

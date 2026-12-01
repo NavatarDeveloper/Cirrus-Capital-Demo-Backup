@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enter the URL of the designated experience cloud page where respondents can easily complete the survey. Ensure that the page is hosted on the selected experience cloud site and has been built using the SurveyVista Responder LWC for a seamless survey experience. --></help>
+        <label><!-- Experience Cloud Site - Responder Page --></label>
+        <name>ArdiraSurvey__Experience_Cloud_Survey_Response_Page__c</name>
+    </CustomFieldTranslation>

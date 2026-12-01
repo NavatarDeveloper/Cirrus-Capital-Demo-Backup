@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This field is used to hold the comma separated values of system administrator profiles. While putting the profile name make sure it is exact profile name and belongs to Salesforce License. --></help>
+        <label><!-- System Admin Profiles --></label>
+        <name>SPS_SF_ADDON__System_Admin_Profiles__c</name>
+    </CustomFieldTranslation>

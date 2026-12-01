@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Geopointe Correct Location action.</description>
+    <height>640</height>
+    <icon>geopointe__Correct_Location_Icon</icon>
+    <label>Correct Location</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <page>geopointe__CorrectLocation</page>
+    <type>VisualforcePage</type>
+    <width>-100</width>
+</QuickAction>

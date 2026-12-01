@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>navpeII__Company_Letterhead</letterhead>
+    <name>Investor Distribution</name>
+    <style>freeForm</style>
+    <subject>Investor Distribution Notice {!navpeII__Investor_Distribution__c.Name} of Commitment {!navpeII__Commitment__c.Name}</subject>
+    <textOnly>{!Organization.Name}
+
+{!Today}
+
+{!navpeII__Commitment__c.navpeII__Limited_Partner__c} 
+{!navpeII__Commitment__c.navpeII__LPAddress__c} 
+
+Dear {!Contact.FirstName}, 
+
+The sale of all of {!navpeII__Fund_Distribution__c.navpeII__Fund_Name__c}’s investors’ interest in Company XYZ resulted in distribution of {!navpeII__Fund_Distribution__c.navpeII__Total_Distributions__c}, which included {!navpeII__Fund_Distribution__c.navpeII__Capital_Return__c} of return of capital, {!navpeII__Fund_Distribution__c.navpeII__Realized_Gain__c} of capital gain and {!navpeII__Fund_Distribution__c.navpeII__Dividends__c} of dividend income.
+ 
+As an investor in {!navpeII__Fund_Distribution__c.navpeII__Fund_Name__c}, you hold an indirect interest in Company XYZ. As a result, you will receive a distribution of {!navpeII__Investor_Distribution__c.navpeII__Total_Distributions__c}.
+
+
+If you have any questions please email us at abc@xyz.com
+
+
+Sincerely,
+{!User.Name}
+{!User.Title}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

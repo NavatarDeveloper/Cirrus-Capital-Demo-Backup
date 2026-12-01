@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <!--[if gte mso 9]><xml>
+    <o:OfficeDocumentSettings>
+    <o:AllowPNG/>
+    <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml><![endif]-->
+    <title>Survey Assignment Notification</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 ">
+    <style>
+      .mainDiv {
+          width: 80%;
+          border: 1px solid #ccc;
+          border-bottom: 4px solid #007f00;
+      }
+      .divImage {
+        margin-top: 12px;
+        text-align: center;
+      }
+      .mainContent {
+        font-size: 14px;
+        letter-spacing: 0.35px;
+        color: #404040;
+        padding:2rem 4rem 2rem 4rem;
+        border-top: 1px solid #ccc;
+        margin-top: 12px;
+      }
+      .linkURL{
+        margin-top: 12px;
+      }
+      .thankYouContent{
+        margin-top: 3rem;
+      }
+      .btnStartSurvey {
+        background-color: #1c87c9;
+        border: none;
+        color: #ffffff !important;
+        padding: 0.5rem 2rem;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        margin-top: 12px;
+        margin-bottom: 12px;
+      }
+      .footerMessage {
+        font-size: 11px;
+        text-align: center;
+        color: #787878;
+      }
+      .divBorderFooter{
+          border-top: 1px solid #ccc;
+      }
+
+      /* Small devices */
+      @media only screen and (max-width: 600px) {
+        .mainDiv {
+            width: 100%;
+            border: 1px solid #ccc;
+            border-bottom: 4px solid #007f00;
+        }
+        .mainContent {
+          font-size: 14px;
+          letter-spacing: 0.35px;
+          color: #404040;
+          padding:2rem;
+          border-top: 1px solid #ccc;
+          margin-top: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="divMain" class="mainDiv">
+      <!-- ARDIRA Image -->
+      <div class="divImage">
+        <img alt="Ardira" src="https://i0.wp.com/ardira.com/wp-content/uploads/2019/09/cropped-300x55-03.png" />
+      </div>
+      <!-- Main content -->
+      <div class="mainContent">
+        <!-- Survey Recepient Details -->
+        <div class="bodyContent">
+          <p> Dear {!ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Assignee__c},</p>
+          <p>You have been assigned the survey {!ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Survey__c}.<p>
+          <p>You can respond by clicking the below link or button </p>
+
+                  
+<!--            <a href="{!ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Response_URL__c}" class="btnStartSurvey">Start Survey</a> -->
+            <a href="{!ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Record_Edit_URL__c}" class="btnStartSurvey">Start Survey</a> 
+
+          </p>
+          <p style="linkURL">
+<!--            {!ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Response_URL__c} -->
+            {!ArdiraSurvey__Survey_Result__c.ArdiraSurvey__Record_Edit_URL__c}
+          </p>
+        </div>
+        <!-- Thank You -->  
+        <div class="thankYouContent"> 
+          <p>Thank you,</p>
+          <p>Ardira SurveyVista</p>
+        </div>
+      </div> 
+      <!-- Footer Message -->
+      <div class="divBorderFooter"> 
+        <p class="footerMessage"> Please do not forward this email as its survey link is unique to you.<br> Powered by <a href="https://surveyvista.com">Ardira SurveyVista</a></p>
+      </div>		  
+    </div>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>bvd_connector__Failure_Reason__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Status Detail</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Field Mapping Conflict</fullName>
+                <default>false</default>
+                <label>Field Mapping Conflict</label>
+            </value>
+            <value>
+                <fullName>Orbis Authorization Error</fullName>
+                <default>false</default>
+                <label>Orbis Authorization Error</label>
+            </value>
+            <value>
+                <fullName>Service Error</fullName>
+                <default>false</default>
+                <label>Service Error</label>
+            </value>
+            <value>
+                <fullName>Execution Error</fullName>
+                <default>false</default>
+                <label>Execution Error</label>
+            </value>
+            <value>
+                <fullName>Manual Field Mapping</fullName>
+                <default>false</default>
+                <label>Manual Field Mapping</label>
+            </value>
+            <value>
+                <fullName>Manual Start</fullName>
+                <default>false</default>
+                <label>Manual Start</label>
+            </value>
+            <value>
+                <fullName>Invalid Field Mapping</fullName>
+                <default>false</default>
+                <label>Invalid Field Mapping</label>
+            </value>
+            <value>
+                <fullName>Value assignment Error</fullName>
+                <default>false</default>
+                <label>Value assignment Error</label>
+            </value>
+            <value>
+                <fullName>DML Error</fullName>
+                <default>false</default>
+                <label>DML Error</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

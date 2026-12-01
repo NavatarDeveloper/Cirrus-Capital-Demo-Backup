@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Datetime at which the survey will be dispatched again to the assignee of this result. --></help>
+        <label><!-- Next Dispatch Time --></label>
+        <name>ArdiraSurvey__Next_Dispatch_Time__c</name>
+    </CustomFieldTranslation>

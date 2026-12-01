@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When this feature is enabled, SurveyVista utilizes an advanced stakeholders configuration, granting authorized users the ability to view and update responses within the context of the workflow stage. With Stakeholders Response Access, you have complete control over who can access and modify survey data, ensuring the utmost security and privacy for your valuable information. --></help>
+        <label><!-- Stakeholder Response Access --></label>
+        <name>ArdiraSurvey__Authorized_Users_Can_View_and_Update__c</name>
+    </CustomFieldTranslation>

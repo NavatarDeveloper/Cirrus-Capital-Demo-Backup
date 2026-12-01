@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Fund</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Funds</value>
+    </caseValues>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <layouts>
+        <layout>External Fund</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Fund Description --></label>
+            <section>Fund Description</section>
+        </sections>
+        <sections>
+            <label><!-- Fund Information --></label>
+            <section>Fund Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Fund Layout</layout>
+        <sections>
+            <label><!-- Closing Dates --></label>
+            <section>Closing Dates</section>
+        </sections>
+        <sections>
+            <label><!-- Fund Information --></label>
+            <section>Fund Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- New Fundraising --></label>
+        <name>New_Fundraising</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Partnership --></label>
+        <name>New_Partnership</name>
+    </quickActions>
+    <recordTypes>
+        <label><!-- External Fund --></label>
+        <name>External_Fund</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- You should select Fund while selecting Fund Type as Fund of Funds. --></errorMessage>
+        <name>navpeII__FundType_InvestmentCategory_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Cannot change this value once set. --></errorMessage>
+        <name>navpeII__Prevent_FundCategory_Change</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Cannot change this value once set. --></errorMessage>
+        <name>navpeII__Prevent_FundType_Change</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Bulk_Fundraising --></label>
+        <name>Bulk_Fundraising</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Distribution --></label>
+        <name>navpeII__Create_Distribution</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Drawdown --></label>
+        <name>navpeII__Create_Drawdown</name>
+    </webLinks>
+</CustomObjectTranslation>

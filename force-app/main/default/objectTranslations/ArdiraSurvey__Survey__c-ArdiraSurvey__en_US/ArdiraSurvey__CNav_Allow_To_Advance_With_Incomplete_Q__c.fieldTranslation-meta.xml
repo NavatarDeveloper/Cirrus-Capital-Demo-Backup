@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable this option to allow participants to skip incomplete questions and proceed to the next question. By enabling this setting, participants can advance through the survey without being required to provide a response for every question. This can be useful in cases where participants may not have an answer or prefer to skip certain questions. --></help>
+        <label><!-- Skip Incomplete Questions --></label>
+        <name>ArdiraSurvey__CNav_Allow_To_Advance_With_Incomplete_Q__c</name>
+    </CustomFieldTranslation>

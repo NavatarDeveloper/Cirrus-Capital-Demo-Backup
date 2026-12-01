@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify the label to be displayed on the &apos;Next&apos; button in the survey response interface. This button allows participants to advance to the next question or page within the survey. Choose a concise and descriptive label that prompts participants to proceed with the survey. --></help>
+        <label><!-- Next Button Label --></label>
+        <name>ArdiraSurvey__CNav_Next_Button_Label__c</name>
+    </CustomFieldTranslation>

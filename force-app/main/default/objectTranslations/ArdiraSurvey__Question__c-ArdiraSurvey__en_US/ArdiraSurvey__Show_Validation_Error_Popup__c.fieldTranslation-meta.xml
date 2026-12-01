@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, if there is a validation error or answer is incorrect, it will display the validation error message in a popup with Back button and optional action button. --></help>
+        <label><!-- Show Validation Error Popup --></label>
+        <name>ArdiraSurvey__Show_Validation_Error_Popup__c</name>
+    </CustomFieldTranslation>

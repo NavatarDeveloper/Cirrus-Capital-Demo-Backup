@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This field contains the first 255 characters of the answer value. This field can be used for survey metrics chart. --></help>
+        <label><!-- Answer Value Short --></label>
+        <name>ArdiraSurvey__Answer_Value_Short__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify the label or caption to be used for the preview link in the survey response interface. This link allows participants to preview their responses before submitting the survey. --></help>
+        <label><!-- Preview Link Label --></label>
+        <name>ArdiraSurvey__View_Response_Link_Label__c</name>
+    </CustomFieldTranslation>

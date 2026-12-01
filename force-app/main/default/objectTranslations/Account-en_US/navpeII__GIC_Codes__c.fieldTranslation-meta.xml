@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- GIC Codes --></label>
+        <name>navpeII__GIC_Codes__c</name>
+        <picklistValues>
+            <masterLabel>1 Old Portfolio Company</masterLabel>
+            <translation><!-- 1 Old Portfolio Company --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>10101010 Oil &amp; Gas Drilling</masterLabel>
+            <translation><!-- 10101010 Oil &amp; Gas Drilling --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>10101020 Oil &amp; Gas Equipment &amp; Services</masterLabel>
+            <translation><!-- 10101020 Oil &amp; Gas Equipment &amp; Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>10102010 Integrated Oil &amp; Gas</masterLabel>
+            <translation><!-- 10102010 Integrated Oil &amp; Gas --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>10102020 Oil &amp; Gas Exploration &amp; Production</masterLabel>
+            <translation><!-- 10102020 Oil &amp; Gas Exploration &amp; Production --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>10102030 Oil &amp; Gas Refining &amp; Marketing</masterLabel>
+            <translation><!-- 10102030 Oil &amp; Gas Refining &amp; Marketing --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>10102040 Oil &amp; Gas Storage &amp; Transportation</masterLabel>
+            <translation><!-- 10102040 Oil &amp; Gas Storage &amp; Transportation --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>10102050 Coal &amp; Consumable Fuels</masterLabel>
+            <translation><!-- 10102050 Coal &amp; Consumable Fuels --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15101010 Commodity Chemicals</masterLabel>
+            <translation><!-- 15101010 Commodity Chemicals --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15101020 Diversified Chemicals</masterLabel>
+            <translation><!-- 15101020 Diversified Chemicals --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15101030 Fertilizers &amp; Agricultural Chemicals</masterLabel>
+            <translation><!-- 15101030 Fertilizers &amp; Agricultural Chemicals --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15101040 Industrial Gases</masterLabel>
+            <translation><!-- 15101040 Industrial Gases --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15101050 Specialty Chemicals</masterLabel>
+            <translation><!-- 15101050 Specialty Chemicals --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15102010 Construction Materials</masterLabel>
+            <translation><!-- 15102010 Construction Materials --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15103010 Metal &amp; Glass Containers</masterLabel>
+            <translation><!-- 15103010 Metal &amp; Glass Containers --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15103020 Paper Packaging</masterLabel>
+            <translation><!-- 15103020 Paper Packaging --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15104010 Aluminum</masterLabel>
+            <translation><!-- 15104010 Aluminum --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15104020 Diversified Metals &amp; Mining</masterLabel>
+            <translation><!-- 15104020 Diversified Metals &amp; Mining --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15104030 Gold</masterLabel>
+            <translation><!-- 15104030 Gold --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15104040 Precious Metals &amp; Minerals</masterLabel>
+            <translation><!-- 15104040 Precious Metals &amp; Minerals --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15104050 Steel</masterLabel>
+            <translation><!-- 15104050 Steel --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15105010 Forest Products</masterLabel>
+            <translation><!-- 15105010 Forest Products --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>15105020 Paper Products</masterLabel>
+            <translation><!-- 15105020 Paper Products --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>2 Old Pipeline Company</masterLabel>
+            <translation><!-- 2 Old Pipeline Company --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20101010 Aerospace &amp; Defense</masterLabel>
+            <translation><!-- 20101010 Aerospace &amp; Defense --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20102010 Building Products</masterLabel>
+            <translation><!-- 20102010 Building Products --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20103010 Construction &amp; Engineering</masterLabel>
+            <translation><!-- 20103010 Construction &amp; Engineering --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20104010 Electrical Components &amp; Equipment</masterLabel>
+            <translation><!-- 20104010 Electrical Components &amp; Equipment --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20104020 Heavy Electrical Equipment</masterLabel>
+            <translation><!-- 20104020 Heavy Electrical Equipment --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20105010 Industrial Conglomerates</masterLabel>
+            <translation><!-- 20105010 Industrial Conglomerates --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20106010 Construction &amp; Farm Machinery &amp; Heavy Trucks</masterLabel>
+            <translation><!-- 20106010 Construction &amp; Farm Machinery &amp; Heavy Trucks --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20106020 Industrial Machinery</masterLabel>
+            <translation><!-- 20106020 Industrial Machinery --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20107010 Trading Companies &amp; Distributors</masterLabel>
+            <translation><!-- 20107010 Trading Companies &amp; Distributors --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20201010 Commercial Printing</masterLabel>
+            <translation><!-- 20201010 Commercial Printing --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20201030 Diversified Commercial &amp; Professional Services</masterLabel>
+            <translation><!-- 20201030 Diversified Commercial &amp; Professional Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20201040 Human Resource &amp; Employment Services</masterLabel>
+            <translation><!-- 20201040 Human Resource &amp; Employment Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20201050 Environmental &amp; Facilities Services</masterLabel>
+            <translation><!-- 20201050 Environmental &amp; Facilities Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20201060 Office Services &amp; Supplies</masterLabel>
+            <translation><!-- 20201060 Office Services &amp; Supplies --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20301010 Air Freight &amp; Logistics</masterLabel>
+            <translation><!-- 20301010 Air Freight &amp; Logistics --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20302010 Airlines</masterLabel>
+            <translation><!-- 20302010 Airlines --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20303010 Marine</masterLabel>
+            <translation><!-- 20303010 Marine --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20304010 Railroads</masterLabel>
+            <translation><!-- 20304010 Railroads --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20304020 Trucking</masterLabel>
+            <translation><!-- 20304020 Trucking --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20305010 Airport Services</masterLabel>
+            <translation><!-- 20305010 Airport Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20305020 Highways &amp; Railtracks</masterLabel>
+            <translation><!-- 20305020 Highways &amp; Railtracks --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>20305030 Marine Ports &amp; Services</masterLabel>
+            <translation><!-- 20305030 Marine Ports &amp; Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25101010 Auto Parts &amp; Equipment</masterLabel>
+            <translation><!-- 25101010 Auto Parts &amp; Equipment --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25101020 Tires &amp; Rubber</masterLabel>
+            <translation><!-- 25101020 Tires &amp; Rubber --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25102010 Automobile Manufacturers</masterLabel>
+            <translation><!-- 25102010 Automobile Manufacturers --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25102020 Motorcycle Manufacturers</masterLabel>
+            <translation><!-- 25102020 Motorcycle Manufacturers --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25201010 Consumer Electronics</masterLabel>
+            <translation><!-- 25201010 Consumer Electronics --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25201020 Home Furnishings</masterLabel>
+            <translation><!-- 25201020 Home Furnishings --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25201030 Homebuilding</masterLabel>
+            <translation><!-- 25201030 Homebuilding --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25201040 Household Appliances</masterLabel>
+            <translation><!-- 25201040 Household Appliances --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25201050 Housewares &amp; Specialties</masterLabel>
+            <translation><!-- 25201050 Housewares &amp; Specialties --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25202010 Leisure Products including Sporting Goods</masterLabel>
+            <translation><!-- 25202010 Leisure Products including Sporting Goods --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25202020 Photographic Products</masterLabel>
+            <translation><!-- 25202020 Photographic Products --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25203010 Apparel, Accessories &amp; Luxury Goods</masterLabel>
+            <translation><!-- 25203010 Apparel, Accessories &amp; Luxury Goods --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25203020 Footwear</masterLabel>
+            <translation><!-- 25203020 Footwear --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25203030 Textiles</masterLabel>
+            <translation><!-- 25203030 Textiles --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25301010 Casinos &amp; Gaming</masterLabel>
+            <translation><!-- 25301010 Casinos &amp; Gaming --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25301020 Hotels, Resorts &amp; Cruise Lines</masterLabel>
+            <translation><!-- 25301020 Hotels, Resorts &amp; Cruise Lines --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25301030 Leisure Facilities</masterLabel>
+            <translation><!-- 25301030 Leisure Facilities --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25301040 Restaurants</masterLabel>
+            <translation><!-- 25301040 Restaurants --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25302010 Education Services</masterLabel>
+            <translation><!-- 25302010 Education Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25302020 Specialized Consumer Services</masterLabel>
+            <translation><!-- 25302020 Specialized Consumer Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25401010 Advertising</masterLabel>
+            <translation><!-- 25401010 Advertising --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25401020 Broadcasting &amp; Cable TV</masterLabel>
+            <translation><!-- 25401020 Broadcasting &amp; Cable TV --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25401030 Movies &amp; Entertainment</masterLabel>
+            <translation><!-- 25401030 Movies &amp; Entertainment --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25401040 Publishing</masterLabel>
+            <translation><!-- 25401040 Publishing --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25501010 Distributors</masterLabel>
+            <translation><!-- 25501010 Distributors --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25502010 Catalog Retail</masterLabel>
+            <translation><!-- 25502010 Catalog Retail --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25502020 Internet Retail</masterLabel>
+            <translation><!-- 25502020 Internet Retail --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25503010 Department Stores</masterLabel>
+            <translation><!-- 25503010 Department Stores --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25503020 General Merchandise Stores</masterLabel>
+            <translation><!-- 25503020 General Merchandise Stores --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25504010 Apparel Retail</masterLabel>
+            <translation><!-- 25504010 Apparel Retail --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25504020 Computer &amp; Electronics Retail</masterLabel>
+            <translation><!-- 25504020 Computer &amp; Electronics Retail --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25504030 Home Improvement Retail</masterLabel>
+            <translation><!-- 25504030 Home Improvement Retail --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25504040 Specialty Stores</masterLabel>
+            <translation><!-- 25504040 Specialty Stores --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25504050 Automotive Retail</masterLabel>
+            <translation><!-- 25504050 Automotive Retail --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>25504060 Homefurnishing Retail</masterLabel>
+            <translation><!-- 25504060 Homefurnishing Retail --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>30101010 Drug Retail</masterLabel>
+            <translation><!-- 30101010 Drug Retail --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>30101020 Food Distributors</masterLabel>
+            <translation><!-- 30101020 Food Distributors --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>30101030 Food Retail</masterLabel>
+            <translation><!-- 30101030 Food Retail --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>30101040 Hypermarkets &amp; Super Centers</masterLabel>
+            <translation><!-- 30101040 Hypermarkets &amp; Super Centers --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>30201010 Brewers</masterLabel>
+            <translation><!-- 30201010 Brewers --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>30201020 Distillers &amp; Vintners</masterLabel>
+            <translation><!-- 30201020 Distillers &amp; Vintners --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>30201030 Soft Drinks</masterLabel>
+            <translation><!-- 30201030 Soft Drinks --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>30202010 Agricultural Products</masterLabel>
+            <translation><!-- 30202010 Agricultural Products --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>30202030 Packaged Foods &amp; Meats</masterLabel>
+            <translation><!-- 30202030 Packaged Foods &amp; Meats --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>30203010 Tobacco</masterLabel>
+            <translation><!-- 30203010 Tobacco --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>30301010 Household Products</masterLabel>
+            <translation><!-- 30301010 Household Products --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>30302010 Personal Products</masterLabel>
+            <translation><!-- 30302010 Personal Products --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>35101010 Health Care Equipment</masterLabel>
+            <translation><!-- 35101010 Health Care Equipment --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>35101020 Health Care Supplies</masterLabel>
+            <translation><!-- 35101020 Health Care Supplies --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>35102010 Health Care Distributors</masterLabel>
+            <translation><!-- 35102010 Health Care Distributors --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>35102015 Health Care  Services</masterLabel>
+            <translation><!-- 35102015 Health Care  Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>35102020 Health Care Facilities</masterLabel>
+            <translation><!-- 35102020 Health Care Facilities --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>35102030 Managed Health Care</masterLabel>
+            <translation><!-- 35102030 Managed Health Care --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>35103010 Health Care Technology</masterLabel>
+            <translation><!-- 35103010 Health Care Technology --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>35201010 Biotechnology</masterLabel>
+            <translation><!-- 35201010 Biotechnology --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>35202010 Pharmaceuticals</masterLabel>
+            <translation><!-- 35202010 Pharmaceuticals --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>35203010 Life Sciences Tools &amp; Services</masterLabel>
+            <translation><!-- 35203010 Life Sciences Tools &amp; Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40101010 Diversified Banks</masterLabel>
+            <translation><!-- 40101010 Diversified Banks --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40101015 Regional Banks</masterLabel>
+            <translation><!-- 40101015 Regional Banks --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40102010 Thrifts &amp; Mortgage Finance</masterLabel>
+            <translation><!-- 40102010 Thrifts &amp; Mortgage Finance --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40201020 Other Diversified Financial Services</masterLabel>
+            <translation><!-- 40201020 Other Diversified Financial Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40201030 Multi-Sector Holdings</masterLabel>
+            <translation><!-- 40201030 Multi-Sector Holdings --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40201040 Specialized Finance</masterLabel>
+            <translation><!-- 40201040 Specialized Finance --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40202010 Consumer Finance</masterLabel>
+            <translation><!-- 40202010 Consumer Finance --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40203010 Asset Management &amp; Custody Banks</masterLabel>
+            <translation><!-- 40203010 Asset Management &amp; Custody Banks --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40203020 Investment Banking &amp; Brokerage</masterLabel>
+            <translation><!-- 40203020 Investment Banking &amp; Brokerage --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40203030 Diversified Capital Markets</masterLabel>
+            <translation><!-- 40203030 Diversified Capital Markets --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40301010 Insurance Brokers</masterLabel>
+            <translation><!-- 40301010 Insurance Brokers --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40301020 Life &amp; Health Insurance</masterLabel>
+            <translation><!-- 40301020 Life &amp; Health Insurance --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40301030 Multi-line Insurance</masterLabel>
+            <translation><!-- 40301030 Multi-line Insurance --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40301040 Property &amp; Casualty Insurance</masterLabel>
+            <translation><!-- 40301040 Property &amp; Casualty Insurance --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40301050 Reinsurance</masterLabel>
+            <translation><!-- 40301050 Reinsurance --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40402010 Diversified REIT&#39;s</masterLabel>
+            <translation><!-- 40402010 Diversified REIT&apos;s --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40402020 Industrial REIT&#39;s</masterLabel>
+            <translation><!-- 40402020 Industrial REIT&apos;s --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40402030 Mortgage REIT&#39;s</masterLabel>
+            <translation><!-- 40402030 Mortgage REIT&apos;s --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40402040 Office REIT&#39;s</masterLabel>
+            <translation><!-- 40402040 Office REIT&apos;s --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40402050 Residential REIT&#39;s</masterLabel>
+            <translation><!-- 40402050 Residential REIT&apos;s --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40402060 Retail REIT&#39;s</masterLabel>
+            <translation><!-- 40402060 Retail REIT&apos;s --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40402070 Specialized REIT&#39;s</masterLabel>
+            <translation><!-- 40402070 Specialized REIT&apos;s --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>40403010 Real Estate Management &amp; Development</masterLabel>
+            <translation><!-- 40403010 Real Estate Management &amp; Development --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45101010 Internet Software &amp; Services</masterLabel>
+            <translation><!-- 45101010 Internet Software &amp; Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45102010 IT Consulting &amp; Other Services</masterLabel>
+            <translation><!-- 45102010 IT Consulting &amp; Other Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45102020 Data Processing &amp; Outsourced Services</masterLabel>
+            <translation><!-- 45102020 Data Processing &amp; Outsourced Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45103010 Application Software</masterLabel>
+            <translation><!-- 45103010 Application Software --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45103020 Systems Software</masterLabel>
+            <translation><!-- 45103020 Systems Software --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45103030 Home Entertainment Software</masterLabel>
+            <translation><!-- 45103030 Home Entertainment Software --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45201020 Communications Equipment</masterLabel>
+            <translation><!-- 45201020 Communications Equipment --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45202010 Computer Hardware</masterLabel>
+            <translation><!-- 45202010 Computer Hardware --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45202020 Computer Storage &amp; Peripherals</masterLabel>
+            <translation><!-- 45202020 Computer Storage &amp; Peripherals --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45203010 Electronic Equipment Manufacturers</masterLabel>
+            <translation><!-- 45203010 Electronic Equipment Manufacturers --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45203020 Electronic Manufacturing Services</masterLabel>
+            <translation><!-- 45203020 Electronic Manufacturing Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45203030 Technology Distributors</masterLabel>
+            <translation><!-- 45203030 Technology Distributors --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45204010 Office Electronics</masterLabel>
+            <translation><!-- 45204010 Office Electronics --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45301010 Semiconductor Equipment</masterLabel>
+            <translation><!-- 45301010 Semiconductor Equipment --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>45301020 Semiconductors</masterLabel>
+            <translation><!-- 45301020 Semiconductors --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>50101010 Alternative Carriers</masterLabel>
+            <translation><!-- 50101010 Alternative Carriers --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>50101020 Integrated Telecommunication Services</masterLabel>
+            <translation><!-- 50101020 Integrated Telecommunication Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>50102010 Wireless Telecommunication Services</masterLabel>
+            <translation><!-- 50102010 Wireless Telecommunication Services --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>55101010 Electric Utilities</masterLabel>
+            <translation><!-- 55101010 Electric Utilities --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>55102010 Gas Utilities</masterLabel>
+            <translation><!-- 55102010 Gas Utilities --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>55103010 Multi-Utilities</masterLabel>
+            <translation><!-- 55103010 Multi-Utilities --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>55104010 Water Utilities</masterLabel>
+            <translation><!-- 55104010 Water Utilities --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>55105010 Independent Power Producers &amp; Energy Traders</masterLabel>
+            <translation><!-- 55105010 Independent Power Producers &amp; Energy Traders --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

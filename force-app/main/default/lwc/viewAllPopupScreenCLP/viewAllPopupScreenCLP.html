@@ -67,7 +67,7 @@
             <lightning-layout-item size="12" padding="vertical-small">
                 <div class="slds-border_left slds-border_right slds-border_top">
                     <lightning-datatable key-field="id" data={data} columns={columns} onrowaction={handleRowActions}
-                        hide-checkbox-column class="viewallScreen">
+                        hide-checkbox-column class={tableClass}>
                     </lightning-datatable>
                 </div>
             </lightning-layout-item>

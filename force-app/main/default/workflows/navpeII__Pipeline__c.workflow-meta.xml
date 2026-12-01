@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Deal_Quality_Score_Update</fullName>
+        <field>navpeII__Deal_Quality_Score__c</field>
+        <formula>IF(
+	(
+		( navpeII__Highest_Stage_Reached__c = &quot;Deal Received&quot;)
+		||
+		( navpeII__Highest_Stage_Reached__c =&quot;NDA Signed&quot;)		
+	)
+	, 1,
+	( IF(
+		(	( navpeII__Highest_Stage_Reached__c =&quot;Management Meeting&quot;)
+			||
+			( navpeII__Highest_Stage_Reached__c =&quot;IOI&quot;)			
+			
+		), 3,
+		 IF(
+		(	
+			( navpeII__Highest_Stage_Reached__c =&quot;LOI&quot;)
+			||
+			( navpeII__Highest_Stage_Reached__c =&quot;Due Diligence&quot;)
+			||
+			( navpeII__Highest_Stage_Reached__c =&quot;Closed&quot;)
+		), 5,0)
+		)
+	) )</formula>
+        <name>Deal Quality Score Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>navpeII__Update_Last_Stage_Change_Date</fullName>
+        <field>navpeII__Last_Stage_Change_Date__c</field>
+        <formula>Today()</formula>
+        <name>Update_Last Stage Change Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Deal Quality Score Update</fullName>
+        <actions>
+            <name>Deal_Quality_Score_Update</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <formula>(ISNEW() &amp;&amp; NOT(ISBLANK(navpeII__Highest_Stage_Reached__c))) || ISCHANGED(navpeII__Highest_Stage_Reached__c)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>navpeII__Last Stage Change Date</fullName>
+        <actions>
+            <name>navpeII__Update_Last_Stage_Change_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <formula>OR(ISNEW() , ISCHANGED(navpeII__Stage__c))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

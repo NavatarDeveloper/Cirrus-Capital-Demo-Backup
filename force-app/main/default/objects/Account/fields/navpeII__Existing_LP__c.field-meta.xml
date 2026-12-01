@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>navpeII__Existing_LP__c</fullName>
+    <deprecated>false</deprecated>
+    <formula>IF(( navpeII__Total_Co_investment_Commitments__c +  navpeII__Total_Fund_Commitments__c ) &gt; 0,TRUE,FALSE)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Existing LP</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

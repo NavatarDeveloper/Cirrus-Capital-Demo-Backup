@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, participants have the option to hide questions that they have already answered from the survey response page. This allows participants to focus on unanswered questions and provides a cleaner interface during the response process. Participants can easily toggle the visibility of answered questions as needed. --></help>
+        <label><!-- Hide Answered Questions --></label>
+        <name>ArdiraSurvey__Allow_to_Skip_Answered_Questions__c</name>
+    </CustomFieldTranslation>

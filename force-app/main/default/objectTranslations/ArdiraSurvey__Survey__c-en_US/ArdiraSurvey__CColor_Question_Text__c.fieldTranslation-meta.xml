@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose a color to be used for the text of the survey questions in the survey response interface. This allows you to customize the appearance and readability of the question text to suit your design preferences. --></help>
+        <label><!-- Question Text --></label>
+        <name>ArdiraSurvey__CColor_Question_Text__c</name>
+    </CustomFieldTranslation>

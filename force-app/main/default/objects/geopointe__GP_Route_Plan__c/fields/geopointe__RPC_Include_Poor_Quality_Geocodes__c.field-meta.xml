@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__RPC_Include_Poor_Quality_Geocodes__c</fullName>
+    <deprecated>false</deprecated>
+    <formula>geopointe__Route_Plan_Configuration__r.geopointe__Include_Poor_Quality_Geocodes__c</formula>
+    <label>Include Poor Quality Geocodes</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Disabled: Survey is not cached.
+Enabled: Cache survey to enhance performance when initiating a new response. Results are saved on auto-save or first user action (clicking prev, next, save, submit etc.). To use as form to capture results only on submit, make sure to disable auto-save, create a single page survey or form and move survey to &apos;Open&apos; status. --></help>
+        <label><!-- Survey Caching --></label>
+        <name>ArdiraSurvey__Survey_Caching__c</name>
+        <picklistValues>
+            <masterLabel>Disabled</masterLabel>
+            <translation><!-- Disabled --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Enabled</masterLabel>
+            <translation><!-- Enabled --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

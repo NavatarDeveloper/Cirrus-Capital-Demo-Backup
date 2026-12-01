@@ -1,0 +1,78 @@
+/* Shared look for the ESG – Energy demo theme (esgEnergyThemeWM*), ported from Theme_ESG_Energy_v1a.html */
+.m-head{background:#fff;flex:none;border-radius:4px 4px 0 0;border-bottom:2px solid #e5e5e5;padding:16px;text-align:center;font-size:20px;position:relative}
+.m-head.small-head{line-height:38px;padding:8px}
+.m-head .exp{position:absolute;right:15px;top:16px}
+.m-body{background:#fff;padding:16px 32px;overflow:auto;flex:1 1 auto;min-height:0}
+.m-body.m-body-c{text-align:center;padding:24px}
+.m-foot{background-color:#f3f2f2;border-top:2px solid #e5e5e5;flex:none;border-radius:0 0 4px 4px;padding:12px 16px;display:flex;justify-content:flex-end;gap:8px}
+.m-foot .m-foot-l{margin-right:auto}
+.ev-head{display:flex;align-items:center;justify-content:center;gap:5px}
+.fg{margin-bottom:10px;position:relative}
+.rel{position:relative}
+.lbl{display:block;font-size:12px;color:#444;margin-bottom:3px}
+.lbl.b{font-weight:700}
+.req{color:#ba0517;margin-right:2px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:4px}
+.edit-body .form-row{margin-bottom:8px}
+.inp-ico{position:relative}
+.inp-ico lightning-icon{position:absolute;right:10px;top:8px;pointer-events:none}
+.inp-ico.left lightning-icon{left:10px;right:auto}
+.inp-ico.left .slds-input{padding-left:32px}
+.notes-ta{width:95%;height:200px;border:1px solid #c3c3c3;border-radius:4px;padding:8px 12px;font:inherit;resize:vertical}
+.notes-ta.full{width:100%}
+.ta200{min-height:200px}
+.ta120{min-height:120px}
+.task-notes{min-height:180px;line-height:1.5}
+.tag-row{display:flex;gap:8px;align-items:center;margin-top:13px}
+.tag-search{flex:1;margin:0}
+.tile{width:24px;height:24px;border-radius:4px;border:none;padding:0;background:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;--slds-c-icon-color-background:#006dcc}
+.pills{margin-top:8px}
+.pills lightning-pill{margin:0 6px 6px 0}
+.drop_ul{position:absolute;left:0;top:34px;width:86%;background:#fff;border:1px solid #ddd;border-radius:4px;box-shadow:0 2px 2px rgba(0,0,0,.1);max-height:163px;overflow-y:auto;z-index:6;list-style:none;margin:0;padding:0}
+.drop_ul li{display:flex;gap:5px;align-items:center;padding:.5rem;cursor:pointer}
+.drop_ul li:hover{background:#ecf4fe}
+.mention{position:absolute;left:12px;top:60px;width:180px;max-height:182px;overflow:auto;background:#fff;box-shadow:-2px 5px 11px #ccc;border-radius:4px;z-index:7}
+.mention div{display:flex;align-items:center;gap:6px;padding:6px 8px;cursor:pointer}
+.mention div:hover{background:#ecf4fe}
+.acc>.acc-h{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-size:12px;padding:8px 0}
+.acc>.acc-h lightning-icon{transition:transform .15s}
+.acc.closed>.acc-h lightning-icon{transform:rotate(-90deg)}
+.acc.closed>.acc-b{display:none}
+.acc>.acc-b{padding:0 0 0 18px}
+.acc>.acc-b.nopad{padding-left:0}
+.task-box{background:#f3f3f3;border:1px solid #e5e5e5;border-radius:.25rem;padding:16px 24px 8px;position:relative;margin-bottom:12px}
+.task-box .x{position:absolute;right:8px;top:6px}
+.imp-p{margin:0 0 16px}
+.upl{cursor:pointer}
+.hidden{display:none}
+.or-drop{font-size:12px;color:#706e6b;margin-top:6px}
+.cr-body{padding:16px}
+.cr-grid{display:grid;grid-template-columns:1fr 3fr 2fr 2fr 4fr;align-items:center}
+.cr-head{background:#f3f3f3;border:1px solid #e5e5e5;padding:6px 0}
+.cr-row{margin-top:1rem}
+.cr-row span{padding-left:8px}
+.cr-name{padding-right:1rem}
+.sg-body{padding:12px 28px}
+.sg-count{margin-top:10px}
+.p8{margin:0 0 8px}
+.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dt{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;border:1px solid #e5e5e5}
+.dt th{background:#f3f3f3;font-size:12px;color:#3e3e3c;font-weight:700;text-align:left;padding:0 8px;height:32px;border-bottom:1px solid #e5e5e5}
+.dt td{height:40px;padding:0 8px;border-bottom:1px solid #e5e5e5;font-size:13px}
+.lk{border:none;background:none;padding:0;font:inherit;color:#0176d3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;cursor:pointer}
+.lk:hover{text-decoration:underline}
+.lk.tb{color:#181818;cursor:text}
+.lk.tb:hover{text-decoration:none}
+/* Pop-up frame (own classes, not Salesforce's modal ones), as the HTML: box centred in a 3rem / 5rem band */
+.mdl{position:fixed;inset:0;z-index:9001;display:flex;align-items:center;justify-content:center;padding:3rem 0 5rem;pointer-events:none}
+.mdl-box{position:relative;pointer-events:auto;display:flex;flex-direction:column;background-color:#f3f2f2;width:50%;min-width:20rem;max-width:40rem;max-height:100%;box-shadow:0 2px 6px rgba(0,0,0,.25);border-radius:4px}
+.mdl-small .mdl-box{width:60%;min-width:40rem;max-width:52.0625rem}
+.mdl-medium .mdl-box{width:70%;min-width:40rem;max-width:75rem}
+.mdl-large .mdl-box{width:90%;min-width:40rem;max-width:none}
+.mdl-backdrop{position:fixed;inset:0;background:rgba(8,7,7,.46);z-index:9000}
+/* a pop-up opened on top of another */
+.lvl2.mdl{z-index:9003}
+.lvl2.mdl-backdrop{z-index:9002}
+/* close: white 32px square with a grey X, 40px above the box's top-right corner */
+.m-close{position:absolute;right:0;top:-40px;width:32px;height:32px;border:none;background:#fff;border-radius:.25rem;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;--slds-c-icon-color-foreground-default:#5c5c5c}
+.m-close lightning-icon{transform:scale(.8333)}

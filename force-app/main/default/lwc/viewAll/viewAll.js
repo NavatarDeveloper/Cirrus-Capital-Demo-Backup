@@ -1,4 +1,6 @@
 import { api, LightningElement, track } from 'lwc';
+import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
 // const columns = [
 //     { label: 'Type', fieldName: '', initialWidth:30, hideDefaultActions: true, type: 'text', sortable: false, cellAttributes: { class: 'slds-text-link slds-text-body_regular', iconName: { fieldName: 'dynamicIcon' } } },
 //     {label: 'Date', fieldName: 'date', type: 'text',hideDefaultActions: true, initialWidth: 130,sortable: false,},
@@ -156,7 +158,13 @@ export default class ViewAll extends LightningElement {
 
       handleRowActions(event) {
         //alert(JSON.stringify(event.detail.action ) +  event.detail.action.name);
-       if(event.detail.action.name==='people') {
+       if(event.detail.action.name==='emailsubject') {
+            const saved = event.detail.row.saved;
+            if (saved) {
+                this.template.querySelector('c-all-Interaction-View-Pop-C-L-P').openModal(this.recordId, {subject: saved, subjects: [saved]});
+            }
+        }
+       else if(event.detail.action.name==='people') {
             const objChild = this.template.querySelector('c-people-List');
             objChild.openModal();
         }
@@ -318,6 +326,19 @@ export default class ViewAll extends LightningElement {
             //     this.headerText='';
             //     this.data=[];
             // }
+        }
+        else if(this.recordId==EXODUS.EXODUS_ID){
+            // ExodusPoint (CD-230): no emails
+            this.headerText='Emails With '+this.timeRefname;
+            this.data=[];
+        }
+        else if(this.recordId==CITADEL.CITADEL_ID && CITADEL.contactEmailRows(this.timeRefname)){
+            // JPMC v1q: Emails With <contact>; saved emails open the Navatar interaction from the subject
+            this.headerText='Emails With '+this.timeRefname;
+            this.data=CITADEL.contactEmailRows(this.timeRefname);
+            this.columns=this.columns.map(c => c.label === 'Subject'
+                ? Object.assign({}, c, {type: 'button', fieldName: 'subjectName', typeAttributes: {label: {fieldName: 'subjectName'}, variant: 'base', name: 'emailsubject', tooltip: {fieldName: 'subjectName'}}})
+                : c);
         }
         let parentThis = this;
         this.template.addEventListener('click',function(e){              

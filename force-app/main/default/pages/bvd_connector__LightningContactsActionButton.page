@@ -1,0 +1,91 @@
+<!--
+ * LightningContactsActionButton.page
+ *
+ * @author          Piotr Rusinowski, Finally Sp. z o.o.
+ * @date            26.09.2019
+ * @description
+ *
+ -->
+
+<apex:page id="LightningContactsActionButton" sideBar="false">
+    <apex:include pageName="bvd_connector__VisualforceJavascriptHelper"/>
+
+    <apex:includeLightning />
+
+    <div id="bvd-connector__contacts-action-lightning" />
+
+    <apex:include pageName="bvd_connector__ClassicSpinner"/>
+
+    <!-- Modified by Deloitte as per Story: MOOUS-509  (ISV security fix)
+    Description: Modifies the URL by removing context containing session so that it is not passed in the iframe URL -->
+    <script>
+        $Lightning.use("bvd_connector:VisualforceContainerApp", function() {
+            const CONTAINER_ID = 'bvd-connector__contacts-action-lightning';
+            $Lightning.createComponent(
+                "bvd_connector:ContactsActionButton",
+                {
+                    recordId    : "{!JSENCODE($CurrentPage.parameters.recordId)}",
+                    sObjectName : "{!JSENCODE($CurrentPage.parameters.sObjectName)}",
+                    bvdId       : "{!JSENCODE($CurrentPage.parameters.bvdId)}",
+                    retURL      : "{!JSENCODE($CurrentPage.parameters.retURL)}",
+                    showOnLoad  : true,
+                    isLex       : false
+                },
+                CONTAINER_ID,
+                function() {
+                    console.log("ContactsActionButton::Created");
+                    bvd_connector__toggleLoading();
+
+                    $A.eventService.addHandler({
+                        event: 'bvd_connector:AECloseModal',
+                        handler: function(event) {
+                            bvd_connector__toggleLoading();
+                        }
+                    });
+                    $A.eventService.addHandler({
+                        event: 'force:showToast',
+                        handler: function(event) {
+                            event.getParams().containerId = CONTAINER_ID;
+                            showToast(event);
+                        }
+                    });
+                    $A.eventService.addHandler({
+                        event: 'force:refreshView',
+                        handler: function(event) {
+                            navigateTo(
+                                    {
+                                        "caller" : "this",
+                                        "payload" : {
+                                            "navigateTo" : "retURL"
+                                        }
+                                    }
+                                    ,getURLCallback
+                            );
+
+                            function getURLCallback(caller,payload){
+                                if(payload.navigateTo == 'retURL') {
+                                    return payload.retURL;
+                                }
+                            }
+                        }
+                    });
+                    $A.eventService.addHandler({
+                        event: 'bvd_connector:AENavigateTo',
+                        handler: function(event) {
+                            navigateTo(event.getParams(),getURLCallback);
+
+                            function getURLCallback(caller,payload) {
+                                if (payload.navigateTo == 'retURL') {
+                                    return payload.retURL;
+                                }
+                                else if(payload.navigateTo == 'this') {
+                                    return payload.refURL;
+                                }
+                            }
+                        }
+                    });
+                }
+            );
+        });
+    </script>
+</apex:page>

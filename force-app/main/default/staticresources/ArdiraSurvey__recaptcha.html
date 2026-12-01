@@ -1,0 +1,128 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SurveyVista reCaptcha</title>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <style>
+      .captchaMessage {
+        position: absolute;
+        width: 160px;
+        top: 27px;
+        height: 29px;
+        line-height: 23px;
+        left: 53px;
+        text-align: center;
+        background-color: #f9f9f9;
+        font-family: Roboto, helvetica, arial, sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+      }
+      /* for iOS 2-scroll bar issue*/
+      .g-re-cap > div > div {
+        overflow-y: hidden !important;
+      }
+    </style>
+  </head>
+
+  <body class="g-re-cap" style="margin-left: 0px !important">
+    <form id="captchaForm" action="?" onsubmit="return validateForm()" method="POST">
+      <!-- data-sitekey="6LcvrB4gAAAAADxAQj8YKHcSsgU7UrNfNNntS_9V" -->
+      <div class="g-recaptcha" data-callback="verifyCallback"></div>
+    </form>
+
+    <script type="text/javascript">
+      var interval;
+
+      let url = new URL(document.URL);
+      let siteKey = url.searchParams.get('siteKey');
+      if (siteKey === undefined || siteKey === null || siteKey === '') {
+        siteKey = '6LcvrB4gAAAAADxAQj8YKHcSsgU7UrNfNNntS_9V';
+      }
+      if (document.querySelector('div.g-recaptcha')) {
+        let elem = document.querySelector('div.g-recaptcha');
+        elem.setAttribute('data-sitekey', siteKey);
+      }
+
+      function validateForm() {
+        clearInterval(interval);
+        let response = grecaptcha.getResponse(); // return's token which we need to verify in backend.
+        let result = { message: response.length == 0 ? 'FAILED' : 'SUCCESS', token: response };
+        parent.postMessage(result, '*');
+        return false;
+      }
+
+      function verifyCallback() {
+        validateForm();
+      }
+
+      // For adjust height of iframe tag in parent
+      var captchaHeight = -1;
+      interval = setInterval(() => {
+        var B = document.body,
+          H = document.documentElement,
+          height;
+
+        if (typeof document.height !== 'undefined') {
+          height = document.height; // For webkit browsers
+        } else {
+          let lastDiv = document.body.lastChild;
+          if (lastDiv && lastDiv.style && lastDiv.style.opacity === '0') {
+            height = 95;
+          } else {
+            height = Math.max(B.scrollHeight, B.offsetHeight, H.clientHeight, H.scrollHeight, H.offsetHeight);
+          }
+        }
+        if (document.querySelectorAll('.g-re-cap iframe')) {
+          let innerFrames = document.querySelectorAll('.g-re-cap iframe');
+          innerFrames.forEach((innerFrame) => {
+            let fWidth = innerFrame.style.width.replace('px', '');
+            let fHeigth = innerFrame.style.height.replace('px', '');
+            if (
+              innerFrame.style.visibility !== 'hidden' &&
+              innerFrame.style.opacity !== '0' &&
+              Number(fWidth) > 250 &&
+              Number(fHeigth) > 400
+            ) {
+              let innerFrameHeight = Math.max(
+                innerFrame.clientHeight,
+                innerFrame.scrollHeight,
+                innerFrame.offsetHeight
+              );
+              let innerFrameWidth = Math.max(innerFrame.clientWidth, innerFrame.scrollWidth, innerFrame.offsetWidth);
+              innerFrame.parentNode.style.width = innerFrameWidth + 4 + 'px';
+              innerFrame.parentNode.style.height = innerFrameHeight + 4 + 'px';
+              height = innerFrameHeight + 20;
+            }
+          });
+        }
+        if (captchaHeight !== height) {
+          let result = { height: height };
+          parent.postMessage(result, '*');
+          captchaHeight = height;
+        }
+      }, 500);
+
+      window.addEventListener('message', function (event) {
+        if (event?.data?.detail?.svCaptchaMessage) {
+          var div = document.createElement('div');
+          div.id = 'new_label';
+          div.innerHTML = event.data.detail.svCaptchaMessage;
+          div.className = 'captchaMessage';
+          document.getElementsByClassName('g-recaptcha')[0].appendChild(div);
+        }
+      });
+
+      // #5769 : to collapse the height of the third iframe on click outside
+      document.addEventListener('click', function (event) {
+        let innerFrames = document.querySelectorAll('.g-re-cap iframe');
+        if (innerFrames.length >= 3) {
+          let thirdIframe = innerFrames[2];
+
+          if (!thirdIframe.contains(event.target)) {
+            thirdIframe.style.height = '0px';
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

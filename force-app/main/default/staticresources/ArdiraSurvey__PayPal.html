@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>SurveyVista PayPal</title>
+    <style></style>
+  </head>
+  <body class="paypal-payment">
+    <script type="text/javascript">
+      let currency = '';
+      let amount = '';
+      let assignedTo = '';
+      let questionText = '';
+      let responseRecord = '';
+      function loadAsync(url, callback) {
+        var s = document.createElement('script');
+        s.setAttribute('src', url);
+        s.onload = callback;
+        document.head.insertBefore(s, document.head.firstElementChild);
+      }
+
+      window.addEventListener('message', function (event) {
+        if (event && event.data) {
+          try {
+            let paymentData = JSON.parse(event.data);
+            if (
+              paymentData &&
+              (paymentData.publishableKey ||
+                paymentData.currency ||
+                paymentData.amount ||
+                paymentData.assignedTo ||
+                paymentData.questionText ||
+                paymentData.responseRecord)
+            ) {
+              if (paymentData.publishableKey && paymentData.currency) {
+                currency = paymentData.currency;
+                loadAsync(
+                  'https://www.paypal.com/sdk/js?client-id=' +
+                    paymentData.publishableKey +
+                    '&currency=' +
+                    paymentData.currency +
+                    '&disable-funding=card,paylater',
+                  function () {
+                    paypal
+                      .Buttons({
+                        style: {
+                          disableMaxWidth: true,
+                        },
+                        // Set up the transaction
+                        createOrder: function (data, actions) {
+                          return actions.order.create({
+                            purchase_units: [
+                              {
+                                reference_id: 'ref_id1', // ? unique id(not displayed by PayPal on order page)
+                                description: assignedTo + ' - (' + questionText + ')', ///Assigned to Name - (Question text).
+
+                                custom_id: responseRecord, // Question Result name and Survey result name
+                                soft_descriptor: 'Description',
+                                amount: {
+                                  currency_code: currency ? currency : 'USD',
+                                  value: amount ? amount : 100,
+                                },
+                              },
+                            ],
+                          });
+                        },
+
+                        // Finalize the transaction
+                        async onApprove(data, actions) {
+                          // capture order,
+                          try {
+                            parent.postMessage('capture_' + data.orderID, '*');
+                          } catch (error) {
+                            console.log(`Sorry, your transaction could not be processed...<br><br>${error}`);
+                          }
+                        },
+                      })
+                      .render('#paypal-button-container');
+                  }
+                );
+              }
+              if (paymentData.currency) {
+                currency = paymentData.currency;
+              }
+              if (paymentData.amount) {
+                amount = paymentData.amount;
+              }
+              if (paymentData.assignedTo) {
+                assignedTo = paymentData.assignedTo;
+              }
+              if (paymentData.questionText) {
+                questionText = paymentData.questionText;
+              }
+              if (paymentData.responseRecord) {
+                responseRecord = paymentData.responseRecord;
+              }
+            }
+          } catch (error) {
+            console.log('error -' + JSON.stringify(error));
+          }
+        }
+      });
+    </script>
+    <div id="paypal-button-container"></div>
+  </body>
+</html>

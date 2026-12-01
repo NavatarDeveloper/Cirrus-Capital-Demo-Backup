@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Select the email template to use when the action type is set to send an email. --></help>
+        <label><!-- Action Email Template --></label>
+        <name>ArdiraSurvey__Action_Email_Template__c</name>
+    </CustomFieldTranslation>

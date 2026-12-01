@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enabling this feature allows external participants who are not logged in or registered users to provide feedback or complete the survey without requiring authentication. --></help>
+        <label><!-- Allow Unauthenticated Responders --></label>
+        <name>ArdiraSurvey__CS_Do_Not_Require_Authentication__c</name>
+    </CustomFieldTranslation>

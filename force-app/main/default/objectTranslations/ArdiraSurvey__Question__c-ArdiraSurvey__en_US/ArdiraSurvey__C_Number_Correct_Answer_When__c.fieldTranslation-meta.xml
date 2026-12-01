@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify when a response to the question can be marked as the correct response. --></help>
+        <label><!-- Number Question - Correct Answer When --></label>
+        <name>ArdiraSurvey__C_Number_Correct_Answer_When__c</name>
+        <picklistValues>
+            <masterLabel>Answer Equals To</masterLabel>
+            <translation><!-- Answer Equals To --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Answer Greater Or Equal To</masterLabel>
+            <translation><!-- Answer Greater Or Equal To --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Answer Greater Than</masterLabel>
+            <translation><!-- Answer Greater Than --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Answer Less Or Equal To</masterLabel>
+            <translation><!-- Answer Less Or Equal To --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Answer Less Than</masterLabel>
+            <translation><!-- Answer Less Than --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Answer Not Equals To</masterLabel>
+            <translation><!-- Answer Not Equals To --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Answered</masterLabel>
+            <translation><!-- Answered --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

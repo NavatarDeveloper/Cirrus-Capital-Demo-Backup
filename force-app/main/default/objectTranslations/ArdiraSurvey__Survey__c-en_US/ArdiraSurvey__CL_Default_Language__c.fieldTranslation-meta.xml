@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Select the language that you used to author all questions in the main survey interface. This language will be selected as the default response language unless overwritten using other ways when sending a survey. --></help>
+        <label><!-- Default Language --></label>
+        <name>ArdiraSurvey__CL_Default_Language__c</name>
+    </CustomFieldTranslation>

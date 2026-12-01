@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>W2 Global Data (Classic)</label>
+    <motif>Custom15: People</motif>
+    <page>W2GlobalData__W2GlobalData</page>
+</CustomTab>

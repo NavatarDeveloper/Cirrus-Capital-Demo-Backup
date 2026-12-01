@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Type of resource that is being authorized for the survey result. --></help>
+        <label><!-- Type --></label>
+        <name>ArdiraSurvey__Type__c</name>
+        <picklistValues>
+            <masterLabel>Guest</masterLabel>
+            <translation><!-- Guest --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Public Group</masterLabel>
+            <translation><!-- Public Group --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Related User</masterLabel>
+            <translation><!-- Related User --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Related User by Email</masterLabel>
+            <translation><!-- Related User by Email --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Related User by Lookup</masterLabel>
+            <translation><!-- Related User by Lookup --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>User</masterLabel>
+            <translation><!-- User --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

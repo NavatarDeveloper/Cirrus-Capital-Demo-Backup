@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>geopointe__Geocode_Service__c</fullName>
+    <deprecated>false</deprecated>
+    <inlineHelpText>This is a legacy field no longer used by Geopointe.</inlineHelpText>
+    <label>Geocode Service DEPRECATED</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>MapQuest</fullName>
+                <default>false</default>
+                <label>MapQuest</label>
+            </value>
+            <value>
+                <fullName>OpenStreetMap</fullName>
+                <default>false</default>
+                <label>OpenStreetMap</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

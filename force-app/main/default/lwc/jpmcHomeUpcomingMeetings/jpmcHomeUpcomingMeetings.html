@@ -1,0 +1,237 @@
+<template>
+    <article class="sdg-card">
+        <div class="sdg-card__header">
+            <lightning-button-icon icon-name={collapseIcon} variant="bare" size="small"
+                alternative-text={collapseLabel} title={collapseLabel} class="sdg-card__chevron"
+                onclick={handleToggleCollapse}></lightning-button-icon>
+            <h2 class="sdg-card__title slds-truncate" title="Upcoming Meetings">Upcoming Meetings</h2>
+            <lightning-button-group>
+                <lightning-button-icon icon-name="utility:custom_apps" variant="border-filled"
+                    alternative-text="Manage field." title="Manage field." onclick={handleOpenManageFields}></lightning-button-icon>
+                <template lwc:if={sdgRecordId}>
+                    <lightning-button-icon icon-name="utility:setup" variant="border-filled"
+                        alternative-text="Open SDG record." title="Open SDG record." onclick={handleOpenSdg}></lightning-button-icon>
+                </template>
+                <lightning-button-icon icon-name="utility:filterList" variant={filterButtonVariant}
+                    alternative-text="Toggle Filters." title="Toggle Filters." onclick={handleToggleFilters}></lightning-button-icon>
+                <lightning-button-icon icon-name="utility:refresh" variant="border-filled"
+                    alternative-text="Reload" title="Reload" onclick={handleReload}></lightning-button-icon>
+            </lightning-button-group>
+        </div>
+
+        <template lwc:if={isExpanded}>
+            <div class="sdg-card__body">
+                <template lwc:if={isLoading}>
+                    <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                </template>
+
+                <template lwc:if={showFilters}>
+                    <div class="slds-grid slds-wrap sdg-card__filters">
+                        <template for:each={columns} for:item="column">
+                            <div key={column.fieldName} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-horizontal_small slds-p-bottom_small">
+                                <template lwc:if={column.isDateFilter}>
+                                    <lightning-input type="date" label={column.label} value={column.filterValue}
+                                        data-field={column.fieldName} onchange={handleFilterChange}></lightning-input>
+                                </template>
+                                <template lwc:else>
+                                    <lightning-input type="search" label={column.label} value={column.filterValue}
+                                        data-field={column.fieldName} onchange={handleFilterChange}></lightning-input>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <table class="slds-table slds-table_bordered slds-table_fixed-layout sdg-card__table" aria-label="Upcoming Meetings">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <template for:each={columns} for:item="column">
+                                <th key={column.fieldName} scope="col" class={column.className} aria-sort={column.ariaSort} style={column.widthStyle}>
+                                    <a href="#" class="slds-th__action slds-text-link_reset" role="button"
+                                        data-field={column.fieldName} onclick={handleSort}>
+                                        <span class="slds-truncate" title={column.label}>{column.label}</span>
+                                        <lightning-icon icon-name={column.iconName} size="xx-small" class={column.iconClass}
+                                            alternative-text="Sort"></lightning-icon>
+                                    </a>
+                                </th>
+                            </template>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template lwc:if={hasRows}>
+                            <template for:each={tableRows} for:item="row">
+                                <tr key={row.key} class="slds-hint-parent">
+                                    <template for:each={row.cells} for:item="cell">
+                                        <td key={cell.key}>
+                                            <div class="slds-truncate">
+                                                <template lwc:if={cell.isSubject}>
+                                                    <a href="#" title={cell.value} data-id={cell.recordId} onclick={handleOpenMeeting}>{cell.value}</a>
+                                                </template>
+                                                <template lwc:elseif={cell.isDateTime}>
+                                                    <lightning-formatted-date-time value={cell.value} year="numeric" month="numeric"
+                                                        day="numeric" hour="numeric" minute="2-digit" time-zone={cell.dateTimeZone}></lightning-formatted-date-time>
+                                                </template>
+                                                <template lwc:else>
+                                                    <span title={cell.value}>{cell.value}</span>
+                                                </template>
+                                            </div>
+                                        </td>
+                                    </template>
+                                </tr>
+                            </template>
+                        </template>
+                        <template lwc:else>
+                            <tr>
+                                <td colspan={columnCount} class="slds-text-align_center">{emptyMessage}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+    </article>
+
+    <!-- Manage fields -->
+    <template lwc:if={isManageFieldsOpen}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="jpmc-fields-heading"
+            class="slds-modal slds-fade-in-open slds-modal_medium" onkeydown={handleModalKeyDown}>
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close"
+                    onclick={handleCloseManageFields}>
+                    <lightning-icon icon-name="utility:close" alternative-text="Close" variant="inverse" size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <header class="slds-modal__header">
+                    <h2 id="jpmc-fields-heading" class="slds-text-heading_medium">Select Fields to Display</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-dual-listbox name="fields" label="Fields" source-label="Field Finder (Event)"
+                        selected-label="Visible Fields" options={fieldOptions} value={draftFields} min="1"
+                        message-when-range-underflow="Select at least one field." onchange={handleDraftFieldsChange}>
+                    </lightning-dual-listbox>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" title="Cancel" onclick={handleCloseManageFields}></lightning-button>
+                    <lightning-button variant="brand" label="Save" title="Save" onclick={handleSaveManageFields}
+                        class="slds-m-left_x-small"></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <!-- Meeting pop-up -->
+    <template lwc:if={selectedMeeting}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="jpmc-meeting-heading"
+            class="slds-modal slds-fade-in-open" onkeydown={handleModalKeyDown}>
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close"
+                    onclick={handleCloseMeeting}>
+                    <lightning-icon icon-name="utility:close" alternative-text="Close" variant="inverse" size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <header class="slds-modal__header slds-text-align_left">
+                    <div class="slds-media slds-media_center">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="standard:event" size="medium" alternative-text="Event"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <p class="slds-text-body_small">Event</p>
+                            <h2 id="jpmc-meeting-heading" class="slds-text-heading_small slds-text-title_bold">{selectedMeeting.subject}</h2>
+                        </div>
+                    </div>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="slds-grid slds-wrap slds-gutters_small">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                            <p class="field-label">Start</p>
+                            <lightning-formatted-date-time value={selectedMeeting.startDateTime} weekday="short" year="numeric"
+                                month="numeric" day="numeric" hour="numeric" minute="2-digit" time-zone-name="short"
+                                time-zone={selectedMeeting.dateTimeZone}></lightning-formatted-date-time>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                            <p class="field-label">End</p>
+                            <lightning-formatted-date-time value={selectedMeeting.endDateTime} weekday="short" year="numeric"
+                                month="numeric" day="numeric" hour="numeric" minute="2-digit" time-zone-name="short"
+                                time-zone={selectedMeeting.dateTimeZone}></lightning-formatted-date-time>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                            <p class="field-label">Location</p>
+                            <p>{selectedMeeting.location}</p>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                            <p class="field-label">Organizer</p>
+                            <a href="#" data-id={selectedMeeting.organizerId} onclick={handleOpenRecord}>{selectedMeeting.organizerName}</a>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                            <p class="field-label">Name</p>
+                            <a href="#" data-id={selectedMeeting.nameId} onclick={handleOpenRecord}>{selectedMeeting.name}</a>
+                            {selectedMeeting.nameLabel}
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_small">
+                            <p class="field-label">Related To</p>
+                            <a href="#" data-id={selectedMeeting.relatedToId} onclick={handleOpenRecord}>{selectedMeeting.relatedToName}</a>
+                        </div>
+                    </div>
+
+                    <p class="field-label slds-m-top_small">Attendees</p>
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_fixed-layout slds-m-top_xx-small attendee-table" aria-label="Attendees">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col"><div class="slds-truncate" title="Name">Name</div></th>
+                                <th scope="col"><div class="slds-truncate" title="Firm">Firm</div></th>
+                                <th scope="col"><div class="slds-truncate" title="Response">Response</div></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={selectedMeeting.attendees} for:item="attendee">
+                                <tr key={attendee.key}>
+                                    <td><div class="slds-truncate" title={attendee.name}>
+                                        <a href="#" data-id={attendee.recordId} onclick={handleOpenRecord}>{attendee.name}</a>
+                                    </div></td>
+                                    <td><div class="slds-truncate" title={attendee.firm}>{attendee.firm}</div></td>
+                                    <td><div class="slds-truncate" title={attendee.response}>{attendee.response}</div></td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+
+                    <p class="field-label slds-m-top_small">Description</p>
+                    <template lwc:if={selectedMeeting.hasRichNotes}>
+                        <div class="jpmc-rich">
+                            <lightning-formatted-rich-text value={selectedMeeting.richNotes}></lightning-formatted-rich-text>
+                        </div>
+                    </template>
+                    <template lwc:elseif={selectedMeeting.hasDescription}>
+                        <lightning-formatted-text value={selectedMeeting.description} linkify class="description"></lightning-formatted-text>
+                    </template>
+
+                    <p class="field-label slds-m-top_small">Tags</p>
+                    <ul class="slds-listbox slds-listbox_horizontal slds-m-top_xx-small" aria-label="Tags">
+                        <template for:each={selectedMeeting.tags} for:item="tag">
+                            <li key={tag.recordId} class="slds-listbox-item slds-m-right_xx-small">
+                                <span class="slds-pill slds-pill_link">
+                                    <span class="slds-pill__icon_container">
+                                        <lightning-icon icon-name={tag.iconName} size="x-small" alternative-text={tag.objectName}></lightning-icon>
+                                    </span>
+                                    <a href="#" class="slds-pill__action" title={tag.name} data-id={tag.recordId} onclick={handleOpenRecord}>
+                                        <span class="slds-pill__label">{tag.name}</span>
+                                    </a>
+                                </span>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Close" title="Close" onclick={handleCloseMeeting}></lightning-button>
+                    <lightning-button variant="brand" label="Edit Note" title="Edit Note" onclick={handleEditNote}
+                        class="slds-m-left_x-small"></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <!-- Standard Events note screen (Edit Note) -->
+    <c-add-Note-Meeting-Call-Email-Home-Notification-Pop show-note-template={showNoteTemplate}></c-add-Note-Meeting-Call-Email-Home-Notification-Pop>
+</template>

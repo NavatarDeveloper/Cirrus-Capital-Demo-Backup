@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- For Native Salesforce, upload a video as a file and then enter the file id or name. For other sources, enter the embed video URL from the source. --></help>
+        <label><!-- Video File or Link --></label>
+        <name>ArdiraSurvey__Video_File_or_Link__c</name>
+    </CustomFieldTranslation>

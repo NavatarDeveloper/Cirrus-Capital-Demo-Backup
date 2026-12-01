@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enabling this option ensures that each question within this section must have a unique answer. --></help>
+        <label><!-- Enforce Unique Answers --></label>
+        <name>ArdiraSurvey__Validate_Unique_Answers__c</name>
+    </CustomFieldTranslation>

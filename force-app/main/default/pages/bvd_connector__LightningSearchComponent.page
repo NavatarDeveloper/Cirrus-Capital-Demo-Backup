@@ -1,0 +1,67 @@
+<apex:page id="LightningSearchComponent" sideBar="false" tabStyle="Search_Company_Classic__tab">
+    <apex:include pageName="bvd_connector__VisualforceJavascriptHelper"/>
+    <apex:includeLightning />
+
+    <div id="bvd-connector__search-component-lightning" />
+
+    <script>
+        $Lightning.use("bvd_connector:VisualforceContainerApp", function() {
+            const CONTAINER_ID = 'bvd-connector__search-component-lightning';
+            console.log("SearchCompanyWithPermission::Created");
+            $Lightning.createComponent(
+                    "bvd_connector:SearchCompanyWithPermission",
+                    {
+                        bodyAttributes: {
+                            isLoading: true,
+                            isRedirect: true,
+                            isSearched: false,
+                            isLex: false
+                        }
+                    },
+                    CONTAINER_ID,
+                    function() {
+                        $A.eventService.addHandler(
+                                {
+                                    event: 'force:showToast',
+                                    handler: function(event) {
+                                        event.getParams().containerId = CONTAINER_ID;
+                                        showToast(event);
+                                    }
+                                }
+                        );
+                        $A.eventService.addHandler(
+                                {
+                                    event: 'force:navigateToSObject',
+                                    handler: function(event) {
+                                        window.location.href = '/' + event.getParams().recordId;
+                                    }
+                                }
+                        );
+                        $A.eventService.addHandler({
+                            event: 'bvd_connector:AENavigateTo',
+                            handler: function (event) {
+                                navigateTo(event.getParams(), getURLCallback);
+
+                                function getURLCallback(caller, payload) {
+                                    const navigationMap = {
+                                        "DetailReportAction": () => format(
+                                                '{0}?refURL={1}'
+                                                , [
+                                                    "/apex/bvd_connector__LightningOrbisContainer",
+                                                    (!!payload.refURL) ? payload.refURL : ""
+                                                ]
+                                        ),
+                                    }
+                                    if (payload.navigateTo == 'retURL') {
+                                        return payload.retURL;
+                                    } else if (payload.navigateTo == 'this') {
+                                        return navigationMap[caller]();
+                                    }
+                                }
+                            }
+                        });
+                    }
+            );
+        });
+    </script>
+</apex:page>

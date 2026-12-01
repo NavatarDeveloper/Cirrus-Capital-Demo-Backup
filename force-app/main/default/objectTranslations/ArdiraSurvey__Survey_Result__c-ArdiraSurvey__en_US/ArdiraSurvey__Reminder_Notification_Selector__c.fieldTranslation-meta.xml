@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Used to trigger process builder to send email reminders. --></help>
+        <label><!-- Dep Reminder Notification Selector --></label>
+        <name>ArdiraSurvey__Reminder_Notification_Selector__c</name>
+    </CustomFieldTranslation>

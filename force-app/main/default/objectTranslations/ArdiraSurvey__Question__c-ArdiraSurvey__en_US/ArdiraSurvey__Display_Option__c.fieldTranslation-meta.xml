@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Select display option for a question. --></help>
+        <label><!-- Display Option --></label>
+        <name>ArdiraSurvey__Display_Option__c</name>
+        <picklistValues>
+            <masterLabel>Circles</masterLabel>
+            <translation><!-- Circles --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Squares</masterLabel>
+            <translation><!-- Squares --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Squares with Shadow</masterLabel>
+            <translation><!-- Squares with Shadow --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Stars</masterLabel>
+            <translation><!-- Stars --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

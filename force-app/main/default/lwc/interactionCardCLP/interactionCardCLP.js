@@ -1,4 +1,6 @@
 import { LightningElement, api } from 'lwc';
+import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
 import { NavigationMixin } from 'lightning/navigation';
 
 export default class InteractionCardCLP extends NavigationMixin(LightningElement) {
@@ -1129,43 +1131,14 @@ export default class InteractionCardCLP extends NavigationMixin(LightningElement
             ]
         }
 
+        else if(this.recordId==EXODUS.EXODUS_ID) {
+            // ExodusPoint (CD-230): latest 4 interactions
+            this.interactions = EXODUS.cardInteractions();
+        }
+
         else if(this.recordId=='0018c00002rOVLBAA4') {
-            this.interactions = [
-                {
-                    badge: '01/15/2025',
-                    icon: 'utility:date_input',
-                    buttonLabel: 'Edit Note',
-                    utility: 'utility:edit',
-                    varient: 'brand',
-                    title: 'Strategic Alignment Discussion',
-                    description: 'JPM met with Jonathan Carter to discuss Citadel’s positioning within JPM’s recommended hedge fund list. Topics included Citadel’s 21% ROI, risk-adjusted returns, and co-investment opportunities in AI and renewable energy sectors.'
-                },
-                {
-                    badge: '01/10/2025',
-                    icon: 'utility:survey',
-                    buttonLabel: 'Edit Note',
-                    utility: 'utility:edit',
-                    title: 'Q4 2024 Hedge Fund Benchmarking Survey',
-                    description: 'The following questions and Citadel\'s responses were logged from JPM’s Q4 2024 Hedge Fund Benchmarking Survey:\n\nSurvey Questions and Responses:\n1. What was the 1-year ROI for 2024?\n- Response: 12%\n2. What is the ESG impact metric for your portfolio (e.g., carbon reduction)?\n- Response: 30% reduction in carbon emissions since 2022\n3. What are the primary sectors of focus?\n- Response: AI, Renewable Energy, and Healthcare\n4. What is the Sharpe Ratio for the fund?\n- Response: 1.8\n5. What percentage of the portfolio is allocated to renewable energy projects?\n- Response: 40%\n6. What is the AUM of the fund?\n- Response: $45 billion\n7. What is the management fee (%)?\n- Response: 1.5%\n8. What is the performance fee (%)?\n- Response: 20%\n9. What is the geographic focus of the fund?\n- Response: North America and Asia\n10. How does the fund rank on JPM’s ESG scale?\n- Response: 85 (out of 100)'
-                },
-                {
-                    badge: '01/05/2025',
-                    icon: 'utility:date_input',
-                    buttonLabel: 'Add Note',
-                    utility: 'utility:add',
-                    variant: 'brand',
-                    title: 'Follow-Up: 2024 Performance Summary',
-                    description: ''
-                },                
-                {
-                    badge: '12/20/2024',
-                    icon: 'utility:date_input',
-                    buttonLabel: 'Edit Note',
-                    utility: 'utility:edit',
-                    title: 'Survey Question:  What are the primary sectors of focus? ',
-                    description: 'Response: Healthcare'
-                }
-            ]
+            // JPMC v1q: latest 4 interactions (jpmcCitadelData)
+            this.interactions = CITADEL.cardInteractions();
         }
 
 
@@ -1308,8 +1281,17 @@ export default class InteractionCardCLP extends NavigationMixin(LightningElement
         });  
     }
 
-    meetingCallEmailViewpopupCarousal(){
+    meetingCallEmailViewpopupCarousal(event){
         const objChild = this.template.querySelector('c-view-Meeting-Call-Email-Pop-Carousal-C-L-P');
+        if (this.recordId == EXODUS.EXODUS_ID) {
+            objChild.openModal(this.recordId, Number(String(event.currentTarget.dataset.id).replace('exodus-card-', '')) || 0);
+            return;
+        }
+        if (this.recordId == CITADEL.CITADEL_ID) {
+            // JPMC v1q: open the viewer on the clicked card
+            objChild.openModal(this.recordId, Number(String(event.currentTarget.dataset.id).replace('citadel-card-', '')) || 0);
+            return;
+        }
         objChild.openModal(this.recordId);
     }
 

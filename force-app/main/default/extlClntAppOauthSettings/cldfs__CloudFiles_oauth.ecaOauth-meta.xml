@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtlClntAppOauthSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <commaSeparatedOauthScopes>Api, RefreshToken</commaSeparatedOauthScopes>
+    <externalClientApplication>cldfs__CloudFiles</externalClientApplication>
+    <isFirstPartyAppEnabled>false</isFirstPartyAppEnabled>
+    <label>CloudFiles_oauth</label>
+    <oauthLink>00D5g00000A1zJX:888J1000000oZNM</oauthLink>
+</ExtlClntAppOauthSettings>

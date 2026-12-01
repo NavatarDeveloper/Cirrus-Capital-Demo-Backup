@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Select who can execute this RLM: either only authorized users who have access to this record or any user. --></help>
+        <label><!-- Who Can Execute This RLM --></label>
+        <name>ArdiraSurvey__Who_Can_Execute_This_RLM__c</name>
+        <picklistValues>
+            <masterLabel>Any User</masterLabel>
+            <translation><!-- Any User --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Only Authorized Users</masterLabel>
+            <translation><!-- Only Authorized Users --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

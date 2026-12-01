@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Industry_Technology_Rule</fullName>
+    <active>true</active>
+    <description>If industry field value is not technology for technology public group..</description>
+    <errorConditionFormula>AND( $Profile.Id  = &#39;00e8c000002aeRk&#39;, NOT( ISPICKVAL( Industry , &#39;Technology&#39;) ))</errorConditionFormula>
+    <errorDisplayField>Industry</errorDisplayField>
+    <errorMessage>Select Technology as an industry for the record to save</errorMessage>
+</ValidationRule>

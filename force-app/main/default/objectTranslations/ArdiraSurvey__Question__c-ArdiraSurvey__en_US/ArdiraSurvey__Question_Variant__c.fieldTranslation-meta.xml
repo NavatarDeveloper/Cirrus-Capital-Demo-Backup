@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Question-Inline - to horizontally align the question and response fields. 
+Question-Stacked - to place the question above the response field.
+For the best user experience, layout maybe automatically adjusted on a tablet or mobile device. --></help>
+        <label><!-- Question Variant --></label>
+        <name>ArdiraSurvey__Question_Variant__c</name>
+        <picklistValues>
+            <masterLabel>Inherit from Survey Settings</masterLabel>
+            <translation><!-- Inherit from Survey Settings --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Question-Inline</masterLabel>
+            <translation><!-- Question-Inline --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Question-Inline (Right-aligned)</masterLabel>
+            <translation><!-- Question-Inline (Right-aligned) --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Question-Stacked</masterLabel>
+            <translation><!-- Question-Stacked --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

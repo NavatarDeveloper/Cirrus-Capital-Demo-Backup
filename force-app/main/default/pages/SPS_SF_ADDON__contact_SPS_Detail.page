@@ -1,0 +1,18 @@
+<apex:page standardController="Contact" sidebar="false">
+     <!-- Include a JavaScript file in your Visualforce page -->
+    <apex:includeLightning />
+       <div id="lightning" />
+         
+        <script>
+            //This will be used to get user exp i.e.Classic,SF1 ,LEX
+            $Lightning.use("SPS_SF_ADDON:ContactProfessional", function() {
+              $Lightning.createComponent("SPS_SF_ADDON:SPS_Details",
+              {"recordId" : "{!Contact.Id}",
+              },
+              "lightning",
+              function(cmp) {
+                // do some stuff
+              });
+            });
+        </script>
+</apex:page>

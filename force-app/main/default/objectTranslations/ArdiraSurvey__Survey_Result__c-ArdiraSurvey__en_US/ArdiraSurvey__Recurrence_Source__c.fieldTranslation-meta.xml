@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Original survey result record that initiated this recurrence. --></help>
+        <label><!-- Recurrence Source --></label>
+        <name>ArdiraSurvey__Recurrence_Source__c</name>
+        <relationshipLabel><!-- Recurring Results --></relationshipLabel>
+    </CustomFieldTranslation>

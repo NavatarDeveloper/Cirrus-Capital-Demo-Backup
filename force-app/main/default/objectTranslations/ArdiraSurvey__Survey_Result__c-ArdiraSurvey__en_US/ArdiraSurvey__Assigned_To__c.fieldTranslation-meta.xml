@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- A survey assignee, User / Contact / Email or Anonymous. Anonymous indicates that a survey was responded by clicking the public survey link. --></help>
+        <label><!-- Assigned To --></label>
+        <name>ArdiraSurvey__Assigned_To__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify the font size (in em) to be used for the question and response text in the survey. This allows you to adjust the size of the text to achieve the desired visual appearance and readability in the survey interface. --></help>
+        <label><!-- Font Size --></label>
+        <name>ArdiraSurvey__CFont_Size__c</name>
+    </CustomFieldTranslation>

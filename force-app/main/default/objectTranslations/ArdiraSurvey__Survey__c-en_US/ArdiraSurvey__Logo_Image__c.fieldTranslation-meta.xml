@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Upload Logo image in jpg / png / gif format with maximum height of 300px.The recommended logo image file size should be less than or equal to 100 KB and recommended dimensions are: 300x55px or 300x120px. --></help>
+        <label><!-- Logo Image --></label>
+        <name>ArdiraSurvey__Logo_Image__c</name>
+    </CustomFieldTranslation>

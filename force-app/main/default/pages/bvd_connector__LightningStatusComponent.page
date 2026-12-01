@@ -1,0 +1,158 @@
+<!--
+ * LightningStatusComponent.page
+ *
+ * @author          Piotr Rusinowski, Finally Sp. z o.o.
+ * @date            26.09.2019
+ * @description
+ *
+ -->
+
+<apex:page id="LightningStatusComponent" controller="bvd_connector.LightningDetailPageControllerNew" showHeader="false" sideBar="false">
+    <apex:include pageName="bvd_connector__VisualforceJavascriptHelper"/>
+
+    <apex:includeLightning />
+
+    <style>
+        .main-container {
+            float: left;
+            position: relative;
+            left: 50%;
+        }
+
+        .fixer-container {
+            float: left;
+            position: relative;
+            left: -50%;
+        }
+    </style>
+
+    <div class="main-container">
+        <br/>
+        <div id="bvd-connector__status-lightning" class="fixer-container"/>
+    </div>
+
+    <script>
+        $Lightning.use("bvd_connector:VisualforceContainerApp", function () {
+            console.log("StatusComponent::Created");
+            const CONTAINER_ID = 'bvd-connector__status-lightning';
+            $Lightning.createComponent(
+                    "bvd_connector:StatusComponent",
+                    {
+                        recordId: "{!JSENCODE(recordId)}",
+                        sObjectName: "{!JSENCODE(sObjectName)}",
+                        retURL: "{!JSENCODE(retURL)}",
+                        isLex: false
+                    },
+                    CONTAINER_ID,
+                    function () {
+                        console.log("StatusComponent::Created");
+                        $A.eventService.addHandler(
+                                {
+                                    event: 'force:showToast',
+                                    handler: function (event) {
+                                        let params = Object.assign({}, event.getParams());
+                                        params.eventType = event.getDef().getDescriptor().name;
+                                        params.packageNamespacePrefix = "{!JSENCODE(packageNamespacePrefix)}";
+                                        params.containerId = CONTAINER_ID;
+
+                                        showToastPostMessage(params, "{!JSENCODE(orgDomain)}");
+                                    }
+                                }
+                        );
+                        $A.eventService.addHandler({
+                            event: 'force:refreshView',
+                            handler: function (event) {
+                                navigateTo(
+                                        {
+                                            "caller": "this",
+                                            "payload": {
+                                                "navigateTo": "retURL"
+                                            }
+                                        }
+                                        , getURLCallback
+                                );
+
+                                function getURLCallback(caller, payload) {
+                                    if (payload.navigateTo == 'retURL') {
+                                        return payload.retURL;
+                                    }
+                                }
+                            }
+                        });
+                        $A.eventService.addHandler({
+                            event: 'bvd_connector:AENavigateTo',
+                            handler: function (event) {
+                                navigateTo(event.getParams(), getURLCallback);
+
+    /* Modified by Deloitte as per Story: MOOUS-509  (ISV security fix)
+    Description: Modifies the URL by removing context containing session so that it is not passed in the iframe URL */
+    function getURLCallback(caller, payload) {
+                                    const navigationMap = {
+                                        "ContactsActionButton": () => format(
+                                           '{0}?recordId={1}&sObjectName={2}&bvdId={3}&retURL={4}'
+                                                , [
+                                                    "/apex/bvd_connector__LightningContactsActionButton",
+                                                    payload.recordId,
+                                                    payload.sObjectName,
+                                                    payload.bvdId,
+                                                    (!!payload.retURL) ? payload.retURL : ""
+                                                ]
+                                        ),
+                                        "UnlinkActionButton": () => format(
+                                                '{0}?recordId={1}&sObjectName={2}&retURL={3}'
+                                                , [
+                                                    "/apex/bvd_connector__LightningUnlinkActionButton",
+                                                    payload.recordId,
+                                                    payload.sObjectName,
+                                                    (!!payload.retURL) ? payload.retURL : ""
+                                                ]
+                                        ),
+                                        "UpdateActionButton": () => format(
+                                                '{0}?recordId={1}&sObjectName={2}&jobId={3}&retURL={4}'
+                                                , [
+                                                    "/apex/bvd_connector__LightningUpdateActionButton",
+                                                    payload.recordId,
+                                                    payload.sObjectName,
+                                                    payload.jobId,
+                                                    (!!payload.retURL) ? payload.retURL : ""
+                                                ]
+                                        ),
+                                        "HierarchyActionButton": () => format(
+                                                '{0}?refURL={1}'
+                                                , [
+                                                    "/apex/bvd_connector__LightningOrbisContainer",
+                                                    (!!payload.refURL) ? payload.refURL : ""
+                                                ]
+                                        ),
+                                        "ReportActionButton": () => format(
+                                                '{0}?refURL={1}'
+                                                , [
+                                                    "/apex/bvd_connector__LightningOrbisContainer",
+                                                    (!!payload.refURL) ? payload.refURL : ""
+                                                ]
+                                        )
+                                    }
+                                    if (payload.navigateTo == 'retURL') {
+                                        return payload.retURL;
+                                    } else if (payload.navigateTo == 'this') {
+
+                                        return navigationMap[caller]();
+                                    }
+                                }
+                            }
+                        });
+                        $A.eventService.addHandler({
+                            event: 'bvd_connector:AEResize',
+                            handler: function (event) {
+                                let params = Object.assign({}, event.getParams());
+                                params.eventType = event.getDef().getDescriptor().name;
+                                params.packageNamespacePrefix = "{!JSENCODE(packageNamespacePrefix)}";
+
+                                handleAEResizeEvent(params, "{!JSENCODE(orgDomain)}");
+                            }
+                        });
+                    }
+            );
+        });
+    </script>
+</apex:page>

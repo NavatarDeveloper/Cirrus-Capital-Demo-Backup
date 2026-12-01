@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When this option is enabled, participants will always be presented with the latest version of the survey. This ensures that any updates or changes to the survey are immediately reflected, providing the most current content to participants. --></help>
+        <label><!-- Use Latest Survey Version --></label>
+        <name>ArdiraSurvey__Use_Latest_Version_at_Dispatch__c</name>
+    </CustomFieldTranslation>

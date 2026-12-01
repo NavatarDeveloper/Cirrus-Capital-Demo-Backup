@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>ESG Energy Theme WM (Acuity)</masterLabel>
+    <description>Demo Acuity tab for Theme ESG – Energy (a0p8c000007se6OAAQ), Cirrus WM / dmatthews.</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+</LightningComponentBundle>

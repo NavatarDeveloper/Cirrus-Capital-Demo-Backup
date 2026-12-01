@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When checked, it indicates that the question result was updated by reverse mapping rule. --></help>
+        <label><!-- Reverse Mapping Applied --></label>
+        <name>ArdiraSurvey__Reverse_Mapping_Applied__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify the label to be used for the &apos;previous&apos; button in the survey response interface. This button allows participants to navigate to the previous question or section in the survey. --></help>
+        <label><!-- Prev Button Label --></label>
+        <name>ArdiraSurvey__CNav_Prev_Button_Label__c</name>
+    </CustomFieldTranslation>

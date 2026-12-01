@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When true, the survey status was set as Completed by the Scheduled Job. --></help>
+        <label><!-- Completed By Auto --></label>
+        <name>ArdiraSurvey__Completed_By_Auto__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>bvd_connector__BvD_Query_REST__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Created when converting SOAP webservices to REST APIs.
+For generating select query to get company data based on list view selected by user.</description>
+    <label>BvD Query REST</label>
+    <length>32768</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

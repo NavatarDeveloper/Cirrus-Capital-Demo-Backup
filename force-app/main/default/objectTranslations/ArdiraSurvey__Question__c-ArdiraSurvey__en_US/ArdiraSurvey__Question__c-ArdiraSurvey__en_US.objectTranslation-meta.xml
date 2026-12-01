@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Ardira Question</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Ardira Questions</value>
+    </caseValues>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <fieldSets>
+        <label><!-- Custom Fields --></label>
+        <name>ArdiraSurvey__Custom_Fields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Translatable Fields --></label>
+        <name>ArdiraSurvey__Translatable_Fields</name>
+    </fieldSets>
+    <layouts>
+        <layout>Question Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Response Settings &amp; Design Options --></label>
+            <section>Response Settings &amp; Design Options</section>
+        </sections>
+        <sections>
+            <label><!-- Response Settings &amp; Design Options - Date Time --></label>
+            <section>Response Settings &amp; Design Options - Date Time</section>
+        </sections>
+        <sections>
+            <label><!-- Response Settings &amp; Design Options - Grid --></label>
+            <section>Response Settings &amp; Design Options - Grid</section>
+        </sections>
+        <sections>
+            <label><!-- Response Settings &amp; Design Options - Multiple Choice --></label>
+            <section>Response Settings &amp; Design Options - Multiple Choice</section>
+        </sections>
+        <sections>
+            <label><!-- Response Settings &amp; Design Options - Number --></label>
+            <section>Response Settings &amp; Design Options - Number</section>
+        </sections>
+        <sections>
+            <label><!-- Response Settings &amp; Design Options - Polar --></label>
+            <section>Response Settings &amp; Design Options - Polar</section>
+        </sections>
+        <sections>
+            <label><!-- Response Settings &amp; Design Options - Ranking --></label>
+            <section>Response Settings &amp; Design Options - Ranking</section>
+        </sections>
+        <sections>
+            <label><!-- Response Settings &amp; Design Options - Rating --></label>
+            <section>Response Settings &amp; Design Options - Rating</section>
+        </sections>
+        <sections>
+            <label><!-- Response Settings &amp; Design Options - Text --></label>
+            <section>Response Settings &amp; Design Options - Text</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- This value should be less than the max answer count configured for the question. --></errorMessage>
+        <name>ArdiraSurvey__Choice_Min_Answer_Count_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This value should be between 0 to 15 --></errorMessage>
+        <name>ArdiraSurvey__Decimal_Places_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Negative values are not allowed for this field. --></errorMessage>
+        <name>ArdiraSurvey__Disallow_Negative_Values_For_C_Min_Count</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Negative values are not allowed for this field. --></errorMessage>
+        <name>ArdiraSurvey__Disallow_Negative_Values_For_Max_Length</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Negative values are not allowed for this field. --></errorMessage>
+        <name>ArdiraSurvey__Disallow_Negative_Values_For_Visible_Row</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- URL is not of correct format. It has to start with http:// or https:// --></errorMessage>
+        <name>ArdiraSurvey__Document_Link_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This value should be less than max value configured for this question. --></errorMessage>
+        <name>ArdiraSurvey__Number_Min_Value_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Slider maximum scale range should not more than 100000 --></errorMessage>
+        <name>ArdiraSurvey__Slider_Maximum_Scale_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Slider minimum scale range should not more than maximum scale --></errorMessage>
+        <name>ArdiraSurvey__Slider_Minimum_Maximum_Scale_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Slider minimum scale range should not less than -100000 --></errorMessage>
+        <name>ArdiraSurvey__Slider_Minimum_Scale_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Slider Step Size should not more than 20 --></errorMessage>
+        <name>ArdiraSurvey__Step_Size_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- URL is not of correct format. It has to start with http:// or https:// --></errorMessage>
+        <name>ArdiraSurvey__Thank_You_Question_URL_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Video File Name or Link is required. --></errorMessage>
+        <name>ArdiraSurvey__Video_Link_Required_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Video Source is required. --></errorMessage>
+        <name>ArdiraSurvey__Video_Source_Required_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Max character limit is 32768. --></errorMessage>
+        <name>ArdiraSurvey__max_character_limit</name>
+    </validationRules>
+</CustomObjectTranslation>

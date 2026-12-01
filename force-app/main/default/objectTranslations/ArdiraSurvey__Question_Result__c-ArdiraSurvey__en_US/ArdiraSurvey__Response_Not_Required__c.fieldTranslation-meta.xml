@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- If checked, the question response is not required. Typically set when a question is skipped based on question dependency logic rule. --></help>
+        <label><!-- Response Not Required --></label>
+        <name>ArdiraSurvey__Response_Not_Required__c</name>
+    </CustomFieldTranslation>

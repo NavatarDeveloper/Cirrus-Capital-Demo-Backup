@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Assets of Interest --></label>
+        <name>navpeII__Assets_of_Interest__c</name>
+        <picklistValues>
+            <masterLabel>1st Lien</masterLabel>
+            <translation><!-- 1st Lien --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>2nd Lien</masterLabel>
+            <translation><!-- 2nd Lien --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Balanced</masterLabel>
+            <translation><!-- Balanced --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Buyout</masterLabel>
+            <translation><!-- Buyout --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Co-investments</masterLabel>
+            <translation><!-- Co-investments --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Distressed</masterLabel>
+            <translation><!-- Distressed --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Funds</masterLabel>
+            <translation><!-- Funds --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Growth</masterLabel>
+            <translation><!-- Growth --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Hedge Fund</masterLabel>
+            <translation><!-- Hedge Fund --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>LBO</masterLabel>
+            <translation><!-- LBO --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Mezzanine</masterLabel>
+            <translation><!-- Mezzanine --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Senior Secured Paper</masterLabel>
+            <translation><!-- Senior Secured Paper --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

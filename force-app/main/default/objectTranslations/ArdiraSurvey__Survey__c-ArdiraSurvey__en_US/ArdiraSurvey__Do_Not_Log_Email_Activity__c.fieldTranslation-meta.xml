@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable this option to prevent the logging of email activity with a survey recipient&apos;s Contact or Lead record. When enabled, email interactions related to the survey will not be recorded as email activities in the recipient&apos;s record. --></help>
+        <label><!-- Do Not Log Email Activity --></label>
+        <name>ArdiraSurvey__Do_Not_Log_Email_Activity__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This setting allows you to customize the label for the &quot;Cancel&quot; button in the confirmation popup that appears after participants submit their survey responses. The &quot;Cancel&quot; button is typically used to cancel or dismiss the confirmation popup without submitting the responses. --></help>
+        <label><!-- Submit Confirmation Cancel Button Label --></label>
+        <name>ArdiraSurvey__Submit_Confirmation_Cancel_Button_Label__c</name>
+    </CustomFieldTranslation>

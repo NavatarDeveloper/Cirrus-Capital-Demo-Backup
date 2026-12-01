@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Clear CapitalIQCompanyID__c and Ultimate_Parent_Company_ID__c fields.</description>
+    <height>174</height>
+    <label>Unlink from S&amp;P Capital IQ</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <page>SNPCAPIQ__AccountUnlinkAction</page>
+    <type>VisualforcePage</type>
+    <width>-100</width>
+</QuickAction>

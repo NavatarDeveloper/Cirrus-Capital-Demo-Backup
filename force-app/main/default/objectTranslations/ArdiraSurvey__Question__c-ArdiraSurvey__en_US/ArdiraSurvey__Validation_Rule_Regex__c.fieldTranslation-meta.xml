@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enter a regular expression (regex) pattern to define the validation rule for this field. The pattern will be used to validate the input data. --></help>
+        <label><!-- Validation Rule Regex --></label>
+        <name>ArdiraSurvey__Validation_Rule_Regex__c</name>
+    </CustomFieldTranslation>

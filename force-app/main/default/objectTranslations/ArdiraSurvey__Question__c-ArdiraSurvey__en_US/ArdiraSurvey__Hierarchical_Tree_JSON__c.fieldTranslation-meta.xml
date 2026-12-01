@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- To render the Hierarchical Tree component, we use this JSON String. --></help>
+        <label><!-- Hierarchical Tree JSON --></label>
+        <name>ArdiraSurvey__Hierarchical_Tree_JSON__c</name>
+    </CustomFieldTranslation>

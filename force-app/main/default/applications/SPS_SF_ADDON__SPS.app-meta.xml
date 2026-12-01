@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultLandingTab>standard-home</defaultLandingTab>
+    <description>Manage SPS Functionality for Account, Contact, Deal &amp; Opportunity and more</description>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>SPS</label>
+    <logo>SPS_SF_ADDON__Logo/SPS_SF_ADDON__SPS_LOGO.png</logo>
+    <tabs>standard-Account</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>standard-Opportunity</tabs>
+    <tabs>SPS_SF_ADDON__SPS</tabs>
+    <tabs>SPS_SF_ADDON__SPS_Application_Log__c</tabs>
+    <tabs>SPS_SF_ADDON__Professional_Sync__c</tabs>
+</CustomApplication>

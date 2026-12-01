@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPS_SF_ADDON__All</fullName>
+    <columns>SETUP_TYPE</columns>
+    <columns>NAME</columns>
+    <columns>SPS_SF_ADDON__ClientId__c</columns>
+    <columns>SPS_SF_ADDON__ClientSecret__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

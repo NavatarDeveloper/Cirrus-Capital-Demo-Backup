@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Set to 1 when the respondent’s response is between 0-6. --></help>
+        <label><!-- NPS Detractors --></label>
+        <name>ArdiraSurvey__NPS_Detractors__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>plaunch__From__c</fullName>
+    <deprecated>false</deprecated>
+    <label>From</label>
+    <referenceTo>plaunch__ScriptAndPitch_Script__c</referenceTo>
+    <relationshipLabel>ScriptAndPitch Script Links</relationshipLabel>
+    <relationshipName>ScriptAndPitch_Script_Links</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

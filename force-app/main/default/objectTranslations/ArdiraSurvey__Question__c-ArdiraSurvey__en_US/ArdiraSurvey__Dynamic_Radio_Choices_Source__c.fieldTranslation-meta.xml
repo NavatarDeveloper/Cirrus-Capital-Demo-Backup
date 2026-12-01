@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specifies the dynamic choices will be presented from a picklist field or using the records of an object meeting a matching criteria. --></help>
+        <label><!-- Dynamic Radio Choices Source --></label>
+        <name>ArdiraSurvey__Dynamic_Radio_Choices_Source__c</name>
+        <picklistValues>
+            <masterLabel>Object Records</masterLabel>
+            <translation><!-- Object Records --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Picklist Field</masterLabel>
+            <translation><!-- Picklist Field --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

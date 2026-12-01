@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This field contain participant operating system name and version number. --></help>
+        <label><!-- Participant Operating System --></label>
+        <name>ArdiraSurvey__Participant_OS__c</name>
+    </CustomFieldTranslation>

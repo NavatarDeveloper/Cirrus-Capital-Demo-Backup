@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Score level for the Question Response. --></help>
+        <label><!-- Score Colored Bar --></label>
+        <name>ArdiraSurvey__Score_Colored_Bar_Value__c</name>
+    </CustomFieldTranslation>

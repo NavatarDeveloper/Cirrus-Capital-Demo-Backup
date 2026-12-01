@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtlClntAppOauthSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <commaSeparatedOauthScopes>Api, RefreshToken, MCP</commaSeparatedOauthScopes>
+    <externalClientApplication>Claude_Integration</externalClientApplication>
+    <isFirstPartyAppEnabled>false</isFirstPartyAppEnabled>
+    <label>Claude_Integration_oauth</label>
+    <oauthLink>00D8c000004uvE9:888iw00000066p7</oauthLink>
+</ExtlClntAppOauthSettings>

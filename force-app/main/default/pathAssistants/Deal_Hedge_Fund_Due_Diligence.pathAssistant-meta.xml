@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>navpeII__Pipeline__c</entityName>
+    <fieldName>navpeII__Stage__c</fieldName>
+    <masterLabel>Deal Hedge Fund Due Diligence</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Proposed_Allocation_USD_mn__c</fieldNames>
+        <fieldNames>IC_Decision__c</fieldNames>
+        <fieldNames>Deal_Lead_CirrusCapital__c</fieldNames>
+        <info>&lt;p&gt;IC approved.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Fund Onboarding record created&lt;/li&gt;&lt;li&gt;Onboarding tasks assigned to the team&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Approved</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>IC_Decision__c</fieldNames>
+        <fieldNames>Deal_Lead_CirrusCapital__c</fieldNames>
+        <info>&lt;p&gt;IC declined.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Log the reason and notify the manager&lt;/li&gt;&lt;li&gt;Set a re-review date if relevant&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Declined/Dead</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Proposed_Allocation_USD_mn__c</fieldNames>
+        <fieldNames>IC_Date__c</fieldNames>
+        <fieldNames>Deal_Lead_CirrusCapital__c</fieldNames>
+        <info>&lt;p&gt;Final diligence and IC.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;ODD onsite complete&lt;/li&gt;&lt;li&gt;Side letter terms (capacity, fees)&lt;/li&gt;&lt;li&gt;IC meeting and formal vote&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Full DD</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Proposed_Allocation_USD_mn__c</fieldNames>
+        <fieldNames>IC_Date__c</fieldNames>
+        <fieldNames>Deal_Lead_CirrusCapital__c</fieldNames>
+        <info>&lt;p&gt;First-round diligence.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Send DDQ and request materials&lt;/li&gt;&lt;li&gt;Portfolio construction and risk meeting&lt;/li&gt;&lt;li&gt;Book reference calls&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Initial DD</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Proposed_Allocation_USD_mn__c</fieldNames>
+        <fieldNames>IC_Date__c</fieldNames>
+        <fieldNames>Deal_Lead_CirrusCapital__c</fieldNames>
+        <info>&lt;p&gt;Consolidate workstream findings.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Investment, ODD and risk sign-off&lt;/li&gt;&lt;li&gt;Draft IC memo and proposed allocation&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Pre-IC</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Proposed_Allocation_USD_mn__c</fieldNames>
+        <fieldNames>IC_Date__c</fieldNames>
+        <fieldNames>Deal_Lead_CirrusCapital__c</fieldNames>
+        <info>&lt;p&gt;Screen the manager against the platform criteria.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Log the introduction meeting and source&lt;/li&gt;&lt;li&gt;Tag peer managers for comparison&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Research</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>Hedge_Fund_Due_Diligence</recordTypeName>
+</PathAssistant>

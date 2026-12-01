@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enable to display No/Yes instead of Yes/No choices order. --></help>
+        <label><!-- Yes-No Question - Reverse Order --></label>
+        <name>ArdiraSurvey__C_Polar_Yes_No_Reverse_Order__c</name>
+    </CustomFieldTranslation>

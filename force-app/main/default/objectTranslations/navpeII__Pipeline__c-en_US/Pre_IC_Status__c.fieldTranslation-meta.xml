@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Update as the deal moves through Pre-IC. Set to Cleared for IC once the Pre-IC review signs off. --></help>
+        <label><!-- Pre-IC Status --></label>
+        <name>Pre_IC_Status__c</name>
+        <picklistValues>
+            <masterLabel>Cleared for IC</masterLabel>
+            <translation><!-- Cleared for IC --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>In Preparation</masterLabel>
+            <translation><!-- In Preparation --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Not Started</masterLabel>
+            <translation><!-- Not Started --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Pre-IC Held</masterLabel>
+            <translation><!-- Pre-IC Held --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Returned for Further Work</masterLabel>
+            <translation><!-- Returned for Further Work --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

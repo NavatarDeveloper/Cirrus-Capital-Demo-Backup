@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, a user with write access to the survey result can update assessment fields. If disabled, a user will see assessment fields in read only mode. --></help>
+        <label><!-- User can update assessment fields --></label>
+        <name>ArdiraSurvey__User_Can_Update_Assessment_Fields__c</name>
+    </CustomFieldTranslation>

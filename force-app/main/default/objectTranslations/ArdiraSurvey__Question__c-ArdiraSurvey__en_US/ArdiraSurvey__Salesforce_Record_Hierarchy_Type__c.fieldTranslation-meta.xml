@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Dynamic answer choices will be presented from one object or two objects using the records with a matching criteria. --></help>
+        <label><!-- Salesforce Record Hierarchy Type --></label>
+        <name>ArdiraSurvey__Salesforce_Record_Hierarchy_Type__c</name>
+        <picklistValues>
+            <masterLabel>Hierarchy using single object</masterLabel>
+            <translation><!-- Hierarchy using single object --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Hierarchy using two objects</masterLabel>
+            <translation><!-- Hierarchy using two objects --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

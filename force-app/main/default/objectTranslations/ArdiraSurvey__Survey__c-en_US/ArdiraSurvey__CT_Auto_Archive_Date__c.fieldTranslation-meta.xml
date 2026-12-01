@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- A survey status will be automatically set to ‘Archived’ on this date. An archived survey can not be assigned to new participants. Participants who are working on an archived survey will not be able to complete  the survey. --></help>
+        <label><!-- Auto Archive Date --></label>
+        <name>ArdiraSurvey__CT_Auto_Archive_Date__c</name>
+    </CustomFieldTranslation>

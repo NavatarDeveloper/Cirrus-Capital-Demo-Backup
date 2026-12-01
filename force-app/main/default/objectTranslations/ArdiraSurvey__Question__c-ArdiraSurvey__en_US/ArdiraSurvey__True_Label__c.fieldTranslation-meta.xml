@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Label to use for Yes, Like, Switch On, True, or Checkbox Checked --></help>
+        <label><!-- True Label --></label>
+        <name>ArdiraSurvey__True_Label__c</name>
+    </CustomFieldTranslation>

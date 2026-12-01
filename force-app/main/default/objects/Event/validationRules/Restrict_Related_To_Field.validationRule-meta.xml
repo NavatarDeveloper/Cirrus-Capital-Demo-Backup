@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Related_To_Field</fullName>
+    <active>false</active>
+    <errorConditionFormula>OR( 
+AND(ISNEW(), WhatId != null),
+AND(NOT(ISNEW()), ISCHANGED(WhatId))
+)</errorConditionFormula>
+    <errorMessage>Modifying value of RelatedTo field is restricted</errorMessage>
+</ValidationRule>

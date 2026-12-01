@@ -1,0 +1,3 @@
+<apex:page id="ComCatLightningAssessRelatedListShowAll" showHeader="true" sideBar="false">
+    <apex:include pageName="bvd_connector__ComCatLightningAssessRelatedList"/>
+</apex:page>

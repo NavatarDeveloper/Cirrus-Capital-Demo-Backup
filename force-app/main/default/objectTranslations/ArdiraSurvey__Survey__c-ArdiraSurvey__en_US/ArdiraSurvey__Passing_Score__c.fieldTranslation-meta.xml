@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify the minimum score required to pass the quiz. Participants who achieve a score equal to or higher than the passing score will be considered as having passed the quiz, while those who score below the passing score will be marked as failing. --></help>
+        <label><!-- Passing Score --></label>
+        <name>ArdiraSurvey__Passing_Score__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose the preferred placement for Captcha verification:
+Before survey start: Verify Captcha on the landing page before participants begin responding to the survey.
+Upon survey submission: Verify Captcha when participants submit their survey responses. --></help>
+        <label><!-- Captcha Verification Placement --></label>
+        <name>ArdiraSurvey__Verify_Captcha_at__c</name>
+        <picklistValues>
+            <masterLabel>Before survey start</masterLabel>
+            <translation><!-- Before survey start --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Upon survey submission</masterLabel>
+            <translation><!-- Upon survey submission --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

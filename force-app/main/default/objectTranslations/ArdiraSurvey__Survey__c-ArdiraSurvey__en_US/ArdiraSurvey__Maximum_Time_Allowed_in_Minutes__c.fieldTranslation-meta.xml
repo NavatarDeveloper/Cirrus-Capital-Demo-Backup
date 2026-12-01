@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify the maximum duration, in minutes, allowed for completing the quiz. If a time limit is set, the quiz will be automatically submitted once the specified time has elapsed from the start of the quiz. Leave this field empty if there is no time limit for the quiz. --></help>
+        <label><!-- Quiz Time Limit (In Minutes) --></label>
+        <name>ArdiraSurvey__Maximum_Time_Allowed_in_Minutes__c</name>
+    </CustomFieldTranslation>

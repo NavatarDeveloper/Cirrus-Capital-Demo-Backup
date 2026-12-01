@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>navpeII__All_Intermediaries</fullName>
+    <booleanFilter>1 OR 2</booleanFilter>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>navpeII__Entity_Type__c</columns>
+    <columns>navpeII__Tier__c</columns>
+    <columns>navpeII__forTotalDealsShown__c</columns>
+    <columns>ACCOUNT.ADDRESS1_CITY</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>ACCOUNT.URL</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>navpeII__Institution_Type__c</field>
+        <operation>includes</operation>
+        <value>Advisors,Bank,Broker,Intermediaries</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Intermediary</value>
+    </filters>
+    <label>All Intermediaries</label>
+</ListView>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Selected order of the choice for ranking questions. --></help>
+        <label><!-- Selected Order Text --></label>
+        <name>ArdiraSurvey__Selected_Order_Text__c</name>
+    </CustomFieldTranslation>

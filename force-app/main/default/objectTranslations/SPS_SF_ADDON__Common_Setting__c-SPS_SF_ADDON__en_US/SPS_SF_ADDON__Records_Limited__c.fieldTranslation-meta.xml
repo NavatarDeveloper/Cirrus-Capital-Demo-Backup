@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This field will hold the max record selection number while bulk importing. Max value can we up to 50. --></help>
+        <label><!-- Records Limited --></label>
+        <name>SPS_SF_ADDON__Records_Limited__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Enabling this option allows for question flagging with associated workflow functionality for the survey. This feature enables the ability to flag specific questions within the survey, such as &quot;Need More Info&quot; or &quot;Accepted,&quot; during the data correction stages of the workflow processes. --></help>
+        <label><!-- Question Flagging with Workflow --></label>
+        <name>ArdiraSurvey__Enable_Question_Flagging__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,1183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Firm</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Firms</value>
+    </caseValues>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <fieldSets>
+        <label><!-- Company_Fieldset_CirrusCapital --></label>
+        <name>Company_Fieldset_CirrusCapital</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- FinancialSponsor_Fieldset_CirrusCapital --></label>
+        <name>FinancialSponsor_Fieldset_CirrusCapital</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Intermediary_Fieldset_CirrusCapital --></label>
+        <name>Intermediary_Fieldset_CirrusCapital</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- ServiceProvider_Fieldset_CirrusCapital --></label>
+        <name>ServiceProvider_Fieldset_CirrusCapital</name>
+    </fieldSets>
+    <layouts>
+        <layout>Advisor</layout>
+        <sections>
+            <label><!-- Advisor Information --></label>
+            <section>Advisor Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Capital IQ Account  Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- S&amp;P Capital IQ --></label>
+            <section>S&amp;P Capital IQ</section>
+        </sections>
+        <sections>
+            <label><!-- S&amp;P Capital IQ for Salesforce --></label>
+            <section>S&amp;P Capital IQ for Salesforce</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Clients</layout>
+        <sections>
+            <label><!-- Company Information --></label>
+            <section>Company Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Company</layout>
+        <sections>
+            <label><!-- Company Information --></label>
+            <section>Company Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Company - SPX</layout>
+        <sections>
+            <label><!-- Company Details --></label>
+            <section>Company Details</section>
+        </sections>
+        <sections>
+            <label><!-- Company Information --></label>
+            <section>Company Information</section>
+        </sections>
+        <sections>
+            <label><!-- Financial Snapshot --></label>
+            <section>Financial Snapshot</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Company Cirrus Capital</layout>
+        <sections>
+            <label><!-- Company Details --></label>
+            <section>Company Details</section>
+        </sections>
+        <sections>
+            <label><!-- Financial Snapshot --></label>
+            <section>Financial Snapshot</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+        <sections>
+            <label><!-- Research --></label>
+            <section>Research</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Consultant</layout>
+        <sections>
+            <label><!-- Address --></label>
+            <section>Address</section>
+        </sections>
+        <sections>
+            <label><!-- Consultant Information --></label>
+            <section>Consultant Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Description --></label>
+            <section>Description</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Financial Sponsor Cirrus Capital</layout>
+        <sections>
+            <label><!-- Firm Information --></label>
+            <section>Firm Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Fund Manager</layout>
+        <sections>
+            <label><!-- Fund Manager&apos;s Information --></label>
+            <section>Fund Manager&#39;s Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Fund Manager’s Fund</layout>
+        <sections>
+            <label><!-- Fund Details --></label>
+            <section>Fund Details</section>
+        </sections>
+        <sections>
+            <label><!-- Fund Manager&apos;s Fund Information --></label>
+            <section>Fund Manager&#39;s Fund Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Hedge Fund</layout>
+        <sections>
+            <label><!-- Address --></label>
+            <section>Address</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Description --></label>
+            <section>Description</section>
+        </sections>
+        <sections>
+            <label><!-- Firm Information --></label>
+            <section>Firm Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Hedge Fund HF</layout>
+        <sections>
+            <label><!-- Company Information --></label>
+            <section>Company Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Individual Investor</layout>
+        <sections>
+            <label><!-- Assets Allocation --></label>
+            <section>Assets Allocation</section>
+        </sections>
+        <sections>
+            <label><!-- Individual Investor Information --></label>
+            <section>Individual Investor Information</section>
+        </sections>
+        <sections>
+            <label><!-- Investment Preferences --></label>
+            <section>Investment Preferences</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section --></label>
+            <section>Please do not remove this section</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Institution</layout>
+        <sections>
+            <label><!-- Assets Allocation --></label>
+            <section>Assets Allocation</section>
+        </sections>
+        <sections>
+            <label><!-- Institution Information --></label>
+            <section>Institution Information</section>
+        </sections>
+        <sections>
+            <label><!-- Investment Preferences --></label>
+            <section>Investment Preferences</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Intermediary</layout>
+        <sections>
+            <label><!-- Fields --></label>
+            <section>Fields</section>
+        </sections>
+        <sections>
+            <label><!-- Intermediary Information --></label>
+            <section>Intermediary Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section --></label>
+            <section>Please do not remove this section</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Intermediary Cirrus Capital</layout>
+        <sections>
+            <label><!-- Fields --></label>
+            <section>Fields</section>
+        </sections>
+        <sections>
+            <label><!-- Firm Information --></label>
+            <section>Firm Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section --></label>
+            <section>Please do not remove this section</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Investors</layout>
+        <sections>
+            <label><!-- Allocation Information --></label>
+            <section>Allocation Information</section>
+        </sections>
+        <sections>
+            <label><!-- Investment Preferences --></label>
+            <section>Investment Preferences</section>
+        </sections>
+        <sections>
+            <label><!-- Investor Information --></label>
+            <section>Investor Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section --></label>
+            <section>Please do not remove this section</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>LP_Record_type</layout>
+        <sections>
+            <label><!-- Address --></label>
+            <section>Address</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Description --></label>
+            <section>Description</section>
+        </sections>
+        <sections>
+            <label><!-- Firm Information --></label>
+            <section>Firm Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Lender</layout>
+        <sections>
+            <label><!-- Lender Information --></label>
+            <section>Lender Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Limited Partner</layout>
+        <sections>
+            <label><!-- Bank Information --></label>
+            <section>Bank Information</section>
+        </sections>
+        <sections>
+            <label><!-- Limited Partner Information --></label>
+            <section>Limited Partner Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>MF Firm Layout</layout>
+        <sections>
+            <label><!-- Fields --></label>
+            <section>Fields</section>
+        </sections>
+        <sections>
+            <label><!-- Intermediary Information --></label>
+            <section>Intermediary Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section --></label>
+            <section>Please do not remove this section</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Placement Agent</layout>
+        <sections>
+            <label><!-- Address --></label>
+            <section>Address</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Description --></label>
+            <section>Description</section>
+        </sections>
+        <sections>
+            <label><!-- Firm Information --></label>
+            <section>Firm Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Portfolio Company</layout>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+        <sections>
+            <label><!-- Portfolio Company Information --></label>
+            <section>Portfolio Company Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Prime Broker</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Fields --></label>
+            <section>Fields</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Private Equity</layout>
+        <sections>
+            <label><!-- Address --></label>
+            <section>Address</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Description --></label>
+            <section>Description</section>
+        </sections>
+        <sections>
+            <label><!-- Firm Information --></label>
+            <section>Firm Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Property Page layout</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Address Details --></label>
+            <section>Address Details</section>
+        </sections>
+        <sections>
+            <label><!-- Closing Data (All amounts in Millions) --></label>
+            <section>Closing Data (All amounts in Millions)</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Description --></label>
+            <section>Description</section>
+        </sections>
+        <sections>
+            <label><!-- Property Information --></label>
+            <section>Property Information</section>
+        </sections>
+        <sections>
+            <label><!-- Property Plan --></label>
+            <section>Property Plan</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Sell Side Bank</layout>
+        <sections>
+            <label><!-- Company Information --></label>
+            <section>Company Information</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Service Provider Cirrus Capital</layout>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+        <sections>
+            <label><!-- Service Provider Information --></label>
+            <section>Service Provider Information</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Add to Theme --></label>
+        <name>Add_to_Theme</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Authenticate Shared Resource --></label>
+        <name>Authenticate_Shared_Resource</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Export --></label>
+        <name>Export</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Log a Call --></label>
+        <name>Log_a_Call</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Advisor --></label>
+        <name>New_Advisor</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Affiliation --></label>
+        <name>New_Affiliation</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Client --></label>
+        <name>New_Client</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Commitment --></label>
+        <name>New_Commitment</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Contact --></label>
+        <name>New_Contact</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Deal --></label>
+        <name>New_Deal</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Financing --></label>
+        <name>New_Financing</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Financing --></label>
+        <name>New_Financing1</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Fundraising --></label>
+        <name>New_Fundraising</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Investment --></label>
+        <name>New_Investment</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Meeting --></label>
+        <name>New_Meeting</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Sourced Deal --></label>
+        <name>New_Sourced_Deal</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Task --></label>
+        <name>New_Task</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Task 1 --></label>
+        <name>New_Task_1</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Unlink from S&amp;P Capital IQ --></label>
+        <name>SNPCAPIQ__Unlink_from_Cap_IQ_LEX</name>
+    </quickActions>
+    <recordTypes>
+        <description><!-- An Advisor is a consulting or advisory firm that supports deal processes but is not an Intermediary. --></description>
+        <label><!-- Advisor --></label>
+        <name>Advisor</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- LP --></label>
+        <name>Clients</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Company is an operating business that includes investment targets and the companies that contacts in your network work for. --></description>
+        <label><!-- Company --></label>
+        <name>Company</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Used when evaluating a fund or used by LPs when investing in our fund --></description>
+        <label><!-- Consultant --></label>
+        <name>Consultant</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Private Equity Firm that owns Companies and you transact Deal with --></description>
+        <label><!-- Financial Sponsor --></label>
+        <name>Financial_Sponsor</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Fund Manager is a private equity firm or alternative asset manager that manages multiple funds. --></description>
+        <label><!-- Fund Manager --></label>
+        <name>Fund_Manager</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Fund Manager&apos;s Fund is the partnership a Fund Manager manages or commits to. --></description>
+        <label><!-- Fund Manager’s Fund --></label>
+        <name>Fund_Manager_s_Fund</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Hedge Fund operates funds and makes investments in invest in a range of assets such as equities, bonds and commodities --></description>
+        <label><!-- LP Hedge Fund --></label>
+        <name>Hedge_Fund</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Hedge Fund --></label>
+        <name>Hedge_Fund_HF</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- An Individual Investor is a high net worth existing or prospective investor. --></description>
+        <label><!-- Individual Investor --></label>
+        <name>Individual_Investor</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Institutioncrm --></label>
+        <name>Institution</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- An Intermediary is a financial services firm that advises on sell-side or buy-side transactions (e.g. investment banks, brokerages, advisors etc.) --></description>
+        <label><!-- Intermediary --></label>
+        <name>Intermediary</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Institution --></label>
+        <name>Investors</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Other Limited Partners --></description>
+        <label><!-- LP_beforeJPM --></label>
+        <name>LP</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Lender is an investment firm specializing in lending or debt investments (e.g., mezzanine or distressed debt funds). --></description>
+        <label><!-- Lender --></label>
+        <name>Lender</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Limited Partner is the legal entity an Institution uses to invest in your funds. --></description>
+        <label><!-- Limited Partner --></label>
+        <name>LimitedPartner</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- MF Firm --></label>
+        <name>MF_Firm</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- An Intermediary is a financial services firm that advises on primary fund investments --></description>
+        <label><!-- Placement Agent --></label>
+        <name>Placement</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Portfolio Company is an operating asset that is currently or historically part of your firm’s portfolio. --></description>
+        <label><!-- Portfolio Company --></label>
+        <name>Portfolio_Company</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Financial institution that provides a range of services to hedge funds and other professional investors, including securities lending, leverage, custody, and trade execution. --></description>
+        <label><!-- Prime Broker --></label>
+        <name>Prime_Broker</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Private Equity Firm that operates funds and makes investments in Companies --></description>
+        <label><!-- Private Equity --></label>
+        <name>Private_Equity</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Property represents all your target real estate investments (potential, existing or historical deals) and your current portfolio. --></description>
+        <label><!-- Property --></label>
+        <name>Property</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Sell Side Bank --></label>
+        <name>Sell_Side_Bank</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Service Provider is a consulting, advisory or vendor firm that may support deal processes but is not an Intermediary. --></description>
+        <label><!-- Service Provider --></label>
+        <name>Service_Provider</name>
+    </recordTypes>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <errorMessage><!-- Select Healthcare as an industry for the record to save --></errorMessage>
+        <name>Industry_Healthcare_Rule</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Select Technology as an industry for the record to save --></errorMessage>
+        <name>Industry_Technology_Rule</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- AltavistaNews --></label>
+        <name>AltavistaNews</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Clone --></label>
+        <name>Clone</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ExportReport --></label>
+        <name>ExportReport</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleMaps --></label>
+        <name>GoogleMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleNews --></label>
+        <name>GoogleNews</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleSearch --></label>
+        <name>GoogleSearch</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- HooversProfile --></label>
+        <name>HooversProfile</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- LOOP --></label>
+        <name>Loop__LOOP</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- LOOP_Merge --></label>
+        <name>Loop__LOOP_Merge</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- LOOPlus --></label>
+        <name>Loop__LOOPlus</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Mass_LOOP_Merge --></label>
+        <name>Loop__Mass_LOOP_Merge</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Mass_LOOPlus --></label>
+        <name>Loop__Mass_LOOPlus</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Enrich_from_Cap_IQ --></label>
+        <name>SNPCAPIQ__Enrich_from_Cap_IQ</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Unlink_from_Cap_IQ --></label>
+        <name>SNPCAPIQ__Unlink_from_Cap_IQ</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- YahooMaps --></label>
+        <name>YahooMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Map --></label>
+        <name>geopointe__Map</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Map_Records_Account --></label>
+        <name>geopointe__Map_Records_Account</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Map_newWindow --></label>
+        <name>geopointe__Map_newWindow</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Link_to_Pitchbook --></label>
+        <name>pbk__Link_to_Pitchbook</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Pitchbook_Sync --></label>
+        <name>pbk__Pitchbook_Sync</name>
+    </webLinks>
+</CustomObjectTranslation>

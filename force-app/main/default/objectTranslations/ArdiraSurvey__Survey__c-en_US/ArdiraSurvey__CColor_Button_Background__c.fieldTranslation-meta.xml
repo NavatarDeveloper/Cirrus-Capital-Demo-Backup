@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose a background color to be applied to the navigation buttons in the survey response interface. This customization option allows you to style the buttons according to your desired color scheme or branding. --></help>
+        <label><!-- Button Background Color --></label>
+        <name>ArdiraSurvey__CColor_Button_Background__c</name>
+    </CustomFieldTranslation>

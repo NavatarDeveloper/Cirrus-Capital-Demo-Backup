@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Fields in the target object referenced in a question as a merge field. --></help>
+        <label><!-- Referenced Target Fields --></label>
+        <name>ArdiraSurvey__Referenced_Target_Fields__c</name>
+    </CustomFieldTranslation>

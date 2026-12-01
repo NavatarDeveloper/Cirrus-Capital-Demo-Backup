@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Date when the email was first opened by recipient. --></help>
+        <label><!-- First Open Date --></label>
+        <name>ArdiraSurvey__First_Open_Date__c</name>
+    </CustomFieldTranslation>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>bvd_connector__BvD_DataSource__c</fullName>
+    <deprecated>false</deprecated>
+    <label>BvD Data Source</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ComplianceCatalyst4</fullName>
+                <default>false</default>
+                <label>Compliance Catalyst</label>
+            </value>
+            <value>
+                <fullName>Fame</fullName>
+                <default>false</default>
+                <label>Fame</label>
+            </value>
+            <value>
+                <fullName>Orbis</fullName>
+                <default>false</default>
+                <label>Orbis</label>
+            </value>
+            <value>
+                <fullName>Orbis4Americas</fullName>
+                <default>false</default>
+                <label>Orbis Americas</label>
+            </value>
+            <value>
+                <fullName>Orbis4AsiaPacific</fullName>
+                <default>false</default>
+                <label>Orbis Asia Pacific</label>
+            </value>
+            <value>
+                <fullName>Orbis4Europe</fullName>
+                <default>false</default>
+                <label>Orbis Europe</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

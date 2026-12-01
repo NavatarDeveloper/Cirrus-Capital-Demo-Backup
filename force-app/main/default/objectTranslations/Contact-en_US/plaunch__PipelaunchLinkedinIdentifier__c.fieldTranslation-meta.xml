@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- The LinkedIn™ ID uniquely identifies a LinkedIn™ profile (e.g. ACoAAAN...).
+        Unlike URLs, this ID don’t change, so linking profiles with this ID improves data accuracy --></help>
+        <label><!-- LinkedIn™ Identifier --></label>
+        <name>plaunch__PipelaunchLinkedinIdentifier__c</name>
+    </CustomFieldTranslation>

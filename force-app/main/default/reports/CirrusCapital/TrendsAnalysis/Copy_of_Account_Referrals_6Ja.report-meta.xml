@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Contact.navpeII__Entities__r$Name</field>
+    </columns>
+    <columns>
+        <field>Contact.navpeII__Entities__r$navpeII__Introduction_Date__c</field>
+    </columns>
+    <columns>
+        <field>Contact.navpeII__Entities__r$navpeII__Status__c</field>
+    </columns>
+    <columns>
+        <field>Contact$navpeII__Last_Touch_Point__c</field>
+    </columns>
+    <format>Tabular</format>
+    <name>Account Referrals by Quarter</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>navpeII__Entities_with_Indroduced_By__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Contact$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <fieldSets>
+        <label><!-- Banker_Fieldset_CirrusCapital --></label>
+        <name>Banker_Fieldset_CirrusCapital</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Biography --></label>
+        <name>Biography</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Contact_Fieldset_CirrusCapital --></label>
+        <name>Contact_Fieldset_CirrusCapital</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Survey Assignment Search Result Fields --></label>
+        <name>Survey_Assignment_Search_Result_Fields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Display_field_set --></label>
+        <name>navpeII__Display_field_set</name>
+    </fieldSets>
+    <layouts>
+        <layout>Banker Cirrus Capital</layout>
+        <sections>
+            <label><!-- Address --></label>
+            <section>Address</section>
+        </sections>
+        <sections>
+            <label><!-- Biography --></label>
+            <section>Biography</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+        <sections>
+            <label><!-- Sourcing Details --></label>
+            <section>Sourcing Details</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Capital IQ Contact  Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- S&amp;P Capital IQ Detail --></label>
+            <section>S&amp;P Capital IQ Detail</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Contact Cirrus Capital</layout>
+        <sections>
+            <label><!-- Address --></label>
+            <section>Address</section>
+        </sections>
+        <sections>
+            <label><!-- Biography --></label>
+            <section>Biography</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+        <sections>
+            <label><!-- Sourcing Details --></label>
+            <section>Sourcing Details</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Contact Layout</layout>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+        <sections>
+            <label><!-- Sourcing Details --></label>
+            <section>Sourcing Details</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Contact Mutual Fund</layout>
+        <sections>
+            <label><!-- Address --></label>
+            <section>Address</section>
+        </sections>
+        <sections>
+            <label><!-- Biography --></label>
+            <section>Biography</section>
+        </sections>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+        <sections>
+            <label><!-- Sourcing Details --></label>
+            <section>Sourcing Details</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Contact_HF</layout>
+        <sections>
+            <label><!-- Please do not remove this section. --></label>
+            <section>Please do not remove this section.</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Add To Theme --></label>
+        <name>Add_To_Theme</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Authenticate Shared Resource --></label>
+        <name>Authenticate_Shared_Resource</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Export --></label>
+        <name>Export</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Log a Call --></label>
+        <name>Log_a_Call</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Affiliation --></label>
+        <name>New_Affiliation</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Deal Affiliate --></label>
+        <name>New_Deal_Affiliate</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Deal Contact --></label>
+        <name>New_Deal_Contact</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Fundraising Contact --></label>
+        <name>New_Fundraising_Contact</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Meeting --></label>
+        <name>New_Meeting</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Referral --></label>
+        <name>New_Referral</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Sourced Deal --></label>
+        <name>New_Sourced_Deal</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Task --></label>
+        <name>New_Task</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Unlink from S&amp;P Capital IQ --></label>
+        <name>SNPCAPIQ__Unlink_from_Cap_IQ_LEX</name>
+    </quickActions>
+    <recordTypes>
+        <label><!-- Banker --></label>
+        <name>Banker</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Contact --></label>
+        <name>Contact</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- MF Contact --></label>
+        <name>MF_Contact</name>
+    </recordTypes>
+    <webLinks>
+        <label><!-- Ardira_Send_Survey_Contacts --></label>
+        <name>Ardira_Send_Survey_Contacts</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Contact_Transfer_Add_On --></label>
+        <name>Contact_Transfer_Add_On</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ExportReport --></label>
+        <name>ExportReport</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleMaps --></label>
+        <name>GoogleMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleSearch --></label>
+        <name>GoogleSearch</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- LOOP --></label>
+        <name>Loop__LOOP</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- LOOP_Merge --></label>
+        <name>Loop__LOOP_Merge</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- LOOPlus --></label>
+        <name>Loop__LOOPlus</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Mass_LOOP_Merge --></label>
+        <name>Loop__Mass_LOOP_Merge</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Mass_LOOPlus --></label>
+        <name>Loop__Mass_LOOPlus</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Enrich_from_Cap_IQ --></label>
+        <name>SNPCAPIQ__Enrich_from_Cap_IQ</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Unlink_from_Cap_IQ --></label>
+        <name>SNPCAPIQ__Unlink_from_Cap_IQ</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- YahooMaps --></label>
+        <name>YahooMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- YahooWeather --></label>
+        <name>YahooWeather</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Map --></label>
+        <name>geopointe__Map</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Map_Records_Contact --></label>
+        <name>geopointe__Map_Records_Contact</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Map_newWindow --></label>
+        <name>geopointe__Map_newWindow</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Contact_Transfer --></label>
+        <name>navpeII__Contact_Transfer</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Link_to_PitchBook --></label>
+        <name>pbk__Link_to_PitchBook</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Pitchbook_Sync --></label>
+        <name>pbk__Pitchbook_Sync</name>
+    </webLinks>
+</CustomObjectTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- A rule using the target record fields that is evaluated when a survey is sent to a recipient. A question is skipped when the rule evaluates to true. --></help>
+        <label><!-- Skip Rule --></label>
+        <name>ArdiraSurvey__Skip_Rule__c</name>
+    </CustomFieldTranslation>

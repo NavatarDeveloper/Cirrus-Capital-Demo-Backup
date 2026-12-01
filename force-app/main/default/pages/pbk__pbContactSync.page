@@ -1,0 +1,13 @@
+<apex:page standardController="Contact" extensions="pbk.pbContactInfoController">
+    <apex:canvasApp developerName="PitchBook_Canvas_App"
+        entityFields="pbk__pbId__c"
+        parameters="{
+            page: {class: 'ContactSync'},
+            entityUrl: '{!URLFOR($Action.Contact.View, Contact.Id, null, true)}',
+            pluginVersion: '{!pitchBookPluginVersion}'
+        }"
+        width="830"
+        height="700"
+        scrolling="yes"
+     />
+</apex:page>

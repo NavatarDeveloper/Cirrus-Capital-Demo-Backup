@@ -1,0 +1,718 @@
+
+/* logos */
+
+.snp-logo,
+.snp-logo-small,
+.snp-logo-big {
+	display:inline-block;
+}
+.snp-logo + h2,
+.snp-logo-small + h2,
+.snp-logo-big + h2 {
+	display:inline-block;
+	vertical-align:top;
+}
+
+
+.snp-logo,
+.snp-logo img {
+	width:126px;
+	height:35px;
+	border:none;
+}
+.snp-logo + h2 {
+	padding:7px 0 0 30px;
+}
+
+.snp-logo-small,
+.snp-logo-small img {
+	width:97px;
+	height:27px;
+	border:none;
+}
+.snp-logo-small + h2 {
+	padding:8px 0 0 12px;
+}
+
+.snp-logo-big,
+.snp-logo-big img {
+	width:166px;
+	height:46px;
+	border:none;
+}
+.snp-logo-big + h2 {
+	padding:8px 0 0 40px;
+}
+
+
+/* help */
+
+.snp-help {
+	position:relative;
+	padding-left:22px;
+}
+.snp-help .snp-i {
+	position:absolute;
+	top:0;
+	left:0;
+}
+.snp-help .snp-help-phone {
+	display:block;
+	padding-bottom:1px;
+	font-size:13px;
+	font-weight:bold;
+	color:#545659;
+}
+.snp-help .snp-help-email {
+}
+
+
+
+
+/* ... */
+
+.snp-help-icon {
+	display:inline-block;
+	margin:1px 0 0 5px;
+}
+
+.snp-btn-large + .a-gray {
+	margin-left:20px;
+}
+
+.snp .message {
+	clear:both;
+	margin:8px 0;
+}
+.snp .msgIcon.left + .messageText.overflow {
+	margin-left:0;
+	padding-left:8px;
+}
+
+
+
+
+/* ---------------------------------------------------------
+ * Search pages
+ * ---------------------------------------------------------- */
+
+/* message */
+
+.snp-search-message {
+	padding:10px 0;
+}
+.snp-search-message .message {
+	margin:0;
+}
+
+
+/* tabs */
+
+.snp-search-tabs {
+	margin:30px 0 10px;
+}
+.snp-search-tabs > .ui-tabs-nav {
+	padding-left:53px;
+}
+
+.snp-search-tabs > .ui-tabs-nav li.ui-tabs-active {
+	background-color:#f6f7f7;
+}
+
+
+.snp-search-tabs > .ui-tabs-nav li a {
+	padding:10px 30px 11px;
+	font-size:110%;
+	color:#828384;
+}
+.snp-search-tabs > .ui-tabs-nav li.ui-tabs-active a { color:#000; }
+
+
+
+
+
+/* ---------------------------------------------------------
+ * Result tables
+ * ---------------------------------------------------------- */
+
+/* add to SF button */
+
+.snp-addtosf-message {
+	font-size:14px;
+	font-weight:bold;
+	text-align:center;
+	line-height:24px;
+}
+
+
+/* existing markers */
+
+.snp-existing-marker {
+	display: inline-block;
+	*display: inline;
+	*zoom: 1;
+
+	width:12px;
+	height:12px;
+	margin:1px;
+
+	background-color:#0096c2;
+	-webkit-border-radius: 50%;
+	-moz-border-radius: 50%;
+	border-radius: 50%;
+}
+.snp-existing-marker.not-existing {
+	background-color:transparent;
+	width:10px;
+	height:10px;
+
+	border:1px solid #0096c2;
+}
+
+.snp-existing-toggle {
+	display: inline-block;
+	*display: inline;
+	*zoom: 1;
+	position:relative;
+	overflow:hidden;
+	cursor:pointer;
+
+	width:10px;
+	height:10px;
+	margin:1px;
+
+	background-color:#fff;
+	border:1px solid #0096c2;
+	-webkit-border-radius: 50%;
+	-moz-border-radius: 50%;
+	border-radius: 50%;
+}
+.snp-existing-toggle.all:after {
+	display:block;
+	position:absolute;
+	width:5px;
+	height:10px;
+	top:0;
+	left:0;
+
+	content:"";
+	background-color:#0096c2;
+}
+.snp-existing-toggle.only-existing {
+	background-color:#0096c2;
+}
+.snp-existing-toggle.not-existing {
+}
+
+
+/* executive marker */
+
+.snp-executive-marker {
+	display: inline-block;
+	*display: inline;
+	*zoom: 1;
+
+	width:10px;
+	height:10px;
+	margin:2px 1px;
+
+	background-color:#e31d39;
+	-webkit-border-radius: 1px;
+	-moz-border-radius: 1px;
+	border-radius: 1px;
+
+	-webkit-transform: rotate(45deg);
+	-ms-transform: rotate(45deg);
+	transform: rotate(45deg);
+}
+
+.snp-executive-toggle {
+	display: inline-block;
+	*display: inline;
+	*zoom: 1;
+	position:relative;
+	overflow:hidden;
+	cursor:pointer;
+
+	width:8px;
+	height:8px;
+	margin:1px;
+
+	background-color:#fff;
+	border:1px solid #e31d39;
+	-webkit-border-radius: 1px;
+	-moz-border-radius: 1px;
+	border-radius: 1px;
+
+	-webkit-transform: rotate(45deg);
+	-ms-transform: rotate(45deg);
+	transform: rotate(45deg);
+}
+.snp-executive-toggle.all:after {
+	display:block;
+	position:absolute;
+	width:8px;
+	height:10px;
+	top:2px;
+	left:-3px;
+
+	content:"";
+	background-color:#e31d39;
+
+	-webkit-transform: rotate(-45deg);
+	-ms-transform: rotate(-45deg);
+	transform: rotate(-45deg);
+}
+.snp-executive-toggle.only-executive {
+	background-color:#e31d39;
+}
+.snp-executive-toggle.not-executive {
+}
+
+
+
+/* tooltip */
+
+.snp-search-tooltip {
+	width:460px;
+}
+.snp-search-tooltip h2 {
+	font-size:140%;
+}
+.snp-search-tooltip table {
+	width:100%;
+	border-top:1px solid #000;
+	font-size:91%; /* 11px */
+}
+.snp-search-tooltip th,
+.snp-search-tooltip td {
+	vertical-align:top;
+	padding:6px;
+}
+.snp-search-tooltip tr + tr th,
+.snp-search-tooltip tr + tr td {
+	border-top:1px solid #e7e7ea;
+}
+.snp-search-tooltip th {
+	width:103px;
+	white-space:normal;
+	font-weight:bold;
+	text-align:right;
+	color:#4a4a56;
+}
+.snp-search-tooltip td {
+}
+
+.snp-search-tooltip .company-name th,
+.snp-search-tooltip .company-name td {
+	vertical-align:middle;
+}
+.snp-search-tooltip .company-name td {
+	font-size:13px;
+	font-weight:bold;
+}
+
+
+/* expand */
+
+.snp-expand-body {
+	display:none;
+	padding:8px 0 10px;
+}
+.snp-expand-body b {
+	display:block;
+	padding-bottom:2px;
+	margin-left:-1px;
+}
+
+.snp-expand-button {
+	display:inline-block;
+	padding:0 1px;
+	cursor:pointer;
+}
+.snp-expand-all,
+.snp-expand-all:hover {
+	padding:2px 3px;
+	margin:-2px 0;
+}
+
+.snp-expand-button:after,
+.snp-expand-all:after {
+	content:"";
+	display:inline-block;
+	width:15px;
+	height:15px;
+	background:url('../img/icon-sprite.png') no-repeat -96px 0;
+	overflow:hidden;
+}
+
+
+.snp-expanded .snp-expand-button:after,
+.snp-expanded.snp-expand-all:after {
+	background-position:-112px 0;
+}
+.snp-expanded .snp-expand-body { display:block; }
+
+
+
+/* ---------------------------------------------------------
+ * Enrichment pages
+ * ---------------------------------------------------------- */
+
+.snp-enrichment-logo {
+	width:205px;
+	height:34px;
+	padding-top:10px;
+}
+
+.snp-enrich-rowtitle {
+	padding-right:12%;
+	font-weight:bold;
+	text-align:right;
+}
+
+
+
+
+/* ---------------------------------------------------------
+ * View Account pages
+ * ---------------------------------------------------------- */
+
+/* tabs logo / help */
+
+.snp-tabs {
+/*	margin:0 0 12px;*/
+}
+.snp-tabs .ui-tabs-nav {
+	padding-left:5px;
+}
+
+
+
+.snp-tabs-header {
+	position:relative;
+	padding-bottom:8px;
+}
+.snp-tabs-header .snp-btnpane {
+	position:absolute;
+	top:5px;
+	right:0;
+}
+.snp-tabs-header .snp-actions {
+	position:absolute;
+	top:7px;
+	right:195px;
+}
+.snp-tabs-header .snp-actions .snp-btn .snp-existing-marker {
+	float:left;
+	margin:1px 5px 0 -2px;
+}
+
+
+.snp-subtabs {
+	text-align:center;
+	padding:3px 0 12px;
+}
+.snp-subtabs label {
+	display:inline-block;
+	margin:0 20px;
+	text-align:left;
+	cursor:pointer;
+}
+.snp-subtabs input {
+	margin:0 6px 0 0;
+	vertical-align:top;
+}
+
+
+/* dropdown filter */
+
+.snp-dropdown-filter {
+	overflow:visible;
+/*	position:absolute;
+	top:43px;
+	right:10px;*/
+	position:relative;
+	float:left;
+	margin:2px 0 5px 5px;
+}
+.snp-dropdown-filter-button {
+	display:block;
+	height:15px;
+	line-height:15px;
+	padding:6px 18px 4px 20px;
+}
+.snp-dropdown-filter-button,
+.snp-dropdown-filter-button:hover {
+	color:#222;
+	text-decoration:none;
+}
+
+.snp-dropdown-filter-button:after {
+	content:"";
+	display:inline-block;
+	width:9px;
+	height:5px;
+	background:url('../img/sort-arrow-sprite.png') no-repeat 0 -7px;
+	margin-left:8px;
+	vertical-align:middle;
+}
+.snp-dropdown-filter-button.status-show,
+.snp-dropdown-filter-button.snp-filtered {
+	background-color:#df1e30;
+	color:#fff;
+}
+.snp-dropdown-filter-button.status-show:after,
+.snp-dropdown-filter-button.snp-filtered.status-show:after {
+	background:url('../img/close.png') no-repeat 0 0;
+	width:10px;
+	height:10px;
+	margin-top:-1px;
+}
+.snp-dropdown-filter-button.snp-filtered:after {
+	background:url('../img/sort-arrow-sprite.png') no-repeat -9px -7px;
+}
+
+.snp-dropdown-filter-body {
+	display:none;
+	position:absolute;
+	left:0;
+	top:25px;
+
+	width:300px;
+	min-height:100px;
+	padding:20px;
+	background-color:#fff;
+	-moz-box-shadow:0 0 6px rgba(0,0,0,0.4);
+	-webkit-box-shadow:0 0 6px rgba(0,0,0,0.4);
+	box-shadow:0 0 6px rgba(0,0,0,0.4);
+}
+.snp-dropdown-filter-item {}
+.snp-dropdown-filter-item + .snp-dropdown-filter-item { padding-top:20px; }
+.snp-dropdown-filter-title {
+	font-weight:bold;
+	padding-bottom:5px;
+}
+.snp-dropdown-filter-body select[multiple] {
+	overflow:hidden;
+	-ms-overflow-style: none;
+	overflow: -moz-scrollbars-none;
+}
+.snp-dropdown-filter-body select[multiple]::-webkit-scrollbar {
+	width:0 !important;
+	display:none;
+}
+
+
+
+/* profile tab */
+
+.snp-companyprofile {}
+
+.snp-companyprofile p {
+	margin:0;
+	line-height:18px;
+}
+
+
+.snp-companyprofile table {
+	table-layout:fixed;
+	width:100%;
+}
+.snp-companyprofile table th,
+.snp-companyprofile table td {
+	padding:3px 0;
+	vertical-align:top;
+}
+.snp-companyprofile table th {
+	width:35%;
+	font-size:91%;
+	color:#4a4a56;
+}
+.snp-companyprofile table td {
+	text-align:right;
+	padding-left:10px;
+}
+
+.snp-companyprofile table tr + tr td,
+.snp-companyprofile table tr + tr th {
+	border-top:1px solid #ececec;
+}
+
+
+.snp-companyprofile .snp-col25 {
+	max-width:500px;
+}
+.snp-companyprofile .snp-col35 {
+	padding-left:30px;
+}
+
+.snp-companyprofile .snp-single { max-width:600px; }
+.snp-companyprofile .snp-colpane .snp-single,
+.snp-companyprofile .snp-col12 { max-width:450px; }
+.snp-companyprofile .snp-col12 + .snp-col12 {
+	padding-left:30px;
+}
+/*
+.snp-companyprofile .snp-col23 p {
+	-webkit-column-count: 2;
+	-moz-column-count: 2;
+	column-count: 2;
+
+	-webkit-column-gap: 20px;
+	-moz-column-gap: 20px;
+	column-gap: 20px;
+}
+*/
+
+/* key development tab */
+
+.snp-keydevelopment-popup {
+	display:none;
+
+	border-top:3px solid #df1e30;
+	-webkit-border-radius:4px 4px 0 0;
+	-moz-border-radius:4px 4px 0 0;
+	border-radius:4px 4px 0 0;
+}
+/*
+.snp-keydevelopment-popup .snp-crop-headline {
+	max-height:75px;
+	overflow-y:auto;
+}
+.snp-keydevelopment-popup .snp-crop-situation {
+	max-height:240px;
+	overflow-y:auto;
+}
+*/
+
+/* IE9 hack */
+
+.snp-companyprofile .snp-col35 {
+	* width: auto;
+	* float: none;
+}
+
+
+/* financial tab */
+
+.snp-financial-currency-toggle {
+	float:right;
+	margin-top:-3px;
+}
+.snp-financial-currency-toggle input {
+	margin:0 5px 0 0;
+	float:left;
+}
+.snp-financial-currency-toggle label {
+	cursor:pointer;
+}
+.snp-financial-currency-toggle td + td {
+	padding-left:15px;
+}
+
+
+
+
+
+/* ---------------------------------------------------------
+ * Mass Import
+ * ---------------------------------------------------------- */
+
+.snp-mass-account-import {}
+
+.snp-mass-account-import .snp-form-group {
+	margin-bottom:20px;
+}
+.snp-mass-account-import .snp-form-label {
+	width:80px;
+	padding-top:4px;
+}
+
+
+
+/* ---------------------------------------------------------
+ * Update Button iframe
+ * ---------------------------------------------------------- */
+
+.snp-update-frame {}
+
+.bPageBlock.snp-update-frame {
+	background:none !important;
+	border:none !important;
+	margin:0 -12px 0 -20px !important;
+	padding:0 !important;
+}
+.bPageBlock.snp-update-frame .labelCol,
+.bPageBlock.snp-update-frame .dataCol {
+	padding-top:0 !important;
+	padding-bottom:0 !important;
+	border:none !important;
+/*	vertical-align:middle;*/
+}
+.bPageBlock.snp-update-frame .labelCol {
+	color:#4A4A56;
+}
+.snp-update-frame .warningM4 {
+	border:none;
+}
+.snp-update-frame .msgIcon {
+	display:inline-block;
+	vertical-align: top;
+	margin:4px 0 0 5px;
+	overflow:hidden;
+}
+
+
+
+/* ---------------------------------------------------------
+ * Batch Config
+ * ---------------------------------------------------------- */
+
+.snp-panel-tabs {}
+
+.snp-panel-tabs .ui-tabs-nav {
+	padding-left:10px;
+	margin-top:-1px;
+}
+.snp-panel-tabs .ui-tabs-nav li {
+	padding-top:1px;
+}
+.snp-panel-tabs .ui-tabs-nav li.ui-tabs-active {
+	border-top:none;
+	background-color:#f6f7f7;
+}
+.snp-panel-tabs .ui-tabs-nav li a { color:#828384; }
+.snp-panel-tabs .ui-tabs-nav li.ui-tabs-active a { color:#000; }
+
+
+.snp-panel-tabs-alt {}
+.snp-panel-tabs-alt .ui-tabs-nav li.ui-tabs-active,
+.snp-panel-tabs-alt .ui-tabs-nav .ui-tabs-panel,
+.snp-panel-tabs-alt + .ui-tabs-panel-global { background-color:#fff; }
+.snp-panel-tabs-alt .ui-tabs-nav .ui-tabs-panel,
+.snp-panel-tabs-alt + .ui-tabs-panel-global {
+	-webkit-border-radius:0 0 4px 4px;
+	-moz-border-radius:0 0 4px 4px;
+	border-radius:0 0 4px 4px;
+}
+
+
+
+
+.snp-batch-config { width:450px; }
+
+.snp-batch-config .snp-form-label {
+	max-width:90px;
+/*	width:46%;*/
+}
+.snp-batch-config select { margin-right:10px; }
+
+
+.snp-setup {}
+.snp-setup .snp-search-tabs {
+	margin:5px 0 10px;
+}
+.snp-setup .snp-search-tabs > .ui-tabs-nav {
+	padding-left:20px;
+}

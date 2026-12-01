@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Label to use for the text box displayed when &quot;Other&quot; choice is selected. --></help>
+        <label><!-- Other Label --></label>
+        <name>ArdiraSurvey__Label__c</name>
+    </CustomFieldTranslation>

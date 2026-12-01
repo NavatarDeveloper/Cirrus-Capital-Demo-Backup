@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Specify when a response to the question can be marked as the correct response. --></help>
+        <label><!-- Ranking Question - Correct Answer When --></label>
+        <name>ArdiraSurvey__C_Ranking_Correct_Answer_When__c</name>
+        <picklistValues>
+            <masterLabel>Correct Order</masterLabel>
+            <translation><!-- Correct Order --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Incorrect Order</masterLabel>
+            <translation><!-- Incorrect Order --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+header.flexipageHeader.slds-page-header.uiBlock.oneAnchorHeader, .flexipageHeader.slds-page-header { 
+    display: none;
+}
+app_flexipage-header[app_flexipage-lwcAppFlexipageDecorator_lwcAppFlexipageDecorator]{
+    display: none;
+}

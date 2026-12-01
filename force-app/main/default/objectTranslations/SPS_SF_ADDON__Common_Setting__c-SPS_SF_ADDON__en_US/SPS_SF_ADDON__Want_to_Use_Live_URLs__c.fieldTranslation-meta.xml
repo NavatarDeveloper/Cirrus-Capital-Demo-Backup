@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This checkbox is used to switch between the live and dev environment URL. By default it&apos;s pointing to dev, make it true when to want to use live environment. --></help>
+        <label><!-- Want to Use Live URLs? --></label>
+        <name>SPS_SF_ADDON__Want_to_Use_Live_URLs__c</name>
+    </CustomFieldTranslation>

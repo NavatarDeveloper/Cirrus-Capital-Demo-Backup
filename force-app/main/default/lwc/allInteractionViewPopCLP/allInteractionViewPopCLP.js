@@ -1,4 +1,7 @@
 import { LightningElement, track, api } from 'lwc';
+import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 
 export default class AllInteractionViewPopCLP extends LightningElement {
     @track isModalOpenview = false;
@@ -9,6 +12,8 @@ export default class AllInteractionViewPopCLP extends LightningElement {
      openModal(recordsID) {
          // to open modal set isModalOpen tarck value as true
          this.isModalOpenview = true;
+         this.citadelSubjects = null;
+         this.isCitadelView = false;
         //  setTimeout(() => {
  
         //      let sectmodal = this.template.querySelector(".slds-modal");
@@ -1037,83 +1042,22 @@ export default class AllInteractionViewPopCLP extends LightningElement {
         }
         
 
+        else if(recordsID==EXODUS.EXODUS_ID) {
+            // ExodusPoint (CD-230): clicked interaction in the active slide; arrows walk the listed rows
+            const opts = arguments[1] || {};
+            this.firmSlideData = EXODUS;
+            this.citadelSubjects = opts.subjects && opts.subjects.length ? opts.subjects : EXODUS.INTERACTIONS.map(x => x.subject);
+            this.citadelIndex = Math.max(0, this.citadelSubjects.indexOf(opts.subject));
+            this.showCitadelSlide();
+        }
+
         else if(recordsID=='0018c00002rOVLBAA4') {
-            this.headingA="Strategic Alignment Discussion";
-            this.notesA="JPM met with Jonathan Carter to discuss Citadel’s positioning within JPM’s recommended hedge fund list. Topics included Citadel’s 21% ROI, risk-adjusted returns, and co-investment opportunities in AI and renewable energy sectors.";
-            this.userA="Robert Lozano";
-            this.dateA="01/15/2025";
-            this.tag1A="Jonathan Carter";
-            this.tag2A="Lauren Murphy";
-            this.tag3A="Citadel";
-            this.tag4A="CalPERS";
-            this.tag5A="AI Investments";
-            this.tag6A="Renewable Energy";
-            this.tag7A="Strategic Alignment";
-            this.tagIcon1A="standard:contact";
-            this.tagIcon2A="standard:contact";
-            this.tagIcon3A="standard:account";
-            this.tagIcon4A="standard:account";
-            this.tagIcon5A="standard:account";
-            this.tagIcon6A="custom:custom20";
-            this.tagIcon7A="standard:contact";
-            this.isPills1A=true;
-            this.isPills2A=true;
-            this.isPills3A=true;
-            this.isPills4A=true;  
-            this.isPills5A=true; 
-            this.isPills6A=true;  
-            this.isPills7A=true; 
-
-            this.headingB="Q4 2024 Hedge Fund Benchmarking Survey";
-            this.notesB="The following questions and Citadel's responses were logged from JPM’s Q4 2024 Hedge Fund Benchmarking Survey:\n\nSurvey Questions and Responses:\n1. What was the 1-year ROI for 2024?\n- Response: 12%\n2. What is the ESG impact metric for your portfolio (e.g., carbon reduction)?\n- Response: 30% reduction in carbon emissions since 2022\n3. What are the primary sectors of focus?\n- Response: AI, Renewable Energy, and Healthcare\n4. What is the Sharpe Ratio for the fund?\n- Response: 1.8\n5. What percentage of the portfolio is allocated to renewable energy projects?\n- Response: 40%\n6. What is the AUM of the fund?\n- Response: $45 billion\n7. What is the management fee (%)?\n- Response: 1.5%\n8. What is the performance fee (%)?\n- Response: 20%\n9. What is the geographic focus of the fund?\n- Response: North America and Asia\n10. How does the fund rank on JPM’s ESG scale?\n- Response: 85 (out of 100)";
-            this.userB="Robert Lozano";
-            this.dateB="01/10/2025";
-            this.tag1B="Sophia Bennett";
-            this.tag2B="Lauren Murphy";
-            this.tag3B="Citadel";
-            this.tag4B="Q4 2024 Survey";
-            this.tag5B="ESG Alignment";
-            this.tag6B="AI Investments";
-            this.tag7B="Renewable Energy";
-            this.tagIcon1B="standard:contact";
-            this.tagIcon2B="standard:contact";
-            this.tagIcon3B="standard:account";
-            this.tagIcon4B="custom:custom20";
-            this.tagIcon5B="custom:custom20";
-            this.tagIcon6B="standard:account";
-            this.tagIcon7B="custom:custom20";
-            this.isPills1B=true;
-            this.isPills2B=true;
-            this.isPills3B=true;
-            this.isPills4B=true;
-            this.isPills5B=true;
-            this.isPills6B=true;
-            this.isPills7B=true;
-
-            this.heading="Follow-Up: 2024 Performance Summary";
-            this.notes="";
-            this.user="Robert Lozano";
-            this.date="01/05/2025";
-            this.tag1="Robert Jones";
-            this.tag2="Jonathan Carter";
-            this.tag3="Citadel";
-            this.tag4="2024 ROI";
-            this.tag4="AI Investments";
-            this.tag5="Healthcare";
-            this.tag6="LP Engagement";
-            this.tagIcon1="standard:user";
-            this.tagIcon2="standard:contact";
-            this.tagIcon3="standard:account";
-            this.tagIcon4="standard:account";
-            this.tagIcon5="standard:contact";
-            this.tagIcon6="standard:contact";
-            this.isPills1=true;
-            this.isPills2=true;
-            this.isPills3=true;
-            this.isPills4=true;
-            this.isPills5=true;
-            this.isPills6=true;
-            
+            // JPMC v1q: show the clicked interaction in the active slide (B); arrows walk the listed rows
+            const opts = arguments[1] || {};
+            this.citadelSubjects = opts.subjects && opts.subjects.length ? opts.subjects : CITADEL.INTERACTIONS.map(x => x.subject);
+            this.citadelIndex = Math.max(0, this.citadelSubjects.indexOf(opts.subject));
+            this.isCitadelView = true;
+            this.showCitadelSlide();
         }
 
 
@@ -1246,7 +1190,50 @@ export default class AllInteractionViewPopCLP extends LightningElement {
      @track prevdisableButton = false;
      @track currentindex = 0;
      
-     nextslide(event){  
+     /* Citadel (JPMC v1q) */
+     @track typeLabelB = 'Call';
+     @track typeIconB = 'standard:date_input';
+     citadelSubjects = null;
+     citadelIndex = 0;
+     firmSlideData = null;
+
+     // Delete Notification (Citadel only, demo): per interaction, kept while the page is open
+     deletedNoti = [];
+     // Citadel (JPMC v1s): Edit / Delete Notification shown as icon buttons; other firms keep the text buttons
+     isCitadelView = false;
+     // Citadel: long notes scroll inside the popup instead of being cut off
+     get notesBodyStyle(){ return this.isCitadelView ? 'overflow: auto; max-height: 500px' : ''; }
+     get showDelNoti(){ return !!this.citadelSubjects && !this.isCitadelView; }
+     get delNotiDone(){ return this.deletedNoti.includes(this.headingB); }
+     get delNotiLabel(){ return this.delNotiDone ? 'Notification Deleted' : 'Delete Notification'; }
+     handleDelNoti(){
+         this.deletedNoti = [...this.deletedNoti, this.headingB];
+         this.dispatchEvent(new ShowToastEvent({title: 'Notification was deleted.', variant: 'success'}));
+     }
+
+     showCitadelSlide(){
+         const s = (this.firmSlideData || CITADEL).viewerSlide(this.citadelSubjects[this.citadelIndex]);
+         this.typeLabelB = s.type;
+         this.typeIconB = s.typeIcon;
+         this.headingB = s.heading;
+         this.notesB = s.notes.replace(/\n/g, '<br />');
+         this.userB = s.user;
+         this.dateB = s.date;
+         for (let t = 1; t <= 8; t++) {
+             const tag = s.tags[t - 1];
+             this['tag' + t + 'B'] = tag ? tag.label : '';
+             this['tagIcon' + t + 'B'] = tag ? tag.icon : '';
+             this['isPills' + t + 'B'] = !!tag;
+         }
+         this.prevdisableButton = this.citadelIndex === 0;
+         this.getdisabled = this.citadelIndex >= this.citadelSubjects.length - 1;
+     }
+
+     nextslide(event){
+         if (this.citadelSubjects) {
+             if (this.citadelIndex < this.citadelSubjects.length - 1) { this.citadelIndex++; this.showCitadelSlide(); }
+             return;
+         }
          let items= this.template.querySelectorAll('.slds-carousel__panel');
          this.i = (this.i+1);
          console.log("this.i",  this.i);
@@ -1275,6 +1262,10 @@ export default class AllInteractionViewPopCLP extends LightningElement {
          
      }
      prevslide(){
+         if (this.citadelSubjects) {
+             if (this.citadelIndex > 0) { this.citadelIndex--; this.showCitadelSlide(); }
+             return;
+         }
          let items= this.template.querySelectorAll('.slds-carousel__panel');
          this.i = (this.i-1);
          console.log(">>> A N prev", this.i);

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <label><!-- Firm Type --></label>
+        <name>Firm_Type__c</name>
+        <picklistValues>
+            <masterLabel>Growth</masterLabel>
+            <translation><!-- Growth --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>LBO</masterLabel>
+            <translation><!-- LBO --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Middle-Market</masterLabel>
+            <translation><!-- Middle-Market --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Multi-Strategy</masterLabel>
+            <translation><!-- Multi-Strategy --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Venture Capital</masterLabel>
+            <translation><!-- Venture Capital --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- This setting limits the number of recipients to whom the survey will be sent when the recipient filter criteria result in a large number of recipients. The specified number of recipients will be randomly selected from the total pool of recipients meeting the criteria. --></help>
+        <label><!-- Limit Number of Recipients --></label>
+        <name>ArdiraSurvey__Limit_Number_of_Recipients__c</name>
+    </CustomFieldTranslation>

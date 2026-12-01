@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- When enabled, the preview response interface will display &quot;Jump to Section&quot; links next to each section title. Participants can click on these links to quickly navigate to specific sections within the survey. This feature improves usability by allowing participants to easily access and review specific parts of the survey without scrolling or searching. --></help>
+        <label><!-- Section Jump Links in Preview --></label>
+        <name>ArdiraSurvey__Allow_Jump_to_Section__c</name>
+    </CustomFieldTranslation>

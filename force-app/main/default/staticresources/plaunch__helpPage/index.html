@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PipeLaunch Guide</title>
+
+    <!-- <link rel="stylesheet" type="text/css" media="screen" href="/assets/styles/salesforce-lightning-design-system.min.css"> -->
+
+    <style type="text/css">
+        ul.lst-kix_16gf0o49575x-7 {
+            list-style-type: none
+        }
+
+        ul.lst-kix_16gf0o49575x-6 {
+            list-style-type: none
+        }
+
+        ul.lst-kix_16gf0o49575x-5 {
+            list-style-type: none
+        }
+
+        .lst-kix_16gf0o49575x-0>li:before {
+            content: "-  "
+        }
+
+        ul.lst-kix_16gf0o49575x-4 {
+            list-style-type: none
+        }
+
+        .lst-kix_16gf0o49575x-3>li:before {
+            content: "-  "
+        }
+
+        ul.lst-kix_16gf0o49575x-8 {
+            list-style-type: none
+        }
+
+        .lst-kix_16gf0o49575x-4>li:before {
+            content: "-  "
+        }
+
+        li.li-bullet-0:before {
+            margin-left: -18pt;
+            white-space: nowrap;
+            display: inline-block;
+            min-width: 18pt
+        }
+
+        .lst-kix_16gf0o49575x-5>li:before {
+            content: "-  "
+        }
+
+        .lst-kix_16gf0o49575x-6>li:before {
+            content: "-  "
+        }
+
+        .lst-kix_16gf0o49575x-8>li:before {
+            content: "-  "
+        }
+
+        .lst-kix_16gf0o49575x-7>li:before {
+            content: "-  "
+        }
+
+        .lst-kix_16gf0o49575x-2>li:before {
+            content: "-  "
+        }
+
+        ul.lst-kix_16gf0o49575x-3 {
+            list-style-type: none
+        }
+
+        ul.lst-kix_16gf0o49575x-2 {
+            list-style-type: none
+        }
+
+        ul.lst-kix_16gf0o49575x-1 {
+            list-style-type: none
+        }
+
+        ul.lst-kix_16gf0o49575x-0 {
+            list-style-type: none
+        }
+
+        .lst-kix_16gf0o49575x-1>li:before {
+            content: "-  "
+        }
+
+        ol {
+            margin: 0;
+            padding: 0
+        }
+
+        table td,
+        table th {
+            padding: 0
+        }
+
+        .c0 {
+            color: #000000;
+            font-weight: 400;
+            text-decoration: none;
+            vertical-align: baseline;
+            font-size: 11pt;
+            font-family: "Arial";
+            font-style: normal
+        }
+
+        .c10 {
+            padding-top: 16pt;
+            padding-bottom: 4pt;
+            line-height: 1.15;
+            page-break-after: avoid;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        .c14 {
+            color: #000000;
+            font-weight: 700;
+            text-decoration: none;
+            vertical-align: baseline;
+            font-size: 14pt;
+            font-family: "Arial";
+            font-style: normal
+        }
+
+        .c17 {
+            color: #434343;
+            font-weight: 400;
+            text-decoration: none;
+            vertical-align: baseline;
+            font-size: 14pt;
+            font-family: "Arial";
+            font-style: normal
+        }
+
+        .c15 {
+            margin-left: 36pt;
+            padding-top: 3pt;
+            padding-bottom: 4pt;
+            line-height: 1.0;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        .c8 {
+            padding-top: 20pt;
+            padding-bottom: 6pt;
+            line-height: 1.15;
+            page-break-after: avoid;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        .c6 {
+            padding-top: 18pt;
+            padding-bottom: 6pt;
+            line-height: 1.15;
+            page-break-after: avoid;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        .c5 {
+            margin-left: 18pt;
+            padding-top: 3pt;
+            padding-bottom: 0pt;
+            line-height: 1.0;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        .c11 {
+            color: #000000;
+            font-weight: 700;
+            text-decoration: none;
+            vertical-align: baseline;
+            font-size: 11pt;
+            font-family: "Arial";
+            font-style: normal
+        }
+
+        .c9 {
+            color: #000000;
+            font-weight: 400;
+            text-decoration: none;
+            vertical-align: baseline;
+            font-size: 20pt;
+            font-family: "Arial";
+            font-style: normal
+        }
+
+        .c4 {
+            color: #000000;
+            font-weight: 400;
+            text-decoration: none;
+            vertical-align: baseline;
+            font-size: 16pt;
+            font-family: "Arial";
+            font-style: normal
+        }
+
+        .c13 {
+            padding-top: 4pt;
+            padding-bottom: 0pt;
+            line-height: 1.0;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        .c12 {
+            padding-top: 10pt;
+            padding-bottom: 0pt;
+            line-height: 1.0;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        .c1 {
+            padding-top: 0pt;
+            padding-bottom: 0pt;
+            line-height: 2;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        .c19 {
+            background-color: #ffffff;
+            max-width: 451.4pt;
+            padding: 72pt 72pt 72pt 72pt
+        }
+
+        .c16 {
+            padding: 0;
+            margin: 0
+        }
+
+        .c3 {
+            color: inherit;
+            text-decoration: inherit;
+            line-height: 1.25;
+        }
+
+        .c7 {
+            margin-left: 36pt;
+            padding-left: 0pt
+        }
+
+        .c2 {
+            height: 11pt
+        }
+
+        .c18 {
+            background-color: #ff0000
+        }
+
+        .title {
+            padding-top: 0pt;
+            color: #000000;
+            font-size: 26pt;
+            padding-bottom: 3pt;
+            font-family: "Arial";
+            line-height: 1.15;
+            page-break-after: avoid;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        .subtitle {
+            padding-top: 0pt;
+            color: #666666;
+            font-size: 15pt;
+            padding-bottom: 16pt;
+            font-family: "Arial";
+            line-height: 1.15;
+            page-break-after: avoid;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        li {
+            color: #000000;
+            font-size: 11pt;
+            font-family: "Arial"
+        }
+
+        p {
+            margin: 0;
+            color: #000000;
+            font-size: 11pt;
+            font-family: "Arial"
+        }
+
+        h1 {
+            padding-top: 20pt;
+            color: #000000;
+            font-size: 20pt;
+            padding-bottom: 6pt;
+            font-family: "Arial";
+            line-height: 1.15;
+            page-break-after: avoid;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        h2 {
+            padding-top: 18pt;
+            color: #000000;
+            font-size: 16pt;
+            padding-bottom: 6pt;
+            font-family: "Arial";
+            line-height: 1.15;
+            page-break-after: avoid;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        h3 {
+            padding-top: 16pt;
+            color: #434343;
+            font-size: 14pt;
+            padding-bottom: 4pt;
+            font-family: "Arial";
+            line-height: 1.15;
+            page-break-after: avoid;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        h4 {
+            padding-top: 14pt;
+            color: #666666;
+            font-size: 12pt;
+            padding-bottom: 4pt;
+            font-family: "Arial";
+            line-height: 1.15;
+            page-break-after: avoid;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        h5 {
+            padding-top: 12pt;
+            color: #666666;
+            font-size: 11pt;
+            padding-bottom: 4pt;
+            font-family: "Arial";
+            line-height: 1.15;
+            page-break-after: avoid;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        h6 {
+            padding-top: 12pt;
+            color: #666666;
+            font-size: 11pt;
+            padding-bottom: 4pt;
+            font-family: "Arial";
+            line-height: 1.15;
+            page-break-after: avoid;
+            font-style: italic;
+            orphans: 2;
+            widows: 2;
+            text-align: left
+        }
+
+        body {
+            display: grid;
+            grid-template-columns: 31ch auto;
+            grid-gap: 1rem;
+            background: white;
+        }
+
+        body>aside {
+            padding: 1rem;
+            background: #e5eaec;
+            color: white;
+            border-radius: 0.5rem;
+            max-height: 100%;
+        }
+
+        body>section {
+            overflow-y: auto;
+            max-height: 97vh;
+        }
+    </style>
+</head>
+
+<body>
+    <aside>
+        <p class="c1"><span class="c14">Technical Guide</span></p>
+        <p class="c1 c2"><span class="c14"></span></p>
+        <p class="c13"><span class="c11"><a class="c3" href="#h.ibk9z3hknn86">Installation</a></span><span
+                class="c11">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="c11"></span></p>
+        <p class="c12"><span class="c0"><a class="c3" href="#h.tt6iysxa9gbu">Post Installation Setup</a></span><span
+                class="c0">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="c11"></span></p>
+        <p class="c5"><span class="c0"><a class="c3" href="#h.l07ei92qek4q">Permission Set Assignments</a></span><span
+                class="c0">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="c0"></span></p>
+        <p class="c12"><span class="c11"><a class="c3" href="#h.jqs6exhxiu6n">Admin</a></span><span
+                class="c11">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="c11"></span></p>
+        <p class="c5"><span class="c0"><a class="c3" href="#h.wujqm56s9mab">PipeLaunch default settings</a></span><span
+                class="c0">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="c0"></span></p>
+        <p class="c5"><span class="c0"><a class="c3" href="#h.uo5faq2a62au">Company News</a></span><span
+                class="c0">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="c0"></span></p>
+        <p class="c12"><span class="c11"><a class="c3" href="#h.3jl07pa0r50h">User Guide</a></span><span
+                class="c11">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="c11"></span></p>
+        <p class="c5"><span class="c0"><a class="c3" href="#h.dkth3elwys9r">Start with PipeLaunch</a></span><span
+                class="c0">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="c0"></span></p>
+    </aside>
+
+
+    <section>
+
+        <h1 class="c8" id="h.ibk9z3hknn86"><span class="c9">Installation</span></h1>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Follow installation link, alternatively follow the instructions for the
+                AppExchange.</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 404.00px;"><img
+                    alt="" src="images/image6.png"
+                    style="width: 601.70px; height: 404.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">In order to install the managed package, accept the Third-Party Access.</span>
+        </p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 318.67px;"><img
+                    alt="" src="images/image4.png"
+                    style="width: 601.70px; height: 318.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Once successfully activated the installation starts loading, this process can
+                take up
+                to 5 minutes.</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 286.67px;"><img
+                    alt="" src="images/image10.png"
+                    style="width: 601.70px; height: 286.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">To ensure the package was installed successfully, go to setup, type in installed
+                go
+                to to Installed Packages.</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span>&nbsp;</span><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 383.00px; height: 266.00px;"><img
+                    alt="" src="images/image1.png"
+                    style="width: 383.00px; height: 266.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 330.67px;"><img
+                    alt="" src="images/image9.png"
+                    style="width: 601.70px; height: 330.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0 c18">Go to PipeLaunch and open Getting Started</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">HTML Structure:</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Getting Started:</span></p>
+        <ul class="c16 lst-kix_16gf0o49575x-0 start">
+            <li class="c1 c7 li-bullet-0"><span class="c0">Post Installation</span></li>
+            <li class="c1 c7 li-bullet-0"><span class="c0">Admin</span></li>
+            <li class="c1 c7 li-bullet-0"><span class="c0">User Guide</span></li>
+        </ul>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <h1 class="c8" id="h.tt6iysxa9gbu"><span class="c9">Post Installation Setup</span></h1>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Go to setup and type in permission set and go to Permission Sets</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 256.00px; height: 259.00px;"><img
+                    alt="" src="images/image17.png"
+                    style="width: 256.00px; height: 259.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Create a new Permission Set. The name of the permission set itself is </span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 300.00px; height: 214.00px;"><img
+                    alt="" src="images/image8.png"
+                    style="width: 300.00px; height: 214.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 398.67px;"><img
+                    alt="" src="images/image2.png"
+                    style="width: 601.70px; height: 398.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Search for Target Lists Accounts</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 289.00px; height: 265.00px;"><img
+                    alt="" src="images/image16.png"
+                    style="width: 289.00px; height: 265.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Press Edit</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 374.67px;"><img
+                    alt="" src="images/image5.png"
+                    style="width: 601.70px; height: 374.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Select Read Create Edit and Delete and press Save</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 210.67px;"><img
+                    alt="" src="images/image11.png"
+                    style="width: 601.70px; height: 210.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <h2 class="c6" id="h.l07ei92qek4q"><span class="c4">Permission Set Assignments</span></h2>
+        <p class="c1"><span class="c0">All PipeLaunch Users have to be assigned to the Permission Sets PipeLaunch and
+                the
+                one you have just created manually.</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">The PipeLaunch Admin Users have to be assigned additionally to the Permission Set
+                PipeLaunch Admin.</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <h1 class="c8" id="h.jqs6exhxiu6n"><span class="c9">Admin</span></h1>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <h2 class="c6" id="h.wujqm56s9mab"><span class="c4">PipeLaunch default settings</span></h2>
+        <p class="c1"><span class="c0">Go to setup and type in Custom Settings</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 274.00px; height: 242.00px;"><img
+                    alt="" src="images/image14.png"
+                    style="width: 274.00px; height: 242.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Click Manage on PipeLaunch Settings:</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 389.00px; height: 297.00px;"><img
+                    alt="" src="images/image22.png"
+                    style="width: 389.00px; height: 297.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Press New Button on Default Organizational Default Value:</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 309.33px;"><img
+                    alt="" src="images/image18.png"
+                    style="width: 601.70px; height: 309.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 430.67px;"><img
+                    alt="" src="images/image19.png"
+                    style="width: 601.70px; height: 430.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1"><span class="c0">Description of the settings:</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Condition for Planning</span></p>
+        <p class="c1"><span class="c0">You can put in a SOQL Condition to exclude contacts to be considered in the
+                Planning</span></p>
+        <p class="c1"><span class="c0">Example:</span></p>
+        <p class="c1"><span class="c0">DoNotCall = FALSE AND Account.Type=&rsquo;Prospect&rsquo;</span></p>
+        <p class="c1"><span class="c0"><br>Contact Scoring Field Name</span></p>
+        <p class="c1"><span class="c0">Enter the numeric field name on Contact Object to be used to sort the contacts on
+                the
+                Planning View.</span></p>
+        <p class="c1"><span class="c0">The bigger the number, the more priority is given to the contact.</span></p>
+        <p class="c1"><span class="c0">Example:</span></p>
+        <p class="c1"><span class="c0">Score__c</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Filter Contact by Account Owner</span></p>
+        <p class="c1"><span class="c0">If set, only contacts where the current user is the account owner of the contact
+                is
+                shown.</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Filter Contact by Owner</span></p>
+        <p class="c1"><span class="c0">If set, only contacts where the current user is the owner of the contact is
+                shown.</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Relevant Engagement in days</span></p>
+        <p class="c1"><span class="c0">The number stored here is used for various purposes, for example for the number
+                of
+                activities in the activity history.</span></p>
+        <p class="c1"><span class="c0">The default value is 60</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Relevant job openings</span></p>
+        <p class="c1"><span class="c0">The value is used as default value to show the relevant job openings of an
+                Account.
+                The value can be changed by each User on the Planning view.</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Task_Status_Completed_APIName</span></p>
+        <p class="c1"><span class="c0">The API Name of the picklist value field Status in Object task which defines that
+                the
+                task is completed.</span></p>
+        <p class="c1"><span class="c0">Default value: Completed </span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 381.33px;"><img
+                    alt="" src="images/image12.png"
+                    style="width: 601.70px; height: 381.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Warn Upcoming Events (min)</span></p>
+        <p class="c1"><span class="c0">The number of minutes before the next planned event or reminder is to be shown on
+                Execution view</span></p>
+        <p class="c1"><span class="c0">Default value is 5 minutes</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Flow for Contact Leave</span></p>
+        <p class="c1"><span class="c0">The name of the flow which will be executed in case a contact leaves the
+                company.</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <h2 class="c6" id="h.uo5faq2a62au"><span class="c4">Company News</span></h2>
+        <p class="c1"><span class="c0">Go to setup type in metadata and go to Custom Metadata Types</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 399.00px; height: 310.00px;"><img
+                    alt="" src="images/image21.png"
+                    style="width: 399.00px; height: 310.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Click on Manage Records for PipeLaunch News Sources</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 201.33px;"><img
+                    alt="" src="images/image3.png"
+                    style="width: 601.70px; height: 201.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Press New</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 150.67px;"><img
+                    alt="" src="images/image7.png"
+                    style="width: 601.70px; height: 150.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1"><span class="c0">Enter the website name to be included as a news source into the Source field. Any
+                other fields shown are not relevant for the functionality</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 236.00px;"><img
+                    alt="" src="images/image20.png"
+                    style="width: 601.70px; height: 236.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <h1 class="c8" id="h.3jl07pa0r50h"><span class="c9">User Guide</span></h1>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <h2 class="c6" id="h.dkth3elwys9r"><span class="c4">Start with PipeLaunch</span></h2>
+        <p class="c1"><span class="c0">Open Applauncher and go to PipeLaunch</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 347.00px; height: 246.00px;"><img
+                    alt="" src="images/image15.png"
+                    style="width: 347.00px; height: 246.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Click on PipeLaunch</span></p>
+        <p class="c1"><span
+                style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 54.67px;"><img
+                    alt="" src="images/image13.png"
+                    style="width: 601.70px; height: 54.67px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+                    title=""></span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+        <p class="c1"><span class="c0">Only PipeLaunch Admin users will see all this tabs.</span></p>
+        <p class="c1"><span class="c0">As normal PipeLaunch Users, only PipeLaunch tab is relevant for you.</span></p>
+        <p class="c1 c2"><span class="c0"></span></p>
+
+
+    </section>
+
+</body>
+
+</html>

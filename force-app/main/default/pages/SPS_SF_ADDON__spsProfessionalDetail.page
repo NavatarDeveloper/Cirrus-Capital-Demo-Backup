@@ -1,0 +1,16 @@
+<apex:page sidebar="false" id="SPSProfessionalDetail">
+    <apex:includeLightning />
+
+    <div id="main" />
+
+    <script>
+        $Lightning.use("SPS_SF_ADDON:SPSProfesssionalDetailApp", function() {
+          $Lightning.createComponent("SPS_SF_ADDON:SPSProfessionalDetails",
+          {"recordId": "{!$CurrentPage.parameters.Id}"},
+          "main",
+          function(cmp) {
+            // do some stuff
+          });
+        });
+    </script>
+</apex:page>

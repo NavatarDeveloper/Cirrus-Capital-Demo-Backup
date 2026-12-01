@@ -2,6 +2,8 @@ import { LightningElement, track, api, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import { publish, MessageContext } from "lightning/messageService";
 import ICON_CHANNEL from "@salesforce/messageChannel/lwcChannel__c";
+import * as CITADEL from 'c/jpmcCitadelData';
+import * as EXODUS from 'c/cirrusExodusPointData';
 import deals_houlihanLokeyEurope from '@salesforce/resourceUrl/deals_houlihanLokeyEurope';
 import contact_houlihanLokeyEurope from '@salesforce/resourceUrl/contact_houlihanLokeyEurope';
 import firm_houlihanLokeyEurope from '@salesforce/resourceUrl/firm_houlihanLokeyEurope';
@@ -279,302 +281,43 @@ export default class Account_insightCLP extends NavigationMixin(LightningElement
             ];
         }
 
+        if (this.recordId == EXODUS.EXODUS_ID) {
+            // ExodusPoint (CD-230): same Acuity layout, content from cirrusExodusPointData
+            this.isHulian = false;
+            this.isAdvisorTable = false;
+            this.isIntractionCardCLP = true;
+            this.isInstitutionRecord = false;
+            this.isDealSectionHide = true;
+            this.isDealHeading = true;
+            this.isMyFunds = false;
+            this.isPrimaryDeals = false;
+            this.NoCenterMsg = 'No Deals';
+            this.data_company = EXODUS.TAGGED_FIRMS;
+            this.data_people = EXODUS.TAGGED_PEOPLE;
+            this.data_Deal = EXODUS.TAGGED_PRODUCTS;
+            this.data_theme = EXODUS.TAGGED_THEMES;
+            this.data_clip = EXODUS.TAGGED_CLIPS;
+            this.data3 = EXODUS.CONTACTS;
+            this.data = EXODUS.DEALS;
+        }
+
         if (this.recordId == '0018c00002rOVLBAA4') {
             this.isHulian = false;
             this.isAdvisorTable = false;
             this.isIntractionCardCLP = true;
             this.isInstitutionRecord = false;
-            this.isDealSectionHide = false;
-            this.data_company = [
-                
-                {
-                    "entityType": "CalPERS",
-                    "entityTypeUrl": "https://cirruscapital.lightning.force.com/lightning/r/Account/0018c0000341ax8AAA/view",
-                    "tier": '6',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Allianz",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '5',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "GIC (Singapore)",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '5',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Teacher Retirement System of Texas",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '4',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Norway Government Pension Fund Global",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '4',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Ontario Teachers’ Pension Plan",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '3',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "APG Asset Management",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '3',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Bridgewater Associates",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '3',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Two Sigma",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '2',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Renaissance Technologies",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '2',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Millennium Management",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '2',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "DE Shaw & Co.",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '2',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "AQR Capital Management",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '2',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Viking Global Investors",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '1',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Baupost Group",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '1',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Third Point LLC",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '1',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Coatue Management",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '1',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Pershing Square Capital",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '1',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Anchorage Capital Group",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '1',
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "BlackRock Alternatives",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": '1',
-                    "tierUrl": "www.google.com"
-                   }
+            this.isDealSectionHide = true;      // v1q: Deals panel shown (Project Screens, Project Keel)
+            this.isDealHeading = true;
+            this.isMyFunds = false;
+            this.isPrimaryDeals = false;
+            this.NoCenterMsg = '';
+            // JPMC v1q content (jpmcCitadelData)
+            this.data_company = CITADEL.TAGGED_FIRMS;
+            this.data_people = CITADEL.TAGGED_PEOPLE;
+            this.data_Deal = CITADEL.TAGGED_PRODUCTS;
+            this.data3 = CITADEL.CONTACTS;
+            this.data = CITADEL.DEALS;
 
-            ];
-
-            //data table : Contacts (33)
-            this.data3 = [
-                { dynamicIcon: 'utility:people', ContactsReferencesUrl: 'www.google.com', ContactsReferences: 'Jonathan Carter', role: 'Senior Partner', lastInteractionDate:'02/15/2025', dealUrl: 'www.google.com', deal: '3', MeetingsCallsUrl: 'www.google.com', MeetingsCalls: '5', eamilUrl: 'd.gross@tlkgroup.com', eamil: '14', },
-                { dynamicIcon: 'utility:people', ContactsReferencesUrl: 'www.google.com', ContactsReferences: 'Sophia Bennett', role: 'HR Director', lastInteractionDate:'02/10/2025', dealUrl: 'www.google.com', deal: '1', MeetingsCallsUrl: 'www.google.com', MeetingsCalls: '3', eamilUrl: 'j.tippett@tlkgroup.com', eamil: '8', },
-                { dynamicIcon: 'utility:people', ContactsReferencesUrl: 'www.google.com', ContactsReferences: 'Anna Müller', role: 'European Director', lastInteractionDate:'01/25/2025', dealUrl: 'www.google.com', deal: '0', MeetingsCallsUrl: 'www.google.com', MeetingsCalls: '4', eamilUrl: 'b.steele@tlkgroup.com', eamil: '5', },
-                { dynamicIcon: 'utility:people', ContactsReferencesUrl: 'www.google.com', ContactsReferences: 'Michael Sanderson', role: 'Investment Manager', lastInteractionDate:'01/10/2025', dealUrl: 'www.google.com', deal: '0', MeetingsCallsUrl: 'www.google.com', MeetingsCalls: '2', eamilUrl: 'e.petersen@tlkgroup.com', eamil: '6', },
-                { downloadIcon: 'utility:download', dynamicIcon: 'utility:people', ContactsReferencesUrl: 'www.google.com', ContactsReferences: 'Richard Hamilton', lastInteractionDate:'12/20/2024', role: 'Energy Specialist', dealUrl: 'www.google.com', deal: '0', MeetingsCallsUrl: 'www.google.com', MeetingsCalls: '2', eamilUrl: 'c.mcclain@tlkgroup.com', eamil: '2', },
-                
-                
-                
-               
-            ];
-
-            this.data = [
-                { dealName: 'Project Rosario', dealUrl: 'www.google.com', status: 'Deal Received', date: '08/08/2022' },
-                { dealName: 'Project Friday', dealUrl: 'www.google.com', status: 'Management Meeting', date: '08/01/2022' },
-                { dealName: 'Project Odyssey', dealUrl: 'www.google.com', status: 'Deal Received', date: '07/25/2022' },
-                { dealName: 'Project Concentration', dealUrl: 'www.google.com', status: 'Deal Received', date: '07/22/2022' },
-                { dealName: 'Project Nitro', dealUrl: 'www.google.com', status: 'LOI', date: '07/20/2022' },
-                { dealName: 'Project Jade', dealUrl: 'www.google.com', status: 'Management Meeting', date: '07/19/2022' },
-                { dealName: 'Project Capitol', dealUrl: 'www.google.com', status: 'Deal Received', date: '07/10/2022' },
-                { dealName: 'Project Blackwell', dealUrl: 'www.google.com', status: 'Deal Received', date: '07/05/2022' },
-                { dealName: 'Project Castellar', dealUrl: 'www.google.com', status: 'Closed', date: '06/25/2022' },
-                { dealName: 'Project Buccaneer', dealUrl: 'www.google.com', status: 'NDA Signed', date: '06/17/2022' },
-                { dealName: 'Project Photon', dealUrl: 'www.google.com', status: 'LOI', date: '06/10/2022' },
-                { dealName: 'Project Razor', dealUrl: 'www.google.com', status: 'Deal Received', date: '06/04/2022' },
-                { dealName: 'Project Laguna', dealUrl: 'www.google.com', status: 'Closed', date: '06/01/2022' },
-                { dealName: 'Project Rhythm', dealUrl: 'www.google.com', status: 'Deal Received', date: '05/25/2022' },
-                { dealName: 'Project Ikarus', dealUrl: 'www.google.com', status: 'Deal Received', date: '05/25/2022' },
-            ];
-
-            this.data_Deal = [
-                { entityType: 'Citadel Quant Trading Strategy', entityTypeUrl: 'www.google.com', tier: '12', tierUrl: 'www.google.com' },
-                { entityType: 'Citadel Fixed Income Portfolio', entityTypeUrl: 'www.google.com', tier: '10', tierUrl: 'www.google.com' },
-                { entityType: 'Citadel Structured Credit Fund', entityTypeUrl: 'www.google.com', tier: '9', tierUrl: 'www.google.com' },
-                { entityType: 'Citadel BCRED AAA CLO', entityTypeUrl: 'www.google.com', tier: '5', tierUrl: 'www.google.com' },
-                { entityType: 'Citadel Global Macro Fund', entityTypeUrl: 'www.google.com', tier: '5', tierUrl: 'www.google.com' },
-                { entityType: 'SPCRED AA CLO', entityTypeUrl: 'www.google.com', tier: '3', tierUrl: 'www.google.com' },
-                { entityType: 'Citadel JPCRED AAA CLO', entityTypeUrl: 'www.google.com', tier: '3', tierUrl: 'www.google.com' },
-                { entityType: 'Citadel ASPN BBB CLO', entityTypeUrl: 'www.google.com', tier: '3', tierUrl: 'www.google.com' },
-                { entityType: 'Citadel VSTQ AAA CLO', entityTypeUrl: 'www.google.com', tier: '2', tierUrl: 'www.google.com' },
-                { entityType: 'Citadel VSTQ AA CLO', entityTypeUrl: 'www.google.com', tier: '1', tierUrl: 'www.google.com' },
-            ];
-            this.data_people = [
-                {
-                    "entityType": "Marcie Frost",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 6,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Tobias Pross",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 5,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Lim Chow Kiat",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 5,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Britt Harris",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 4,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Nicolai Tangen",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 4,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Jo Taylor",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 3,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Ronald Wuijster",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 3,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Ray Dalio",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 3,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "David Siegel",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 2,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Jim Simons",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 2,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Israel Englander",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 2,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "David Shaw",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 2,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Cliff Asness",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 2,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Andreas Halvorsen",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 1,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Seth Klarman",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 1,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Dan Loeb",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 1,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Philippe Laffont",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 1,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Bill Ackman",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 1,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Kevin Ulrich",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 1,
-                    "tierUrl": "www.google.com"
-                   },
-                   {
-                    "entityType": "Larry Fink",
-                    "entityTypeUrl": "www.google.com",
-                    "tier": 1,
-                    "tierUrl": "www.google.com"
-                   }
-            ];
 
             this.data_theme = [
                 {entityType: 'ESG - Energy', entityTypeUrl: 'www.google.com'},
@@ -1960,6 +1703,34 @@ export default class Account_insightCLP extends NavigationMixin(LightningElement
     }
 
     handleRowActions(event) {
+        // Citadel (JPMC v1q): a Tagged count opens View All filtered to that firm / person / product
+        // ExodusPoint (CD-230): a Tagged count opens View All filtered to that name
+        if (this.recordId === EXODUS.EXODUS_ID && ['tier', 'people', 'deal'].includes(event.detail.action.name)) {
+            const exodusDef = {
+                componentDef: "c:viewAllPopupScreenCLP",
+                attributes: {propertyValue: "100", recordId: this.recordId, timeRef: true, timeRefname: encodeURIComponent(event.detail.row.entityType)}
+            };
+            this[NavigationMixin.Navigate]({type: 'standard__webPage', attributes: {url: '/one/one.app#' + btoa(JSON.stringify(exodusDef))}});
+            return;
+        }
+        if (this.recordId === CITADEL.CITADEL_ID && ['tier', 'people', 'deal'].includes(event.detail.action.name)) {
+            var citadelDef = {
+                componentDef: "c:viewAllPopupScreenCLP",
+                attributes: {
+                    propertyValue: "100",
+                    recordId: this.recordId,
+                    timeRef: true,
+                    timeRefname: encodeURIComponent(event.detail.row.entityType),
+                }
+            };
+            this[NavigationMixin.Navigate]({
+                type: 'standard__webPage',
+                attributes: {
+                    url: '/one/one.app#' + btoa(JSON.stringify(citadelDef))
+                }
+            });
+            return;
+        }
         if(event.detail.row.tier==='5') {
             var compDefinition = {
                 componentDef: "c:viewAllPopupScreen",
@@ -2125,6 +1896,11 @@ export default class Account_insightCLP extends NavigationMixin(LightningElement
             objChild.openModal_clips(this.recordId);
         }
 
+        if (this.recordId == EXODUS.EXODUS_ID && event.detail.action.name==='clipName') {
+            // ExodusPoint (CD-230): open the clicked clip
+            this.template.querySelector('c-clip-View-Pop-C-L-P').openModal_clips(this.recordId, event.detail.row.entityType);
+            return;
+        }
         if(event.detail.action.name==='clipName') {
             const objChild = this.template.querySelector('c-clip-View-Pop-C-L-P');
             objChild.openModal_clips(this.recordId);
@@ -2289,6 +2065,13 @@ columns_coinsvestment = [
                 recordId: this.recordId
             }
         };
+        if (this.recordId == EXODUS.EXODUS_ID) {
+            compDefinition.attributes.timeRefname = encodeURIComponent(event.detail.row.ContactsReferences);
+        }
+        if (this.recordId == CITADEL.CITADEL_ID) {
+            // JPMC v1q: "Deals With <contact>" needs the contact name (encoded: btoa is Latin-1 only)
+            compDefinition.attributes.timeRefname = encodeURIComponent(event.detail.row.ContactsReferences);
+        }
     
         var encodedCompDef = btoa(JSON.stringify(compDefinition));
         this[NavigationMixin.Navigate]({
@@ -2307,6 +2090,13 @@ columns_coinsvestment = [
                 interaction:false,
             }
         };
+        if (this.recordId == EXODUS.EXODUS_ID) {
+            compDefinition.attributes.timeRefname = encodeURIComponent(event.detail.row.ContactsReferences);
+        }
+        if (this.recordId == CITADEL.CITADEL_ID) {
+            // JPMC v1q: "Meetings with <contact>" needs the contact name (encoded: btoa is Latin-1 only)
+            compDefinition.attributes.timeRefname = encodeURIComponent(event.detail.row.ContactsReferences);
+        }
     
         var encodedCompDef = btoa(JSON.stringify(compDefinition));
         this[NavigationMixin.Navigate]({

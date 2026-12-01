@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>navpeII__All</fullName>
+    <columns>NAME</columns>
+    <columns>navpeII__Navigation_Type__c</columns>
+    <columns>navpeII__Order__c</columns>
+    <columns>navpeII__Parent__c</columns>
+    <columns>navpeII__URL__c</columns>
+    <columns>navpeII__List_View_Object__c</columns>
+    <columns>navpeII__List_View_Name__c</columns>
+    <columns>navpeII__Quick_Create_Object__c</columns>
+    <columns>navpeII__Quick_Create_Record_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

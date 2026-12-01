@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+        <help><!-- Choose whether to display correct/incorrect response indications in the responder interface when a question is answered. This feature provides immediate feedback to participants, indicating whether their response was correct or incorrect. --></help>
+        <label><!-- Display Answer Feedback --></label>
+        <name>ArdiraSurvey__Show_Correct_Incorrect_Answer_Indication__c</name>
+        <picklistValues>
+            <masterLabel>Always</masterLabel>
+            <translation><!-- Always --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Never</masterLabel>
+            <translation><!-- Never --></translation>
+        </picklistValues>
+        <picklistValues>
+            <masterLabel>Only on Retake</masterLabel>
+            <translation><!-- Only on Retake --></translation>
+        </picklistValues>
+    </CustomFieldTranslation>

@@ -1,0 +1,119 @@
+<!--
+ * VisualforceJavascriptHelper.page
+ *
+ * @author          Piotr Rusinowski, Finally Sp. z o.o.
+ * @date            25.09.2019
+ * @description
+ *
+ -->
+
+<apex:page id="VisualforceJavascriptHelper">
+    <script>
+
+        function navigateTo(params, getURLCallback) {
+            const caller = params.caller,
+                    payload = params.payload;
+
+            var redirectToURL = getURLCallback(caller, payload);
+            if (!redirectToURL)
+                window.history.back();
+            else if (!!params.scope && params.scope == 'iframe')
+                window.location.href = redirectToURL;
+            else
+                window.top.location.href = redirectToURL;
+        }
+
+        function showToastPostMessage(params, orgDomain) {
+            const LIGHTNING_ALERT_CONTAINER_ID = 'bvd-connector__alert-lightning';
+
+            params.mode = 'toast';
+            params.isFixed = false;
+            params.details = params.message;
+
+            if (document.referrer.startsWith(orgDomain)) {
+                window.parent.postMessage(params, orgDomain);
+            } else {
+                if (document.getElementById(LIGHTNING_ALERT_CONTAINER_ID)) {
+                    params.containerId = LIGHTNING_ALERT_CONTAINER_ID;
+                }
+
+                window.createAlert(params);
+            }
+        }
+
+        function showToast(event) {
+            let params = {
+                mode: 'toast',
+                fixed: false,
+                type: event.getParams().type,
+                message: event.getParams().title,
+                details: event.getParams().message,
+                containerId: event.getParams().containerId
+            };
+
+            try {
+                window.parent.createAlert(params);
+            } catch (e) {
+                if (e instanceof DOMException) {
+                    window.createAlert(params);
+                }
+            }
+        }
+
+        function createAlert(params) {
+            $Lightning.use("bvd_connector:VisualforceContainerApp", function () {
+                console.log("Alert::Created");
+                $Lightning.createComponent(
+                        "bvd_connector:Alert",
+                        {
+                            show: true,
+                            mode: params.mode,
+                            fixed: params.isFixed,
+                            type: params.type,
+                            message: params.title,
+                            details: params.details
+                        },
+                        params.containerId,
+                        function () {
+                        }
+                );
+            });
+        }
+
+        function format(value, params) {
+            return typeof value === 'string' && value.replace(
+                    /\{([^{}]*)\}/g,
+                    function (a, b) {
+                        var r = params[b];
+                        return typeof r === 'string' || typeof r === 'number' ? r : a;
+                    }
+            );
+        }
+
+        function convertStringToBoolean(str) {
+            let convertedValue
+            try {
+                convertedValue = (str ? JSON.parse(str.toLowerCase()) : str);
+            } catch (e) {
+                convertedValue = '';
+            }
+
+            return convertedValue;
+        }
+
+        function handleAEResizeEvent(params, orgDomain) {
+            let currentPageName = "{!JSENCODE($CurrentPage.Name)}";
+
+            params.iFrameName   = (params.packageNamespacePrefix && currentPageName.toUpperCase().startsWith(params.packageNamespacePrefix.toUpperCase()))
+                                ? currentPageName.substring((params.packageNamespacePrefix ? params.packageNamespacePrefix.length : 0), currentPageName.length)
+                                : currentPageName;
+            try {
+                window.parent.postMessage(params, orgDomain);
+            } catch (e) {
+                if (e instanceof DOMException) {
+                    console.log('PARENT_NOT_FOUND');
+                }
+            }
+        }
+    </script>
+</apex:page>
